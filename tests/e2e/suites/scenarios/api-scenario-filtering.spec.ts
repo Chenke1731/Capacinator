@@ -211,7 +211,11 @@ test.describe('Scenario API Filtering', () => {
     expect(createResponse.ok()).toBeTruthy();
     const navScenario = await createResponse.json();
     
-    // Switch to the test scenario
+    // Switch to the test scenario — reload first: React Query caches the
+    // scenario list and has no cross-context invalidation, so an API-created
+    // scenario won't appear in the dropdown until a fresh page load.
+    await authenticatedPage.reload();
+    await authenticatedPage.waitForLoadState('networkidle');
     const scenarioSelector = authenticatedPage.locator('.scenario-selector, [data-testid="scenario-selector"]');
     if (await scenarioSelector.isVisible()) {
       await scenarioSelector.click();

@@ -13,9 +13,10 @@ description: Capacinator 变更验证调度。改完代码、提交前或合并�
   - doctor + 对应 typecheck + changed-file ESLint + `jest --findRelatedTests` + 最多 2 个 `verify-states --quick`。
   - 全局 CSS/未知组件/依赖清单变更：T0 会 exit 2，升级 T1。
 - **T1（批末/提交前）**：`npm run verify:t1`
-  - T0 + 受影响 profile 全量 states + `verify:cache` + 映射到的 Playwright specs。
-- **T2（里程碑/合并前）**：`npm run verify:t2`（先 `--dry-run` 看清单）
-  - 全量 lint/typecheck/Jest/collection/redline/visual 分片/主+场景 E2E。
+  - T0 + 受影响 profile 全量 states + `verify:cache` + 映射到的 Playwright specs（server 代码的关联集成测试在每档都选）。
+- **T2（里程碑/合并前）**：`npm run verify:t2`（先 `--dry-run` 看清单；需要 dev 栈在线）
+  - doctor + 全量 lint/typecheck/Jest/collection/redline + colors + states 全量 + visual 分片 + 主+场景 E2E。
+  - **不依赖工作区是否有改动**：提交完、工作区干净照样全量执行；清单与规则由 `node scripts/verify-tier.mjs --self-test` 对账。
 
 ## 常用门禁
 
@@ -30,6 +31,6 @@ npm run security:audit       # gitleaks + OSV baseline + signatures
 ## 失败处理
 
 1. `exit 2` = 不能覆盖或工具没跑成；**不要**当通过，先修环境或升级 tier。
-2. 未知文件/新页面映射失败：在 `scripts/lib/verify-map.mjs` 补页面/profile/E2E（guard 会拦）。
+2. 未知文件/新页面映射失败：在 `scripts/lib/verify-map.mjs` 补页面/profile/E2E（guard 会拦；页面目录下的样式表按所服务的页面分类，名字不一致时加 `PAGE_CSS_ALIASES`）。
 3. 新出现的架构违例：先修；确认是历史存量才更新 `.dependency-cruiser-known-violations.json`（评审后）。
 4. 安全/依赖新告警：不要直接把 baseline 改绿；先 triage、修复或写例外。

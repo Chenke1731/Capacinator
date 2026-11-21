@@ -55,24 +55,33 @@ Stop condition:
 ## 迭代快检（替代逐项手拼命令）
 
 ```bash
-# 改动文件 → lint/typecheck/Jest/U1/U3/states/U4；CSS 改动追加 U2 strict；i18n 改动跑 locale parity
+# 改动文件 → lint/typecheck/Jest related/U1/U3；CSS 改动追加 U2 strict；i18n 改动跑 locale parity。
+# Jest related 含 server 代码关联的真实 SQLite 集成测试（--findRelatedTests 按导入图选中，实测约 3.5s）
 node scripts/verify-affected.mjs --changed
 
 # 只看计划，不执行
 node scripts/verify-affected.mjs --changed --dry-run
 
-# 显式文件；states 自动按映射跑，可选 visual/e2e
+# 显式文件；可选 visual/e2e
 node scripts/verify-affected.mjs --files client/src/pages/People.tsx
 node scripts/verify-affected.mjs --files client/src/pages/People.tsx --visual
+
+# states/U4 是批末（T1）档，迭代期显式开启：映射到的 profile / 全量矩阵 / U4 状态矩阵
+node scripts/verify-affected.mjs --changed --with-states
 node scripts/verify-affected.mjs --changed --all-states
+node scripts/verify-affected.mjs --changed --with-u4
 ```
 
-`verify-affected` 是迭代期入口（页面改动约 1–2 分钟，CSS 改动约 2 分钟），不是批末门禁；`verify:pr`、
-全量 visual、全量 states 仍在批末/里程碑跑一次。多 profile states 用
+`verify-affected` 是迭代期入口，不是批末门禁；states/U4、`verify:pr`、
+全量 visual 在批末/里程碑跑一次。多 profile states 用
 `node scripts/verify-states-many.mjs --profiles a,b,c --parallel 3`；五核心页的
 loading/empty/500/403 用 `verify-state-completeness --pages ... --strict`。
 迭代期 U1/U3 默认只跑 1366/en-US（最长标签 + 最严宽度），T1 跑完整 1366/1600 × zh/en；
 需要提前跑全矩阵时加 `--full-invariants`。
+
+选测的"必须选中什么"由 `verify-tier --self-test` 与 `npm run verify:map` 的反例行守住
+（改到 `scripts/lib/verify-map.mjs` 时自动触发）：server 代码必须选中关联集成测试、
+workload 组件必须选中工作台 E2E（手势对 states 不可见）、页面目录下的样式表与测试文件必须可分类。
 
 ## 升级与停止
 

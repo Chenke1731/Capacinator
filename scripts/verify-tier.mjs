@@ -8,8 +8,10 @@
  *   node scripts/verify-tier.mjs --self-test
  *
  * T0 = fast iteration (typecheck + eslint changed + related Jest + at most 2 states profiles)
- * T1 = batch end (T0 + full states for affected profiles + cache keys + mapped E2E)
- * T2 = milestone (full lint/typecheck/Jest/visual/E2E)
+ * T1 = batch end (T0 + full states for affected profiles + cache keys + mapped E2E
+ *      + related server-integration for server code)
+ * T2 = milestone (unconditional full run: doctor/lint/typecheck/Jest/collection/
+ *      redline/colors/states/visual/E2E — never derived from the working tree)
  *
  * Exit codes: 0 = pass/printed plan, 1 = a command failed, 2 = cannot cover the
  * change at this tier (e.g. wide UI change at T0) or no tools.
@@ -51,6 +53,53 @@ function collectChangedFiles() {
 
 const existing = (files) => files.filter((f) => fs.existsSync(path.join(ROOT, f)));
 
+// T2 is the milestone gate: every step is a full run and none of them reads the
+// changed-file set. Until 2026-11-21 the clean-tree short-circuit sat in front
+// of this branch, so "commit → clean tree → verify:t2" printed "nothing to
+// verify" and exited 0 without running a single step.
+const T2_STEPS = [
+  ['doctor', 'Environment doctor', 'node', ['scripts/verify-doctor.mjs']],
+  ['lint', 'Lint', 'npm', ['run', 'lint']],
+  ['typecheck', 'Typecheck (root)', 'npm', ['run', 'typecheck']],
+  ['typecheck', 'Typecheck (client budget)', 'node', ['scripts/client-typecheck-budget.mjs']],
+  ['typecheck', 'Typecheck (spec budget)', 'node', ['scripts/spec-typecheck-budget.mjs']],
+  ['jest', 'Jest (all projects)', 'npx', ['jest', '--config', 'jest.config.cjs']],
+  ['collection', 'E2E collection ledger', 'node', ['scripts/check-collection.mjs']],
+  ['redline', 'Redline annotations', 'node', ['scripts/check-redline-annotations.mjs']],
+  ['colors', 'Color inventory (verify:colors)', 'npm', ['run', 'verify:colors']],
+  ['states', 'States matrix (all profiles)', 'node', ['scripts/verify-states-many.mjs', '--profiles', Object.keys(profiles).join(','), '--parallel', '3']],
+  ['visual', 'Visual matrix (4 shards)', 'npm', ['run', 'verify:visual:shards', '--', '--shards', '4']],
+  ['e2e', 'Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
+  ['e2e', 'Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],
+];
+// Families the milestone rule names (states 全量 + visual + jest + verify:colors
+// + E2E, plus the lint/typecheck preamble). The manifest may add more, never fewer.
+const T2_RULE_FAMILIES = ['lint', 'typecheck', 'jest', 'colors', 'states', 'visual', 'e2e'];
+
+// Only the change-derived tiers may short-circuit on a clean tree.
+const nothingToVerify = (tier, changedCount) => changedCount === 0 && tier !== 't2';
+
+function runT2() {
+  if (base || value('--files')) console.log('note: T2 ignores --base/--files — a milestone run is unconditional');
+  for (const [, label, cmd, cmdArgs] of T2_STEPS) {
+    if (!run(label, cmd, cmdArgs)) return 1;
+  }
+  console.log(`\n✓ verify:t2 passed${dryRun ? ' (dry-run)' : ''}`);
+  return 0;
+}
+
+function tierSelfTest() {
+  const families = T2_STEPS.map(([family]) => family);
+  const checks = [
+    ['T2 runs on a clean tree', !nothingToVerify('t2', 0)],
+    ['T0/T1 skip a clean tree', nothingToVerify('t0', 0) && nothingToVerify('t1', 0)],
+    ['T0/T1 run when files changed', !nothingToVerify('t0', 1) && !nothingToVerify('t1', 2)],
+    ['T2 manifest covers every family the rule names', T2_RULE_FAMILIES.every((family) => families.includes(family))],
+  ];
+  for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
+  return checks.every(([, ok]) => ok);
+}
+
 function run(label, cmd, cmdArgs) {
   console.log(`\n── ${label} ──`);
   if (dryRun) {
@@ -70,16 +119,23 @@ function run(label, cmd, cmdArgs) {
 
 function main() {
   if (has('--self-test')) {
-    selfTest();
-    return 0;
+    try {
+      selfTest();
+    } catch (error) {
+      console.error(`✗ ${error instanceof Error ? error.message : String(error)}`);
+      return 1;
+    }
+    return tierSelfTest() ? 0 : 1;
   }
   if (!['t0', 't1', 't2'].includes(tier)) {
     console.error(`✗ unknown tier: ${tier} (expected t0|t1|t2)`);
     return 2;
   }
 
+  if (tier === 't2') return runT2();
+
   const changed = collectChangedFiles();
-  if (changed.length === 0) {
+  if (nothingToVerify(tier, changed.length)) {
     console.log('· no changed files; nothing to verify');
     return 0;
   }
@@ -99,25 +155,6 @@ function main() {
   if (tier === 't0' && (plan.wide || plan.full)) {
     console.error('✗ T0 cannot cover a wide UI change or dependency-manifest change. Run `verify:t1`.');
     return 2;
-  }
-
-  if (tier === 't2') {
-    const steps = [
-      ['Lint', 'npm', ['run', 'lint']],
-      ['Typecheck (root)', 'npm', ['run', 'typecheck']],
-      ['Typecheck (client budget)', 'node', ['scripts/client-typecheck-budget.mjs']],
-      ['Typecheck (spec budget)', 'node', ['scripts/spec-typecheck-budget.mjs']],
-      ['Jest (all projects)', 'npx', ['jest', '--config', 'jest.config.cjs']],
-      ['E2E collection ledger', 'node', ['scripts/check-collection.mjs']],
-      ['Redline annotations', 'node', ['scripts/check-redline-annotations.mjs']],
-      ['Visual matrix (4 shards)', 'npm', ['run', 'verify:visual:shards', '--', '--shards', '4']],
-      ['Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
-      ['Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],
-    ];
-    for (const [label, cmd, cmdArgs] of steps) {
-      if (!run(label, cmd, cmdArgs)) return 1;
-    }
-    return 0;
   }
 
   // T0/T1 common: environment preflight.

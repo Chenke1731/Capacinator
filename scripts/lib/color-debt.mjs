@@ -275,3 +275,50 @@ export function refreshClassification(ledger,fingerprints,{reason,head},scan,roo
   for(const [fingerprint,from,to,file] of refreshed) ledger.classificationRefreshes.push({fingerprint,file,from,to,reason,head,date});
   return {refreshed:refreshed.map(([fingerprint])=>fingerprint)};
 }
+
+/**
+ * Refresh stale retained-unused proofs (2026-11-21). A retained-unused entry
+ * proves "this file sits outside the UI entry import closure" with a
+ * whole-file hash, so any later edit to that file — even one that leaves every
+ * color literal untouched — rots the proof and `--check` reports
+ * "Invalid/stale unused disposition" with no sanctioned repair:
+ * --refresh-classification admits non-color entries only, and --resolve-orphan
+ * refuses a fingerprint the source still contains.
+ *
+ * Admission per entry — the same mechanical identity as refreshClassification
+ * (the fingerprint must still scan with identical file/literal/count/context/
+ * owner/property), plus the claim itself is re-derived rather than trusted:
+ * the UI reachability closure must have no errors and must still exclude the
+ * file. A file that became reachable is live debt needing a real decision.
+ * Any refusal fails the whole call: no partial application.
+ */
+export function refreshUnused(ledger,fingerprints,{reason,head},scan,root) {
+  if(!reason) throw new Error('Unused-proof refresh requires a reason');
+  const current=new Map(scan.entries.map(e=>[e.fingerprint,e]));
+  const reachability=uiReachability(root);
+  const refusals=[];
+  const refreshed=[];
+  for(const fingerprint of fingerprints) {
+    const item=ledger.entries.find(e=>e.fingerprint===fingerprint);
+    if(!item) { refusals.push([fingerprint,'not in ledger']); continue; }
+    if(item.decision!=='retained-unused'||!item.unusedEvidence) { refusals.push([fingerprint,`decision=${item.decision}; only retained-unused entries with a proof qualify`]); continue; }
+    const live=current.get(fingerprint);
+    if(!live) { refusals.push([fingerprint,'fingerprint absent from current scan — orphan; use --resolve-orphan']); continue; }
+    if(item.count!==live.count||item.file!==live.file||item.literal!==live.literal||
+      JSON.stringify(item.context)!==JSON.stringify(live.context)||item.owner!==live.owner||item.property!==live.property) {
+      refusals.push([fingerprint,'identity drift (file/literal/count/context/owner/property) — reclassify, do not refresh']); continue;
+    }
+    if(!fs.existsSync(path.join(root,item.file))) { refusals.push([fingerprint,'file no longer exists; use --resolve-orphan']); continue; }
+    if(reachability.errors.length) { refusals.push([fingerprint,`reachability analysis failed: ${reachability.errors[0]}`]); continue; }
+    if(reachability.files.includes(item.file)) { refusals.push([fingerprint,`${item.file} is now reachable from the UI entry — live debt, classify it, do not refresh`]); continue; }
+    const to=sourceHash(fs.readFileSync(path.join(root,item.file),'utf8'));
+    if(item.unusedEvidence.fileHash===to) { refusals.push([fingerprint,'hash already current']); continue; }
+    refreshed.push([fingerprint,item.unusedEvidence.fileHash,to,item.file]);
+    item.unusedEvidence.fileHash=to;
+  }
+  if(refusals.length) throw new Error(`Refused unused-proof refresh (nothing written):\n${refusals.map(([fp,why])=>`  ${fp}: ${why}`).join('\n')}`);
+  ledger.unusedRefreshes??=[];
+  const date=new Date().toISOString().slice(0,10);
+  for(const [fingerprint,from,to,file] of refreshed) ledger.unusedRefreshes.push({fingerprint,file,from,to,reason,head,date});
+  return {refreshed:refreshed.map(([fingerprint])=>fingerprint)};
+}

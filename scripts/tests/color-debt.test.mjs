@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { scanSources, initialLedger, checkLedger, resolveOrphan, refreshClassification, sourceHash, summarize } from '../lib/color-debt.mjs';
+import { scanSources, initialLedger, checkLedger, resolveOrphan, refreshClassification, refreshUnused, sourceHash, summarize } from '../lib/color-debt.mjs';
 import { uiReachability } from '../lib/ui-reachability.mjs';
 
 export async function runSelfTests() {
@@ -138,6 +138,41 @@ export async function runSelfTests() {
     assert.throws(()=>refreshClassification(drifted,[drifted.entries[0].fingerprint],{reason:'mutation',head:'baseline'},rcScan,root),/identity drift/);
     // 变异④:缺 reason→直接拒
     assert.throws(()=>refreshClassification(structuredClone(rcLedger),[rcLedger.entries[0].fingerprint],{head:'baseline'},rcScan,root),/requires a reason/);
-    console.log('color-debt SELFTEST PASS: parsing, definitions, original locations, exclusions, new/duplicate/orphan gates, rename/retirement, stale evidence, corrupt totals, parse failure and classification refresh');
+    // ── refreshUnused(2026-11-21):retained-unused 的官方重验入口——文件级 hash
+    // 证明"不可达",同文件被后续批次编辑(颜色字面量身份未变)即陈旧,此前无通道
+    //(--refresh-classification 只认 non-color;--resolve-orphan 拒绝仍在源码中的
+    // 指纹)。准入=身份逐位一致 + 不可达重新推导成立;重新可达=活债,必须拒绝。
+    // 任何拒绝整批失败,不部分落账。
+    fs.writeFileSync(path.join(root,'client/src/main.tsx'),'import "./active.css";');
+    const ruLedger=structuredClone(inactive);
+    const ruFps=ruLedger.entries.filter(e=>e.decision==='retained-unused').map(e=>e.fingerprint);
+    const ruFile=path.join(root,ruLedger.entries.find(e=>e.fingerprint===ruFps[0]).file);
+    fs.appendFileSync(ruFile,'\n// edited by a later batch; color literals untouched');
+    assert(checkLedger(scan,ruLedger,old,root).some(x=>x.startsWith('Invalid/stale unused')));
+    const {refreshed:ruRefreshed}=refreshUnused(ruLedger,ruFps,{reason:'same file edited by a later batch; literals identical and still unreachable',head:'baseline'},scan,root);
+    assert.equal(ruRefreshed.length,ruFps.length);
+    assert(ruLedger.entries.filter(e=>e.decision==='retained-unused').every(e=>e.unusedEvidence.fileHash===sourceHash(fs.readFileSync(ruFile,'utf8'))));
+    assert.deepEqual(checkLedger(scan,ruLedger,old,root),[]);
+    assert.equal(ruLedger.unusedRefreshes.length,ruFps.length);
+    // 变异①:文件重新可达→活债,必须拒绝(不许吸收)
+    fs.writeFileSync(path.join(root,'client/src/main.tsx'),'import "./View";');
+    assert.throws(()=>refreshUnused(structuredClone(ruLedger),ruFps,{reason:'mutation',head:'baseline'},scan,root),/now reachable/);
+    fs.writeFileSync(path.join(root,'client/src/main.tsx'),'import "./active.css";');
+    // 变异②:身份漂移→必须拒绝走重分类
+    const ruDrifted=structuredClone(ruLedger);ruDrifted.entries.find(e=>e.fingerprint===ruFps[0]).count=99;
+    assert.throws(()=>refreshUnused(ruDrifted,ruFps,{reason:'mutation',head:'baseline'},scan,root),/identity drift/);
+    // 变异③:指纹已不在当前扫描→孤儿走 --resolve-orphan
+    assert.throws(()=>refreshUnused(structuredClone(ruLedger),[ruFps[0]],{reason:'mutation',head:'baseline'},scanSources([['client/src/a.css',source]]),root),/absent from current scan/);
+    // 变异④:非 retained-unused 借道刷新→必须拒绝
+    const ruDisguise=structuredClone(ruLedger);Object.assign(ruDisguise.entries.find(e=>e.fingerprint===ruFps[0]),{decision:'not-debt'});
+    assert.throws(()=>refreshUnused(ruDisguise,[ruFps[0]],{reason:'mutation',head:'baseline'},scan,root),/only retained-unused/);
+    // 变异⑤:可达性分析自身出错→不猜,拒绝
+    fs.writeFileSync(path.join(root,'client/src/main.tsx'),'import "@new-alias/legacy";');
+    assert.throws(()=>refreshUnused(structuredClone(ruLedger),ruFps,{reason:'mutation',head:'baseline'},scan,root),/reachability analysis failed/);
+    fs.writeFileSync(path.join(root,'client/src/main.tsx'),'import "./active.css";');
+    // 变异⑥:缺 reason / hash 已是最新→都拒(不制造空刷新记录)
+    assert.throws(()=>refreshUnused(structuredClone(ruLedger),ruFps,{head:'baseline'},scan,root),/requires a reason/);
+    assert.throws(()=>refreshUnused(structuredClone(ruLedger),ruFps,{reason:'mutation',head:'baseline'},scan,root),/hash already current/);
+    console.log('color-debt SELFTEST PASS: parsing, definitions, original locations, exclusions, new/duplicate/orphan gates, rename/retirement, stale evidence, corrupt totals, parse failure, classification refresh and unused-proof refresh');
   } finally {fs.rmSync(root,{recursive:true,force:true});}
 }

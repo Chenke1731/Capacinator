@@ -186,11 +186,11 @@
           "foreground": "color(srgb 0.418667 0.428 0.448)",
           "background": "rgb(242.96470588235294, 242.96470588235294, 242.96470588235294)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -212,11 +212,11 @@
           "foreground": "color(srgb 0.728 0.729333 0.730667)",
           "background": "rgb(33.898039215686275, 40.04705882352941, 53.2235294117647)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -260,11 +260,11 @@
           "foreground": "color(srgb 0.180314 0.351059 0.472471)",
           "background": "rgb(233.9686274509804, 246.00392156862745, 251.9607843137255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -286,11 +286,11 @@
           "foreground": "color(srgb 0.708 0.865098 0.954667)",
           "background": "rgb(24.901960784313726, 43.08627450980392, 62.219607843137254)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -334,11 +334,11 @@
           "foreground": "color(srgb 0.0226667 0.327059 0.512706)",
           "background": "rgb(224, 237.98039215686273, 246.00392156862745)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -360,11 +360,11 @@
           "foreground": "color(srgb 0.332 0.628392 0.795373)",
           "background": "rgb(14.933333333333334, 35.062745098039215, 56.26274509803922)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -408,11 +408,11 @@
           "foreground": "color(srgb 0.41749 0.316471 0.0887059)",
           "background": "rgb(251.9607843137255, 242.96470588235294, 224)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -434,11 +434,11 @@
           "foreground": "color(srgb 0.945176 0.83051 0.570902)",
           "background": "rgb(42.89411764705882, 40.04705882352941, 34.258823529411764)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -482,11 +482,11 @@
           "foreground": "color(srgb 0.0226667 0.440941 0.349647)",
           "background": "rgb(224, 242.96470588235294, 237.98039215686273)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -508,11 +508,11 @@
           "foreground": "color(srgb 0.332 0.742275 0.632314)",
           "background": "rgb(14.933333333333334, 40.04705882352941, 48.239215686274505)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -556,11 +556,11 @@
           "foreground": "color(srgb 0.573961 0.275294 0.052)",
           "background": "rgb(250.0156862745098, 234.94117647058823, 224)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -582,11 +582,11 @@
           "foreground": "color(srgb 0.883294 0.576627 0.334667)",
           "background": "rgb(40.94901960784314, 32.023529411764706, 34.258823529411764)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -630,11 +630,11 @@
           "foreground": "color(srgb 0.550667 0.345176 0.484235)",
           "background": "rgb(249.04313725490195, 238.95294117647057, 244.05882352941177)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -656,11 +656,11 @@
           "foreground": "color(srgb 0.86 0.64651 0.766902)",
           "background": "rgb(39.976470588235294, 36.035294117647055, 54.317647058823525)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -704,11 +704,11 @@
           "foreground": "color(srgb 0.433961 0.430118 0.197412)",
           "background": "rgb(253.05490196078432, 251.9607843137255, 232.0235294117647)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -730,11 +730,11 @@
           "foreground": "color(srgb 0.961647 0.944157 0.679608)",
           "background": "rgb(43.98823529411764, 49.043137254901964, 42.28235294117647)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -904,11 +904,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -930,11 +930,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -978,11 +978,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1004,11 +1004,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1052,11 +1052,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1078,11 +1078,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1126,11 +1126,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1152,11 +1152,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1200,11 +1200,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1226,11 +1226,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1274,11 +1274,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1300,11 +1300,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1348,11 +1348,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1374,11 +1374,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1422,11 +1422,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1448,11 +1448,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1496,11 +1496,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1522,11 +1522,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1570,11 +1570,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1596,11 +1596,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -1647,9 +1647,9 @@
           "background": "rgb(132, 204, 22)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1670,9 +1670,9 @@
           "background": "rgb(132, 204, 22)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1717,9 +1717,9 @@
           "background": "rgb(59, 130, 246)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1740,9 +1740,9 @@
           "background": "rgb(59, 130, 246)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1787,9 +1787,9 @@
           "background": "rgb(6, 182, 212)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1810,9 +1810,9 @@
           "background": "rgb(6, 182, 212)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1857,9 +1857,9 @@
           "background": "rgb(16, 185, 129)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1880,9 +1880,9 @@
           "background": "rgb(16, 185, 129)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1927,9 +1927,9 @@
           "background": "rgb(239, 68, 68)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1950,9 +1950,9 @@
           "background": "rgb(239, 68, 68)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -1997,9 +1997,9 @@
           "background": "rgb(107, 114, 128)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2020,9 +2020,9 @@
           "background": "rgb(107, 114, 128)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2067,9 +2067,9 @@
           "background": "rgb(139, 92, 246)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2090,9 +2090,9 @@
           "background": "rgb(139, 92, 246)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2137,9 +2137,9 @@
           "background": "rgb(245, 158, 11)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2160,9 +2160,9 @@
           "background": "rgb(245, 158, 11)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2207,9 +2207,9 @@
           "background": "rgb(236, 72, 153)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2230,9 +2230,9 @@
           "background": "rgb(236, 72, 153)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -2303,7 +2303,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2329,7 +2329,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2355,7 +2355,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2381,7 +2381,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2407,7 +2407,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2433,7 +2433,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2459,7 +2459,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2485,7 +2485,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2511,7 +2511,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2537,7 +2537,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2563,7 +2563,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2589,7 +2589,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+        "fileHash": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -2628,11 +2628,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(230, 159, 0)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2654,11 +2654,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(230, 159, 0)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2702,11 +2702,11 @@
           "foreground": "rgb(255, 255, 255)",
           "background": "rgb(0, 114, 178)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2728,11 +2728,11 @@
           "foreground": "rgb(255, 255, 255)",
           "background": "rgb(0, 114, 178)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2776,11 +2776,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(204, 121, 167)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2802,11 +2802,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(204, 121, 167)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2850,11 +2850,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(153, 153, 153)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2876,11 +2876,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(153, 153, 153)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2924,11 +2924,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(213, 94, 0)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2950,11 +2950,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(213, 94, 0)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -2998,11 +2998,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(86, 180, 233)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -3024,11 +3024,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(86, 180, 233)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -3072,11 +3072,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(0, 158, 115)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -3098,11 +3098,11 @@
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(0, 158, 115)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -3146,11 +3146,11 @@
           "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -3172,11 +3172,11 @@
           "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
           "artifact": "tests/visual/reports/palette-color-evidence.json",
-          "artifactHash": "51db56c062a445f032e4146f72de9cd25eda571f4f3f70d0c289f324c98972f8",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "artifactHash": "b7fc569f7a8e4d6d3b2a570b46108691643acbde8b949b06fba02ea2bb52a8be",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
-            "client/src/App.css": "8d1d5eb778de9d6ea1ae53cd4d8bd36814eadaae4938df44aeb5b96ba9674cfe",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
+            "client/src/App.css": "11d64b2850fc99a46931fbfcae87dec39f09d8abe38e4786cb8717dbf4b39643",
             "client/src/lib/project-colors.ts": "04fa429d0ff0d8dee962c75741b9b5dc497bd08eeacabf37c7352e20832f512f",
             "client/src/__fixtures__/palette-color-audit.tsx": "ea45f91045e98bb2d80cb0d735eaf729e9d8b1006cefa31d3477c3038c602d58",
             "scripts/verify-palette-colors.mjs": "52f67d5e6a40a438f7bd859510adb19bf82c26937e1509f21c8f3309350519e0",
@@ -3207,7 +3207,7 @@
       "evidence": [],
       "unusedEvidence": {
         "entry": "client/src/main.tsx",
-        "fileHash": "4198ba3fab7f2d382acc6eed08dcc95e879fcbdf3fdd7e6d9a79b0e3420eff56",
+        "fileHash": "52a5f6deb95205c55ba1a5f1df5269101d9622d3f58ad24618d9ecd082efb701",
         "futureDisposition": "重新导入前必须完成颜色语义迁移、实际页面双主题验收；检查器会拒绝重新可达或内容变化的此处置。"
       }
     },
@@ -7449,9 +7449,9 @@
           "background": "rgb(107, 114, 128)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -7472,9 +7472,9 @@
           "background": "rgb(107, 114, 128)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -7517,9 +7517,9 @@
           "background": "rgb(139, 92, 246)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -7540,9 +7540,9 @@
           "background": "rgb(139, 92, 246)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -7607,9 +7607,9 @@
           "background": "rgb(107, 114, 128)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -7630,9 +7630,9 @@
           "background": "rgb(107, 114, 128)",
           "artifact": "tests/visual/reports/timeline-color-evidence.json",
           "artifactHash": "bcc97b37dc853100028e9006f5d71bc85f3860af890868b622dfd2d869aa275b",
-          "implementationHead": "e7cb23a9bafe2c49591f4b53ce006580fa9801f1+validated-working-tree",
+          "implementationHead": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d+validated-working-tree",
           "dependencies": {
-            "client/src/index.css": "2253ce9a1c9988a864df23a778e36b857eb09b0fbfa3c77aedb8951cbc2689ca",
+            "client/src/index.css": "ce216ec0201f5ef6d7f50fad476ac93e28763902bfe505ec9f2dc87d2340fb7f",
             "client/src/components/phase-manager/types.ts": "86769cf5d0b2008a4951133d4ba5aefa500b4dab6dd20b95b7fd21b04443f628",
             "client/src/components/InteractiveTimeline.tsx": "6b9afb7dfe81b076e592afae789bba5bf1aa705e7ca36b40ad11156e4c48169c"
           }
@@ -21276,6 +21276,125 @@
       "reason": "second recurrence (2026-10-17 precedent, plan ledger prescribed this command); usage re-verified identical: token-name segments (--color-*), className badge segments, placeholder text",
       "head": "7bac2b95318253f467956c39dc2240a5901a960a",
       "date": "2026-11-20"
+    }
+  ],
+  "unusedRefreshes": [
+    {
+      "fingerprint": "196f1d73fa29297dfbfc38be00a0a2ae90582672948126efe52c98f3431e8377",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "260ebdd6911b784ed8b48e221718e7e17050465453951f85ff108a25a81f9e47",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "31c6c35052c5222bf9a99fe73ded465aec7405ecd9e83f4aa6e4fa47d53a43ff",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "412a49f9ef292e666cac59d76559bc9a301800b78a8390481dacefe7901dd4dc",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "593c14b5758353610ce11659696c0ab825c284519706000e2741d15b604e49e7",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "6813f3221ff1b1556b02a22f4dcb100357a60207d8b7f2a20f9f061910c203e0",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "6f1b9b1ad6e42b0bc2f40d07d07e54382adf6c08635961f84a4f17b57fbde681",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "8e99385fef1e376eefd70e3b4967e22c2f32bf322576c4648499e04cd0395baf",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "96d697458be92a3664db9f13f96618fec1e4623daf1cd107ba51cdf68afa1520",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "b049eedf80ddec036b004ce1b0de94392b8791de2ba9ac154663fab212c22df8",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "b1c0732883ae724f220ecaa428f8a30a38acbdc4ac74e71711ca3b394169e606",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "db12bf9fbf13b37b8d0dd8bf2aa1f42d63b458dc3377726576d6b83629ca1ffe",
+      "file": "client/src/components/ScenarioSelector.css",
+      "from": "9d7a3cbe52b1ba3937f0202a8be3edbc83d42b805a57114a269f3ad14e67b38d",
+      "to": "a85fab70453fdeff843e9eaa826e0bd4997e1de84faa18abf5f9f9386e0238b8",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
+    },
+    {
+      "fingerprint": "46cc52a4e1cdbc5ab4549e5793ef6d89c04f0af975763f9de9e3052e9d6dd9d8",
+      "file": "client/src/components/ui/StatCard.css",
+      "from": "4198ba3fab7f2d382acc6eed08dcc95e879fcbdf3fdd7e6d9a79b0e3420eff56",
+      "to": "52a5f6deb95205c55ba1a5f1df5269101d9622d3f58ad24618d9ecd082efb701",
+      "reason": "ScenarioSelector.css / StatCard.css edited by fdaf93a/e04d760 (typography + spacing tier normalization); color literal identities unchanged and both files still outside the UI entry import closure",
+      "head": "92d8c18280fc29fa9324e37bb3f6b96f5b0a8f9d",
+      "date": "2026-11-21"
     }
   ]
 }

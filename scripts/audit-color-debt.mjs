@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { scanRoot, scanSources, initialLedger, checkLedger, resolveOrphan, refreshClassification, sourceHash, summarize, LEDGER_PATH, isProductionFile } from './lib/color-debt.mjs';
+import { scanRoot, scanSources, initialLedger, checkLedger, resolveOrphan, refreshClassification, refreshUnused, sourceHash, summarize, LEDGER_PATH, isProductionFile } from './lib/color-debt.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
-const known=new Set(['--scan','--init','--check','--selftest','--help','--reason','--base-ref','--resolve-orphan','--refresh-classification','--resolution','--to','--token','--file']);
+const known=new Set(['--scan','--init','--check','--selftest','--help','--reason','--base-ref','--resolve-orphan','--refresh-classification','--refresh-unused','--resolution','--to','--token','--file']);
 const values=new Set(['--reason','--base-ref','--resolve-orphan','--resolution','--to','--token','--file']);
 const options={};
 for(let i=0;i<args.length;i++) {
@@ -19,11 +19,11 @@ for(let i=0;i<args.length;i++) {
   } else options[key]=true;
 }
 if(options['--help']) {
-  console.log('audit-color-debt: --scan [--file path] | --init --reason text | --check [--base-ref ref] | --resolve-orphan fingerprint --resolution rename|delete|tokenize|retired-unused --reason text [--to fingerprint] [--token name] | --refresh-classification --reason text | --selftest');
+  console.log('audit-color-debt: --scan [--file path] | --init --reason text | --check [--base-ref ref] | --resolve-orphan fingerprint --resolution rename|delete|tokenize|retired-unused --reason text [--to fingerprint] [--token name] | --refresh-classification --reason text | --refresh-unused --reason text | --selftest');
   process.exit(0);
 }
 if(options['--selftest']) { const tests=await import('./tests/color-debt.test.mjs');await tests.runSelfTests();process.exit(0); }
-if(['--scan','--init','--check','--resolve-orphan','--refresh-classification'].filter(k=>options[k]).length!==1) throw new Error('Choose exactly one operation; scan/check never write the ledger');
+if(['--scan','--init','--check','--resolve-orphan','--refresh-classification','--refresh-unused'].filter(k=>options[k]).length!==1) throw new Error('Choose exactly one operation; scan/check never write the ledger');
 const git=(...a)=>execFileSync('git',a,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const target=path.join(root,LEDGER_PATH),scan=scanRoot(root);
 if(scan.errors.length) throw new Error(scan.errors.join('\n'));
@@ -57,6 +57,19 @@ if(options['--scan']) {
       const {refreshed}=refreshClassification(ledger,stale,{reason:options['--reason'],head:baseHead},scan,root);
       fs.writeFileSync(target,`${JSON.stringify(ledger,null,2)}\n`);
       console.log(`Refreshed ${refreshed.length} non-color classification hash(es): ${refreshed.map(f=>f.slice(0,8)).join(', ')}`);
+    }
+  } else if(options['--refresh-unused']) {
+    // Targets exactly what checkLedger flags as "Invalid/stale unused disposition"
+    // for hash rot alone: the file still exists. Whether its literal identity is
+    // intact and whether it is still unreachable is re-derived inside the lib —
+    // a file that became reachable is refused, never absorbed.
+    const stale=ledger.entries.filter(e=>e.decision==='retained-unused'&&e.unusedEvidence&&
+      fs.existsSync(path.join(root,e.file))&&e.unusedEvidence.fileHash!==sourceHash(fs.readFileSync(path.join(root,e.file),'utf8'))).map(e=>e.fingerprint);
+    if(!stale.length) console.log('No stale unused proofs');
+    else {
+      const {refreshed}=refreshUnused(ledger,stale,{reason:options['--reason'],head:baseHead},scan,root);
+      fs.writeFileSync(target,`${JSON.stringify(ledger,null,2)}\n`);
+      console.log(`Refreshed ${refreshed.length} unused-proof hash(es): ${refreshed.map(f=>f.slice(0,8)).join(', ')}`);
     }
   } else {
     let baseline;

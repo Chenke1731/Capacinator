@@ -3828,9 +3828,9 @@
             0
           ],
           "state": "selected-hover-0",
-          "foreground": "rgb(78, 69, 226)",
+          "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.415374654330852,
+          "ratio": 6.287528596095884,
           "threshold": 3
         },
         {
@@ -8497,9 +8497,9 @@
             229
           ],
           "state": "selected-focus-1",
-          "foreground": "rgb(78, 73, 199)",
+          "foreground": "rgb(78, 75, 182)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 6.986374584292433,
           "threshold": 3
         },
         {
@@ -8511,9 +8511,9 @@
             129
           ],
           "state": "selected-focus-1",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(76, 80, 146)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.3175097008344165,
           "threshold": 3
         },
         {
@@ -8851,9 +8851,9 @@
             129
           ],
           "state": "selected-focus-2",
-          "foreground": "rgb(78, 75, 182)",
+          "foreground": "rgb(78, 73, 199)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.986374584292433,
+          "ratio": 6.7705638225499305,
           "threshold": 3
         },
         {
@@ -8865,9 +8865,9 @@
             11
           ],
           "state": "selected-focus-2",
-          "foreground": "rgb(76, 80, 146)",
+          "foreground": "rgb(76, 82, 129)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.3175097008344165,
+          "ratio": 7.417315288578938,
           "threshold": 3
         },
         {
@@ -9035,9 +9035,9 @@
             11
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(78, 73, 199)",
+          "foreground": "rgb(76, 80, 142)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 7.3804290648374264,
           "threshold": 3
         },
         {
@@ -9049,9 +9049,9 @@
             68
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(76, 80, 146)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.3175097008344165,
           "threshold": 3
         },
         {
@@ -9205,9 +9205,9 @@
             11
           ],
           "state": "selected-focus-3",
-          "foreground": "rgb(78, 75, 182)",
+          "foreground": "rgb(76, 80, 142)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.986374584292433,
+          "ratio": 7.3804290648374264,
           "threshold": 3
         },
         {
@@ -11159,9 +11159,9 @@
             153
           ],
           "state": "selected-hover-9",
-          "foreground": "rgb(78, 74, 197)",
+          "foreground": "rgb(78, 75, 182)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.75307275535639,
+          "ratio": 6.986374584292433,
           "threshold": 3
         },
         {
@@ -11173,9 +11173,9 @@
             128
           ],
           "state": "selected-hover-9",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(76, 80, 146)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.3175097008344165,
           "threshold": 3
         },
         {
@@ -11329,9 +11329,9 @@
             153
           ],
           "state": "selected-focus-9",
-          "foreground": "rgb(78, 74, 197)",
+          "foreground": "rgb(78, 75, 182)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.75307275535639,
+          "ratio": 6.986374584292433,
           "threshold": 3
         },
         {
@@ -11343,9 +11343,9 @@
             128
           ],
           "state": "selected-focus-9",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(76, 80, 146)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.3175097008344165,
           "threshold": 3
         },
         {
@@ -11862,9 +11862,9 @@
             0
           ],
           "state": "selected-focus-0",
-          "foreground": "rgb(71, 64, 204)",
+          "foreground": "rgb(71, 64, 205)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.3089146776148475,
+          "ratio": 7.28450222747808,
           "threshold": 3
         },
         {
@@ -12572,484 +12572,6 @@
             233
           ],
           "state": "selected-hover-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(79, 70, 229)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 6.287528596095884,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(79, 70, 229)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 6.287528596095884,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-3",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-3",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-3",
           "foreground": "rgb(76, 82, 129)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.417315288578938,
@@ -13057,16 +12579,30 @@
         },
         {
           "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(78, 73, 199)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 6.7705638225499305,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
           "color": "rgb(240, 228, 66)",
           "categoryRGB": [
             240,
             228,
             66
           ],
-          "state": "selected-hover-3",
-          "foreground": "rgb(78, 73, 199)",
+          "state": "selected-hover-2",
+          "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 7.557378129674007,
           "threshold": 3
         },
         {
@@ -13077,7 +12613,7 @@
             114,
             178
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13091,7 +12627,7 @@
             94,
             0
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13105,7 +12641,7 @@
             121,
             167
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13119,7 +12655,7 @@
             153,
             153
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13134,7 +12670,7 @@
             159,
             0
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(230, 159, 0)",
           "ratio": 9.323853664396687,
@@ -13149,7 +12685,7 @@
             180,
             233
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(86, 180, 233)",
           "ratio": 9.100828435876672,
@@ -13164,7 +12700,7 @@
             158,
             115
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(0, 158, 115)",
           "ratio": 6.1383048833516805,
@@ -13179,7 +12715,7 @@
             228,
             66
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(240, 228, 66)",
           "ratio": 15.881083520828598,
@@ -13194,7 +12730,7 @@
             114,
             178
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(255, 255, 255)",
           "background": "rgb(0, 114, 178)",
           "ratio": 5.185446345779855,
@@ -13209,7 +12745,7 @@
             94,
             0
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(213, 94, 0)",
           "ratio": 5.430308240075319,
@@ -13224,7 +12760,7 @@
             121,
             167
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(204, 121, 167)",
           "ratio": 6.860426817125674,
@@ -13239,7 +12775,7 @@
             153,
             153
           ],
-          "state": "selected-hover-3",
+          "state": "selected-hover-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(153, 153, 153)",
           "ratio": 7.3709355625018365,
@@ -13253,7 +12789,7 @@
             159,
             0
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13267,10 +12803,10 @@
             180,
             233
           ],
-          "state": "selected-focus-3",
-          "foreground": "rgb(75, 85, 99)",
+          "state": "selected-focus-2",
+          "foreground": "rgb(76, 83, 116)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
+          "ratio": 7.508599038147347,
           "threshold": 3
         },
         {
@@ -13281,10 +12817,10 @@
             158,
             115
           ],
-          "state": "selected-focus-3",
-          "foreground": "rgb(76, 82, 129)",
+          "state": "selected-focus-2",
+          "foreground": "rgb(78, 72, 212)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 6.559262583742155,
           "threshold": 3
         },
         {
@@ -13295,10 +12831,10 @@
             228,
             66
           ],
-          "state": "selected-focus-3",
-          "foreground": "rgb(78, 73, 199)",
+          "state": "selected-focus-2",
+          "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 7.557378129674007,
           "threshold": 3
         },
         {
@@ -13309,7 +12845,7 @@
             114,
             178
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13323,7 +12859,7 @@
             94,
             0
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13337,7 +12873,7 @@
             121,
             167
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13351,7 +12887,7 @@
             153,
             153
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13366,7 +12902,7 @@
             159,
             0
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(230, 159, 0)",
           "ratio": 9.323853664396687,
@@ -13381,7 +12917,7 @@
             180,
             233
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(86, 180, 233)",
           "ratio": 9.100828435876672,
@@ -13396,7 +12932,7 @@
             158,
             115
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(0, 158, 115)",
           "ratio": 6.1383048833516805,
@@ -13411,7 +12947,7 @@
             228,
             66
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(240, 228, 66)",
           "ratio": 15.881083520828598,
@@ -13426,7 +12962,7 @@
             114,
             178
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(255, 255, 255)",
           "background": "rgb(0, 114, 178)",
           "ratio": 5.185446345779855,
@@ -13441,7 +12977,7 @@
             94,
             0
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(213, 94, 0)",
           "ratio": 5.430308240075319,
@@ -13456,7 +12992,7 @@
             121,
             167
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(204, 121, 167)",
           "ratio": 6.860426817125674,
@@ -13471,7 +13007,7 @@
             153,
             153
           ],
-          "state": "selected-focus-3",
+          "state": "selected-focus-2",
           "foreground": "rgb(0, 0, 0)",
           "background": "rgb(153, 153, 153)",
           "ratio": 7.3709355625018365,
@@ -13485,7 +13021,7 @@
             159,
             0
           ],
-          "state": "selected-hover-4",
+          "state": "selected-hover-3",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13499,7 +13035,7 @@
             180,
             233
           ],
-          "state": "selected-hover-4",
+          "state": "selected-hover-3",
           "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.557378129674007,
@@ -13513,10 +13049,10 @@
             158,
             115
           ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(75, 85, 99)",
+          "state": "selected-hover-3",
+          "foreground": "rgb(78, 75, 182)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
+          "ratio": 6.986374584292433,
           "threshold": 3
         },
         {
@@ -13527,7 +13063,7 @@
             228,
             66
           ],
-          "state": "selected-hover-4",
+          "state": "selected-hover-3",
           "foreground": "rgb(76, 80, 146)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.3175097008344165,
@@ -13541,7 +13077,211 @@
             114,
             178
           ],
-          "state": "selected-hover-4",
+          "state": "selected-hover-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-3",
           "foreground": "rgb(78, 75, 182)",
           "background": "rgb(255, 255, 255)",
           "ratio": 6.986374584292433,
@@ -13549,6 +13289,266 @@
         },
         {
           "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(76, 80, 146)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.3175097008344165,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-3",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(76, 82, 129)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.417315288578938,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(78, 73, 199)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 6.7705638225499305,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
           "color": "rgb(213, 94, 0)",
           "categoryRGB": [
             213,
@@ -13760,9 +13760,9 @@
             66
           ],
           "state": "selected-focus-4",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(76, 83, 116)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.508599038147347,
           "threshold": 3
         },
         {
@@ -13774,9 +13774,9 @@
             178
           ],
           "state": "selected-focus-4",
-          "foreground": "rgb(78, 73, 199)",
+          "foreground": "rgb(78, 72, 212)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 6.559262583742155,
           "threshold": 3
         },
         {
@@ -14484,9 +14484,9 @@
             0
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(75, 85, 99)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.557378129674007,
           "threshold": 3
         },
         {
@@ -14498,9 +14498,9 @@
             167
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(78, 73, 199)",
+          "foreground": "rgb(79, 70, 229)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 6.287528596095884,
           "threshold": 3
         },
         {
@@ -14716,6 +14716,252 @@
             0
           ],
           "state": "selected-focus-6",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(79, 70, 229)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 6.287528596095884,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-6",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(75, 85, 99)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 7.557378129674007,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-7",
           "foreground": "rgb(76, 83, 116)",
           "background": "rgb(255, 255, 255)",
           "ratio": 7.508599038147347,
@@ -14723,265 +14969,19 @@
         },
         {
           "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
+          "color": "rgb(153, 153, 153)",
           "categoryRGB": [
-            204,
-            121,
-            167
+            153,
+            153,
+            153
           ],
-          "state": "selected-focus-6",
+          "state": "selected-hover-7",
           "foreground": "rgb(78, 72, 212)",
           "background": "rgb(255, 255, 255)",
           "ratio": 6.559262583742155,
           "threshold": 3
         },
         {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-6",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(75, 85, 99)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.557378129674007,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(76, 82, 129)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(78, 73, 199)",
-          "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
-          "threshold": 3
-        },
-        {
           "kind": "label",
           "text": "审计标签 1",
           "color": "rgb(230, 159, 0)",
@@ -15194,9 +15194,9 @@
             167
           ],
           "state": "selected-focus-7",
-          "foreground": "rgb(76, 82, 129)",
+          "foreground": "rgb(76, 83, 116)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 7.417315288578938,
+          "ratio": 7.508599038147347,
           "threshold": 3
         },
         {
@@ -15208,9 +15208,9 @@
             153
           ],
           "state": "selected-focus-7",
-          "foreground": "rgb(78, 73, 199)",
+          "foreground": "rgb(78, 72, 212)",
           "background": "rgb(255, 255, 255)",
-          "ratio": 6.7705638225499305,
+          "ratio": 6.559262583742155,
           "threshold": 3
         },
         {
@@ -19432,9 +19432,9 @@
             0
           ],
           "state": "selected-hover-0",
-          "foreground": "rgb(166, 181, 252)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 8.985253336289142,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -19896,9 +19896,9 @@
             0
           ],
           "state": "selected-hover-1",
-          "foreground": "rgb(187, 197, 236)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.399432487657052,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -19910,9 +19910,9 @@
             233
           ],
           "state": "selected-hover-1",
-          "foreground": "rgb(187, 197, 236)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.399432487657052,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -20128,9 +20128,9 @@
             0
           ],
           "state": "selected-focus-1",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -20142,9 +20142,9 @@
             233
           ],
           "state": "selected-focus-1",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -20852,9 +20852,9 @@
             115
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(208, 213, 219)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 12.014496941962923,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -20866,9 +20866,9 @@
             66
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(166, 180, 252)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 8.9167897474394,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -21808,9 +21808,9 @@
             178
           ],
           "state": "selected-hover-5",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -21822,9 +21822,9 @@
             0
           ],
           "state": "selected-hover-5",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -22040,9 +22040,9 @@
             178
           ],
           "state": "selected-focus-5",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -22054,9 +22054,9 @@
             0
           ],
           "state": "selected-focus-5",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -22286,9 +22286,9 @@
             0
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(208, 213, 219)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 12.014496941962923,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -22300,9 +22300,9 @@
             167
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(166, 180, 252)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 8.9167897474394,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -22764,9 +22764,9 @@
             167
           ],
           "state": "selected-hover-7",
-          "foreground": "rgb(187, 197, 236)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.399432487657052,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -22778,9 +22778,9 @@
             153
           ],
           "state": "selected-hover-7",
-          "foreground": "rgb(187, 197, 236)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.399432487657052,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -22996,9 +22996,9 @@
             167
           ],
           "state": "selected-focus-7",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -23010,9 +23010,9 @@
             153
           ],
           "state": "selected-focus-7",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -23931,9 +23931,9 @@
             229
           ],
           "state": "selected-hover-1",
-          "foreground": "rgb(165, 180, 252)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 8.898600916846645,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -23945,9 +23945,9 @@
             129
           ],
           "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -24101,9 +24101,9 @@
             229
           ],
           "state": "selected-focus-1",
-          "foreground": "rgb(165, 180, 252)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 8.898600916846645,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -24115,9 +24115,9 @@
             129
           ],
           "state": "selected-focus-1",
-          "foreground": "rgb(209, 213, 219)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -24285,9 +24285,9 @@
             129
           ],
           "state": "selected-hover-2",
-          "foreground": "rgb(182, 193, 239)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.021589692685701,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -24299,9 +24299,9 @@
             11
           ],
           "state": "selected-hover-2",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -24455,9 +24455,9 @@
             129
           ],
           "state": "selected-focus-2",
-          "foreground": "rgb(188, 198, 234)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.478267304482884,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -24469,9 +24469,9 @@
             11
           ],
           "state": "selected-focus-2",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -24639,9 +24639,9 @@
             11
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -24653,9 +24653,9 @@
             68
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -24809,9 +24809,9 @@
             11
           ],
           "state": "selected-focus-3",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -24823,9 +24823,9 @@
             68
           ],
           "state": "selected-focus-3",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -24993,9 +24993,9 @@
             68
           ],
           "state": "selected-hover-4",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -25007,9 +25007,9 @@
             246
           ],
           "state": "selected-hover-4",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -25163,9 +25163,9 @@
             68
           ],
           "state": "selected-focus-4",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -25177,9 +25177,9 @@
             246
           ],
           "state": "selected-focus-4",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -25347,9 +25347,9 @@
             246
           ],
           "state": "selected-hover-5",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -25361,9 +25361,9 @@
             212
           ],
           "state": "selected-hover-5",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -25517,9 +25517,9 @@
             246
           ],
           "state": "selected-focus-5",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -25531,9 +25531,9 @@
             212
           ],
           "state": "selected-focus-5",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -25701,9 +25701,9 @@
             212
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -25715,9 +25715,9 @@
             22
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -25871,9 +25871,9 @@
             212
           ],
           "state": "selected-focus-6",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -25885,9 +25885,9 @@
             22
           ],
           "state": "selected-focus-6",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -26055,9 +26055,9 @@
             22
           ],
           "state": "selected-hover-7",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -26069,9 +26069,9 @@
             22
           ],
           "state": "selected-hover-7",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -26225,9 +26225,9 @@
             22
           ],
           "state": "selected-focus-7",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -26239,9 +26239,9 @@
             22
           ],
           "state": "selected-focus-7",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -26409,9 +26409,9 @@
             22
           ],
           "state": "selected-hover-8",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -26423,9 +26423,9 @@
             153
           ],
           "state": "selected-hover-8",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -26579,9 +26579,9 @@
             22
           ],
           "state": "selected-focus-8",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -26593,9 +26593,9 @@
             153
           ],
           "state": "selected-focus-8",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -26763,9 +26763,9 @@
             153
           ],
           "state": "selected-hover-9",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -26777,9 +26777,9 @@
             128
           ],
           "state": "selected-hover-9",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -26933,9 +26933,9 @@
             153
           ],
           "state": "selected-focus-9",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 12.039064392610866,
           "threshold": 3
         },
         {
@@ -26947,9 +26947,9 @@
             128
           ],
           "state": "selected-focus-9",
-          "foreground": "rgb(193, 201, 231)",
+          "foreground": "rgb(165, 180, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
+          "ratio": 8.898600916846645,
           "threshold": 3
         },
         {
@@ -27466,9 +27466,9 @@
             0
           ],
           "state": "selected-focus-0",
-          "foreground": "rgb(176, 189, 252)",
+          "foreground": "rgb(184, 196, 252)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.740553103285166,
+          "ratio": 10.423938389383569,
           "threshold": 3
         },
         {
@@ -27698,238 +27698,6 @@
             0
           ],
           "state": "selected-hover-1",
-          "foreground": "rgb(193, 201, 231)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(181, 192, 240)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-1",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-1",
           "foreground": "rgb(199, 205, 227)",
           "background": "rgb(17, 24, 39)",
           "ratio": 11.209948225556312,
@@ -27943,7 +27711,7 @@
             180,
             233
           ],
-          "state": "selected-focus-1",
+          "state": "selected-hover-1",
           "foreground": "rgb(175, 188, 244)",
           "background": "rgb(17, 24, 39)",
           "ratio": 9.56458858371851,
@@ -27957,6 +27725,238 @@
             158,
             115
           ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-1",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-1",
+          "foreground": "rgb(203, 209, 223)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.594197797578916,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-1",
+          "foreground": "rgb(171, 184, 248)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 9.244287728547269,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
           "state": "selected-focus-1",
           "foreground": "rgb(209, 213, 219)",
           "background": "rgb(17, 24, 39)",
@@ -28176,238 +28176,6 @@
             233
           ],
           "state": "selected-hover-2",
-          "foreground": "rgb(193, 201, 231)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 10.792550962031406,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(181, 192, 240)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-2",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-2",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-2",
           "foreground": "rgb(199, 205, 227)",
           "background": "rgb(17, 24, 39)",
           "ratio": 11.209948225556312,
@@ -28421,10 +28189,242 @@
             158,
             115
           ],
-          "state": "selected-focus-2",
+          "state": "selected-hover-2",
           "foreground": "rgb(175, 188, 244)",
           "background": "rgb(17, 24, 39)",
           "ratio": 9.56458858371851,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-2",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-2",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-2",
+          "foreground": "rgb(203, 209, 223)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.594197797578916,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-2",
+          "foreground": "rgb(171, 184, 248)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 9.244287728547269,
           "threshold": 3
         },
         {
@@ -28654,9 +28654,9 @@
             115
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(203, 209, 223)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 11.594197797578916,
           "threshold": 3
         },
         {
@@ -28668,9 +28668,9 @@
             66
           ],
           "state": "selected-hover-3",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(171, 184, 248)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 9.244287728547269,
           "threshold": 3
         },
         {
@@ -29132,9 +29132,9 @@
             66
           ],
           "state": "selected-hover-4",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(181, 192, 240)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 9.93665773995049,
           "threshold": 3
         },
         {
@@ -29146,470 +29146,6 @@
             178
           ],
           "state": "selected-hover-4",
-          "foreground": "rgb(175, 188, 244)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(199, 205, 227)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(175, 188, 244)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-4",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-5",
           "foreground": "rgb(193, 201, 231)",
           "background": "rgb(17, 24, 39)",
           "ratio": 10.792550962031406,
@@ -29623,7 +29159,211 @@
             94,
             0
           ],
-          "state": "selected-hover-5",
+          "state": "selected-hover-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-4",
           "foreground": "rgb(181, 192, 240)",
           "background": "rgb(17, 24, 39)",
           "ratio": 9.93665773995049,
@@ -29631,463 +29371,13 @@
         },
         {
           "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
           "color": "rgb(0, 114, 178)",
           "categoryRGB": [
             0,
             114,
             178
           ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(199, 205, 227)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(175, 188, 244)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-focus-5",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-6",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-6",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-6",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-6",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-6",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-6",
+          "state": "selected-focus-4",
           "foreground": "rgb(193, 201, 231)",
           "background": "rgb(17, 24, 39)",
           "ratio": 10.792550962031406,
@@ -30095,6 +29385,716 @@
         },
         {
           "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-4",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(207, 211, 221)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.839045687672792,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(167, 182, 250)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 9.051228434515576,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(207, 211, 221)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.839045687672792,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(167, 182, 250)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 9.051228434515576,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-5",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-6",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-6",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-6",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-6",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-6",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-6",
+          "foreground": "rgb(203, 209, 223)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.594197797578916,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
           "color": "rgb(204, 121, 167)",
           "categoryRGB": [
             204,
@@ -30102,9 +30102,9 @@
             167
           ],
           "state": "selected-hover-6",
-          "foreground": "rgb(181, 192, 240)",
+          "foreground": "rgb(171, 184, 248)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.93665773995049,
+          "ratio": 9.244287728547269,
           "threshold": 3
         },
         {
@@ -30320,9 +30320,9 @@
             0
           ],
           "state": "selected-focus-6",
-          "foreground": "rgb(199, 205, 227)",
+          "foreground": "rgb(203, 209, 223)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
+          "ratio": 11.594197797578916,
           "threshold": 3
         },
         {
@@ -30334,9 +30334,9 @@
             167
           ],
           "state": "selected-focus-6",
-          "foreground": "rgb(175, 188, 244)",
+          "foreground": "rgb(171, 184, 248)",
           "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
+          "ratio": 9.244287728547269,
           "threshold": 3
         },
         {
@@ -30566,238 +30566,6 @@
             167
           ],
           "state": "selected-hover-7",
-          "foreground": "rgb(199, 205, 227)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 11.209948225556312,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(175, 188, 244)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 9.56458858371851,
-          "threshold": 3
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 1",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(230, 159, 0)",
-          "ratio": 9.323853664396687,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 2",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(86, 180, 233)",
-          "ratio": 9.100828435876672,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 3",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(0, 158, 115)",
-          "ratio": 6.1383048833516805,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 4",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(240, 228, 66)",
-          "ratio": 15.881083520828598,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 5",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(0, 114, 178)",
-          "ratio": 5.185446345779855,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 6",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(213, 94, 0)",
-          "ratio": 5.430308240075319,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 7",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(204, 121, 167)",
-          "ratio": 6.860426817125674,
-          "threshold": 4.5
-        },
-        {
-          "kind": "label",
-          "text": "审计标签 8",
-          "color": "rgb(153, 153, 153)",
-          "categoryRGB": [
-            153,
-            153,
-            153
-          ],
-          "state": "selected-hover-7",
-          "foreground": "rgb(0, 0, 0)",
-          "background": "rgb(153, 153, 153)",
-          "ratio": 7.3709355625018365,
-          "threshold": 4.5
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(230, 159, 0)",
-          "categoryRGB": [
-            230,
-            159,
-            0
-          ],
-          "state": "selected-focus-7",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(86, 180, 233)",
-          "categoryRGB": [
-            86,
-            180,
-            233
-          ],
-          "state": "selected-focus-7",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 158, 115)",
-          "categoryRGB": [
-            0,
-            158,
-            115
-          ],
-          "state": "selected-focus-7",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(240, 228, 66)",
-          "categoryRGB": [
-            240,
-            228,
-            66
-          ],
-          "state": "selected-focus-7",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(0, 114, 178)",
-          "categoryRGB": [
-            0,
-            114,
-            178
-          ],
-          "state": "selected-focus-7",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(213, 94, 0)",
-          "categoryRGB": [
-            213,
-            94,
-            0
-          ],
-          "state": "selected-focus-7",
-          "foreground": "rgb(209, 213, 219)",
-          "background": "rgb(17, 24, 39)",
-          "ratio": 12.039064392610866,
-          "threshold": 3
-        },
-        {
-          "kind": "swatch-boundary",
-          "color": "rgb(204, 121, 167)",
-          "categoryRGB": [
-            204,
-            121,
-            167
-          ],
-          "state": "selected-focus-7",
           "foreground": "rgb(203, 209, 223)",
           "background": "rgb(17, 24, 39)",
           "ratio": 11.594197797578916,
@@ -30811,10 +30579,242 @@
             153,
             153
           ],
-          "state": "selected-focus-7",
+          "state": "selected-hover-7",
           "foreground": "rgb(171, 184, 248)",
           "background": "rgb(17, 24, 39)",
           "ratio": 9.244287728547269,
+          "threshold": 3
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 1",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(230, 159, 0)",
+          "ratio": 9.323853664396687,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 2",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(86, 180, 233)",
+          "ratio": 9.100828435876672,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 3",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(0, 158, 115)",
+          "ratio": 6.1383048833516805,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 4",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(240, 228, 66)",
+          "ratio": 15.881083520828598,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 5",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(0, 114, 178)",
+          "ratio": 5.185446345779855,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 6",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(213, 94, 0)",
+          "ratio": 5.430308240075319,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 7",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(204, 121, 167)",
+          "ratio": 6.860426817125674,
+          "threshold": 4.5
+        },
+        {
+          "kind": "label",
+          "text": "审计标签 8",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-hover-7",
+          "foreground": "rgb(0, 0, 0)",
+          "background": "rgb(153, 153, 153)",
+          "ratio": 7.3709355625018365,
+          "threshold": 4.5
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(230, 159, 0)",
+          "categoryRGB": [
+            230,
+            159,
+            0
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(86, 180, 233)",
+          "categoryRGB": [
+            86,
+            180,
+            233
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 158, 115)",
+          "categoryRGB": [
+            0,
+            158,
+            115
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(240, 228, 66)",
+          "categoryRGB": [
+            240,
+            228,
+            66
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(0, 114, 178)",
+          "categoryRGB": [
+            0,
+            114,
+            178
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(213, 94, 0)",
+          "categoryRGB": [
+            213,
+            94,
+            0
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(209, 213, 219)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 12.039064392610866,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(204, 121, 167)",
+          "categoryRGB": [
+            204,
+            121,
+            167
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(207, 211, 221)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 11.839045687672792,
+          "threshold": 3
+        },
+        {
+          "kind": "swatch-boundary",
+          "color": "rgb(153, 153, 153)",
+          "categoryRGB": [
+            153,
+            153,
+            153
+          ],
+          "state": "selected-focus-7",
+          "foreground": "rgb(167, 182, 250)",
+          "background": "rgb(17, 24, 39)",
+          "ratio": 9.051228434515576,
           "threshold": 3
         },
         {

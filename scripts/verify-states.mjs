@@ -37,7 +37,7 @@ const TOKEN_CACHE = '/tmp/verify-boards-token.json';
 const FONT_TOKENS = [12, 14, 18, 24]; // 5-step scale (2026-11-21): 0.75/0.875/1.125/1.5rem
 const ELEMENT_CAP = 700; // fail-loud 上限: 截断必须响,静默通过=假绿(静态审计是单次 evaluate,数百元素成本低)
 const DANGER = /删除|确认|保存|创建|新建|提交|登出|delete|confirm|save|create|submit|signout|trash/i;
-const SETTLE = 450; // ≥ transition 0.25s,防插值中间帧(1.42 vs 1.10 事故)
+const SETTLE = 300; // ≥ transition 0.25s + 50ms 缓冲(2026-11-21 从 450 收敛; 1.42 vs 1.10 事故时 transition 是 0.25s)
 
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -450,7 +450,7 @@ async function restoreContext(page) {
     const still = await page.evaluate(() => document.querySelectorAll('.inline-edit-input').length);
     if (still > 0) check('发现循环: 就地输入框无法驱逐', false, `${still} 个残留会吞掉后续点击`);
   }
-  await page.waitForTimeout(120);
+    await page.waitForTimeout(50); // Esc/blur 后 DOM 稳定(120→50ms: 双 Esc 本身已有隐式等待)
 }
 
 // ── 浮层发现式配对: 点开→测内部元素→贴锚断言→Esc 收 ──
@@ -697,9 +697,9 @@ for (const theme of (QUICK ? ['light'] : ['light', 'dark'])) {
     localStorage.removeItem('req-col-widths-v5');
   }, { a: auth, th: theme }); // 键名与解构对齐(P0: 曾传 { theme } 解构 { th } → undefined
   //                          → localStorage.theme="undefined" → 回落 light,深色从未渲染)
-  await p.goto(`${BASE}${PAGE}`, { waitUntil: 'networkidle' });
-  await p.waitForTimeout(2500);
-  await assertProfileReady(p,PROFILE,BASE);
+  await p.goto(`${BASE}${PAGE}`, { waitUntil: 'domcontentloaded' });
+  await assertProfileReady(p,PROFILE,BASE); // ready 选择器本身就是数据就绪信号
+  await p.waitForTimeout(300); // 主题 CSS 变量 + 布局稳定(2500ms → 300ms: assertProfileReady 已等数据)
   await p.evaluate(CONTRAST_FN);
   // 前置断言(状态强制必须自证生效): 主题没渲染成就响亮作废本主题全部结果——
   // 否则"[dark]"是浅色复测而不自知,双主题覆盖静默归零

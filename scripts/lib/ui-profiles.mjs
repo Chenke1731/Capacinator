@@ -44,7 +44,7 @@ export const profiles = {
   // 同一 unified 壳，EXP-005 G-05「1366 隐藏列」事故面；project-detail 不入：
   // 根 main>.max-w-7xl 在 1366 下内容盒不变）
   'project-types-1366': {path:'/projects?tab=types',root:'.unified-tab-content .page-container',ready:'.view-mode-toggle',minElements:5,viewport:{width:1366,height:900}},
-  'reports-1366': {path:'/reports',root:'.reports-tab-content',ready:'.page-header',minElements:5,viewport:{width:1366,height:900}},
+  'reports-1366': {path:'/reports',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,viewport:{width:1366,height:900}},
   'assignments-1366': {path:'/assignments',root:'main',ready:'table',minElements:5,viewport:{width:1366,height:900}},
   'scenarios-1366': {path:'/scenarios',root:'.scenarios-page',ready:'.hierarchy-row',minElements:5,viewport:{width:1366,height:900}},
   'iterations-1366': {path:'/iterations',root:'.iterations-page',ready:'.it-card-head',minElements:3,hoverReveal:'.it-card-head',scrollInto:'.it-unassigned',viewport:{width:1366,height:900}},
@@ -68,10 +68,10 @@ export const profiles = {
   'project-types': {path:'/projects?tab=types',root:'.unified-tab-content .page-container',ready:'.view-mode-toggle',minElements:5},
   'project-types-hierarchy': {path:'/projects?tab=types&view=hierarchy',root:'.unified-tab-content .page-container',ready:'.hierarchy-view',minElements:5},
   iterations: {path:'/iterations',root:'.iterations-page',ready:'.it-card-head',minElements:3,hoverReveal:'.it-card-head',scrollInto:'.it-unassigned'},
-  reports: {path:'/reports',root:'.reports-tab-content',ready:'.page-header',minElements:5},
-  'reports-capacity': {path:'/reports?tab=capacity',root:'.reports-tab-content',ready:'.page-header',minElements:5},
-  'reports-utilization': {path:'/reports?tab=utilization',root:'.reports-tab-content',ready:'.page-header',minElements:5},
-  'reports-gaps': {path:'/reports?tab=gaps',root:'.reports-tab-content',ready:'.page-header',minElements:5},
+  reports: {path:'/reports',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
+  'reports-capacity': {path:'/reports?tab=capacity',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
+  'reports-utilization': {path:'/reports?tab=utilization',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
+  'reports-gaps': {path:'/reports?tab=gaps',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   locations: {path:'/locations',root:'.page-container',ready:'table',minElements:2},
   'audit-log': {path:'/audit-log',root:'.page-container',ready:'.audit-stats',minElements:3},
   'person-detail': {path:'/people/eb8ecaf7-44a3-4384-a74b-2c18e9e894b1',root:'.person-details',ready:'.person-details-content',minElements:3},

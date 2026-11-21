@@ -43,13 +43,13 @@ export async function axeIssues(page, root) {
 }
 
 /**
- * Which states need axe: the default scene, and every later state whose DOM
- * differs from it (an opened overlay, hover-revealed content). A pure
- * hover/focus repaint adds nothing to check — enumerateState already measures
- * each control's own contrast — while new DOM carries text that a scan of
- * interactive controls never sees.
+ * Which states need axe: the default scene, and every later state whose
+ * CONTENT signature differs from it — an opened overlay, hover-revealed
+ * content, CSS-revealed hidden text, or an equal-count replacement. A pure
+ * hover/focus repaint leaves the signature untouched and skips axe:
+ * enumerateState already measures each control's own contrast.
  */
-export const shouldRunAxe = (state, domBase, domNow) => state === 'default' || domNow !== domBase;
+export const shouldRunAxe = (state, baseSignature, currentSignature) => state === 'default' || currentSignature !== baseSignature;
 
 /**
  * Fault injection shared by the selftests and --inject-test-violation: a
@@ -153,7 +153,26 @@ export function enumerateState({root,fonts}) {
     g.min=Math.min(g.min,h);g.max=Math.max(g.max,h);rowGroups.set(key,g);
   }
   for(const [sel,g] of rowGroups)if(g.max-g.min>2)issues.push({selector:sel,kind:'row-height-mismatch',value:`${g.min}~${g.max}`});
-  return {rows,issues,domNodes:document.getElementsByTagName('*').length};
+  // Content signature for the axe decision: visible text elements, total text
+  // length and a text hash. A node count alone missed two classes the review
+  // flagged — CSS-revealed hidden text (count unchanged) and equal-count
+  // replacements (tooltip A → B).
+  const scopeRoots=[...document.querySelectorAll(root)];
+  const inScope=(node)=>scopeRoots.some((scopeRoot)=>scopeRoot.contains(node));
+  let textElements=0,textLength=0,textHash=5381;
+  const textSeen=new Set();
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let textNode=walker.nextNode();textNode;textNode=walker.nextNode()){
+    const text=(textNode.textContent||'').trim();
+    if(!text)continue;
+    const host=textNode.parentElement;
+    if(!host||!inScope(host)||!visible(host))continue;
+    if(!textSeen.has(host)){textSeen.add(host);textElements++;}
+    textLength+=text.length;
+    for(let i=0;i<text.length;i++)textHash=((textHash*33)^text.charCodeAt(i))>>>0;
+  }
+  const signature=`${textElements}|${textLength}|${textHash}`;
+  return {rows,issues,domNodes:document.getElementsByTagName('*').length,signature};
 }
 
 /**
@@ -239,7 +258,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       await prepareProfile(page,profile);
       await page.evaluate(installContrastHelpers);
       if(await page.locator('html').getAttribute('data-theme')!==theme)throw new Error('Theme did not render');
-      let hoverBase=null,domBase=null;
+      let hoverBase=null,sigBase=null;
       const capture=async(state)=>{
         const floating=profile.floatingRoot&&await page.locator(profile.floatingRoot).filter({visible:true}).count();
         const root=floating?profile.floatingRoot:profile.root;
@@ -249,7 +268,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         // F-08：focus 态同样可能有 padding+负 margin 外扩，纳入同一断言。
         if(state==='default'){
           hoverBase=data.rows;
-          domBase=data.domNodes;
+          sigBase=data.signature;
           // F-10（批 R）：静息顶边——非门禁观察值（预算键不含），先量后裁，
           // 存量清零后可升硬门禁
           data.staticGaps=checkStaticTopGap(data.rows);
@@ -265,7 +284,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         // that hover/focus add nothing — true for hover/focus, not for
         // `opened-*`: enumerateState only walks interactive controls, so an
         // overlay's title/description/label contrast had no check at all.
-        if(shouldRunAxe(state,domBase,data.domNodes)&&!selftest) {
+        if(shouldRunAxe(state,sigBase,data.signature)&&!selftest) {
           data.axe=await axeIssues(page,root);
           data.issues.push(...data.axe.map(a=>({selector:a.target.join('|'),kind:`axe:${a.rule}`})));
         } else {
@@ -350,8 +369,22 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
           await page.waitForTimeout(150);
         }
         if(!Array.isArray(checkStaticTopGap([{selector:'x',offsetTop:2,disabled:false},{selector:'y',offsetTop:8,disabled:false}]))||checkStaticTopGap([{selector:'x',offsetTop:2},{selector:'y',offsetTop:8}]).length!==1)throw new Error('Static-top-gap detector has no teeth');
-        // 决策函数自证（纯函数）：default 必跑；DOM 变了必跑；纯 hover/focus 不跑
-        if(!(shouldRunAxe('default',500,500)&&shouldRunAxe('opened-0',500,620)&&shouldRunAxe('hover-3',500,480)&&!shouldRunAxe('hover-0',500,500)&&!shouldRunAxe('keyboard-focus',500,500)))throw new Error('shouldRunAxe lost its decision rule');
+        // 决策函数自证（纯函数）：default 必跑；签名变了必跑；签名不变不跑
+        if(!(shouldRunAxe('default','s1','s1')&&shouldRunAxe('opened-0','s1','s2')&&shouldRunAxe('hover-3','s1','s2')&&!shouldRunAxe('hover-0','s1','s1')&&!shouldRunAxe('keyboard-focus','s1','s1')))throw new Error('shouldRunAxe lost its decision rule');
+        // 结构签名自证（2026-11-21 评审第 3 点）：隐藏文字显形（节点数不变）与
+        // 等量文本替换都必须改变签名——旧规则只比节点总数，两者都会漏跑 axe。
+        {
+          await page.evaluate((root)=>{const host=document.querySelector(root);const probe=document.createElement('p');probe.setAttribute('data-states-selftest','signature');probe.textContent='signature probe alpha';probe.style.cssText='position:fixed;top:8px;left:8px;z-index:2147483647;pointer-events:none;display:none;color:#d4d4d4;background:#ffffff;';host.appendChild(probe);},profile.root);
+          const hidden=await page.evaluate(enumerateState,{root:profile.root});
+          await page.evaluate((root)=>{document.querySelector(`${root} [data-states-selftest="signature"]`).style.display='block';},profile.root);
+          const shown=await page.evaluate(enumerateState,{root:profile.root});
+          if(hidden.signature===shown.signature)throw new Error('Hidden text reveal did not change the content signature');
+          if(!shouldRunAxe('hover-0',hidden.signature,shown.signature))throw new Error('shouldRunAxe ignored a content signature change');
+          await page.evaluate((root)=>{document.querySelector(`${root} [data-states-selftest="signature"]`).textContent='signaturf probe alpha';},profile.root);
+          const swapped=await page.evaluate(enumerateState,{root:profile.root});
+          if(shown.signature===swapped.signature)throw new Error('Equal-length text replacement did not change the content signature');
+          await page.evaluate((root)=>{document.querySelector(`${root} [data-states-selftest="signature"]`)?.remove();},profile.root);
+        }
         // 浮层普通文字维度（2026-11-21）：opened 状态曾因"axe 只跑 default"失去检查，
         // 轻量扫描又只枚举交互控件——弹窗标题/说明/label 的对比度无人看。向打开的
         // 浮层注入一段非交互低对比文字，axe 必须报出。

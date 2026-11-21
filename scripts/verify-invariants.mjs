@@ -33,7 +33,7 @@ const value = (name) => {
 const valid = new Set([
   '--id', '--changed', '--files', '--all', '--route', '--profile', '--lang', '--viewports',
   '--theme', '--strict', '--json', '--selftest', '--settle', '--help',
-  '--write-baseline', '--static-only', '--verbose', '--stress',
+  '--write-baseline', '--static-only', '--verbose', '--stress', '--allow-empty',
 ]);
 for (let i = 0; i < argv.length; i += 1) {
   if (!valid.has(argv[i])) throw new Error(`Unknown argument ${argv[i]}`);
@@ -43,7 +43,8 @@ for (let i = 0; i < argv.length; i += 1) {
   }
 }
 if (has('--help')) {
-  console.log(`verify-invariants: --id U1,U3,D2 [--changed|--files a,b|--all|--route PATH|--profile NAME] [--lang zh-CN,en-US] [--viewports 1366x768,1600x900] [--theme light] [--strict] [--verbose] [--stress] [--static-only] [--json FILE] [--write-baseline] [--selftest]`);
+  console.log(`verify-invariants: --id U1,U3,D2 [--changed|--files a,b|--all|--route PATH|--profile NAME] [--lang zh-CN,en-US] [--viewports 1366x768,1600x900] [--theme light] [--strict] [--verbose] [--stress] [--static-only] [--json FILE] [--write-baseline] [--allow-empty] [--selftest]`);
+  console.log('  --allow-empty: a scope that resolves to zero routes is a SKIP (exit 0), not an error — used when the changed files touch no page route');
   process.exit(0);
 }
 
@@ -135,8 +136,19 @@ async function runRuntime(idsToRun) {
     all: has('--all'),
     route: value('--route'),
     profile: value('--profile'),
+    // An explicit empty scope must stay empty; falling back to the curated
+    // matrix turns a one-file change into a full run.
+    fallbackToCurated: !has('--allow-empty'),
   });
-  if (!routes.length) throw new Error('No routes resolved');
+  if (!routes.length) {
+    // A changed lib/component with no page route is a legitimate empty scope;
+    // consumers that pass an explicit file list opt into SKIP semantics.
+    if (has('--allow-empty')) {
+      console.log('SKIP: no routes resolved for the requested scope');
+      return [];
+    }
+    throw new Error('No routes resolved');
+  }
   const auth = await authenticate();
   const browser = await chromium.launch({ executablePath: auditEnvironment.chrome });
   const findings = [];
@@ -306,6 +318,11 @@ async function selftest() {
   check('detail page change maps entity routes', ['project-type-detail', 'phase-template'].every((id) => typeRoutes.some((route) => route.id === id && route.profile)));
   const workloadRoutes = resolveRoutes({ files: ['client/src/pages/PersonWorkload.tsx'] });
   check('fixture-bearing profile keeps literal path', Boolean(workloadRoutes.some((route) => route.id === 'person-workload' && route.path?.includes('/workload') && !route.profile)));
+  // Scope semantics: a non-client scope resolves empty when the caller owns
+  // the scope; an unknown client file is deliberately treated as
+  // global-affecting and falls back to the curated matrix.
+  check('non-client scope can resolve empty', resolveRoutes({ files: ['tests/unit/server/x.test.ts'], fallbackToCurated: false }).length === 0);
+  check('unknown client file falls back to curated routes', resolveRoutes({ files: ['client/src/lib/batchShift.ts'] }).length === resolveRoutes({ all: true }).length);
 
   const browser = await chromium.launch({ executablePath: auditEnvironment.chrome });
   try {

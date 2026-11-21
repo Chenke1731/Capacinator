@@ -95,6 +95,31 @@ const INTAKE_PROFILES = ['intake', 'intake-1366'];
 // its name — so the link is an explicit alias, not a prefix guess.
 const PAGE_CSS_ALIASES = { Import: 'ImportUnified' };
 
+// E2E lane ownership. Mirrors the runner configs' own predicates: the main
+// config ignores any spec whose name contains "scenario" (testIgnore
+// /.*scenario.*\.spec\.ts$/), and the scenario config is their sole runner
+// (testMatch /.*scenario.*\.spec\.ts$/). Dispatch must group mapped specs by
+// lane: a single-config call answers "No tests found" and turns a mapped-page
+// change into a hard red at T1.
+export const E2E_LANES = [
+  { config: 'playwright.scenario.config.ts', match: (spec) => /scenario.*\.spec\.ts$/.test(spec) },
+  { config: 'playwright.config.ts', match: () => true },
+];
+export function e2eConfigFor(spec) {
+  const lane = E2E_LANES.find((candidate) => candidate.match(spec));
+  if (!lane) throw new Error(`No E2E lane for ${spec}`);
+  return lane.config;
+}
+export function groupE2eByLane(specs) {
+  const groups = new Map();
+  for (const spec of specs) {
+    const config = e2eConfigFor(spec);
+    if (!groups.has(config)) groups.set(config, []);
+    groups.get(config).push(spec);
+  }
+  return [...groups.entries()].map(([config, laneSpecs]) => ({ config, specs: laneSpecs }));
+}
+
 export const U4_PAGE_IDS = ['people', 'assignments', 'projects', 'reports', 'dashboard'];
 const U4_PROFILE_ALIASES = {
   'people-1366': 'people',
@@ -334,6 +359,23 @@ export function selfTest() {
     const entry = pageEntries[pageName];
     if ((!entry.profiles || entry.profiles.length === 0) && !entry.reason) {
       throw new Error(`self-test failed: ${pageName} has neither profiles nor reason`);
+    }
+  }
+  // E2E lanes: every mapped spec must resolve to exactly one runner config,
+  // and the grouping must be lossless.
+  const scenarioSpec = `${E2E}/scenarios/basic-operations.spec.ts`;
+  const scenarioNamedSpec = `${E2E}/features/import-export/export-scenario.spec.ts`;
+  const mainSpec = `${E2E}/crud/people.spec.ts`;
+  if (e2eConfigFor(scenarioSpec) !== 'playwright.scenario.config.ts') throw new Error('self-test failed: suites/scenarios specs belong to the scenario config');
+  if (e2eConfigFor(scenarioNamedSpec) !== 'playwright.scenario.config.ts') throw new Error('self-test failed: any *scenario*.spec.ts belongs to the scenario config (import-export specs are named that way)');
+  if (e2eConfigFor(mainSpec) !== 'playwright.config.ts') throw new Error('self-test failed: non-scenario specs belong to the main config');
+  const lanes = groupE2eByLane([scenarioSpec, scenarioNamedSpec, mainSpec]);
+  if (lanes.length !== 2 || lanes.reduce((total, lane) => total + lane.specs.length, 0) !== 3) {
+    throw new Error('self-test failed: lane grouping must cover every spec exactly once');
+  }
+  for (const [pageName, entry] of Object.entries(pageEntries)) {
+    for (const spec of entry.e2e ?? []) {
+      try { e2eConfigFor(spec); } catch { throw new Error(`self-test failed: ${pageName} maps ${spec} to no E2E lane`); }
     }
   }
   console.log(`✓ verify-map self-test passed (${Object.keys(pageEntries).length} pages, ${Object.keys(profileOwners).length} profiles)`);

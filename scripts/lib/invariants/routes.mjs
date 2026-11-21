@@ -119,7 +119,17 @@ function routesForChangedFiles(files) {
   return global ? curatedRoutes : uniqueByPath(routes);
 }
 
-export function resolveRoutes({ changed = false, files = [], all = false, route, profile } = {}) {
+/**
+ * Resolve the routes an invariant run should cover.
+ *
+ * `fallbackToCurated` controls what happens when an explicit file/change scope
+ * maps to no page route (lib/util/component edits). The historical default is
+ * to fall back to the curated route list, which silently turns a one-file
+ * change into the full matrix. Callers that already own the scope (verify-tier
+ * T1, verify-affected) pass `fallbackToCurated: false` together with
+ * `--allow-empty` so an empty scope is an explicit SKIP instead.
+ */
+export function resolveRoutes({ changed = false, files = [], all = false, route, profile, fallbackToCurated = true } = {}) {
   if (route) return uniqueByPath([{ id: route, path: route }]);
   if (profile) {
     const routes = routesForProfiles([profile]);
@@ -128,12 +138,12 @@ export function resolveRoutes({ changed = false, files = [], all = false, route,
   }
   if (files.length) {
     const routes = routesForChangedFiles(files);
-    return routes.length ? uniqueByPath(routes) : curatedRoutes;
+    return routes.length ? uniqueByPath(routes) : (fallbackToCurated ? curatedRoutes : []);
   }
   if (changed) {
     const changedList = changedFiles();
     const routes = routesForChangedFiles(changedList);
-    return routes.length ? uniqueByPath(routes) : curatedRoutes;
+    return routes.length ? uniqueByPath(routes) : (fallbackToCurated ? curatedRoutes : []);
   }
   if (all) return curatedRoutes;
   return curatedRoutes;

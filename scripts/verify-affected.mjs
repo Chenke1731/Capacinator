@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { classifyFiles, u4PagesFor } from './lib/verify-map.mjs';
+import { classifyFiles, u4PagesFor, e2eConfigFor, groupE2eByLane } from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -123,6 +123,10 @@ function selftest() {
     ['--all-states alone runs every profile', buildPlan(['client/src/pages/People.tsx'], { allStates: true }).statesProfiles.length === Object.keys(profiles).length],
     ['workload component selects the workbench e2e', buildPlan(['client/src/components/workload/WorkloadGantt.tsx']).plan.e2e.some((spec) => spec.includes('person-workload'))],
     ['page stylesheet classifies through its page', buildPlan(['client/src/pages/Import.css']).plan.profiles.includes('import')],
+    // Lane ownership: the Scenarios page maps only scenario-lane specs, and the
+    // grouping must keep them out of the main config (which ignores them).
+    ['Scenarios page maps onto the scenario lane', buildPlan(['client/src/pages/Scenarios.tsx']).plan.e2e.every((spec) => e2eConfigFor(spec) === 'playwright.scenario.config.ts')],
+    ['e2e specs split into runner lanes', groupE2eByLane(['tests/e2e/suites/scenarios/basic-operations.spec.ts', 'tests/e2e/suites/crud/people.spec.ts']).length === 2],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
@@ -242,7 +246,7 @@ if (plan.i18nChanged) {
 
 const browserSteps = [];
 if (!has('--skip-browser') && plan.u1u3) {
-  const invariantArgs = ['scripts/verify-invariants.mjs', '--id', 'U1,U3', '--files', files.join(',')];
+  const invariantArgs = ['scripts/verify-invariants.mjs', '--id', 'U1,U3', '--files', files.join(','), '--allow-empty'];
   // Iteration default: 1366/en-US (longest labels, strictest width). T1 still
   // runs the full 1366/1600 × zh/en matrix; opt in here with --full-invariants.
   if (!has('--full-invariants')) invariantArgs.push('--viewports', '1366x768', '--lang', 'en-US');
@@ -271,7 +275,11 @@ if (!has('--skip-browser') && plan.visualProfiles.length) {
   }
 }
 if (!has('--skip-browser') && plan.e2eSpecs.length) {
-  browserSteps.push({ label: 'E2E mapped specs', command: 'npx', args: ['playwright', 'test', ...plan.e2eSpecs, '--config', 'playwright.config.ts', '--retries=1'] });
+  // Dispatch follows lane ownership: a single main-config call would answer
+  // "No tests found" for any spec under suites/scenarios/.
+  for (const lane of groupE2eByLane(plan.e2eSpecs)) {
+    browserSteps.push({ label: `E2E mapped specs → ${path.basename(lane.config)}`, command: 'npx', args: ['playwright', 'test', ...lane.specs, '--config', lane.config, '--retries=1'] });
+  }
 }
 
 console.log(`changed files (${files.length}); client=${plan.plan.clientTests.length} server=${plan.plan.serverTests.length} profiles=${plan.statesProfiles.length} u4=${plan.u4Pages.length}${plan.plan.wide ? ' wide' : ''}`);

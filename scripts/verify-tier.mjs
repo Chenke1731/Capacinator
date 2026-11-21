@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { classifyFiles, selfTest, u4PagesFor } from './lib/verify-map.mjs';
+import { classifyFiles, selfTest, u4PagesFor, groupE2eByLane } from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -217,8 +217,16 @@ function main() {
   }
 
   // T1 UI invariants: changed routes only; full matrix stays at T2/nightly.
+  // The file scope is passed through — `--changed` would re-read the working
+  // tree and silently drop a `--base`/`--files` scope (or resolve nothing on a
+  // clean tree and throw).
   if (tier === 't1' && plan.clientTests.length) {
-    if (!run('UI invariants (U1 text fit + U3 actions, changed routes)', 'node', ['scripts/verify-invariants.mjs', '--id', 'U1,U3', '--changed'])) return 1;
+    const clientFiles = existing(plan.clientTests);
+    if (clientFiles.length) {
+      if (!run('UI invariants (U1 text fit + U3 actions, changed routes)', 'node', ['scripts/verify-invariants.mjs', '--id', 'U1,U3', '--files', clientFiles.join(','), '--allow-empty'])) return 1;
+    } else {
+      console.log('· U1/U3 skipped: no changed client file remains on disk');
+    }
   }
   const u4Pages = tier === 't1' ? u4PagesFor(plan.profiles, plan.wide) : [];
   if (u4Pages.length) {
@@ -234,11 +242,13 @@ function main() {
     if (!run('CSS isolation census (strict)', 'node', ['scripts/verify-css-isolation.mjs', '--all', '--strict'])) return 1;
   }
 
-  // T1 E2E (mapped specs only; source-to-spec mapping is explicit).
+  // T1 E2E (mapped specs only). Dispatch follows lane ownership: the main
+  // config ignores suites/scenarios/** and the scenario config is their sole
+  // runner, so a single-config call would answer "No tests found".
   if (tier === 't1' && plan.e2e.length) {
     const specs = existing(plan.e2e);
-    if (specs.length) {
-      if (!run('Playwright (mapped specs)', 'npx', ['playwright', 'test', ...specs, '--config', 'playwright.config.ts', '--retries=1'])) return 1;
+    for (const lane of groupE2eByLane(specs)) {
+      if (!run(`Playwright (mapped specs → ${path.basename(lane.config)})`, 'npx', ['playwright', 'test', ...lane.specs, '--config', lane.config, '--retries=1'])) return 1;
     }
   }
 

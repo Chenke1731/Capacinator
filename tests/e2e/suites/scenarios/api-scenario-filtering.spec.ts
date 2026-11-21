@@ -102,7 +102,11 @@ test.describe('Scenario API Filtering', () => {
     const newScenario = await createResponse.json();
     const newScenarioId = newScenario.id;
     
-    // Switch to the new scenario using the header dropdown
+    // Switch to the new scenario using the header dropdown — reload first:
+    // React Query caches the scenario list; API-created scenarios need a
+    // fresh page load to appear in the dropdown (same as line 217 fix).
+    await authenticatedPage.reload();
+    await authenticatedPage.waitForLoadState('networkidle');
     const scenarioSelector = authenticatedPage.locator('.scenario-selector, [data-testid="scenario-selector"]');
     if (await scenarioSelector.isVisible()) {
       await scenarioSelector.click();

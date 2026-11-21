@@ -21,8 +21,12 @@ try {
 
 let failed = false;
 for (const [name, config] of Object.entries(CONFIGS)) {
+  // --reporter=list replaces the config's html/json/junit reporters. In list
+  // mode Playwright still calls onBegin/onEnd, and HtmlReporter.onEnd deletes
+  // its output folder first — so a bare `--list` replaced the last real HTML
+  // report with an empty one.
   const out = execSync(
-    `npx playwright test --config=${config} --list 2>&1 || true`,
+    `npx playwright test --config=${config} --list --reporter=list 2>&1 || true`,
     { encoding: 'utf8' }
   );
   const m = out.match(/Total: (\d+) tests? in (\d+) files?/);

@@ -117,10 +117,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -142,12 +142,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -166,12 +166,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -190,12 +190,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -213,10 +213,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -238,12 +238,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -262,12 +262,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -286,12 +286,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -309,10 +309,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -334,12 +334,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -358,12 +358,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -382,15 +382,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "staticGaps": [],
       "axe": [],
@@ -512,10 +513,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -537,12 +538,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -561,12 +562,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -585,12 +586,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -608,10 +609,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -633,12 +634,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -657,12 +658,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -681,12 +682,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -704,10 +705,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -729,12 +730,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -753,12 +754,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -777,15 +778,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -906,10 +908,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -931,12 +933,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -955,12 +957,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -979,12 +981,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -1002,10 +1004,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1027,12 +1029,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -1051,12 +1053,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -1075,12 +1077,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -1098,10 +1100,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1123,12 +1125,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -1147,12 +1149,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -1171,15 +1173,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -1300,10 +1303,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1325,12 +1328,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -1349,12 +1352,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -1373,12 +1376,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -1396,10 +1399,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1421,12 +1424,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -1445,12 +1448,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -1469,12 +1472,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -1492,10 +1495,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1517,12 +1520,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -1541,12 +1544,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -1565,15 +1568,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -1683,21 +1687,21 @@
           "family": "intake-toggle|",
           "text": "",
           "foreground": "rgb(55, 65, 81)",
-          "background": "rgb(243, 244, 246)",
+          "background": "rgba(243, 244, 246, 0.99)",
           "effectiveBackground": [
-            243,
-            244,
-            246
+            243.14117647058825,
+            244.12941176470588,
+            246.1058823529412
           ],
-          "contrast": 9.365938485902875,
+          "contrast": 9.376691738326647,
           "textual": false,
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1719,12 +1723,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -1743,12 +1747,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -1767,12 +1771,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -1790,10 +1794,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1815,12 +1819,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -1839,12 +1843,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -1863,12 +1867,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -1886,10 +1890,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -1911,12 +1915,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -1935,12 +1939,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -1959,15 +1963,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -2077,7 +2082,7 @@
           "family": "intake-toggle|",
           "text": "",
           "foreground": "rgb(55, 65, 81)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgba(243, 244, 246, 0.01)",
           "effectiveBackground": [
             255,
             255,
@@ -2088,10 +2093,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2113,12 +2118,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -2137,12 +2142,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -2161,12 +2166,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -2184,10 +2189,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2209,12 +2214,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -2233,12 +2238,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -2257,12 +2262,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -2280,10 +2285,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2305,12 +2310,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -2329,12 +2334,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -2353,15 +2358,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -2482,10 +2488,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2507,12 +2513,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -2531,12 +2537,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -2555,12 +2561,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -2578,10 +2584,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2603,12 +2609,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -2627,12 +2633,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -2651,12 +2657,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -2674,10 +2680,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2699,12 +2705,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -2723,12 +2729,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -2747,15 +2753,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -2876,10 +2883,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2901,12 +2908,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -2925,12 +2932,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -2949,12 +2956,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -2972,10 +2979,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -2997,12 +3004,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -3021,12 +3028,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -3045,12 +3052,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -3068,10 +3075,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3093,12 +3100,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -3117,12 +3124,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -3141,15 +3148,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -3270,10 +3278,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3295,12 +3303,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -3319,12 +3327,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -3343,12 +3351,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -3366,10 +3374,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3391,12 +3399,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -3415,12 +3423,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -3439,12 +3447,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -3462,10 +3470,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3487,12 +3495,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -3511,12 +3519,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -3535,15 +3543,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -3664,10 +3673,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3689,12 +3698,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -3713,12 +3722,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -3737,12 +3746,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -3760,10 +3769,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3785,12 +3794,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -3809,12 +3818,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -3833,12 +3842,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -3856,10 +3865,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -3881,12 +3890,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -3905,12 +3914,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -3929,15 +3938,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "staticGaps": [],
       "axe": [],
@@ -4059,10 +4069,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4084,12 +4094,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -4108,12 +4118,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -4132,12 +4142,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -4155,10 +4165,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4180,12 +4190,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -4204,12 +4214,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -4228,12 +4238,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -4251,10 +4261,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4276,12 +4286,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -4300,12 +4310,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -4324,15 +4334,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -4453,10 +4464,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4478,12 +4489,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -4502,12 +4513,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -4526,12 +4537,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -4549,10 +4560,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4574,12 +4585,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -4598,12 +4609,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -4622,12 +4633,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -4645,10 +4656,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4670,12 +4681,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -4694,12 +4705,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -4718,15 +4729,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -4847,10 +4859,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4872,12 +4884,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -4896,12 +4908,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -4920,12 +4932,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -4943,10 +4955,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -4968,12 +4980,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -4992,12 +5004,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -5016,12 +5028,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -5039,10 +5051,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5064,12 +5076,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -5088,12 +5100,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -5112,15 +5124,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -5230,21 +5243,21 @@
           "family": "intake-toggle|",
           "text": "",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgb(55, 65, 81)",
+          "background": "rgba(55, 65, 81, 0.99)",
           "effectiveBackground": [
-            55,
-            65,
-            81
+            54.5529411764706,
+            64.51764705882353,
+            80.50588235294117
           ],
-          "contrast": 8.3252023126051,
+          "contrast": 8.387034272509878,
           "textual": false,
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5266,12 +5279,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -5290,12 +5303,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -5314,12 +5327,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -5337,10 +5350,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5362,12 +5375,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -5386,12 +5399,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -5410,12 +5423,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -5433,10 +5446,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5458,12 +5471,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -5482,12 +5495,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -5506,15 +5519,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -5624,21 +5638,21 @@
           "family": "intake-toggle|",
           "text": "",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgba(55, 65, 81, 0.01)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            17.8,
+            24.71764705882353,
+            39.54117647058824
           ],
-          "contrast": 14.328284912339392,
+          "contrast": 14.22946807165944,
           "textual": false,
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5660,12 +5674,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -5684,12 +5698,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -5708,12 +5722,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -5731,10 +5745,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5756,12 +5770,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -5780,12 +5794,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -5804,12 +5818,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -5827,10 +5841,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -5852,12 +5866,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -5876,12 +5890,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -5900,15 +5914,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -6029,10 +6044,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6054,12 +6069,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -6078,12 +6093,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -6102,12 +6117,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -6125,10 +6140,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6150,12 +6165,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -6174,12 +6189,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -6198,12 +6213,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -6221,10 +6236,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6246,12 +6261,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -6270,12 +6285,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -6294,15 +6309,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -6423,10 +6439,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6448,19 +6464,19 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
           "family": "btn btn-outline btn-sm intake-icon-btn|",
           "text": "",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgba(255, 255, 255, 0)",
           "effectiveBackground": [
             17,
             24,
@@ -6472,12 +6488,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -6496,12 +6512,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -6519,10 +6535,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6544,12 +6560,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -6568,12 +6584,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -6592,12 +6608,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -6615,10 +6631,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6640,12 +6656,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -6664,12 +6680,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -6688,15 +6704,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -6817,10 +6834,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 203.75,
+          "font": 12,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
+          "offsetTop": 103,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6842,12 +6859,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1290.6875,
+          "offsetTop": 103,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953407-jkgdb41ey\"]",
@@ -6866,12 +6883,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1370.703125,
+          "offsetTop": 103,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953407-jkgdb41ey\"]",
@@ -6890,12 +6907,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 203.75,
+          "top": 203,
           "clipTop": 100,
-          "offsetTop": 103.75,
-          "left": 1406.703125,
+          "offsetTop": 103,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953424-02xfdvrdz\"]",
@@ -6913,10 +6930,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 260.75,
+          "font": 12,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
+          "offsetTop": 160,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -6938,12 +6955,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1290.6875,
+          "offsetTop": 160,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953424-02xfdvrdz\"]",
@@ -6962,12 +6979,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1370.703125,
+          "offsetTop": 160,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953424-02xfdvrdz\"]",
@@ -6986,12 +7003,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 260.75,
+          "top": 260,
           "clipTop": 100,
-          "offsetTop": 160.75,
-          "left": 1406.703125,
+          "offsetTop": 160,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         },
         {
           "selector": "[data-testid=\"intake-toggle-intake-1794294953435-q23mus20a\"]",
@@ -7009,10 +7026,10 @@
           "disabled": false,
           "width": 40,
           "height": 40,
-          "font": 12.5,
-          "top": 317.75,
+          "font": 12,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
+          "offsetTop": 217,
           "left": 264,
           "clipLeft": 250,
           "offsetLeft": 14
@@ -7034,12 +7051,12 @@
           "width": 74.015625,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1290.6875,
+          "offsetTop": 217,
+          "left": 1278.90625,
           "clipLeft": 250,
-          "offsetLeft": 1040.6875
+          "offsetLeft": 1028.90625
         },
         {
           "selector": "[data-testid=\"intake-reject-intake-1794294953435-q23mus20a\"]",
@@ -7058,12 +7075,12 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1370.703125,
+          "offsetTop": 217,
+          "left": 1360.921875,
           "clipLeft": 250,
-          "offsetLeft": 1120.703125
+          "offsetLeft": 1110.921875
         },
         {
           "selector": "[data-testid=\"intake-delete-intake-1794294953435-q23mus20a\"]",
@@ -7082,15 +7099,16 @@
           "width": 30,
           "height": 40,
           "font": 12,
-          "top": 317.75,
+          "top": 317,
           "clipTop": 100,
-          "offsetTop": 217.75,
-          "left": 1406.703125,
+          "offsetTop": 217,
+          "left": 1398.921875,
           "clipLeft": 250,
-          "offsetLeft": 1156.703125
+          "offsetLeft": 1148.921875
         }
       ],
       "issues": [],
+      "domNodes": 323,
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []

@@ -79,6 +79,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "staticGaps": [],
       "axe": [],
@@ -162,6 +163,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -244,6 +246,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -326,6 +329,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -528,6 +532,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 254,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -610,6 +615,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "staticGaps": [],
       "axe": [],
@@ -693,6 +699,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -775,6 +782,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -857,6 +865,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 230,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1059,6 +1068,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 254,
       "scope": ".import-container",
       "axe": [],
       "newIssues": []

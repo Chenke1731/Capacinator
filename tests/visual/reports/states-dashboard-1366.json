@@ -103,6 +103,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 537,
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -210,6 +211,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 537,
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -244,6 +246,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 537,
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -350,6 +353,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 537,
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -457,6 +461,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 537,
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -491,6 +496,7 @@
         }
       ],
       "issues": [],
+      "domNodes": 537,
       "scope": "main",
       "axe": [],
       "newIssues": []

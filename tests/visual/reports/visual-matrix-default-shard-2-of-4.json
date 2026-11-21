@@ -55,7 +55,7 @@
       "baseline": "tests/visual/__screenshots__/projects-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 19427
+      "durationMs": 18935
     },
     {
       "tag": "people-dark-1366",
@@ -103,7 +103,7 @@
       "baseline": "tests/visual/__screenshots__/people-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 7174
+      "durationMs": 7180
     },
     {
       "tag": "assignments-dark-1366",
@@ -151,7 +151,7 @@
       "baseline": "tests/visual/__screenshots__/assignments-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 10580
+      "durationMs": 10644
     },
     {
       "tag": "dashboard-dark-1366",
@@ -288,7 +288,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5381
+      "durationMs": 5397
     },
     {
       "tag": "roadmap-dark-1366",
@@ -336,7 +336,7 @@
       "baseline": "tests/visual/__screenshots__/roadmap-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 11192
+      "durationMs": 11220
     },
     {
       "tag": "project-detail-dark-1366",
@@ -660,7 +660,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6203
+      "durationMs": 6132
     },
     {
       "tag": "project-detail-phases-dark-1366",
@@ -984,7 +984,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5855
+      "durationMs": 6020
     },
     {
       "tag": "project-detail-phases-phase-hover-dark-1366",
@@ -1308,7 +1308,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6274
+      "durationMs": 6205
     },
     {
       "tag": "project-detail-phases-phase-edit-dark-1366",
@@ -1632,7 +1632,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6024
+      "durationMs": 5899
     },
     {
       "tag": "scenarios-dark-1366",
@@ -1680,7 +1680,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5050
+      "durationMs": 4948
     },
     {
       "tag": "scenarios-rich-dark-1366",
@@ -1728,7 +1728,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5214
+      "durationMs": 5113
     },
     {
       "tag": "scenarios-rich-create-dark-1366",
@@ -1776,7 +1776,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-create-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5549
+      "durationMs": 5251
     },
     {
       "tag": "scenarios-rich-filter-dark-1366",
@@ -1872,7 +1872,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-merge-confirm-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5605
+      "durationMs": 5615
     },
     {
       "tag": "scenarios-rich-compare-results-dark-1366",
@@ -1920,7 +1920,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-compare-results-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5626
+      "durationMs": 5720
     },
     {
       "tag": "settings-dark-1366",
@@ -1968,7 +1968,7 @@
       "baseline": "tests/visual/__screenshots__/settings-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5094
+      "durationMs": 4932
     },
     {
       "tag": "settings-appearance-dark-1366",
@@ -2016,7 +2016,7 @@
       "baseline": "tests/visual/__screenshots__/settings-appearance-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 4938
+      "durationMs": 4864
     },
     {
       "tag": "project-type-detail-dark-1366",
@@ -2064,7 +2064,7 @@
       "baseline": "tests/visual/__screenshots__/project-type-detail-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 6084
+      "durationMs": 6095
     },
     {
       "tag": "project-detail-tagged-dark-1366",
@@ -2377,7 +2377,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6015
+      "durationMs": 6124
     },
     {
       "tag": "phase-template-dark-1366",
@@ -2425,7 +2425,7 @@
       "baseline": "tests/visual/__screenshots__/phase-template-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5204
+      "durationMs": 5303
     },
     {
       "tag": "phase-template-template-add-dark-1366",
@@ -2473,7 +2473,7 @@
       "baseline": "tests/visual/__screenshots__/phase-template-template-add-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5414
+      "durationMs": 5460
     },
     {
       "tag": "person-workload-dark-1366",
@@ -2521,7 +2521,7 @@
       "baseline": "tests/visual/__screenshots__/person-workload-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5546
+      "durationMs": 5534
     },
     {
       "tag": "import-dark-1366",
@@ -2569,7 +2569,7 @@
       "baseline": "tests/visual/__screenshots__/import-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 4900
+      "durationMs": 4993
     },
     {
       "tag": "import-import-advanced-dark-1366",
@@ -2617,7 +2617,7 @@
       "baseline": "tests/visual/__screenshots__/import-import-advanced-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5090
+      "durationMs": 5135
     },
     {
       "tag": "import-import-file-dark-1366",
@@ -2665,7 +2665,7 @@
       "baseline": "tests/visual/__screenshots__/import-import-file-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5034
+      "durationMs": 4986
     },
     {
       "tag": "import-import-success-dark-1366",
@@ -2721,7 +2721,7 @@
           "persisted": false
         }
       ],
-      "durationMs": 15752
+      "durationMs": 15766
     },
     {
       "tag": "import-import-error-dark-1366",
@@ -2777,7 +2777,7 @@
           "persisted": false
         }
       ],
-      "durationMs": 15433
+      "durationMs": 15377
     },
     {
       "tag": "import-import-running-dark-1366",
@@ -2833,7 +2833,7 @@
           "persisted": false
         }
       ],
-      "durationMs": 15279
+      "durationMs": 15343
     },
     {
       "tag": "import-export-dark-1366",
@@ -2881,7 +2881,7 @@
       "baseline": "tests/visual/__screenshots__/import-export-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 4838
+      "durationMs": 4843
     },
     {
       "tag": "project-types-dark-1366",
@@ -2929,7 +2929,7 @@
       "baseline": "tests/visual/__screenshots__/project-types-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5310
+      "durationMs": 5166
     },
     {
       "tag": "project-types-hierarchy-dark-1366",
@@ -2977,7 +2977,7 @@
       "baseline": "tests/visual/__screenshots__/project-types-hierarchy-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5737
+      "durationMs": 5837
     },
     {
       "tag": "iterations-dark-1366",
@@ -3025,7 +3025,7 @@
       "baseline": "tests/visual/__screenshots__/iterations-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 7951
+      "durationMs": 8017
     },
     {
       "tag": "reports-dark-1366",
@@ -3360,7 +3360,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5464
+      "durationMs": 5344
     },
     {
       "tag": "reports-capacity-dark-1366",
@@ -3717,7 +3717,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6082
+      "durationMs": 5808
     },
     {
       "tag": "reports-utilization-dark-1366",
@@ -4129,7 +4129,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5783
+      "durationMs": 5514
     },
     {
       "tag": "reports-gaps-dark-1366",
@@ -4552,7 +4552,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5497
+      "durationMs": 5283
     },
     {
       "tag": "locations-dark-1366",
@@ -4600,7 +4600,7 @@
       "baseline": "tests/visual/__screenshots__/locations-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 4903
+      "durationMs": 4966
     },
     {
       "tag": "audit-log-dark-1366",
@@ -4648,7 +4648,7 @@
       "baseline": "tests/visual/__screenshots__/audit-log-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 6135
+      "durationMs": 5878
     },
     {
       "tag": "person-detail-dark-1366",
@@ -4796,7 +4796,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5886
+      "durationMs": 5710
     },
     {
       "tag": "role-detail-dark-1366",
@@ -4844,7 +4844,7 @@
       "baseline": "tests/visual/__screenshots__/role-detail-dark-1366.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5047
+      "durationMs": 5039
     }
   ]
 }

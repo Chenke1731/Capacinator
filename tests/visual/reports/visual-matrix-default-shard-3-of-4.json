@@ -55,7 +55,7 @@
       "baseline": "tests/visual/__screenshots__/projects-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 33592
+      "durationMs": 33620
     },
     {
       "tag": "people-light-1600",
@@ -103,7 +103,7 @@
       "baseline": "tests/visual/__screenshots__/people-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 7811
+      "durationMs": 7585
     },
     {
       "tag": "assignments-light-1600",
@@ -151,7 +151,7 @@
       "baseline": "tests/visual/__screenshots__/assignments-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 10888
+      "durationMs": 10940
     },
     {
       "tag": "dashboard-light-1600",
@@ -288,7 +288,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5339
+      "durationMs": 5358
     },
     {
       "tag": "roadmap-light-1600",
@@ -336,7 +336,7 @@
       "baseline": "tests/visual/__screenshots__/roadmap-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 13283
+      "durationMs": 13144
     },
     {
       "tag": "project-detail-light-1600",
@@ -660,7 +660,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5946
+      "durationMs": 6259
     },
     {
       "tag": "project-detail-phases-light-1600",
@@ -984,7 +984,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6132
+      "durationMs": 6214
     },
     {
       "tag": "project-detail-phases-phase-hover-light-1600",
@@ -1308,7 +1308,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6370
+      "durationMs": 6270
     },
     {
       "tag": "project-detail-phases-phase-edit-light-1600",
@@ -1632,7 +1632,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 6319
+      "durationMs": 6066
     },
     {
       "tag": "scenarios-light-1600",
@@ -1680,7 +1680,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5049
+      "durationMs": 4958
     },
     {
       "tag": "scenarios-rich-light-1600",
@@ -1728,7 +1728,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5283
+      "durationMs": 5226
     },
     {
       "tag": "scenarios-rich-create-light-1600",
@@ -1776,7 +1776,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-create-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5600
+      "durationMs": 5779
     },
     {
       "tag": "scenarios-rich-filter-light-1600",
@@ -1824,7 +1824,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-filter-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5241
+      "durationMs": 5211
     },
     {
       "tag": "scenarios-rich-merge-confirm-light-1600",
@@ -1872,7 +1872,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-merge-confirm-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5773
+      "durationMs": 5916
     },
     {
       "tag": "scenarios-rich-compare-results-light-1600",
@@ -1920,7 +1920,7 @@
       "baseline": "tests/visual/__screenshots__/scenarios-rich-compare-results-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 6023
+      "durationMs": 5973
     },
     {
       "tag": "settings-light-1600",
@@ -1968,7 +1968,7 @@
       "baseline": "tests/visual/__screenshots__/settings-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5033
+      "durationMs": 5034
     },
     {
       "tag": "settings-appearance-light-1600",
@@ -2016,7 +2016,7 @@
       "baseline": "tests/visual/__screenshots__/settings-appearance-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5016
+      "durationMs": 5012
     },
     {
       "tag": "project-type-detail-light-1600",
@@ -2064,7 +2064,7 @@
       "baseline": "tests/visual/__screenshots__/project-type-detail-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 6079
+      "durationMs": 6083
     },
     {
       "tag": "project-detail-tagged-light-1600",
@@ -2112,17 +2112,6 @@
       "baseline": "tests/visual/__screenshots__/project-detail-tagged-light-1600.png",
       "backdrops": [],
       "svgAxisText": [
-        {
-          "text": "FTE(人数)",
-          "foreground": "rgb(55, 65, 81)",
-          "background": [
-            255,
-            255,
-            255
-          ],
-          "ratio": 10.307355969735845,
-          "threshold": 4.5
-        },
         {
           "text": "10月1日",
           "foreground": "rgb(55, 65, 81)",
@@ -2463,9 +2452,20 @@
           ],
           "ratio": 10.307355969735845,
           "threshold": 4.5
+        },
+        {
+          "text": "FTE(人数)",
+          "foreground": "rgb(55, 65, 81)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 10.307355969735845,
+          "threshold": 4.5
         }
       ],
-      "durationMs": 5973
+      "durationMs": 6215
     },
     {
       "tag": "phase-template-light-1600",
@@ -2513,7 +2513,7 @@
       "baseline": "tests/visual/__screenshots__/phase-template-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5276
+      "durationMs": 5493
     },
     {
       "tag": "phase-template-template-add-light-1600",
@@ -2561,7 +2561,7 @@
       "baseline": "tests/visual/__screenshots__/phase-template-template-add-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5511
+      "durationMs": 5604
     },
     {
       "tag": "person-workload-light-1600",
@@ -2609,7 +2609,7 @@
       "baseline": "tests/visual/__screenshots__/person-workload-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5971
+      "durationMs": 5717
     },
     {
       "tag": "import-light-1600",
@@ -2657,7 +2657,7 @@
       "baseline": "tests/visual/__screenshots__/import-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5203
+      "durationMs": 5001
     },
     {
       "tag": "import-import-advanced-light-1600",
@@ -2705,7 +2705,7 @@
       "baseline": "tests/visual/__screenshots__/import-import-advanced-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5383
+      "durationMs": 5289
     },
     {
       "tag": "import-import-file-light-1600",
@@ -2753,7 +2753,7 @@
       "baseline": "tests/visual/__screenshots__/import-import-file-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5379
+      "durationMs": 5146
     },
     {
       "tag": "import-import-success-light-1600",
@@ -2809,7 +2809,7 @@
           "persisted": false
         }
       ],
-      "durationMs": 15647
+      "durationMs": 15616
     },
     {
       "tag": "import-import-error-light-1600",
@@ -2865,7 +2865,7 @@
           "persisted": false
         }
       ],
-      "durationMs": 15536
+      "durationMs": 15530
     },
     {
       "tag": "import-import-running-light-1600",
@@ -2921,7 +2921,7 @@
           "persisted": false
         }
       ],
-      "durationMs": 15570
+      "durationMs": 15513
     },
     {
       "tag": "import-export-light-1600",
@@ -2969,7 +2969,7 @@
       "baseline": "tests/visual/__screenshots__/import-export-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5088
+      "durationMs": 5262
     },
     {
       "tag": "project-types-light-1600",
@@ -3017,7 +3017,7 @@
       "baseline": "tests/visual/__screenshots__/project-types-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5322
+      "durationMs": 5249
     },
     {
       "tag": "project-types-hierarchy-light-1600",
@@ -3065,7 +3065,7 @@
       "baseline": "tests/visual/__screenshots__/project-types-hierarchy-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 6086
+      "durationMs": 6025
     },
     {
       "tag": "iterations-light-1600",
@@ -3113,7 +3113,7 @@
       "baseline": "tests/visual/__screenshots__/iterations-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 8357
+      "durationMs": 8140
     },
     {
       "tag": "reports-light-1600",
@@ -3437,7 +3437,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5422
+      "durationMs": 5453
     },
     {
       "tag": "reports-capacity-light-1600",
@@ -3794,7 +3794,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5995
+      "durationMs": 6041
     },
     {
       "tag": "reports-utilization-light-1600",
@@ -4151,7 +4151,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5912
+      "durationMs": 5792
     },
     {
       "tag": "reports-gaps-light-1600",
@@ -4552,7 +4552,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5491
+      "durationMs": 5354
     },
     {
       "tag": "locations-light-1600",
@@ -4600,7 +4600,7 @@
       "baseline": "tests/visual/__screenshots__/locations-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5579
+      "durationMs": 5618
     },
     {
       "tag": "audit-log-light-1600",
@@ -4648,7 +4648,7 @@
       "baseline": "tests/visual/__screenshots__/audit-log-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 6468
+      "durationMs": 5957
     },
     {
       "tag": "person-detail-light-1600",
@@ -4796,7 +4796,7 @@
           "threshold": 4.5
         }
       ],
-      "durationMs": 5763
+      "durationMs": 5715
     },
     {
       "tag": "role-detail-light-1600",
@@ -4844,7 +4844,7 @@
       "baseline": "tests/visual/__screenshots__/role-detail-light-1600.png",
       "backdrops": [],
       "svgAxisText": [],
-      "durationMs": 5179
+      "durationMs": 5092
     }
   ]
 }

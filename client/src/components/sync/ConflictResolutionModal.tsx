@@ -71,7 +71,7 @@ export const ConflictResolutionModal: React.FC<ConflictResolutionModalProps> = (
         <Dialog.Overlay className="fixed inset-0 bg-black/50" />
         <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-auto">
           <div className="p-6">
-            <Dialog.Title className="text-xl font-semibold mb-4">
+            <Dialog.Title className="text-lg font-semibold mb-4">
               {t('gitSync:conflicts.resolveTitle')}
             </Dialog.Title>
 
@@ -89,7 +89,7 @@ export const ConflictResolutionModal: React.FC<ConflictResolutionModalProps> = (
               <div className="mb-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
                 <div className="flex items-start">
                   <div className="flex-shrink-0">
-                    <span className="text-yellow-700 text-xl">⚠</span>
+                    <span className="text-yellow-700 text-lg">⚠</span>
                   </div>
                   <div className="ml-3">
                     <h3 className="text-sm font-medium text-yellow-800">

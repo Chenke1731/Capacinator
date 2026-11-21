@@ -60,7 +60,7 @@ export const ViewHistoryButton: React.FC<ViewHistoryButtonProps> = ({
           <Dialog.Overlay className="fixed inset-0 bg-black/50 z-40" />
           <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-auto p-6 z-50">
             <div className="mb-4">
-              <Dialog.Title className="text-xl font-semibold">
+              <Dialog.Title className="text-lg font-semibold">
                 {t('gitSync:history.changeHistory')}
                 {entityName && `: ${entityName}`}
               </Dialog.Title>

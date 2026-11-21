@@ -158,13 +158,13 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
           <GitMerge size={20} />
           {t('scenarios:merge.scenarioName')}: {scenario.name}
         </h3>
-        <p className="text-base text-muted-foreground leading-relaxed">
+        <p className="text-sm text-muted-foreground leading-relaxed">
           {t('scenarios:merge.setupDescription', { name: scenario.name })}
         </p>
       </div>
 
       <div className="space-y-3">
-        <Label className="text-base font-semibold" id="merge-strategy-label">{t('scenarios:merge.strategy')}</Label>
+        <Label className="text-lg font-semibold" id="merge-strategy-label">{t('scenarios:merge.strategy')}</Label>
         <RadioGroup value={mergeStrategy} onValueChange={(value) => setMergeStrategy(value as any)} aria-labelledby="merge-strategy-label">
           <div className="space-y-3">
             <Label
@@ -240,7 +240,7 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
     return (
       <div className="p-6">
         <div className="flex justify-between items-center mb-6 pb-4 border-b">
-          <h3 className="flex items-center gap-2 text-xl font-semibold text-destructive m-0">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-destructive m-0">
             <AlertTriangle size={20} />
             {t('scenarios:merge.resolveConflicts')} ({resolvedCount}/{conflicts.length})
           </h3>
@@ -343,7 +343,7 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
   const renderPreviewStep = () => (
     <div className="p-6">
       <div className="mb-6">
-        <h3 className="flex items-center gap-2 text-xl font-semibold text-foreground mb-2">
+        <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground mb-2">
           <Eye size={20} />
           {t('scenarios:merge.preview')}
         </h3>
@@ -352,7 +352,7 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
 
       <div className="flex flex-col gap-6 mb-8">
         <div className="bg-muted border rounded-lg p-5">
-          <h4 className="text-base font-semibold text-muted-foreground mb-4">
+          <h4 className="text-lg font-semibold text-muted-foreground mb-4">
             {t('scenarios:merge.conflictResolutions')} ({Object.keys(conflictResolutions).length})
           </h4>
           <div className="flex flex-col gap-2">
@@ -370,7 +370,7 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
         </div>
 
         <div className="bg-muted border rounded-lg p-5">
-          <h4 className="text-base font-semibold text-muted-foreground mb-4">{t('scenarios:merge.impactSummary')}</h4>
+          <h4 className="text-lg font-semibold text-muted-foreground mb-4">{t('scenarios:merge.impactSummary')}</h4>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center py-2 border-b last:border-b-0">
               <span className="text-muted-foreground font-medium">{t('scenarios:merge.assignmentsAffected')}</span>
@@ -410,7 +410,7 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
       <div className="flex flex-col items-center gap-4">
         <RefreshCw size={48} className="animate-spin text-primary" />
         <h3 className="text-2xl font-semibold text-foreground">{t('scenarios:merge.executingTitle')}</h3>
-        <p className="text-base text-muted-foreground">{t('scenarios:merge.executingDescription')}</p>
+        <p className="text-sm text-muted-foreground">{t('scenarios:merge.executingDescription')}</p>
       </div>
     </div>
   );
@@ -420,12 +420,12 @@ export const ScenarioMergeModal: React.FC<ScenarioMergeModalProps> = ({
       <div className="mb-8">
         <CheckCircle size={48} className="text-green-600 dark:text-green-400 mb-4 inline-block" />
         <h3 className="text-2xl font-semibold text-foreground mb-2">{t('scenarios:merge.completedTitle')}</h3>
-        <p className="text-base text-muted-foreground">{t('scenarios:merge.completedDescription')}</p>
+        <p className="text-sm text-muted-foreground">{t('scenarios:merge.completedDescription')}</p>
       </div>
 
       {mergeResult && (
         <div className="bg-primary/10 border border-primary rounded-lg p-5 mb-8 text-left">
-          <h4 className="text-base font-semibold text-primary mb-4">{t('scenarios:merge.summary')}</h4>
+          <h4 className="text-lg font-semibold text-primary mb-4">{t('scenarios:merge.summary')}</h4>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center py-2 border-b last:border-b-0">
               <span className="text-primary font-medium">{t('scenarios:sourceScenario')}:</span>

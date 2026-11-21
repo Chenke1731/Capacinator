@@ -84,7 +84,7 @@ export const CreateBranchModal: React.FC<CreateBranchModalProps> = ({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/50" />
         <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-xl max-w-md w-full p-6">
-          <Dialog.Title className="text-xl font-semibold mb-4">
+          <Dialog.Title className="text-lg font-semibold mb-4">
             {t('gitSync:branches.createTitle')}
           </Dialog.Title>
 

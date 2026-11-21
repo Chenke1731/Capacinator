@@ -68,7 +68,7 @@ export const Login: React.FC<LoginProps> = ({ onClose }) => {
           onEscapeKeyDown={(e) => e.preventDefault()}
         >
           <DialogHeader className="pb-4">
-            <DialogTitle className="text-xl font-semibold">{t('auth:selectYourProfile')}</DialogTitle>
+            <DialogTitle className="text-lg font-semibold">{t('auth:selectYourProfile')}</DialogTitle>
             <DialogDescription className="text-muted-foreground">
               {t('auth:chooseProfile')}
             </DialogDescription>
@@ -90,7 +90,7 @@ export const Login: React.FC<LoginProps> = ({ onClose }) => {
           onEscapeKeyDown={(e) => e.preventDefault()}
         >
           <DialogHeader className="pb-4">
-            <DialogTitle className="text-xl font-semibold">{t('common:error')}</DialogTitle>
+            <DialogTitle className="text-lg font-semibold">{t('common:error')}</DialogTitle>
             <DialogDescription className="text-muted-foreground">
               {t('auth:loadEmployeesFailed')}
             </DialogDescription>

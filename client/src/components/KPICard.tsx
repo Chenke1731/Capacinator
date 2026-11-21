@@ -100,7 +100,7 @@ export function KPICard({
       </div>
       
       <div className="flex items-end justify-between">
-        <div className="text-3xl font-bold tracking-tight">
+        <div className="text-2xl font-bold tracking-tight">
           {value}
         </div>
         

@@ -1,5 +1,5 @@
 .locations-page {
-  padding: 20px;
+  padding: 1.25rem;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -7,13 +7,13 @@
 /* Tighter header spacing than the shared 2rem default — real local delta,
    scoped to the page root (D-03 Batch 2). */
 .locations-page .page-header {
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 
 .page-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .page-title h1 {
@@ -22,7 +22,7 @@
 }
 
 .page-description {
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
 }
 
 .page-description p {
@@ -33,14 +33,14 @@
 .locations-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .location-card {
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 20px;
+  padding: 1.25rem;
   transition: all 0.2s ease;
 }
 
@@ -53,13 +53,13 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem;
 }
 
 .location-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   flex: 1;
 }
 
@@ -72,7 +72,7 @@
 
 .location-actions {
   display: flex;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .location-description {
@@ -83,20 +83,20 @@
 
 .location-stats {
   display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .stat {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.5rem;
   color: var(--text-secondary);
   font-size: 0.9em;
 }
 
 .location-meta {
-  padding-top: 12px;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border-color);
 }
 
@@ -108,7 +108,7 @@
 
 .locations-page .empty-state svg {
   color: var(--text-tertiary);
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 
 .locations-page .empty-state h3 {
@@ -125,7 +125,7 @@
 
 .loading, .error {
   text-align: center;
-  padding: 40px;
+  padding: 2.5rem;
   color: var(--text-secondary);
 }
 
@@ -137,8 +137,8 @@
 :where(.locations-page) .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 0.5rem;
+  padding: 0.5rem 16px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   background: var(--bg-primary);
@@ -177,7 +177,7 @@
 }
 
 :where(.locations-page) .btn-sm {
-  padding: 6px 10px;
+  padding: 0.5rem 10px;
   font-size: 0.875rem;
 }
 

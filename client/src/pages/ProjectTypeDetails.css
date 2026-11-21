@@ -1,12 +1,12 @@
 /* Navigation Header */
 .navigation-header {
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 
 .back-button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -20,9 +20,9 @@
 .project-type-header {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 32px;
-  margin-bottom: 32px;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--solid-shade) 10%, transparent);
 }
 
@@ -31,24 +31,24 @@
 }
 
 /* U2（2026-11-20）：.header-content 是跨页共享类（Scenarios 等页头同用），
-   裸 gap:16px 泄入后把它们的页头撑高 16px（census+trace 实锤）。锚定本页
+   裸 gap: 1rem 泄入后把它们的页头撑高 16px（census+trace 实锤）。锚定本页
    独有根类，:where 保持原特异性。 */
 :where(.project-type-details-page) .header-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .title-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .title-with-color {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
@@ -59,8 +59,8 @@
 .color-indicator .info-value {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 0.5rem;
+  padding: 0.5rem 12px;
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -88,7 +88,7 @@
   font-size: inherit;
   font-weight: inherit;
   color: inherit;
-  padding: 8px 12px;
+  padding: 0.5rem 12px;
   border-radius: 8px;
   border: 2px solid transparent;
   transition: all 0.2s ease;
@@ -110,7 +110,7 @@
   font-size: 1.1rem;
   color: var(--text-secondary);
   line-height: 1.5;
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   background: var(--bg-secondary);
   border: 2px solid transparent;
   border-radius: 8px;
@@ -135,13 +135,13 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .project-type-header {
-    padding: 24px 20px;
+    padding: 1.5rem 20px;
   }
   
   .title-with-color {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 0.75rem;
   }
   
   .project-type-title {
@@ -157,7 +157,7 @@
 .project-sub-types-section,
 .project-phases-section,
 .parent-info-section {
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
 
 /* U2（2026-11-20）：.section-header 是跨页共享类（PersonDetails/RoleDetails
@@ -165,29 +165,29 @@
    （与 RoleDetails 共用 .role-details-page，不能拿它当锚）；:where 保持
    与原裸选择器相同的特异性，不改变本页级联。 */
 :where(.project-type-details-page) .section-header {
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
 }
 
 :where(.project-type-details-page) .section-header h2 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
   color: var(--text-primary);
 }
 
 .sub-types-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .sub-type-card {
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 16px;
+  padding: 1rem;
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 
@@ -200,7 +200,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem;
 }
 
 .sub-type-info {
@@ -210,8 +210,8 @@
 .sub-type-name {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .sub-type-name h4 {
@@ -224,7 +224,7 @@
 .sub-type-color {
   width: 16px;
   height: 16px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid color-mix(in srgb, var(--solid-shade) 10%, transparent);
 }
 
@@ -237,23 +237,23 @@
 
 .sub-type-actions {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   flex-shrink: 0;
 }
 
 .sub-type-meta {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   align-items: center;
-  padding-top: 12px;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border-color);
 }
 
 .level-badge {
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  padding: 2px 8px;
-  border-radius: 12px;
+  padding: 0.25rem 8px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -268,8 +268,8 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 24px;
-  margin-top: 16px;
+  padding: 1.5rem;
+  margin-top: 1rem;
 }
 
 .add-child-form h3 {
@@ -281,7 +281,7 @@
 
 /* .form-grid removed (U2, 2026-11-20): zero render points on this page — the
    class belongs to Settings/Availability global owners, and the bare
-   margin-bottom:16px leaked into Settings via route order (census-proven
+   margin-bottom: 1rem leaked into Settings via route order (census-proven
    0→16). Dead rule deleted, not scoped. */
 
 /* form-group/.span-2/label removed (D-03 Batch 3, review G-1): zero
@@ -289,7 +289,7 @@
    cleared, not scoped. The live form-input (inline-edit inputs ×3) keeps its
    local delta scoped to the page root. */
 .role-details-page .form-input {
-  padding: 8px 12px;
+  padding: 0.5rem 12px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 0.875rem;
@@ -304,18 +304,18 @@
 
 .form-actions {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   justify-content: flex-end;
 }
 
 .add-child-button {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 /* Card-form empty state (framed panel) — deliberate local hierarchy on the
    type detail page, scoped to the page root (D-03 Batch 1, review D3=a). */
 .role-details-page .empty-state {
-  padding: 32px;
+  padding: 2rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -332,7 +332,7 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--bg-primary);
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 .table {
@@ -342,7 +342,7 @@
 
 .table th {
   background: var(--bg-secondary);
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   text-align: left;
   font-weight: 600;
   color: var(--text-primary);
@@ -351,7 +351,7 @@
 }
 
 .table td {
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   border-bottom: 1px solid var(--border-color);
   color: var(--text-primary);
 }
@@ -369,7 +369,7 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 16px;
+  padding: 1rem;
 }
 
 .parent-info-card p {
@@ -390,9 +390,9 @@
 /* Inheritance Legend */
 .inheritance-legend {
   display: flex;
-  gap: 20px;
-  margin-bottom: 16px;
-  padding: 12px;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -401,7 +401,7 @@
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   font-size: 0.875rem;
   color: var(--text-secondary);
 }
@@ -439,9 +439,9 @@
   background: var(--status-warning-solid);
   color: var(--solid-foreground);
   font-size: 0.75rem;
-  padding: 2px 6px;
+  padding: 0.25rem 6px;
   border-radius: 4px;
-  margin-left: 8px;
+  margin-left: 0.5rem;
   font-weight: 500;
 }
 
@@ -450,14 +450,14 @@
   color: var(--text-secondary);
   font-size: 0.75rem;
   font-style: italic;
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 
 .default-indicator {
   background: var(--status-warning-soft);
   color: var(--status-warning-text);
   font-size: 0.75rem;
-  padding: 2px 6px;
+  padding: 0.25rem 6px;
   border-radius: 4px;
   font-weight: 500;
 }
@@ -466,8 +466,8 @@
   background: var(--status-danger-soft);
   border: 1px solid var(--status-danger-border);
   border-radius: 8px;
-  padding: 12px;
-  margin-top: 12px;
+  padding: 0.75rem;
+  margin-top: 0.75rem;
   color: var(--status-danger-text);
   font-size: 0.875rem;
 }

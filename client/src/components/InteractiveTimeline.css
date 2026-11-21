@@ -70,7 +70,7 @@
   background: color-mix(in srgb, var(--solid-foreground) 30%, transparent);
   opacity: 0;
   transition: opacity 0.2s ease;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .resize-handle:hover {
@@ -83,7 +83,7 @@
 
 .resize-handle.left {
   left: -3px;
-  border-radius: 2px 0 0 2px;
+  border-radius: 4px 0 0 2px;
 }
 
 .resize-handle.right {
@@ -182,8 +182,8 @@
   font-weight: 600;
   color: hsl(var(--destructive));
   background: hsl(var(--background));
-  padding: 2px 4px;
-  border-radius: 3px;
+  padding: 0.25rem 4px;
+  border-radius: 4px;
   border: 1px solid hsl(var(--border));
   white-space: nowrap;
   box-shadow: 0 2px 4px color-mix(in srgb, var(--solid-shade) 5%, transparent);
@@ -200,8 +200,8 @@
   white-space: nowrap;
   pointer-events: none;
   background: hsl(var(--muted));
-  padding: 1px 3px;
-  border-radius: 2px;
+  padding: 0.0625rem 3px;
+  border-radius: 4px;
   transition: color 0.2s ease;
 }
 
@@ -215,7 +215,7 @@
   position: absolute;
   background: color-mix(in srgb, var(--solid-shade) 90%, transparent);
   color: var(--solid-foreground);
-  padding: 8px 12px;
+  padding: 0.5rem 12px;
   border-radius: 6px;
   font-size: 0.75rem;
   white-space: nowrap;
@@ -242,7 +242,7 @@
   border: 1px solid hsl(var(--border));
   border-radius: 6px;
   box-shadow: 0 10px 25px color-mix(in srgb, var(--solid-shade) 25%, transparent);
-  padding: 4px 0;
+  padding: 0.25rem 0;
   min-width: 150px;
   z-index: 1000;
 }
@@ -250,7 +250,7 @@
 .context-menu-item {
   display: block;
   width: 100%;
-  padding: 8px 16px;
+  padding: 0.5rem 16px;
   border: none;
   background: transparent;
   text-align: left;
@@ -364,14 +364,14 @@
    加载后改写其他页按钮（project-types 视图切换 hover 实测 3.997:1）。
    全部限定到组件根 .interactive-timeline。 */
 .interactive-timeline .btn {
-  padding: 8px 16px;
+  padding: 0.5rem 16px;
   border-radius: 6px;
   font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.5rem;
 }
 
 .interactive-timeline .btn-secondary {

@@ -3,7 +3,7 @@
 .intake-inbox {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
   padding: 0 4px 24px;
 }
 
@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0.75rem;
   flex-wrap: wrap;
   min-height: 40px;
 }
@@ -25,7 +25,7 @@
 .intake-filters {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -56,13 +56,13 @@
   text-align: left;
   font-weight: 600;
   color: var(--text-secondary);
-  padding: 8px 10px;
+  padding: 0.5rem 10px;
   border-bottom: 1px solid var(--border-color, var(--control-border));
   white-space: nowrap;
 }
 
 .intake-table td {
-  padding: 8px 10px;
+  padding: 0.5rem 10px;
   border-bottom: 1px solid var(--border-color, var(--control-border));
   vertical-align: middle;
 }
@@ -126,7 +126,7 @@
 
 .intake-badge {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 0.25rem 8px;
   border-radius: 10px;
   font-size: var(--b-fs-caption, 12px);
   white-space: nowrap;
@@ -150,7 +150,7 @@
 
 .intake-actions {
   display: flex;
-  gap: 6px;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -172,13 +172,13 @@
 .intake-detail {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 4px 8px;
+  gap: 0.5rem;
+  padding: 0.25rem 8px;
 }
 
 .intake-detail-field {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: baseline;
 }
 
@@ -202,8 +202,8 @@
 .intake-state {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 24px 12px;
+  gap: 0.75rem;
+  padding: 1.5rem 12px;
   color: var(--text-secondary);
 }
 
@@ -214,9 +214,9 @@
 .intake-empty {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem;
   align-items: center;
-  padding: 48px 12px;
+  padding: 3rem 12px;
   color: var(--text-secondary);
 }
 
@@ -237,14 +237,14 @@
 .intake-counts--error {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .intake-pager {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 12px 0 4px;
+  gap: 0.75rem;
+  padding: 0.75rem 0 4px;
   color: var(--text-secondary);
 }

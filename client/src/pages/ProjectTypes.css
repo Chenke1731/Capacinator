@@ -1,8 +1,8 @@
 /* ProjectTypes hierarchy view styles */
 .view-mode-toggle {
   display: flex;
-  gap: 4px;
-  margin-right: 12px;
+  gap: 0.25rem;
+  margin-right: 0.75rem;
 }
 
 .projects-unified-container .view-mode-toggle .btn {
@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   transition: background-color 0.2s;
   position: relative;
 }
@@ -53,11 +53,11 @@
   display: flex;
   align-items: center;
   flex: 1;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .expand-toggle {
-  padding: 4px !important;
+  padding: 0.25rem !important;
   background: transparent !important;
   border: none !important;
   color: var(--text-secondary);
@@ -80,8 +80,8 @@
 .project-type-name {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .project-type-name .name {
@@ -93,15 +93,15 @@
 .project-type-color {
   width: 16px;
   height: 16px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid var(--control-border);
 }
 
 .parent-badge {
   background: var(--status-info-soft);
   color: var(--status-info-text);
-  padding: 2px 8px;
-  border-radius: 12px;
+  padding: 0.25rem 8px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -111,8 +111,8 @@
 .sub-type-badge {
   background: var(--status-warning-soft);
   color: var(--status-warning-text);
-  padding: 2px 8px;
-  border-radius: 12px;
+  padding: 0.25rem 8px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -131,7 +131,7 @@
 .project-type-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .project-type-meta .description {
@@ -142,7 +142,7 @@
 .level-badge {
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  padding: 2px 6px;
+  padding: 0.25rem 6px;
   border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 500;
@@ -158,7 +158,7 @@
 .project-type-children {
   background: var(--bg-secondary);
   border-left: 3px solid var(--status-info-border);
-  margin-left: 20px;
+  margin-left: 1.25rem;
   position: relative;
 }
 
@@ -187,7 +187,7 @@
 /* Slightly roomier empty state than the shared default — real local delta,
    scoped to the page root (D-03 Batch 1). */
 .project-types-page .empty-state {
-  padding: 48px 24px;
+  padding: 3rem 24px;
 }
 
 :where(.project-types-page) .empty-state p {
@@ -221,7 +221,7 @@
 .project-type-color {
   width: 16px;
   height: 16px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid color-mix(in srgb, var(--solid-shade) 10%, transparent);
   flex-shrink: 0;
 }
@@ -233,7 +233,7 @@
 
 /* Ensure DataTable styles don't interfere with hierarchy view */
 .hierarchy-view .project-type-name {
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .hierarchy-view .name {

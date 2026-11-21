@@ -171,7 +171,7 @@ input:focus, select:focus, textarea:focus {
   font-size: 0.75rem;
   padding: 0.125rem 0.25rem;
   background: var(--bg-tertiary);
-  border-radius: 3px;
+  border-radius: 4px;
   border-left: 3px solid var(--primary);
 }
 
@@ -417,7 +417,7 @@ input:focus, select:focus, textarea:focus {
 .calendar-header .btn-icon {
   width: 44px;
   height: 44px;
-  padding: 6px;
+  padding: 0.5rem;
 }
 
 .calendar-grid {
@@ -624,11 +624,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 .recharts-legend-wrapper {
-  padding-top: 20px !important;
+  padding-top: 1.25rem !important;
 }
 
 .recharts-legend-item {
-  margin-right: 20px !important;
+  margin-right: 1.25rem !important;
 }
 
 .recharts-legend-item-text {
@@ -690,9 +690,9 @@ input:focus, select:focus, textarea:focus {
    project-detail 需求图渲染 .chart-header 时无样式。迁入后两个图表
    组件在任何宿主下样式一致。 */
 .chart-header {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
   border-bottom: 1px solid hsl(var(--border));
-  padding-bottom: 15px;
+  padding-bottom: 1rem;
 }
 
 .chart-header h3 {
@@ -709,7 +709,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .chart-content {
-  margin: 20px 0;
+  margin: 1.25rem 0;
 }
 
 .chart-loading,
@@ -728,22 +728,22 @@ input:focus, select:focus, textarea:focus {
 }
 
 .chart-summary {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid hsl(var(--border));
 }
 
 .summary-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
+  gap: 1rem;
 }
 
 .summary-value {
   font-size: 1.5rem;
   font-weight: 700;
   color: hsl(var(--foreground));
-  margin-bottom: 5px;
+  margin-bottom: 0.25rem;
 }
 
 .summary-label {
@@ -753,8 +753,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 .chart-breakdown {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid hsl(var(--border));
 }
 
@@ -768,19 +768,19 @@ input:focus, select:focus, textarea:focus {
 .breakdown-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .breakdown-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .breakdown-color {
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: 4px;
   flex-shrink: 0;
 }
 
@@ -813,7 +813,7 @@ input:focus, select:focus, textarea:focus {
 
   .breakdown-legend {
     flex-direction: column;
-    gap: 10px;
+    gap: 0.75rem;
   }
 }
 
@@ -822,7 +822,7 @@ input:focus, select:focus, textarea:focus {
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
   border-radius: 8px;
-  padding: 12px;
+  padding: 0.75rem;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--solid-shade) 15%, transparent);
   max-width: 250px;
 }
@@ -850,15 +850,15 @@ input:focus, select:focus, textarea:focus {
 
 .tooltip-projects {
   border-top: 1px solid hsl(var(--border));
-  padding-top: 8px;
-  margin: 8px 0;
+  padding-top: 0.5rem;
+  margin: 0.5rem 0;
 }
 
 .tooltip-project {
   margin: 0 0 4px 0;
   color: hsl(var(--muted-foreground));
   font-size: 0.75rem;
-  padding-left: 8px;
+  padding-left: 0.5rem;
   position: relative;
 }
 
@@ -870,12 +870,12 @@ input:focus, select:focus, textarea:focus {
 }
 
 .tooltip-warning {
-  margin: 8px 0 0 0;
+  margin: 0.5rem 0 0 0;
   color: var(--status-danger-text);
   font-weight: 600;
   font-size: 0.75rem;
   background: var(--status-danger-soft);
-  padding: 4px 8px;
+  padding: 0.25rem 8px;
   border-radius: 4px;
   border: 1px solid var(--status-danger-border);
 }

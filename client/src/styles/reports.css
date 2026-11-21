@@ -3,7 +3,7 @@
 /* Report Layout */
 :where(.reports-tab-content) .report-content {
   background: var(--bg-secondary);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 2rem;
   box-shadow: var(--shadow-md);
 }

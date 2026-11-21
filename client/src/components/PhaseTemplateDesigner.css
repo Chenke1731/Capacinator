@@ -1,15 +1,15 @@
 .phase-template-designer {
   background: var(--bg-primary);
   border-radius: 8px;
-  padding: 24px;
+  padding: 1.5rem;
   box-shadow: 0 2px 4px color-mix(in srgb, var(--solid-shade) 10%, transparent);
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
 }
 
 .designer-header {
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
   border-bottom: 1px solid var(--border-color);
-  padding-bottom: 16px;
+  padding-bottom: 1rem;
 }
 
 .designer-header h3 {
@@ -28,13 +28,13 @@
 .template-phases {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Table Layout Styles */
 .phases-table-container {
-  margin-bottom: 24px;
+  margin-bottom: 1.5rem;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
@@ -53,7 +53,7 @@
 }
 
 .phases-table th {
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   text-align: left;
   font-weight: 600;
   color: var(--text-secondary);
@@ -79,7 +79,7 @@
 }
 
 .phases-table td {
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   vertical-align: middle;
 }
 
@@ -111,7 +111,7 @@
 :where(.phase-template-designer) .phase-name {
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 2px;
+  margin-bottom: 0.25rem;
 }
 
 .phase-description-hint {
@@ -208,7 +208,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 8px;
+  padding: 0.5rem 8px;
   border: 2px solid transparent;
   border-radius: 4px;
   cursor: pointer;
@@ -235,7 +235,7 @@
 
 .duration-input {
   width: 70px;
-  padding: 6px 8px;
+  padding: 0.5rem 8px;
   border: 2px solid var(--status-info-border);
   border-radius: 4px;
   text-align: center;
@@ -254,11 +254,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 :where(.phase-template-designer) .btn-sm {
-  padding: 6px;
+  padding: 0.5rem;
   font-size: 0.75rem;
 }
 
@@ -278,14 +278,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 0.75rem 16px;
   cursor: pointer;
 }
 
 .phase-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .phase-order {
@@ -310,7 +310,7 @@
 
 .phase-badges {
   display: flex;
-  gap: 6px;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -320,15 +320,15 @@
 
 .phase-actions {
   display: flex;
-  gap: 4px;
+  gap: 0.25rem;
   align-items: center;
 }
 
 :where(.phase-template-designer) .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 0.5rem;
+  padding: 0.5rem 12px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   background: var(--bg-primary);
@@ -388,13 +388,13 @@
 
 .phase-config-panel {
   border-top: 1px solid var(--border-color);
-  padding: 20px;
+  padding: 1.25rem;
   background: var(--bg-primary);
   border-radius: 0 0 6px 6px;
 }
 
 .config-row {
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 
 /* checkbox-label/form-input/form-textarea blocks removed (D-03 Batch 1):
@@ -403,7 +403,7 @@
    scoped border rules at the bottom of this file). */
 
 .duration-constraints {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
 }
 
 .duration-constraints h4 {
@@ -416,13 +416,13 @@
 .duration-inputs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .input-group label {
@@ -433,9 +433,9 @@
 
 .config-actions {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   justify-content: flex-end;
-  padding-top: 16px;
+  padding-top: 1rem;
   border-top: 1px solid var(--border-color);
 }
 
@@ -443,8 +443,8 @@
   background: var(--bg-secondary);
   border: 2px dashed var(--border-color);
   border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 16px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .add-phase-panel h4 {
@@ -457,15 +457,15 @@
 .available-phases {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .available-phase {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px;
+  padding: 0.75rem;
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 6px;
@@ -492,7 +492,7 @@
 .add-phase-btn {
   width: 100%;
   justify-content: center;
-  padding: 12px;
+  padding: 0.75rem;
   border: 2px dashed var(--border-color);
   background: var(--bg-secondary);
   color: var(--text-secondary);
@@ -507,11 +507,11 @@
 /* Scoped empty-state deltas (base comes from the App.css owner) so the
    designer's compact empty look can't drift onto other pages (D-03 Batch 1). */
 .phase-template-designer .empty-state {
-  padding: 40px 20px;
+  padding: 2.5rem 20px;
 }
 
 .phase-template-designer .empty-state h4 {
-  margin: 16px 0 8px 0;
+  margin: 1rem 0 8px 0;
   color: var(--text-secondary);
   font-size: 1.1rem;
   font-weight: 500;
@@ -526,7 +526,7 @@
   .phase-header {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 0.75rem;
   }
   
   .phase-actions {
@@ -544,7 +544,7 @@
   .available-phase {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 0.75rem;
   }
 }
 /* Neutral solid buttons preserve their existing white-label contrast in both themes. */

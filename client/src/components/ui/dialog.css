@@ -58,7 +58,7 @@
  * Select 44px 灰底无边框、Input 40px 白底灰边框，视觉错位。类选择器
  * (0,1,0) 显式重置为与 Input 一致的 40px/白底/描边。 */
 .dialog-field {
-  height: 40px;
+  height: 2.5rem;
   min-height: 40px;
   min-width: 0;
   padding: 0 12px;

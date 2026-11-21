@@ -367,7 +367,7 @@
 .help-section {
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 2rem;
   box-shadow: 0 1px 3px 0 color-mix(in srgb, var(--solid-shade) 10%, transparent);
 }
@@ -404,7 +404,7 @@
 .help-card {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: clamp(1.25rem, 3vw, 2rem);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -480,7 +480,7 @@
   background: var(--primary-solid);
   color: var(--solid-foreground);
   padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -590,7 +590,7 @@
 .export-type-card {
   background: var(--bg-secondary);
   border: 2px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
@@ -711,7 +711,7 @@
   padding: 1rem 2rem;
   font-size: 0.875rem;
   font-weight: 600;
-  border-radius: 12px;
+  border-radius: 8px;
   min-height: 52px;
   box-shadow: 
     0 1px 2px 0 color-mix(in srgb, var(--solid-shade) 5%, transparent),
@@ -1059,7 +1059,7 @@ legend {
   }
   
   .export-type-card {
-    border-radius: 12px;
+    border-radius: 8px;
   }
   
   .help-cards {

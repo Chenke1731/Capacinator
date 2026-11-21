@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pageEntries, profileOwners, selfTest } from './lib/verify-map.mjs';
+import { pageEntries, profileOwners, selfTest, classifyChangedFile } from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +21,19 @@ const errors = [];
 const pages = fs.readdirSync(path.join(ROOT, 'client/src/pages'))
   .filter((f) => f.endsWith('.tsx') && !f.startsWith('__'))
   .map((f) => f.replace(/\.tsx$/, ''));
+
+// Every file directly under client/src/pages must classify, not just the .tsx
+// components: the guard used to scan .tsx only, so a stylesheet named after a
+// pre-unification route (Import.css → ImportUnified) stayed unmapped and every
+// tier threw "Unmapped page" as soon as it changed.
+for (const file of fs.readdirSync(path.join(ROOT, 'client/src/pages'))) {
+  if (file === '__tests__') continue;
+  try {
+    classifyChangedFile(`client/src/pages/${file}`);
+  } catch (error) {
+    errors.push(`client/src/pages/${file}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
 
 for (const page of pages) {
   const entry = pageEntries[page];

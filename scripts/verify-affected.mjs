@@ -10,9 +10,13 @@
  *   node scripts/verify-affected.mjs --changed
  *   node scripts/verify-affected.mjs --files client/src/pages/People.tsx
  *   node scripts/verify-affected.mjs --changed --visual
- *   node scripts/verify-affected.mjs --changed --all-states
+ *   node scripts/verify-affected.mjs --changed --all-states    # full states matrix (implies --with-states)
+ *   node scripts/verify-affected.mjs --changed --with-states   # states for the mapped profiles only
  *   node scripts/verify-affected.mjs --changed --dry-run
  *   node scripts/verify-affected.mjs --selftest
+ *
+ * states / U4 are batch-end (T1) checks: at iteration they only run when
+ * opted in with --with-states / --all-states / --with-u4.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -73,8 +77,9 @@ export function buildPlan(files, options = {}) {
   // Re-tier (2026-11-21): states and the U4 matrix are batch-end (T1)
   // checks — verify-tier runs them regardless. At iteration they only run
   // when explicitly opted in (--with-states / --with-u4), keeping the
-  // iteration lane under a minute.
-  const statesProfiles = options.withStates
+  // iteration lane under a minute. --all-states is that opt-in for the full
+  // matrix: on its own it used to be accepted and silently ignored.
+  const statesProfiles = options.withStates || options.allStates
     ? (options.allStates ? Object.keys(profiles) : plan.profiles)
     : [];
   const u4Pages = options.u4 ? u4PagesFor(plan.profiles, plan.wide || sharedUi) : [];
@@ -112,6 +117,12 @@ function selftest() {
     ['page does not need U2', !page.u2],
     ['css needs U2', css.u2],
     ['server maps server tests', server.plan.serverTests.length > 0],
+    // Must-select rows: a change that used to select too little, pinned to the
+    // oracle that can see the failure.
+    ['server code selects real-schema integration tests', server.plan.integrationTests.length > 0],
+    ['--all-states alone runs every profile', buildPlan(['client/src/pages/People.tsx'], { allStates: true }).statesProfiles.length === Object.keys(profiles).length],
+    ['workload component selects the workbench e2e', buildPlan(['client/src/components/workload/WorkloadGantt.tsx']).plan.e2e.some((spec) => spec.includes('person-workload'))],
+    ['page stylesheet classifies through its page', buildPlan(['client/src/pages/Import.css']).plan.profiles.includes('import')],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
@@ -119,7 +130,8 @@ function selftest() {
 
 if (has('--selftest')) process.exit(selftest() ? 0 : 1);
 if (has('--help')) {
-  console.log('verify-affected: --changed | --files a,b [--base ref] [--parallel N] [--all-states] [--visual] [--e2e] [--skip-browser] [--with-states] [--with-u4] [--full-invariants] [--dry-run] [--selftest]');
+  console.log('verify-affected: --changed | --files a,b [--base ref] [--parallel N] [--visual] [--e2e] [--skip-browser] [--with-states | --all-states] [--with-u4] [--full-invariants] [--dry-run] [--selftest]');
+  console.log('  states and U4 are batch-end (T1) checks; pass --with-states (mapped profiles) or --all-states (every profile) to run them here');
   process.exit(0);
 }
 

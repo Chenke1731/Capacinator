@@ -85,7 +85,15 @@ export const profileOwners = {
 };
 
 const WORKLOAD_PROFILES = ['person-workload'];
+// The workbench spec is the only browser coverage of lane drag/resize; states
+// samples hover/focus/opened and cannot see a gesture regression.
+const WORKLOAD_E2E = [`${E2E}/integration/person-workload.spec.ts`];
 const INTAKE_PROFILES = ['intake', 'intake-1366'];
+
+// Stylesheets under client/src/pages classify through the page they style.
+// Import.css styles ImportUnified.tsx — the route was unified and the file kept
+// its name — so the link is an explicit alias, not a prefix guess.
+const PAGE_CSS_ALIASES = { Import: 'ImportUnified' };
 
 export const U4_PAGE_IDS = ['people', 'assignments', 'projects', 'reports', 'dashboard'];
 const U4_PROFILE_ALIASES = {
@@ -130,10 +138,18 @@ export function classifyChangedFile(file) {
     return out;
   }
 
+  // A page's colocated test only needs itself (and its importers) to run.
+  if (p.startsWith('client/src/pages/__tests__/')) {
+    out.clientTests.push(p);
+    return out;
+  }
+
   if (p.startsWith('client/src/pages/')) {
+    const isCss = p.endsWith('.css');
     const basename = p.split('/').pop().replace(/\.(tsx?|css)$/, '');
-    const entry = pageEntries[basename];
-    if (!entry) throw new Error(`Unmapped page: ${p} (add it to scripts/lib/verify-map.mjs pageEntries)`);
+    const pageName = isCss ? (PAGE_CSS_ALIASES[basename] ?? basename) : basename;
+    const entry = pageEntries[pageName];
+    if (!entry) throw new Error(`Unmapped page: ${p} (add it to scripts/lib/verify-map.mjs pageEntries${isCss ? ', or to PAGE_CSS_ALIASES when the stylesheet is named after another route' : ''})`);
     out.clientTests.push(p);
     out.eslintFiles.push(p);
     out.profiles.push(...(entry.profiles ?? []));
@@ -146,6 +162,7 @@ export function classifyChangedFile(file) {
     out.clientTests.push(p);
     out.eslintFiles.push(p);
     out.profiles.push(...WORKLOAD_PROFILES);
+    out.e2e.push(...WORKLOAD_E2E);
     return out;
   }
   if (p.startsWith('client/src/components/intake/')) {
@@ -194,8 +211,13 @@ export function classifyChangedFile(file) {
     out.eslintFiles.push(p);
     return out;
   }
+  // Server code also selects the real-schema integration tests that import it:
+  // SQLite semantics are exactly what a mocked unit test cannot reproduce.
+  // Measured 2026-11-21: 16 related files / 151 tests run in ~3.5s, so the
+  // cost fits the iteration lane.
   if (p.startsWith('src/server/') || p === 'src/server/index.ts') {
     out.serverTests.push(p);
+    out.integrationTests.push(p);
     out.eslintFiles.push(p);
     return out;
   }
@@ -280,6 +302,20 @@ export function selfTest() {
   if (!shared.clientTests.length || !shared.serverTests.length) throw new Error('self-test failed: shared must map to both sides');
   const workloadComponent = classifyChangedFile('client/src/components/workload/WorkloadGantt.tsx');
   if (!workloadComponent.profiles.includes('person-workload')) throw new Error('self-test failed: workload component');
+  if (!workloadComponent.e2e.some((s) => s.includes('person-workload'))) throw new Error('self-test failed: workload component must select the workbench e2e (gestures are invisible to states)');
+  // Must-select rows (2026-11-21 review): changes that used to select too little,
+  // each pinned to the oracle that can see the failure.
+  const controller = classifyChangedFile('src/server/api/controllers/AssignmentsController.ts');
+  if (!controller.integrationTests.length) throw new Error('self-test failed: server code must select related server-integration (real-schema semantics)');
+  const schema = classifyChangedFile('src/server/database/migrations/0099_example.ts');
+  if (!schema.integrationTests.length) throw new Error('self-test failed: schema changes must select server-integration at every tier');
+  const pageCss = classifyChangedFile('client/src/pages/Import.css');
+  if (!pageCss.profiles.includes('import')) throw new Error('self-test failed: Import.css must classify through its page (PAGE_CSS_ALIASES)');
+  const pageTest = classifyChangedFile('client/src/pages/__tests__/Dashboard.test.tsx');
+  if (!pageTest.clientTests.length || pageTest.profiles.length || pageTest.e2e.length) throw new Error('self-test failed: page tests map to client tests only');
+  let aliasMissing = false;
+  try { classifyChangedFile('client/src/pages/NotAPage.css'); } catch { aliasMissing = true; }
+  if (!aliasMissing) throw new Error('self-test failed: a stylesheet with no page and no alias must throw');
   const globalCss = classifyChangedFile('client/src/index.css');
   if (!globalCss.wide) throw new Error('self-test failed: global CSS must escalate');
   if (u4PagesFor(['reports-1366', 'reports-capacity']).join(',') !== 'reports') {

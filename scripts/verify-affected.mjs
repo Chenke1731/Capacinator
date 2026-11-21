@@ -128,6 +128,21 @@ function selftest() {
     ['Scenarios page maps onto the scenario lane', buildPlan(['client/src/pages/Scenarios.tsx']).plan.e2e.every((spec) => e2eConfigFor(spec) === 'playwright.scenario.config.ts')],
     ['e2e specs split into runner lanes', groupE2eByLane(['tests/e2e/suites/scenarios/basic-operations.spec.ts', 'tests/e2e/suites/crud/people.spec.ts']).length === 2],
   ];
+  // Shared-environment guard: a change spanning both lanes must plan two
+  // Playwright runs, and they must land in the serial group (one E2E world:
+  // same ports, DB and auth file). Mutation check: pushing lane steps back
+  // into browserSteps removes the serial header and fails both assertions.
+  const multiLane = 'client/src/pages/PersonWorkload.tsx,client/src/pages/Scenarios.tsx';
+  const dry = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', multiLane, '--e2e', '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
+  const dryOutput = `${dry.stdout ?? ''}${dry.stderr ?? ''}`;
+  const serialHeader = '── Shared-environment E2E (serial) ──';
+  const serialAt = dryOutput.indexOf(serialHeader);
+  const serialSection = serialAt >= 0 ? dryOutput.slice(serialAt) : '';
+  const parallelSection = serialAt >= 0 ? dryOutput.slice(0, serialAt) : dryOutput;
+  checks.push(
+    ['multi-lane E2E runs in the serial group', dry.status === 0 && serialSection.includes('playwright.config.ts') && serialSection.includes('playwright.scenario.config.ts')],
+    ['multi-lane E2E stays out of the parallel browser group', !parallelSection.includes('E2E mapped specs')],
+  );
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
 }
@@ -172,9 +187,10 @@ function run(label, command, args) {
   });
 }
 
-async function runGroup(title, steps) {
+async function runGroup(title, steps, options = {}) {
   if (!steps.length) return true;
   console.log(`\n── ${title} ──`);
+  const limit = options.parallel ?? parallel;
   const queue = [...steps];
   const results = [];
   const worker = async () => {
@@ -189,7 +205,7 @@ async function runGroup(title, steps) {
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(parallel, steps.length) }, () => worker()));
+  await Promise.all(Array.from({ length: Math.min(limit, steps.length) }, () => worker()));
   return results.every((result) => result.ok);
 }
 
@@ -245,6 +261,14 @@ if (plan.i18nChanged) {
 }
 
 const browserSteps = [];
+// Shared-environment E2E: the main and scenario configs both own the same E2E
+// world (backend 3111 / frontend 3122, one DB, one auth file). Two Playwright
+// invocations must never overlap: the second reuses the first's webServer, both
+// run globalSetup against the same DB, and the owner's teardown can reap the
+// servers while the other run is still executing. Independent browser checks
+// (U1/U3, states, visual) stay in the parallel group; lane steps run serially
+// after it.
+const serialBrowserSteps = [];
 if (!has('--skip-browser') && plan.u1u3) {
   const invariantArgs = ['scripts/verify-invariants.mjs', '--id', 'U1,U3', '--files', files.join(','), '--allow-empty'];
   // Iteration default: 1366/en-US (longest labels, strictest width). T1 still
@@ -276,9 +300,10 @@ if (!has('--skip-browser') && plan.visualProfiles.length) {
 }
 if (!has('--skip-browser') && plan.e2eSpecs.length) {
   // Dispatch follows lane ownership: a single main-config call would answer
-  // "No tests found" for any spec under suites/scenarios/.
+  // "No tests found" for any spec under suites/scenarios/. These go to the
+  // serial group (shared E2E world), never the parallel browser pool.
   for (const lane of groupE2eByLane(plan.e2eSpecs)) {
-    browserSteps.push({ label: `E2E mapped specs → ${path.basename(lane.config)}`, command: 'npx', args: ['playwright', 'test', ...lane.specs, '--config', lane.config, '--retries=1'] });
+    serialBrowserSteps.push({ label: `E2E mapped specs → ${path.basename(lane.config)}`, command: 'npx', args: ['playwright', 'test', ...lane.specs, '--config', lane.config, '--retries=1'] });
   }
 }
 
@@ -286,4 +311,5 @@ console.log(`changed files (${files.length}); client=${plan.plan.clientTests.len
 if (!(await runGroup('Static / type / lint', staticSteps))) process.exit(1);
 if (!(await runGroup('Targeted tests', testSteps))) process.exit(1);
 if (!(await runGroup('Affected browser checks', browserSteps))) process.exit(1);
+if (!(await runGroup('Shared-environment E2E (serial)', serialBrowserSteps, { parallel: 1 }))) process.exit(1);
 console.log('\n✓ verify:affected passed');

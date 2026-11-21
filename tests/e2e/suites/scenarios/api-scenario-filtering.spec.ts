@@ -85,6 +85,7 @@ test.describe('Scenario API Filtering', () => {
     
     // Count assignments in the table or list
     const baselineAssignments = await authenticatedPage.locator('tbody tr, .assignment-row, .assignment-card').count();
+    expect(baselineAssignments, 'baseline must expose assignments before the switch').toBeGreaterThan(0);
     
     // Create a new scenario via API
     const newScenarioName = `${testContext.prefix}-Filter-Test`;
@@ -123,28 +124,81 @@ test.describe('Scenario API Filtering', () => {
     await authenticatedPage.goto('/assignments');
     await authenticatedPage.waitForLoadState('networkidle');
     
-    // Check that assignments are different (new scenario should have fewer or no assignments)
+    // Check that assignments are different — a brand-new scenario has no rows,
+    // so this must be strictly fewer (<= also blessed "unchanged").
     const newScenarioAssignments = await authenticatedPage.locator('tbody tr, .assignment-row, .assignment-card').count();
-    // New scenario should have no assignments initially
-    expect(newScenarioAssignments).toBeLessThanOrEqual(baselineAssignments);
+    expect(newScenarioAssignments).toBeLessThan(baselineAssignments);
   });
 
-  test('should respect includeAllScenarios parameter', async ({ authenticatedPage }) => {
-    // Navigate to assignments with includeAllScenarios parameter
-    await authenticatedPage.goto('/assignments?includeAllScenarios=true');
-    await authenticatedPage.waitForLoadState('networkidle');
-    
-    // Count assignments with all scenarios included
-    const allScenariosCount = await authenticatedPage.locator('tbody tr, .assignment-row').count();
-    
-    // Navigate without the parameter (filtered by current scenario)
-    await authenticatedPage.goto('/assignments');
-    await authenticatedPage.waitForLoadState('networkidle');
-    
-    const filteredCount = await authenticatedPage.locator('tbody tr, .assignment-row').count();
-    
-    // All scenarios should show more or equal assignments
-    expect(allScenariosCount).toBeGreaterThanOrEqual(filteredCount);
+  test('should respect includeAllScenarios parameter', async ({ authenticatedPage, apiContext }) => {
+    // Guarantee another scenario carries a row: a fresh parentless branch
+    // starts empty and accepts one write via the scenario header, so the
+    // all-scenarios union must be STRICTLY larger than the current view
+    // (>= also blessed "nothing differs").
+    const branchResponse = await apiContext.post('/api/scenarios', {
+      data: {
+        name: `${testContext.prefix}-All-Scenarios`,
+        description: 'Holds one assignment so includeAllScenarios differs',
+        scenario_type: 'branch',
+        status: 'active',
+        created_by: userId
+      }
+    });
+    expect(branchResponse.ok(), `scenario create answered ${branchResponse.status()}`).toBeTruthy();
+    const branchScenario = await branchResponse.json();
+    const [peopleBody, projectsBody, rolesBody] = await Promise.all([
+      apiContext.get('/api/people?limit=50').then((r) => r.json()),
+      apiContext.get('/api/projects?limit=50').then((r) => r.json()),
+      apiContext.get('/api/roles').then((r) => r.json()),
+    ]);
+    const person = (peopleBody.data ?? peopleBody)[0];
+    const project = (projectsBody.data ?? projectsBody)[0];
+    const role = (rolesBody.data ?? rolesBody)[0];
+    let createdAssignmentId = '';
+    try {
+      const created = await apiContext.post('/api/assignments', {
+        headers: { 'X-Scenario-Id': branchScenario.id },
+        data: {
+          project_id: project.id,
+          person_id: person.id,
+          role_id: role.id,
+          allocation_percentage: 10,
+          assignment_date_mode: 'fixed',
+          start_date: '2026-11-01',
+          end_date: '2026-11-30'
+        }
+      });
+      expect(created.ok(), `assignment create in branch answered ${created.status()}`).toBeTruthy();
+      const createdBody = await created.json();
+      createdAssignmentId = (createdBody.data ?? createdBody)?.id ?? '';
+
+      // The assignments PAGE does not consume this parameter (no
+      // includeAllScenarios consumer in client/src), so the shippable
+      // contract is the API's: without the flag the list is scoped to the
+      // header scenario, with it the union spans every scenario. Pin both
+      // ends with the row we just created in another scenario. The old UI
+      // assertion compared two identical views and could only ever be equal.
+      const scopedResponse = await apiContext.get('/api/assignments?limit=2000');
+      const allResponse = await apiContext.get('/api/assignments?limit=2000&includeAllScenarios=true');
+      expect(scopedResponse.ok() && allResponse.ok()).toBeTruthy();
+      const idsOf = (body: any): string[] => ((body.data ?? body) as Array<{ id: string }>).map((row) => row.id);
+      // The list serves scenario rows as `spa-<uuid>` while the create
+      // response returns the bare uuid.
+      const bare = (id: string) => String(id).replace(/^spa-/, '');
+      const scopedIds = idsOf(await scopedResponse.json()).map(bare);
+      const allIds = idsOf(await allResponse.json()).map(bare);
+      expect(scopedIds).not.toContain(bare(createdAssignmentId));
+      expect(allIds).toContain(bare(createdAssignmentId));
+      expect(allIds.length).toBeGreaterThan(scopedIds.length);
+    } finally {
+      // Delete the row before its scenario; do not rely on FK cascade.
+      if (createdAssignmentId) {
+        await apiContext.delete(`/api/assignments/${createdAssignmentId}`, {
+          headers: { 'X-Scenario-Id': branchScenario.id }
+        }).catch(() => {});
+      }
+      await apiContext.delete(`/api/scenarios/${branchScenario.id}`).catch(() => {});
+    }
   });
 
   test('should filter demand report data by scenario', async ({ authenticatedPage, apiContext }) => {

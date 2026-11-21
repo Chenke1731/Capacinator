@@ -171,33 +171,37 @@ test.describe('Scenario Data Refresh', () => {
   });
 
   test('should refresh projects page when scenario changes', async ({ authenticatedPage }) => {
-    // Navigate to projects page  
+    // Navigate to projects page
     await authenticatedPage.goto('/projects');
     await authenticatedPage.waitForLoadState('networkidle');
-    
-    // Get initial project list (projects page is a div grid, not <table>)
-    const initialProjectNames = await authenticatedPage.locator('.requirements-row .requirements-name-text').allTextContents();
-    
-    // Open scenario dropdown
+
+    const projectNames = () => authenticatedPage.locator('.requirements-row .requirements-name-text').allTextContents();
+    const hasBranchProject = async () => (await projectNames()).some((name) => name.includes('Branch Only Project'));
+
+    // Projects are GLOBAL (scenario-scoped projects were removed from the
+    // product) — the API-created project must be visible before AND after the
+    // switch. Poll the list instead of reading it once after networkidle: the
+    // switch triggers a board-feed refetch whose start can fall after the idle
+    // window, so a single read raced the refetch (reproduced by --repeat-each;
+    // the row was present in the failure snapshot).
+    await expect.poll(hasBranchProject, { timeout: 15000 }).toBe(true);
+    const initialProjectNames = await projectNames();
+
+    // Open scenario dropdown and switch to the branch
     await authenticatedPage.click('.scenario-button');
     await authenticatedPage.waitForSelector('.scenario-dropdown');
-
-    // Switch to branch scenario that has additional project
+    const switched = authenticatedPage.waitForResponse(
+      (resp) =>
+        new URL(resp.url()).pathname === '/api/projects/board-feed' &&
+        resp.request().headers()['x-scenario-id'] === branchScenarioId,
+      { timeout: 15000 }
+    );
     await authenticatedPage.click('.scenario-option:has-text("Test Branch - Data Refresh")');
-    
-    // Wait for data to refresh
-    await authenticatedPage.waitForLoadState('networkidle');
-    await authenticatedPage.waitForLoadState("domcontentloaded", { timeout: 3000 }).catch(() => {});
+    expect((await switched).status()).toBe(200);
 
-    // Get updated project list. Projects are GLOBAL (scenario-scoped projects
-    // were removed from the product) — the API-created project must be
-    // visible in every scenario world, before and after the switch.
-    const updatedProjectNames = await authenticatedPage.locator('.requirements-row .requirements-name-text').allTextContents();
-
-    // Should see the created project in both worlds
-    const hasBranchProject = updatedProjectNames.some(name => name.includes('Branch Only Project'));
-    expect(hasBranchProject).toBeTruthy();
-    expect(initialProjectNames.some(name => name.includes('Branch Only Project'))).toBeTruthy();
+    // The post-switch list must settle on the same global row
+    await expect.poll(hasBranchProject, { timeout: 15000 }).toBe(true);
+    expect(initialProjectNames.some((name) => name.includes('Branch Only Project'))).toBeTruthy();
   });
 
   test('should persist scenario selection across page navigation', async ({ authenticatedPage }) => {
@@ -229,24 +233,32 @@ test.describe('Scenario Data Refresh', () => {
   });
 
   test('should re-fetch data during scenario switch', async ({ authenticatedPage }) => {
-    // Navigate to a data-heavy page like reports
+    // Navigate to a data-heavy page like reports (default tab: demand →
+    // /api/reporting/demand).
     await authenticatedPage.goto('/reports');
     await authenticatedPage.waitForLoadState('networkidle');
 
-    // The app has no dedicated loading skeleton on scenario switch; the
-    // honest refresh signal is the data request re-firing.
+    // The honest refresh signal is a report request FOR THIS SCENARIO. A bare
+    // '/api/' GET was satisfiable by any background request (2026-11-21
+    // review): the scenario header + report endpoint pin it to the switch.
     const refreshPromise = authenticatedPage.waitForResponse(
-      resp => resp.url().includes('/api/') && resp.request().method() === 'GET',
-      { timeout: 8000 }
-    ).catch(() => null);
+      (resp) =>
+        resp.request().method() === 'GET' &&
+        new URL(resp.url()).pathname.startsWith('/api/reporting/') &&
+        resp.request().headers()['x-scenario-id'] === branchScenarioId,
+      { timeout: 15000 }
+    );
 
-    // Switch scenario
+    // Switch to the branch created in beforeEach (it owns a branch-only
+    // project, so the reports view genuinely differs from the baseline).
     await authenticatedPage.click('.scenario-button');
     await authenticatedPage.waitForSelector('.scenario-dropdown');
-    await authenticatedPage.locator('.scenario-option:not(.selected)').first().click();
+    await authenticatedPage.locator('.scenario-option').filter({ hasText: 'Test Branch - Data Refresh' }).first().click();
 
-    // A GET must have re-fired against the API
+    // The scoped report refetch must happen and succeed...
     const refreshed = await refreshPromise;
-    expect(refreshed).not.toBeNull();
+    expect(refreshed.status(), `GET ${refreshed.url()} answered ${refreshed.status()}`).toBe(200);
+    // ...and the switch must be visible in the header, not just on the wire.
+    await expect(authenticatedPage.locator('.scenario-button .scenario-name')).toContainText('Test Branch - Data Refresh');
   });
 });

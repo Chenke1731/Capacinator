@@ -34,45 +34,46 @@ test.describe('Utilization Report Accuracy', () => {
   test(`${tags.reports} should display utilization summary metrics`, async ({ 
     authenticatedPage 
   }) => {
-    // Check for summary content
-    const hasContent = await authenticatedPage.locator('.summary-card, .metric-card').count() > 0;
-    if (!hasContent) {
-      // Check for empty state (shouldn't happen with test data)
-      const emptyState = authenticatedPage.locator('text=/no data|no utilization/i');
-      if (await emptyState.count() > 0) {
-        await expect(emptyState).toBeVisible();
-        return;
-      }
+    // Anchor on the rendered report: the summary cards only exist once the
+    // utilization response has been applied (the loading state has none). The
+    // old code relied on a swallowed networkidle after the tab click, which can
+    // resolve before the click's request even starts.
+    await expect(
+      authenticatedPage.locator('.summary-card:has-text("Overutilized")')
+    ).toBeVisible({ timeout: 15000 });
+    await expect(
+      authenticatedPage.locator('.summary-card:has-text("Optimally Utilized")')
+    ).toBeVisible({ timeout: 15000 });
+
+    // Read every metric in ONE evaluate = one DOM snapshot. Per-card Playwright
+    // roundtrips can straddle a re-render commit: the card set is replaced
+    // atomically, so a mid-loop read silently sums an arbitrary subset of the
+    // bucket cards (observed: 2 while the settled DOM showed 5/2/2).
+    const metrics = await authenticatedPage.evaluate(() => {
+      const cardMetric = (label: string) => {
+        const card = [...document.querySelectorAll('.summary-card')].find((el) =>
+          (el.textContent || '').includes(label)
+        );
+        return card?.querySelector('.metric')?.textContent?.trim() ?? null;
+      };
+      return {
+        utilization: cardMetric('Utilization %'),
+        over: cardMetric('# People Overutilized'),
+        under: cardMetric('# People Underutilized'),
+        optimal: cardMetric('# People Optimally Utilized')
+      };
+    });
+
+    expect(metrics.utilization).toMatch(/^\d+(\.\d+)?%$/);
+    const buckets = [metrics.over, metrics.under, metrics.optimal];
+    for (const value of buckets) {
+      // No vacuous pass: every bucket card must carry a real count.
+      expect(value).toMatch(/^\d+$/);
     }
-    // Check for key utilization metrics — real card labels are
-    // "Utilization %", "# People Overutilized" (no hyphen), etc.
-    const metrics = [
-      { selector: '.summary-card:has-text("Utilization")', pattern: /\d+(\.\d+)?%/ },
-      { selector: '.summary-card:has-text("Overutilized")', pattern: /\d+/, minValue: 0 },
-      { selector: '.summary-card:has-text("Underutilized")', pattern: /\d+/, minValue: 0 },
-      { selector: '.summary-card:has-text("Optimally Utilized")', pattern: /\d+/, minValue: 0 }
-    ];
-    let totalPeople = 0;
-    for (const metric of metrics) {
-      const element = authenticatedPage.locator(metric.selector).first();
-      if (await element.isVisible()) {
-        // Values live directly in the card text (label + value), not in a
-        // .metric child element
-        const value = await element.textContent();
-        if (value && metric.pattern) {
-          expect(value).toMatch(metric.pattern);
-          if (metric.selector.includes('tilized')) {
-            const count = parseInt(value?.match(/\d+/, 10)?.[0] || '0');
-            totalPeople += count;
-          }
-        }
-      }
-    }
+    const totalPeople = buckets.reduce<number>((sum, value) => sum + Number(value), 0);
     // Over + Under + Optimal buckets: seed population is 4 people but the
     // zero-utilization person belongs to no bucket — floor is 3
-    if (totalPeople > 0) {
-      expect(totalPeople).toBeGreaterThanOrEqual(3);
-    }
+    expect(totalPeople).toBeGreaterThanOrEqual(3);
   });
   test(`${tags.reports} should display utilization distribution chart`, async ({ 
     authenticatedPage 

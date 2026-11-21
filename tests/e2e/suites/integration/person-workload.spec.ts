@@ -5,6 +5,7 @@
  * “撤销创建”清理，避免污染共享 e2e 库。
  */
 import { test, expect, tags } from '../../fixtures';
+import type { TestDataContext } from '../../utils/test-data-helpers';
 
 async function firstPerson(apiContext: any) {
   const response = await apiContext.get('/api/people?limit=50');
@@ -14,9 +15,21 @@ async function firstPerson(apiContext: any) {
 }
 
 test.describe('Person workbench v2 (dialog selection → ghost → commit)', () => {
+  // Owned data created inside the test; afterEach keeps it off the shared e2e
+  // DB even when an assertion fails before the in-test cleanup runs.
+  let ownedData: TestDataContext | null = null;
+
+  test.afterEach(async ({ testDataHelpers }) => {
+    if (!ownedData) return;
+    const context = ownedData;
+    ownedData = null;
+    await testDataHelpers.cleanupTestContext(context);
+  });
+
   test(`${tags.integration} 1366 layout, dialog multi-select, ghost adjust, commit, swimlane update`, async ({
     authenticatedPage,
     apiContext,
+    testDataHelpers,
   }) => {
     const person = await firstPerson(apiContext);
     test.skip(!person, 'No people fixture in e2e database');
@@ -83,6 +96,14 @@ test.describe('Person workbench v2 (dialog selection → ghost → commit)', () 
       await expect(authenticatedPage.locator('.pw-allocation-input')).toHaveCount(0);
     }
 
+    // 两条草稿必须落在本用例自己的项目上：任务板首页是共享 DB 的全局排序，
+    // 并行 spec 的临时项目会排在前面并在提交前被其 afterEach 删除，选中它们
+    // 会让 INSERT 撞 project 外键（FK 500 → 0 succeeded / 2 failed）。
+    const ownedTag = `pw-dialog-${Date.now()}`;
+    ownedData = testDataHelpers.createTestContext('person-workload');
+    const ownedTaskA = await testDataHelpers.createTestProject(ownedData, { name: `${ownedTag}-A` });
+    const ownedTaskB = await testDataHelpers.createTestProject(ownedData, { name: `${ownedTag}-B` });
+
     // §18：点“添加分配”打开顶部大弹窗，真实任务表 + 迷你热区可达
     await authenticatedPage.getByTestId('pw-add-assignment').click();
     const dialog = authenticatedPage.getByRole('dialog');
@@ -97,15 +118,15 @@ test.describe('Person workbench v2 (dialog selection → ghost → commit)', () 
     }));
     expect(overflowInDialog.scrollWidth).toBeLessThanOrEqual(overflowInDialog.innerWidth + 1);
 
-    const checkboxes = dialog.locator('input[type="checkbox"][data-testid^="pw-select-task-"]');
-    const checkboxCount = await checkboxes.count();
-    test.skip(checkboxCount < 1, 'No selectable leaf tasks in e2e database');
-
-    // 勾选两个任务（不足两个则选一个）
-    await checkboxes.first().check();
-    if (checkboxCount > 1) {
-      await checkboxes.nth(1).check();
-    }
+    // 选中本用例自己的两个叶子项目（按 task id 精确勾选，不依赖首屏排序）
+    await dialog.getByLabel('Task scope').selectOption('all');
+    const search = dialog.locator('input[type="search"]');
+    await search.fill(ownedTag);
+    await search.press('Enter');
+    const taskACheckbox = dialog.getByTestId(`pw-select-task-${ownedTaskA.id}`);
+    await expect(taskACheckbox).toBeVisible({ timeout: 15000 });
+    await taskACheckbox.check();
+    await dialog.getByTestId(`pw-select-task-${ownedTaskB.id}`).check();
 
     // 统一 fixed 日期，保证草稿可提交
     await dialog.getByLabel('Unified date mode').selectOption('fixed');

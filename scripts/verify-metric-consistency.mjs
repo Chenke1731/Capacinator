@@ -10,8 +10,16 @@
  *
  * must-equal            → values must match; any drift is a defect.
  * documented-difference → a note explaining the divergence (window/unit) is
- *                         mandatory; values are still reported for eyeballing
- *                         whether the divergence is defensible.
+ *                         mandatory. The divergence is still MEASURED and the
+ *                         delta printed: a note explains a difference, it does
+ *                         not replace measuring it.
+ *
+ * Verdicts, printed by name and never merged (see compareMetric):
+ *   consistent | documented-difference | drift | incomparable | unannotated
+ *
+ * Scope: this compares the API responses two pages consume. What each page
+ * renders is not read here, so a page that displays the wrong field of a
+ * consistent response is outside this checker.
  *
  * Usage:
  *   node scripts/verify-metric-consistency.mjs            # census against the live dev stack
@@ -61,6 +69,55 @@ export function extractPath(payload, dotPath) {
   }, payload);
 }
 
+const strategies = new Set(['scalar', 'per-person-pct', 'count-over-100', 'per-person-count']);
+
+/**
+ * Measure one surface against the first. Every strategy measures — a
+ * documented difference is still measured, never waved through — and reports
+ * what was compared and how far apart the two surfaces are.
+ */
+function measureAgainstFirst(entry, first, right) {
+  if (entry.strategy === 'scalar' || entry.strategy === 'count-over-100') {
+    const raw = [first, right];
+    const a = Number(first);
+    const b = Number(right);
+    // null/''/booleans coerce to numbers (0/1) — they are missing data, not zero.
+    if (raw.some((v) => v === null || v === undefined || v === '' || typeof v === 'boolean') || !Number.isFinite(a) || !Number.isFinite(b)) return { compared: 0, nonFinite: 1 };
+    return { compared: 1, maxDelta: Math.abs(a - b) };
+  }
+  if (entry.strategy === 'per-person-pct' || entry.strategy === 'per-person-count') {
+    const field = entry.strategy === 'per-person-pct' ? 'pct' : 'count';
+    const left = new Map(first.map((row) => [row.person_id, row[field]]));
+    let compared = 0;
+    let maxDelta = 0;
+    const nonFinite = [];
+    for (const row of right) {
+      const other = left.get(row.person_id);
+      if (other === undefined) continue;
+      if (!Number.isFinite(other) || !Number.isFinite(row[field])) nonFinite.push(`${row.person_id} (left=${other} right=${row[field]})`);
+      else {
+        compared += 1;
+        maxDelta = Math.max(maxDelta, Math.abs(other - row[field]));
+      }
+    }
+    return { compared, maxDelta, nonFinite };
+  }
+  return { compared: 0, unknownStrategy: entry.strategy };
+}
+// A scalar path reports a missing value as `nonFinite: 1` (a count); the
+// per-person paths as a list of offending rows.
+const nonFiniteCount = (d) => (Array.isArray(d.nonFinite) ? d.nonFinite.length : d.nonFinite ?? 0);
+
+/**
+ * Verdicts (the census prints each one by name; they are never merged):
+ *   consistent            must-equal and within tolerance
+ *   documented-difference measured divergence the registry note allows
+ *                         (reported with its delta; magnitude is not gated)
+ *   drift                 must-equal outside tolerance
+ *   incomparable          cannot be compared at all: unknown strategy, non-finite
+ *                         values, no overlapping rows, or fewer than two surfaces
+ *   unannotated           documented-difference without the mandatory note
+ */
 export function compareMetric(entry, surfaceValues) {
   // surfaceValues: [{page, value}] where value is scalar, or the raw array
   // for join/count strategies (arrays resolved per surface by the caller).
@@ -68,57 +125,45 @@ export function compareMetric(entry, surfaceValues) {
   const report = { id: entry.id, consistency: entry.consistency, surfaces: surfaceValues.map((s) => ({ page: s.page, value: s.value })) };
   if (entry.consistency === 'documented-difference' && !entry.note) {
     issues.push(`${entry.id}: documented-difference requires a note explaining the divergence`);
-    return { ok: false, issues, report };
+    return { ok: false, verdict: 'unannotated', issues, report };
   }
-  const first = surfaceValues[0]?.value;
-  if (entry.consistency === 'documented-difference') {
-    // Divergence is legitimate — the note carries the reason; report and pass.
-    return { ok: true, issues: [], report };
+  if (surfaceValues.length < 2) {
+    issues.push(`${entry.id}: needs at least two surfaces to compare, got ${surfaceValues.length}`);
+    return { ok: false, verdict: 'incomparable', issues, report };
   }
-  for (const surface of surfaceValues.slice(1)) {
-    if (entry.strategy === 'scalar') {
-      if (Number(surface.value) !== Number(first)) {
-        issues.push(`${entry.id}: ${surfaceValues[0].page}=${first} vs ${surface.page}=${surface.value}`);
+  const [left, ...others] = surfaceValues;
+  report.delta = others.map((surface) => ({ against: surface.page, ...measureAgainstFirst(entry, left.value, surface.value) }));
+  const comparable = strategies.has(entry.strategy) && report.delta.every((d) => d.compared > 0 && nonFiniteCount(d) === 0);
+  if (!comparable) {
+    if (!strategies.has(entry.strategy)) issues.push(`${entry.id}: unknown strategy ${entry.strategy}`);
+    for (const d of report.delta) {
+      if (nonFiniteCount(d) > 0) issues.push(`${entry.id}: non-finite value (${Array.isArray(d.nonFinite) ? d.nonFinite.slice(0, 3).join(', ') : `${left.page} or ${d.against}`})`);
+      else if (d.compared === 0) issues.push(`${entry.id}: no overlapping person_id between ${left.page} and ${d.against}`);
+    }
+    return { ok: false, verdict: 'incomparable', issues, report };
+  }
+  // `tolerance` bounds must-equal entries only. A documented difference is
+  // reported with its measured delta and never failed on magnitude here: the
+  // registry's tolerance on such an entry predates this rule and its note
+  // already says the divergence is legitimate.
+  const tolerance = entry.tolerance ?? (entry.strategy === 'per-person-pct' ? 0.5 : 0);
+  report.maxDelta = Math.max(...report.delta.map((d) => d.maxDelta));
+  const verdict = entry.consistency === 'documented-difference' ? 'documented-difference'
+    : report.maxDelta <= tolerance ? 'consistent' : 'drift';
+  if (verdict === 'drift') {
+    for (const surface of others) {
+      if (entry.strategy === 'scalar') {
+        issues.push(`${entry.id}: ${left.page}=${left.value} vs ${surface.page}=${surface.value}`);
+      } else if (entry.strategy === 'count-over-100') {
+        issues.push(`${entry.id}: ${left.page}=${left.value} vs ${surface.page}=${surface.value} over-allocated`);
+      } else if (entry.strategy === 'per-person-pct') {
+        issues.push(`${entry.id}: max per-person delta ${report.maxDelta.toFixed(2)}pp exceeds tolerance ${tolerance}`);
+      } else {
+        issues.push(`${entry.id}: max per-person count delta ${report.maxDelta} exceeds tolerance ${tolerance}`);
       }
-    } else if (entry.strategy === 'per-person-pct') {
-      const tolerance = entry.tolerance ?? 0.5;
-      const left = new Map(first.map((row) => [row.person_id, row.pct]));
-      let compared = 0;
-      let maxDelta = 0;
-      for (const row of surface.value) {
-        const other = left.get(row.person_id);
-        if (other === undefined) continue;
-        compared += 1;
-        maxDelta = Math.max(maxDelta, Math.abs(other - row.pct));
-      }
-      report.join = { compared, maxDelta };
-      if (compared === 0) issues.push(`${entry.id}: no overlapping person_id between surfaces`);
-      else if (maxDelta > tolerance) issues.push(`${entry.id}: max per-person delta ${maxDelta.toFixed(2)}pp exceeds tolerance ${tolerance}`);
-    } else if (entry.strategy === 'count-over-100') {
-      if (Number(surface.value) !== Number(first)) {
-        issues.push(`${entry.id}: ${surfaceValues[0].page}=${first} vs ${surface.page}=${surface.value} over-allocated`);
-      }
-    } else if (entry.strategy === 'per-person-count') {
-      const tolerance = entry.tolerance ?? 0;
-      const left = new Map(first.map((row) => [row.person_id, row.count]));
-      let compared = 0;
-      let maxDelta = 0;
-      for (const row of surface.value) {
-        const other = left.get(row.person_id);
-        if (other === undefined) continue;
-        compared += 1;
-        if (!Number.isFinite(other) || !Number.isFinite(row.count)) {
-          issues.push(`${entry.id}: non-finite count for ${row.person_id} (left=${other} right=${row.count})`);
-          continue;
-        }
-        maxDelta = Math.max(maxDelta, Math.abs(other - row.count));
-      }
-      report.join = { compared, maxDelta };
-      if (compared === 0) issues.push(`${entry.id}: no overlapping person_id between surfaces`);
-      else if (maxDelta > tolerance) issues.push(`${entry.id}: max per-person count delta ${maxDelta} exceeds tolerance ${tolerance}`);
     }
   }
-  return { ok: issues.length === 0, issues, report };
+  return { ok: verdict !== 'drift', verdict, issues, report };
 }
 
 function rowsFor(entry, surface, payload) {
@@ -157,18 +202,51 @@ function selftest() {
     { page: 'a', value: 12 },
     { page: 'b', value: 12 },
   ]).ok);
-  check('scalar drift fails', !compareMetric(scalarEntry, [
+  check('equal surfaces are named consistent', compareMetric(scalarEntry, [
+    { page: 'a', value: 12 },
+    { page: 'b', value: 12 },
+  ]).verdict === 'consistent');
+  const scalarDrift = compareMetric(scalarEntry, [
     { page: 'a', value: 12 },
     { page: 'b', value: 11 },
-  ]).ok);
-  const diffEntry = { id: 't.diff', consistency: 'documented-difference', note: 'window differs', strategy: 'scalar', surfaces: [] };
-  check('documented difference passes with note', compareMetric(diffEntry, [
+  ]);
+  check('scalar drift fails and is named drift', !scalarDrift.ok && scalarDrift.verdict === 'drift' && scalarDrift.report.maxDelta === 1);
+  const diffEntry = { id: 't.diff', consistency: 'documented-difference', note: 'window differs', strategy: 'scalar' };
+  const measured = compareMetric(diffEntry, [
     { page: 'a', value: 100 },
     { page: 'b', value: 80 },
-  ]).ok);
+  ]);
+  check('documented difference passes with note', measured.ok && measured.verdict === 'documented-difference');
+  // A note explains a difference, it does not replace measuring it: the delta
+  // is reported and the verdict is never spelled "consistent".
+  check('documented difference is measured, not waved through', measured.report.maxDelta === 20);
   check('documented difference without note fails', !compareMetric({ ...diffEntry, note: undefined }, [
     { page: 'a', value: 100 },
     { page: 'b', value: 80 },
+  ]).ok);
+  const diffPctEntry = { id: 't.diffpct', consistency: 'documented-difference', note: 'window differs', strategy: 'per-person-pct' };
+  const diffPct = compareMetric(diffPctEntry, [
+    { page: 'a', value: [{ person_id: 'p1', pct: 80 }] },
+    { page: 'b', value: [{ person_id: 'p1', pct: 95 }, { person_id: 'p2', pct: 100 }] },
+  ]);
+  check('documented per-person difference reports its delta', diffPct.ok && diffPct.report.maxDelta === 15 && diffPct.report.delta[0].compared === 1);
+  check('documented difference with no overlap is incomparable', compareMetric(diffPctEntry, [
+    { page: 'a', value: [{ person_id: 'p1', pct: 80 }] },
+    { page: 'b', value: [{ person_id: 'p9', pct: 80 }] },
+  ]).verdict === 'incomparable');
+  check('null value is incomparable, not zero', compareMetric(scalarEntry, [
+    { page: 'a', value: null },
+    { page: 'b', value: 0 },
+  ]).verdict === 'incomparable');
+  check('single surface is incomparable', compareMetric(scalarEntry, [{ page: 'a', value: 1 }]).verdict === 'incomparable');
+  check('unknown strategy is incomparable', compareMetric({ id: 't.unk', consistency: 'must-equal', strategy: 'nope' }, [
+    { page: 'a', value: 1 },
+    { page: 'b', value: 1 },
+  ]).verdict === 'incomparable');
+  const countEntry = { id: 't.count', consistency: 'must-equal', strategy: 'per-person-count' };
+  check('non-finite count is incomparable', !compareMetric(countEntry, [
+    { page: 'a', value: [{ person_id: 'p1', count: 2 }] },
+    { page: 'b', value: [{ person_id: 'p1', count: NaN }] },
   ]).ok);
   const pctEntry = { id: 't.pct', consistency: 'must-equal', strategy: 'per-person-pct', tolerance: 0.5 };
   check('per-person within tolerance passes', compareMetric(pctEntry, [
@@ -215,18 +293,32 @@ for (const entry of registry.metrics) {
   }
   const verdict = compareMetric(entry, surfaceValues);
   findings.push(verdict);
-  const detail = verdict.report.join ? ` (join: ${verdict.report.join.compared} people, maxΔ ${verdict.report.join.maxDelta.toFixed(2)}pp)` : '';
-  console.log(`${verdict.ok ? 'PASS' : 'FAIL'} ${entry.id} [${entry.consistency}]${detail}`);
+  const perPerson = ['per-person-pct', 'per-person-count'].includes(entry.strategy);
+  // Every verdict is printed by its own name — "consistent" is reserved for
+  // must-equal comparisons that came out equal.
+  const unit = entry.strategy === 'per-person-pct' ? 'pp' : '';
+  const delta = verdict.report.delta && Number.isFinite(verdict.report.maxDelta)
+    ? ` — ${verdict.verdict}${verdict.verdict === 'consistent' ? '' : ` (max Δ ${formatDelta(verdict.report.maxDelta)}${unit}${perPerson ? `, ${Math.min(...verdict.report.delta.map((d) => d.compared))} people compared` : ''})`}`
+    : ` — ${verdict.verdict}`;
+  console.log(`${verdict.ok ? 'PASS' : 'FAIL'} ${entry.id} [${entry.consistency}]${delta}`);
   for (const s of verdict.report.surfaces) console.log(`    ${s.page}: ${typeof s.value === 'number' ? s.value : Array.isArray(s.value) ? `${s.value.length} rows` : s.value}`);
   for (const issue of verdict.issues) console.log(`    ! ${issue}`);
 }
 
+function formatDelta(value) {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2);
+}
+
+const tally = { consistent: 0, 'documented-difference': 0, incomparable: 0, drift: 0, unannotated: 0 };
+for (const finding of findings) tally[finding.verdict] += 1;
 const failed = findings.filter((f) => !f.ok);
 if (has('--json')) {
   const file = path.resolve(ROOT, value('--json'));
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify({ generatedAt: new Date().toISOString(), findings }, null, 2)}\n`);
+  fs.writeFileSync(file, `${JSON.stringify({ generatedAt: new Date().toISOString(), tally, findings }, null, 2)}\n`);
   console.log(`report: ${path.relative(ROOT, file)}`);
 }
-console.log(`\n${failed.length ? 'FAIL' : 'PASS'} D1 metric consistency: ${findings.length - failed.length}/${findings.length} consistent`);
+// "5/5 consistent" used to count documented differences that were never
+// compared; the summary now reports every verdict class by name.
+console.log(`\n${failed.length ? 'FAIL' : 'PASS'} D1 metric consistency: ${tally.consistent}/${findings.length} consistent, ${tally['documented-difference']} measured difference allowed by note, ${tally.incomparable} incomparable, ${tally.drift + tally.unannotated} failing`);
 process.exit(failed.length ? 1 : 0);

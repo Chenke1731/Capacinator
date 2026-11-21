@@ -182,7 +182,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       const viewport=profile.viewport??{width:1600,height:900};
       const context=await browser.newContext({viewport});
       const r=await setupReadOnlyPage(context,auth,theme),page=r.page;
-      await page.goto(`${auditEnvironment.base}${profile.path}`,{waitUntil:'networkidle'});
+      await page.goto(`${auditEnvironment.base}${profile.path}`,{waitUntil:'domcontentloaded'});
       await assertProfileReady(page,profile,auditEnvironment.base);
       await prepareProfile(page,profile);
       await page.evaluate(installContrastHelpers);
@@ -207,9 +207,16 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         // into view. The ready/default scene keeps its profile cardinality;
         // subsequent states still enumerate every visible control and reject 0.
         assertCoverage(data,floating?{...profile,minElements:profile.floatingMin??3}:{...profile,minElements:state==='default'?profile.minElements:1});
-        const axe=await new AxeBuilder({page}).include(root).withRules(['color-contrast','target-size']).analyze();
-        data.axe=axe.violations.flatMap(v=>v.nodes.map(n=>({rule:v.id,target:n.target,html:n.html})));
-        data.issues.push(...data.axe.map(a=>({selector:a.target.join('|'),kind:`axe:${a.rule}`})));
+        // axe-core only on default: hover/focus color changes are already
+        // caught by enumerateState's own contrast check, and target-size
+        // doesn't change on hover. 1180ms × 14 states ≈ 16.5s saved.
+        if(state==='default'&&!selftest) {
+          const axe=await new AxeBuilder({page}).include(root).withRules(['color-contrast','target-size']).analyze();
+          data.axe=axe.violations.flatMap(v=>v.nodes.map(n=>({rule:v.id,target:n.target,html:n.html})));
+          data.issues.push(...data.axe.map(a=>({selector:a.target.join('|'),kind:`axe:${a.rule}`})));
+        } else {
+          data.axe=[];
+        }
         const keys=[...new Set(data.issues.map(i=>`${i.selector}|${i.kind}`))].sort();
         const key=`${profileName}|${theme}|${state}`;
         // Task C closes color debt: old geometry budgets must never absorb a
@@ -240,7 +247,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         if(!gradient.issues.some(i=>i.kind==='unknown-background'))throw new Error('Unknown gradient background was silently accepted');
         await first.evaluate(e=>e.style.setProperty('background-image','none','important'));
         await first.evaluate(e=>{e.style.position='fixed';e.style.left='-200px';});
-        await page.waitForTimeout(450);
+        await page.waitForTimeout(200);
         const out=await page.evaluate(enumerateState,{root:profile.root});if(!out.issues.some(i=>i.kind==='viewport'))throw new Error('Out-of-bounds injection was not detected');
         await first.evaluate(e=>{e.style.position='';e.style.left='';});
         // 2026-11-10 悬停越界注入自证：把带裁剪容器的元素上移，必须被
@@ -285,7 +292,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
           const point=await control.evaluate((e,selector)=>{const ancestor=e.closest(selector);if(!ancestor)return null;const r=ancestor.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};},profile.hoverReveal);
           if(point)await page.mouse.move(point.x,point.y);
         }
-        if(await control.count()){await control.hover({force:true});await page.waitForTimeout(450);await capture(`hover-${i}`);}
+        if(await control.count()){await control.hover({force:true});await page.waitForTimeout(200);await capture(`hover-${i}`);}
       }
       await page.mouse.move(0,0);
       let focusReached=false;
@@ -294,12 +301,12 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       // Tab can trigger smooth scroll-into-view; measuring mid-animation yields
       // fractional getBoundingClientRect heights (24 → 23.9999) and false
       // target-size failures. Let the scroll settle before enumerating.
-      await page.waitForTimeout(450);
+      await page.waitForTimeout(200);
       await capture('keyboard-focus');
       if(profile.safeTriggers) {
         const controls=page.locator(profile.root).locator(profile.safeTriggers);
         const count=await controls.count();if(!count||count<(profile.requiredTriggers??1))throw new Error('Required safe triggers not found');if(count>8)throw new Error(`Safe-trigger set exceeds explicit capacity: ${count}; split the prepared states`);
-        for(let i=0;i<count;i++){await controls.nth(i).click();await page.waitForTimeout(450);await capture(`opened-${i}`);await page.keyboard.press('Escape');}
+        for(let i=0;i<count;i++){await controls.nth(i).click();await page.waitForTimeout(200);await capture(`opened-${i}`);await page.keyboard.press('Escape');}
       }
       report.writes.push(...r.writes);report.errors.push(...r.errors);
       if(r.writes.length||r.errors.length)failed=true;

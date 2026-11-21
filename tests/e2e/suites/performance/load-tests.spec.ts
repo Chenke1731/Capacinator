@@ -284,14 +284,17 @@ test.describe('Performance and Load Testing', () => {
     });
   });
   test.describe('Load Testing with Bulk Data', () => {
-    test.skip(`${tags.performance} ${tags.slow} should handle large dataset operations`, async ({ 
+    test(`${tags.performance} ${tags.slow} should handle large dataset operations`, async ({ 
       apiContext,
       testDataHelpers 
     }) => {
-      // Skip in normal test runs - only run when specifically testing performance
-      if (!process.env.RUN_PERFORMANCE_TESTS) {
-        return;
-      }
+      // Opt-in, not dead: the bulk dataset (500 assignments + ~650 cleanup
+      // deletes) is too heavy for the default suite. test.skip here keeps the
+      // gate real — RUN_PERFORMANCE_TESTS=1 actually executes the body.
+      test.skip(
+        !process.env.RUN_PERFORMANCE_TESTS,
+        'Set RUN_PERFORMANCE_TESTS=1 to run the bulk-data performance test'
+      );
       console.log('⚡ Testing with large dataset');
       // Create larger dataset
       const largeTestContext = testDataHelpers.createTestContext('perfbulk');

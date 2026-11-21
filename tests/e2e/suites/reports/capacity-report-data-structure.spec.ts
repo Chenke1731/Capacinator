@@ -89,51 +89,13 @@ test.describe('Capacity Report Data Structure', () => {
     }
   });
 
-  // Skipped pending investigation (2026-09-25): inside the playwright run the
-  // helper-created person/assignment never land in the e2e database (only
-  // seed rows present post-run), yet no creation error surfaces — the test
-  // finds the person with 0% allocation. The API math itself is verified
-  // correct via direct probe (create 50% → personUtilization reports 50,
-  // Partially-allocated). Suspect a silent failure path in the
-  // TestDataHelpers → apiContext chain under the playwright webServer.
-  test.skip(`${tags.critical} should correctly reflect allocation percentage`, async ({
-    apiContext,
-    testDataHelpers
-  }) => {
-    const testContext = testDataHelpers.createTestContext('capacity-calc');
-
-    // Create a person with a specific allocation
-    const person = await testDataHelpers.createPerson(testContext, {
-      default_hours_per_day: 8,
-      default_availability_percentage: 100
-    });
-
-    // Create a project and assignment with known allocation.
-    // NO test scenario: POST /api/assignments defaults into the seed
-    // baseline world (test baselines are undeletable and steal auto-select).
-    const project = await testDataHelpers.createProject(testContext);
-
-    await testDataHelpers.createAssignment(testContext, {
-      project_id: project.id,
-      person_id: person.id,
-      allocation_percentage: 50
-    });
-
-    try {
-      const response = await apiContext.get('/api/reporting/capacity');
-      const data = (await response.json()).data;
-
-      // Find our test person
-      const testPerson = data.personUtilization.find((p: any) => p.person_id === person.id);
-      expect(testPerson).toBeDefined();
-
-      // Verify the percentage math (the API reports percentages, not hours)
-      expect(testPerson.total_allocation_percentage).toBe(50);
-      expect(['Partially-allocated', 'Fully-allocated']).toContain(testPerson.utilization_status);
-    } finally {
-      await testDataHelpers.cleanupTestContext(testContext);
-    }
-  });
+  // Allocation-percentage protection lives at the integration layer now:
+  // tests/integration/api/capacity-report-allocation.test.ts pins a known 50%
+  // scenario_project_assignments row through ReportDataService.getCapacityReport.
+  // The former e2e case (skipped since 2026-09-25) could not work: the helper
+  // silently dropped the created assignment ("Created test assignment
+  // (id: undefined)"), so it could only ever read a 0% person. The math is
+  // SQL/view semantics on the migration-built schema — not browser semantics.
 
   test(`${tags.critical} ${tags.ui} should display correct values in capacity table`, async ({ 
     authenticatedPage,

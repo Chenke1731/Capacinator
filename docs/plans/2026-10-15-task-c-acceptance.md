@@ -59,7 +59,7 @@ C5 已独立提交 `9d68da0`。C6 的可达性与分类守卫先行提交 `5f40f
 
 所有新增矩阵场景均覆盖 light／dark、1600×900／1366×768。真实 API 返回与受控夹具分别记载；夹具证明展示状态，不证明服务端业务执行成功。
 
-最终机器证据：[完整视觉矩阵](../../tests/visual/reports/visual-matrix-default.json)、[颜色账本](../../tests/visual/color-debt.json)、[SVG 反例验证](../../tests/visual/reports/svg-update-selftest.json)。C6 的组件颜色证据和逐页状态报告保存在同一 reports 目录；检查模式不会修改预算或自动清理账本。
+最终机器证据：[颜色账本](../../tests/visual/color-debt.json)；完整视觉矩阵（`tests/visual/reports/visual-matrix-default.json`）与 SVG 反例验证（`tests/visual/reports/svg-update-selftest.json`）是每次运行重写的产物，2026-11-21 起不再随仓库提交，运行 `verify:visual` 或 `scripts/tests/svg-chart-guard.integration.mjs` 可再生成。C6 的组件颜色证据和逐页状态报告保存在同一 reports 目录；检查模式不会修改预算或自动清理账本。
 
 ## 非本次关闭的内容
 

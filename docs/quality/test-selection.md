@@ -137,6 +137,14 @@ Oracle：`verify-css-isolation --all --trace`：先 fresh 每路由 computed-sty
 故障假设：图标按钮无可访问名/小目标；动作列堆多个文字按钮；native confirm 绕过主题/焦点；新端点裸数组、客户端重新长出防御解析。
 Oracle：`verify-invariants --id U3`（静态 native dialog + DOM 动作）+ `--id D2 --static-only`（控制器/客户端 AST）。
 
+### 视觉产物：版本化基线，不版本化每轮截图（2026-11-21）
+
+故障假设：每轮 `verify-visual` 都会重写 `tests/visual/reports/visual-*.png`（168 张/22MB）与 `visual-*.json`（43 个/1.3MB），但没有任何读取方或 hash 锚点（svg-chart-guard 自生成自己的报告）——版本化它们的唯一后果是每次有意改版多 ~23MB 历史 + 一遍重采/提交。`bulk-*.png`/`lifecycle-*.png`（8 张）连 JSON 引用都没有。只有 `palette-*.png`/`timeline-*.png` 被 color-debt 账本 hash 锚定，必须继续版本化。
+Oracle：删掉附件后重跑单个组合——`dashboard` 4 组合像素判定 0.00%、附件自动重建（已验证）。
+决定：每轮视觉产物（`visual-*.png/json`、`bulk/lifecycle-*.png`）移出 git（.gitignore），本地照常生成；基线、states JSON、颜色证据链继续提交。
+待决（基线子集化）：观察 1–2 次全量重采——若单次仍改 >100 个文件或 >25MB，按"事故史 + 规则盲区"选 10–11 个 profile（people/projects/assignments/dashboard/reports×4/roadmap/project-detail(-phases)/person-workload/scenarios-rich）做像素基线子集，约 40 组合；否则维持全量。注意基线缺失当前是硬失败，子集化需配 subset 策略。
+已实施（提速）：视觉矩阵每组合的固定 1800ms 等待收敛为 400ms（networkidle 已等数据/图片安静，assertProfileReady + fonts.ready + 动画冻结 + 300ms 收尾）。同输入实测：分片全量 300.8s → **247.1s（−17.9%）**，160/160 组合像素判定全 0.00%，冒烟 3/3。
+
 ## 代理预算
 
 Explore/评审子代理派发时必须给预算和问题清单；无预算的"全面查一遍"会自然扩展成审计。

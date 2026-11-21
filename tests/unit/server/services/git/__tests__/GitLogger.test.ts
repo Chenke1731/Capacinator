@@ -526,13 +526,17 @@ describe('ChildGitLogger', () => {
   });
 
   describe('startTimer', () => {
-    test('should delegate to parent startTimer', async () => {
+    test('should delegate to parent startTimer', () => {
+      // Delegation is asserted on the parent directly. The old body slept
+      // 50ms of wall-clock time and demanded elapsed >= 50, which fails
+      // whenever the timer fires a millisecond early (T2 caught it at 49).
+      const stop = jest.fn(() => 42);
+      const parentStartTimer = jest.spyOn(parentLogger, 'startTimer').mockReturnValue(stop);
+
       const timer = childLogger.startTimer();
 
-      await new Promise(resolve => setTimeout(resolve, 50));
-
-      const elapsed = timer();
-      expect(elapsed).toBeGreaterThanOrEqual(50);
+      expect(parentStartTimer).toHaveBeenCalledTimes(1);
+      expect(timer).toBe(stop);
     });
   });
 

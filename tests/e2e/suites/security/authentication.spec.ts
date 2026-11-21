@@ -60,10 +60,10 @@ test.describe('Authentication and Authorization Security', () => {
       for (const protectedPage of protectedPages) {
         await page.goto(protectedPage);
         await page.waitForLoadState('networkidle', { timeout: 30000 });
-        // Should be redirected to login or show login screen
-        const loginVisible = await page.locator('#person-select').isVisible();
-        const currentUrl = page.url();
-        expect(loginVisible || currentUrl.includes('/')).toBe(true);
+        // Without a session the app must show the identity picker on every
+        // protected route. (The old predicate OR-ed in `url.includes('/')`,
+        // which every URL satisfies — it could not fail.)
+        await expect(page.locator('#person-select'), `${protectedPage} must ask to sign in`).toBeVisible();
         console.log(`✅ Page ${protectedPage} properly requires authentication`);
       }
     });
@@ -72,32 +72,15 @@ test.describe('Authentication and Authorization Security', () => {
     }) => {
       console.log('🔒 Testing user validation during login');
       await clearAuthState(page);
-      await page.goto('/');
-      await page.waitForLoadState('networkidle', { timeout: 30000 });
-      // Check if login form is present
-      const loginSelect = page.locator('#person-select');
-      if (await loginSelect.count() > 0) {
-        // Test that login button is disabled when no user is selected
-        const loginButton = page.locator('.login-button, button:has-text("Continue")');
-        // First check if there's a default selection
-        const hasSelection = await loginSelect.evaluate((el: HTMLSelectElement) => el.value !== '');
-        if (!hasSelection) {
-          const isDisabled = await loginButton.isDisabled();
-          expect(isDisabled).toBe(true);
-          console.log('✅ Login button disabled when no user selected');
-        }
-        // Try to select empty value
-        try {
-          await loginSelect.selectOption('');
-          await page.waitForLoadState("domcontentloaded", { timeout: 3000 }).catch(() => {});
-          // Should not be able to proceed
-          const isDisabled = await loginButton.isDisabled();
-          expect(isDisabled).toBe(true);
-          console.log('✅ Cannot login with empty user selection');
-        } catch (error) {
-          console.log('ℹ️ Empty selection not available in dropdown');
-        }
-      }
+      // The old body ran only when the picker happened to exist (otherwise it
+      // passed silently) and called selectOption() on a Radix trigger, which
+      // threw into a catch that only logged. Pin the real contract instead:
+      // nothing is preselected and sign-in stays disabled until a person is.
+      const picker = page.locator('#person-select');
+      await expect(picker).toBeVisible();
+      await expect(picker).toHaveText(/Select your name/);
+      await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
+      console.log('✅ Sign-in is disabled until a person is selected');
     });
     test(`${tags.security} should establish user session after successful login`, async ({ 
       authenticatedPage,
@@ -202,16 +185,27 @@ test.describe('Authentication and Authorization Security', () => {
       });
       // Navigate to another protected page - should handle corruption gracefully
       await authenticatedPage.goto('/projects');
-      await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });
-      // Should either auto-fix session or redirect to login
-      const loginScreen = authenticatedPage.locator('#person-select');
-      const projectsPage = authenticatedPage.locator('h1:has-text("Projects"), [data-testid="projects-page"]');
-      const outcome = await Promise.race([
-        loginScreen.isVisible().then(() => 'login'),
-        projectsPage.isVisible().then(() => 'projects')
-      ]);
-      expect(['login', 'projects']).toContain(outcome);
-      console.log(`✅ Corrupted session handled gracefully (outcome: ${outcome})`);
+      // The old check raced two instant `isVisible()` calls: the losing branch
+      // resolved to `false` immediately, so the outcome label was noise and
+      // both labels were accepted — a blank page passed too. With a valid
+      // token the provider rebuilds the user from /api/auth/me, so the page
+      // must render AND the stored user must be repaired.
+      await expect(
+        authenticatedPage.locator('#person-select, .projects-board').first(),
+        'the app must reach a usable state after corrupted session data',
+      ).toBeVisible({ timeout: 15000 });
+      await expect(authenticatedPage.locator('.projects-board')).toBeVisible();
+      await expect(authenticatedPage.locator('#person-select')).toHaveCount(0);
+      const repaired = await authenticatedPage.evaluate(() => {
+        const stored = localStorage.getItem('capacinator_current_user');
+        try {
+          return Boolean(stored && JSON.parse(stored).id);
+        } catch {
+          return false;
+        }
+      });
+      expect(repaired, 'corrupted current user must be rebuilt from the token').toBe(true);
+      console.log('✅ Corrupted session handled gracefully (session rebuilt from token)');
     });
     test(`${tags.security} should validate data access permissions`, async ({ 
       authenticatedPage,
@@ -238,19 +232,25 @@ test.describe('Authentication and Authorization Security', () => {
       apiContext 
     }) => {
       console.log('🔒 Testing API endpoint protection');
-      // Test various API endpoints
-      const endpoints = [
-        '/api/people',
-        '/api/projects',
-        '/api/assignments',
-        '/api/scenarios'
-      ];
-      for (const endpoint of endpoints) {
+      // The desktop trust model, pinned so that a change in either direction
+      // shows up: the UI login is an identity picker for audit attribution, not
+      // an access gate — business APIs answer unauthenticated calls (this
+      // apiContext carries no token), and only the sync and auth routes enforce
+      // a bearer token. The old assertion accepted 200/401/403 for every
+      // endpoint, so it could not see requireAuth disappearing from a route.
+      const openEndpoints = ['/api/people', '/api/projects', '/api/assignments', '/api/scenarios'];
+      for (const endpoint of openEndpoints) {
         const response = await apiContext.get(endpoint);
-        // API should return valid status (authenticated context should work)
-        expect([200, 401, 403].includes(response.status())).toBe(true);
-        console.log(`✅ API endpoint ${endpoint} protection verified (status: ${response.status()})`);
+        expect(response.status(), `${endpoint} is served without a token under the desktop trust model`).toBe(200);
       }
+      const tokenOnlyEndpoints = ['/api/auth/me', '/api/auth/verify', '/api/sync/status', '/api/sync/branches'];
+      for (const endpoint of tokenOnlyEndpoints) {
+        const missing = await apiContext.get(endpoint);
+        expect(missing.status(), `${endpoint} must reject a request without a token`).toBe(401);
+        const forged = await apiContext.get(endpoint, { headers: { Authorization: 'Bearer not-a-real-token' } });
+        expect(forged.status(), `${endpoint} must reject a forged token`).toBe(401);
+      }
+      console.log('✅ API endpoint authentication contract verified');
     });
     test(`${tags.security} ${tags.api} should validate API responses contain appropriate data`, async ({ 
       authenticatedPage,
@@ -295,10 +295,16 @@ test.describe('Authentication and Authorization Security', () => {
       });
       // Try to navigate - should handle expired session
       await authenticatedPage.goto('/assignments');
-      await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });
-      // System should either still work (no timeout) or redirect to login
-      const hasContent = await authenticatedPage.locator('table, #person-select, h1').count() > 0;
-      expect(hasContent).toBe(true);
+      // The old check counted `table, #person-select, h1`, which is true on any
+      // page — a blank one included. Nothing in the client reads sessionStart,
+      // so there is no timeout to exercise; the contract to pin is the narrower
+      // one: a stale stamp must not break the session.
+      await expect(
+        authenticatedPage.locator('#person-select, table').first(),
+        'the app must reach a usable state after a stale session stamp',
+      ).toBeVisible({ timeout: 15000 });
+      await expect(authenticatedPage.locator('table')).toBeVisible();
+      await expect(authenticatedPage.locator('#person-select')).toHaveCount(0);
       console.log('✅ Session timeout handled appropriately');
     });
   });

@@ -32,7 +32,59 @@ export function installContrastHelpers() {
   window.__auditColor={parse,over,background,ratio};
 }
 
-function enumerateState({root,fonts}) {
+/**
+ * axe over `root` for the two WCAG rules the states checker enforces. Shared
+ * by both states pipelines (runProfileStates here and the overlay discovery in
+ * verify-states.mjs) so an overlay's plain text is checked the same way.
+ */
+export async function axeIssues(page, root) {
+  const axe = await new AxeBuilder({ page }).include(root).withRules(['color-contrast', 'target-size']).analyze();
+  return axe.violations.flatMap((v) => v.nodes.map((n) => ({ rule: v.id, target: n.target, html: n.html })));
+}
+
+/**
+ * Which states need axe: the default scene, and every later state whose DOM
+ * differs from it (an opened overlay, hover-revealed content). A pure
+ * hover/focus repaint adds nothing to check — enumerateState already measures
+ * each control's own contrast — while new DOM carries text that a scan of
+ * interactive controls never sees.
+ */
+export const shouldRunAxe = (state, domBase, domNow) => state === 'default' || domNow !== domBase;
+
+/**
+ * Fault injection shared by the selftests and --inject-test-violation: a
+ * low-contrast, non-interactive paragraph pinned over the top-left of an open
+ * layer. Fixed + pointer-events:none leaves the light scan (target size,
+ * occlusion, hover geometry) untouched, so the only thing that can catch the
+ * fault is axe — which is the claim being proven. #d4d4d4 on white is 1.48:1,
+ * deliberately not 1:1: axe files an exact 1:1 ratio under `incomplete`
+ * (it cannot tell hidden text from invisible text) and the checker reads
+ * `violations` only.
+ */
+export async function injectOverlayText(layer, marker) {
+  await layer.evaluate((host, probeMarker) => {
+    const probe = document.createElement('p');
+    probe.setAttribute('data-states-probe', probeMarker);
+    probe.textContent = `${probeMarker}: low-contrast overlay text`;
+    // A child of the layer (inside the axe scope of that layer) but fixed
+    // (out of flow: nothing moves). Left/top are corrected after placement so
+    // a transformed ancestor acting as containing block cannot misplace it.
+    probe.style.cssText = 'position:fixed;margin:0;padding:2px 4px;z-index:2147483647;pointer-events:none;color:#d4d4d4;background-color:#ffffff;font-size:12px;';
+    host.appendChild(probe);
+    const target = host.getBoundingClientRect();
+    // `left/top` are offsets from the containing block (the viewport for fixed,
+    // unless a transformed ancestor takes over) — measure, then correct once.
+    probe.style.left = `${Math.round(target.left + 8)}px`;
+    probe.style.top = `${Math.round(target.top + 4)}px`;
+    const placed = probe.getBoundingClientRect();
+    if (Math.abs(placed.left - (target.left + 8)) > 1 || Math.abs(placed.top - (target.top + 4)) > 1) {
+      probe.style.left = `${parseFloat(probe.style.left) + target.left + 8 - placed.left}px`;
+      probe.style.top = `${parseFloat(probe.style.top) + target.top + 4 - placed.top}px`;
+    }
+  }, marker);
+}
+
+export function enumerateState({root,fonts}) {
   const nodes=[...document.querySelectorAll(`${root} button, ${root} [role="button"], ${root} input:not([type="hidden"]), ${root} textarea, ${root} select, ${root} a, ${root} .clickable, ${root} [role="treeitem"], ${root} [role="combobox"], ${root} [role="checkbox"], ${root} [role="switch"]`)];
   const suppressed=e=>Boolean(e.closest('[aria-hidden="true"],[inert],[hidden]'))||/^rect\(0px,? 0px,? 0px,? 0px\)$/.test(getComputedStyle(e).clip);
   const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return !suppressed(e)&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&s.visibility!=='hidden'&&s.display!=='none';};
@@ -101,7 +153,7 @@ function enumerateState({root,fonts}) {
     g.min=Math.min(g.min,h);g.max=Math.max(g.max,h);rowGroups.set(key,g);
   }
   for(const [sel,g] of rowGroups)if(g.max-g.min>2)issues.push({selector:sel,kind:'row-height-mismatch',value:`${g.min}~${g.max}`});
-  return {rows,issues};
+  return {rows,issues,domNodes:document.getElementsByTagName('*').length};
 }
 
 /**
@@ -169,7 +221,7 @@ export function assertCoverage(data,profile){
   if(data.rows.length<profile.minElements||data.rows.length>700)throw new Error(`Coverage failed: ${data.rows.length} elements`);
 }
 
-export async function runProfileStates(profileName,{selftest=false,quick=false,recordExisting=false,root=process.cwd()}={}) {
+export async function runProfileStates(profileName,{selftest=false,quick=false,recordExisting=false,root=process.cwd(),injectViolation=false}={}) {
   const auth=await authenticate(),profile=await resolveProfile(getProfile(profileName),auth),browser=await chromium.launch({executablePath:auditEnvironment.chrome});
   const report={profile:profileName,phases:[],writes:[],errors:[]};
   const budgetFile=path.join(root,'tests/visual/state-budget.json');
@@ -187,7 +239,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       await prepareProfile(page,profile);
       await page.evaluate(installContrastHelpers);
       if(await page.locator('html').getAttribute('data-theme')!==theme)throw new Error('Theme did not render');
-      let hoverBase=null;
+      let hoverBase=null,domBase=null;
       const capture=async(state)=>{
         const floating=profile.floatingRoot&&await page.locator(profile.floatingRoot).filter({visible:true}).count();
         const root=floating?profile.floatingRoot:profile.root;
@@ -197,6 +249,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         // F-08：focus 态同样可能有 padding+负 margin 外扩，纳入同一断言。
         if(state==='default'){
           hoverBase=data.rows;
+          domBase=data.domNodes;
           // F-10（批 R）：静息顶边——非门禁观察值（预算键不含），先量后裁，
           // 存量清零后可升硬门禁
           data.staticGaps=checkStaticTopGap(data.rows);
@@ -207,12 +260,13 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         // into view. The ready/default scene keeps its profile cardinality;
         // subsequent states still enumerate every visible control and reject 0.
         assertCoverage(data,floating?{...profile,minElements:profile.floatingMin??3}:{...profile,minElements:state==='default'?profile.minElements:1});
-        // axe-core only on default: hover/focus color changes are already
-        // caught by enumerateState's own contrast check, and target-size
-        // doesn't change on hover. 1180ms × 14 states ≈ 16.5s saved.
-        if(state==='default'&&!selftest) {
-          const axe=await new AxeBuilder({page}).include(root).withRules(['color-contrast','target-size']).analyze();
-          data.axe=axe.violations.flatMap(v=>v.nodes.map(n=>({rule:v.id,target:n.target,html:n.html})));
+        // axe on the default scene and on every state whose DOM changed since
+        // (see shouldRunAxe). 027bd43 limited it to default on the reasoning
+        // that hover/focus add nothing — true for hover/focus, not for
+        // `opened-*`: enumerateState only walks interactive controls, so an
+        // overlay's title/description/label contrast had no check at all.
+        if(shouldRunAxe(state,domBase,data.domNodes)&&!selftest) {
+          data.axe=await axeIssues(page,root);
           data.issues.push(...data.axe.map(a=>({selector:a.target.join('|'),kind:`axe:${a.rule}`})));
         } else {
           data.axe=[];
@@ -242,7 +296,14 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         await page.waitForTimeout(600);
         const injected=await page.evaluate(enumerateState,{root:profile.root});
         if(!injected.issues.some(i=>i.kind==='text-contrast'))throw new Error('Contrast injection was not detected');
-        await first.evaluate(e=>e.style.setProperty('background-image','linear-gradient(white, black)','important'));
+        // 渐变案例按 background() 的现行语义(2026-11-10 起):不透明 backgroundColor 先行
+        // 短路(装饰性箭头画在实色底上可解析),只有透明/半透明底之上的 image 才 bail。
+        // 此前这里把渐变叠在上一步留下的白底上,短路后不再报 unknown——自检自那天起
+        // 对本管线恒红,而 verify:states:selftest 只跑 projects 档,无人看见。
+        // 底色要等 transition 落定:过渡中的 computed 值优先于行内 !important,立刻量
+        // 读到的还是白底。
+        await first.evaluate(e=>{e.style.setProperty('background','transparent','important');e.style.setProperty('background-image','linear-gradient(white, black)','important')});
+        await page.waitForTimeout(600);
         const gradient=await page.evaluate(enumerateState,{root:profile.root});
         if(!gradient.issues.some(i=>i.kind==='unknown-background'))throw new Error('Unknown gradient background was silently accepted');
         await first.evaluate(e=>e.style.setProperty('background-image','none','important'));
@@ -254,33 +315,62 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         // checkHoverGeometry 抓到（新切片的变异自证，防恒绿防线）。
         const targetRow=initial.rows.find(r=>r.offsetTop!=null);
         if(!targetRow)throw new Error('Hover-cross selftest: no element inside a clipping container');
-        const target=page.locator(profile.root).locator(targetRow.selector).first();
-        const targetCount=await target.count();
-        if(!targetCount)throw new Error('Hover-cross selftest: target selector missing');
+        // 目标必须是被量测的那一个:同一选择器可匹配多个元素,不假设 .first()
+        // 就是它——按记录下来的几何位置在所有匹配里认出来。
+        const candidates=page.locator(profile.root).locator(targetRow.selector);
+        let target=null;
+        for(let k=0;k<await candidates.count();k++){
+          const box=await candidates.nth(k).boundingBox();
+          if(box&&Math.abs(box.y-targetRow.top)<1&&Math.abs(box.x-targetRow.left)<1&&Math.abs(box.width-targetRow.width)<1){target=candidates.nth(k);break;}
+        }
+        if(!target)throw new Error('Hover-cross selftest: measured element not found for its selector');
         // 精确上移出容器顶边 10px（而非 -500：移出视口会被可见性过滤排除，
         // 枚举不到就谈不上比较——注入必须留在枚举闭包内）
+        // settle 必须 ≥ 项目的 0.25s transition 底线:行内 transform 同样会被过渡,
+        // 200ms 时元素还在半路(离容器边越远越量不到 <4px)——dashboard 档的左移
+        // 案例曾因此恒红。
+        // 注入必须带 !important:样式表里带 !important 的规则会压过普通行内声明,
+        // 位移根本没发生——import/phase-template 两档选中的目标是复选框,曾因此
+        // "注入未被发现"。
         const shift=Math.round(targetRow.offsetTop+10);
-        await target.evaluate((e,dy)=>{e.style.transform=`translateY(-${dy}px)`;},shift);
-        await page.waitForTimeout(200);
+        await target.evaluate((e,dy)=>{e.style.setProperty('transform',`translateY(-${dy}px)`,'important');},shift);
+        await page.waitForTimeout(350);
         const moved=await page.evaluate(enumerateState,{root:profile.root});
         if(!checkHoverGeometry(initial.rows,moved.rows).some(i=>i.kind==='hover-crosses-container-top'))throw new Error('Hover-cross-container injection was not detected');
-        await target.evaluate(e=>{e.style.transform='';});
-        await page.waitForTimeout(150);
+        await target.evaluate(e=>{e.style.removeProperty('transform');});
+        await page.waitForTimeout(350);
         // 批 R（F-09/F-10）变异自证：左移越容器左边必须红；静息 <4px 顶边必须量到
         if(targetRow.offsetLeft!=null){
           const shiftL=Math.round(targetRow.offsetLeft+10);
-          await target.evaluate((e,dx)=>{e.style.transform=`translateX(-${dx}px)`;},shiftL);
-          await page.waitForTimeout(200);
+          await target.evaluate((e,dx)=>{e.style.setProperty('transform',`translateX(-${dx}px)`,'important');},shiftL);
+          await page.waitForTimeout(350);
           const movedL=await page.evaluate(enumerateState,{root:profile.root});
           if(!checkHoverGeometry(initial.rows,movedL.rows).some(i=>i.kind==='hover-crosses-container-left'))throw new Error('Hover-cross-container-left injection was not detected');
-          await target.evaluate(e=>{e.style.transform='';});
+          await target.evaluate(e=>{e.style.removeProperty('transform');});
           await page.waitForTimeout(150);
         }
         if(!Array.isArray(checkStaticTopGap([{selector:'x',offsetTop:2,disabled:false},{selector:'y',offsetTop:8,disabled:false}]))||checkStaticTopGap([{selector:'x',offsetTop:2},{selector:'y',offsetTop:8}]).length!==1)throw new Error('Static-top-gap detector has no teeth');
+        // 决策函数自证（纯函数）：default 必跑；DOM 变了必跑；纯 hover/focus 不跑
+        if(!(shouldRunAxe('default',500,500)&&shouldRunAxe('opened-0',500,620)&&shouldRunAxe('hover-3',500,480)&&!shouldRunAxe('hover-0',500,500)&&!shouldRunAxe('keyboard-focus',500,500)))throw new Error('shouldRunAxe lost its decision rule');
+        // 浮层普通文字维度（2026-11-21）：opened 状态曾因"axe 只跑 default"失去检查，
+        // 轻量扫描又只枚举交互控件——弹窗标题/说明/label 的对比度无人看。向打开的
+        // 浮层注入一段非交互低对比文字，axe 必须报出。
+        if(profile.safeTriggers) {
+          await page.locator(profile.root).locator(profile.safeTriggers).first().click();
+          await page.waitForTimeout(300);
+          // 注入到"当前可见"的浮层上(DOM 里可能有隐藏的同名节点在先),axe 只量可见文字
+          const layerSelector=profile.floatingRoot&&await page.locator(profile.floatingRoot).filter({visible:true}).count()?profile.floatingRoot:profile.root;
+          const layer=profile.floatingRoot&&layerSelector===profile.floatingRoot?page.locator(profile.floatingRoot).filter({visible:true}).first():page.locator(profile.root).first();
+          await injectOverlayText(layer,'selftest');
+          await page.waitForTimeout(150);
+          const seen=(await axeIssues(page,layerSelector)).some(a=>a.rule==='color-contrast'&&a.html.includes('data-states-probe="selftest"'));
+          if(!seen)throw new Error(`Low-contrast overlay text injection was not detected in ${layerSelector} (opened-state axe has no teeth)`);
+          await page.keyboard.press('Escape');
+        }
         await page.locator(profile.root).first().evaluate(e=>e.remove());
         const empty=await page.evaluate(enumerateState,{root:profile.root});if(empty.rows.length!==0)throw new Error('Missing-root injection failed');
         let zeroRejected=false;try{assertCoverage(empty,profile);}catch{zeroRejected=true;}if(!zeroRejected)throw new Error('Zero-coverage guard has no teeth');
-        console.log(`SELFTEST PASS ${profileName}/${theme}: contrast, unknown gradient, viewport, hover-cross-container, root/zero coverage`);
+        console.log(`SELFTEST PASS ${profileName}/${theme}: contrast, unknown gradient, viewport, hover-cross-container, root/zero coverage${profile.safeTriggers?', overlay text':''}`);
         await context.close();continue;
       }
       const representatives=new Map();
@@ -306,7 +396,16 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       if(profile.safeTriggers) {
         const controls=page.locator(profile.root).locator(profile.safeTriggers);
         const count=await controls.count();if(!count||count<(profile.requiredTriggers??1))throw new Error('Required safe triggers not found');if(count>8)throw new Error(`Safe-trigger set exceeds explicit capacity: ${count}; split the prepared states`);
-        for(let i=0;i<count;i++){await controls.nth(i).click();await page.waitForTimeout(200);await capture(`opened-${i}`);await page.keyboard.press('Escape');}
+        for(let i=0;i<count;i++){
+          await controls.nth(i).click();await page.waitForTimeout(200);
+          // Fault injection (--inject-test-violation): low-contrast, non-
+          // interactive text over the first opened layer. The run must go red
+          // on it — proving opened-state text is actually checked.
+          if(injectViolation&&i===0){
+            const hasLayer=Boolean(profile.floatingRoot)&&await page.locator(profile.floatingRoot).filter({visible:true}).count()>0;
+            await injectOverlayText(hasLayer?page.locator(profile.floatingRoot).filter({visible:true}).first():page.locator(profile.root).first(),'injection');
+          }
+          await capture(`opened-${i}`);await page.keyboard.press('Escape');}
       }
       report.writes.push(...r.writes);report.errors.push(...r.errors);
       if(r.writes.length||r.errors.length)failed=true;
@@ -323,7 +422,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       const temporary=`${budgetFile}.${process.pid}.tmp`;fs.writeFileSync(temporary,`${JSON.stringify(latest,null,2)}\n`);fs.renameSync(temporary,budgetFile);
     }finally{fs.closeSync(fd);fs.unlinkSync(lock);}
   }
-  const file=saveAuditReport(root,`states-${profileName}${selftest?'-selftest':''}`,report);
+  const file=saveAuditReport(root,`states-${profileName}${selftest?'-selftest':injectViolation?'-injected':''}`,report);
   console.log(`State report: ${path.relative(root,file)}`);
   if(failed)throw new Error('New state violation, browser error, or unexpected write; see report');
   return report;

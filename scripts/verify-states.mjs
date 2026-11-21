@@ -14,22 +14,25 @@
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { getProfile, profiles, auditEnvironment, assertProfileReady, matchesPage, authenticate } from './lib/ui-profiles.mjs';
-import { runProfileStates, installContrastHelpers } from './lib/ui-state-audit.mjs';
+import { runProfileStates, installContrastHelpers, axeIssues, injectOverlayText } from './lib/ui-state-audit.mjs';
 
 const BASE = auditEnvironment.base;
 const API = auditEnvironment.api;
 const CHROME = auditEnvironment.chrome;
 const cli=process.argv.slice(2),value=name=>cli.includes(name)?cli[cli.indexOf(name)+1]:undefined;
-const validArgs=new Set(['--profile','--page','--selftest','--debug','--quick','--record-existing','--help','--capture-fixtures']);
-for(let i=0;i<cli.length;i++){if(!validArgs.has(cli[i]))throw new Error(`Unknown argument ${cli[i]}`);if(['--profile','--page'].includes(cli[i])){if(!cli[i+1]||cli[i+1].startsWith('--'))throw new Error(`Missing value ${cli[i]}`);i++;}}
-if(cli.includes('--help')){console.log(`verify-states: --profile ${Object.keys(profiles).join('|')} [--selftest] [--quick] [--record-existing] [--capture-fixtures]`);process.exit(0);}
+const validArgs=new Set(['--profile','--page','--selftest','--debug','--quick','--record-existing','--inject-test-violation','--help','--capture-fixtures']);
+for(let i=0;i<cli.length;i++){if(!validArgs.has(cli[i]))throw new Error(`Unknown argument ${cli[i]}`);if(['--profile','--page'].includes(cli[i])){if(!cli[i+1]||cli[i+1].startsWith('--'))throw new Error(`Missing value for ${cli[i]}`);i++;}}
+const INJECT = cli.includes('--inject-test-violation'); // 故障注入: 首个打开的浮层里放一段低对比普通文字,运行必须红
+if(cli.includes('--help')){console.log(`verify-states: --profile ${Object.keys(profiles).join('|')} [--selftest] [--quick] [--record-existing] [--inject-test-violation] [--capture-fixtures]`);process.exit(0);}
 const PROFILE=getProfile(value('--profile'),value('--page'));
 const PAGE = PROFILE.path;
 const SELFTEST = process.argv.includes('--selftest');
 const DEBUG = process.argv.includes('--debug');
 const QUICK = process.argv.includes('--quick'); // 迭代用: 单主题/跳滚动位/族上限 25(交付必全量)
+if(INJECT&&cli.includes('--record-existing'))throw new Error('--inject-test-violation must not record exceptions');
+if(INJECT&&PROFILE.name==='projects')throw new Error('--inject-test-violation is implemented for the profile pipeline; projects uses the discovery pipeline');
 if(PROFILE.name!=='projects'){
-  await runProfileStates(PROFILE.name,{selftest:SELFTEST,quick:QUICK,recordExisting:cli.includes('--record-existing')});
+  await runProfileStates(PROFILE.name,{selftest:SELFTEST,quick:QUICK,recordExisting:cli.includes('--record-existing'),injectViolation:INJECT});
   process.exit(0);
 }
 if(cli.includes('--record-existing'))throw new Error('Projects legacy profile is a zero-debt gate; it cannot record exceptions');
@@ -148,15 +151,18 @@ const CONTRAST_FN = `
 
 const browser = await chromium.launch({ executablePath: CHROME });
 const blockedWrites=[];
-const originalNewPage=browser.newPage.bind(browser);
-browser.newPage=async(...args)=>{
-  const page=await originalNewPage(...args);
-  await page.route('**/api/**',async route=>{
+// 写隔离挂在 context 级(页内所有页面共享)。页面必须经显式 context 创建:
+// browser.newPage() 产生的是"页拥有的 context",@axe-core/playwright 会拒绝
+// 分析它(Please use browser.newContext())。
+const originalNewContext=browser.newContext.bind(browser);
+browser.newContext=async(...args)=>{
+  const context=await originalNewContext(...args);
+  await context.route('**/api/**',async route=>{
     if(['GET','HEAD','OPTIONS'].includes(route.request().method()))return route.continue();
     blockedWrites.push(`${route.request().method()} ${new URL(route.request().url()).pathname}`);
     return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'audit-write-blocked',message:'审视写入被隔离'})});
   });
-  return page;
+  return context;
 };
 
 // ── 单元素×单状态断言(浏览器侧批处理,减少往返) ──
@@ -453,11 +459,9 @@ async function restoreContext(page) {
     await page.waitForTimeout(50); // Esc/blur 后 DOM 稳定(120→50ms: 双 Esc 本身已有隐式等待)
 }
 
-// ── 浮层发现式配对: 点开→测内部元素→贴锚断言→Esc 收 ──
-async function discovery(page, theme) {
-  // 触发器=按"类名族"采代表(无清单、结构完备): DOM 序截断会饿死靠后的元素
-  // (批量条按钮曾因此从不被发现——应用钮 1.10 校准例漏跑);每族至少点一个代表。
-  const triggerList = (await page.evaluate(() => {
+// ── 触发器清单: 按"类名族"采代表(无清单、结构完备);discovery 与 selftest 共用 ──
+async function listTriggers(page) {
+  return page.evaluate(() => {
     const fams = new Map();
     document.querySelectorAll('.projects-board button, .projects-board [role="button"]')
       .forEach((e) => {
@@ -474,7 +478,14 @@ async function discovery(page, theme) {
     const list = [...fams.values()];
     list.sort((a, b) => (b.inBar ? 1 : 0) - (a.inBar ? 1 : 0)); // 条内族(上下文门控,价值最高)排前,防截断
     return list; // 截断在 Node 侧做(QUICK 常量不进浏览器字符串——插值曾炸语法)
-  })).slice(0, QUICK ? 25 : 70);
+  });
+}
+
+// ── 浮层发现式配对: 点开→测内部元素→贴锚断言→Esc 收 ──
+async function discovery(page, theme) {
+  // 触发器=按"类名族"采代表(无清单、结构完备): DOM 序截断会饿死靠后的元素
+  // (批量条按钮曾因此从不被发现——应用钮 1.10 校准例漏跑);每族至少点一个代表。
+  const triggerList = (await listTriggers(page)).slice(0, QUICK ? 25 : 70);
   let anchorFails = 0, layerIssues = 0;
   const anchorFailFams = [];
   for (const t of triggerList) {
@@ -520,6 +531,10 @@ async function discovery(page, theme) {
         if (!((gapBelow >= 3 && gapBelow <= 9) || (gapAbove >= 3 && gapAbove <= 9))) { anchorFails++; anchorFailFams.push(`${t.fam.split('::')[1] ?? t.fam}(b:${gapBelow}/a:${gapAbove})`); }
       }
       layerIssues += await auditPhase(page, theme, `浮层内部(${info.freshEls[0] ?? ''})`, '.lc-popover');
+      // 浮层里的非交互文字（标题/说明/空态）不在 auditPhase 的枚举范围内（它只走
+      // button/input/select/textarea/a），axe 是唯一看得见它的检查——与 runProfileStates
+      // 的 opened 相位同一原语（ui-state-audit.axeIssues）。
+      for (const a of await axeIssues(page, '.lc-popover')) { layerIssues++; check(`[${theme}] 浮层文字 ${a.rule}`, false, String(a.html).replace(/\s+/g, ' ').slice(0, 80)); }
       // 浮层内悬停扫(应用钮 1.10 校准例在这里被捕获——静态扫时它不在 DOM)
       for (const fe of await page.evaluate(() => {
         const out = [];
@@ -569,7 +584,7 @@ async function discovery(page, theme) {
 
 // ── selftest: 按维度注入坏规则,每维必须红(防恒绿——检查器的守卫) ──
 if (SELFTEST) {
-  const p = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+  const p = await (await browser.newContext({ viewport: { width: 1600, height: 900 } })).newPage();
   await p.addInitScript(({ a }) => {
     localStorage.setItem('capacinator_current_user', JSON.stringify(a.user ?? { id: 'eb8ecaf7-44a3-4384-a74b-2c18e9e894b1', name: '陈主管' }));
     localStorage.setItem('auth_token', a.accessToken);
@@ -604,7 +619,7 @@ if (SELFTEST) {
   // 幻影白维度(2026-10-11 裁决事故): 深色下行元素背板必须解析为深色元素——
   // 曾因 8 层上限+白默认, 为深底设计的浅灰前景全被算成 1.0-1.4:1 伪违例
   {
-    const d = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+    const d = await (await browser.newContext({ viewport: { width: 1600, height: 900 } })).newPage();
     await d.addInitScript(({ a, th }) => {
       localStorage.setItem('capacinator_current_user', JSON.stringify(a.user ?? { id: 'eb8ecaf7-44a3-4384-a74b-2c18e9e894b1', name: '陈主管' }));
       localStorage.setItem('auth_token', a.accessToken); localStorage.setItem('refresh_token', a.refreshToken);
@@ -624,7 +639,7 @@ if (SELFTEST) {
     const bgIsDark = Array.isArray(probe.bg) && Math.max(...probe.bg) < 100;
     check('selftest[幻影白] 深色背板解析为深色元素', gotTheme === 'dark' && !probe.err && bgIsDark && probe.source !== 'unknown' && probe.ratio > 4.5,
       probe.err ?? `data-theme=${gotTheme} 背板=${probe.source}@L${probe.level} bg=${JSON.stringify(probe.bg)} 该元素对比度=${probe.ratio}(白默认回潮则骤降到 1.x)`);
-    await d.close();
+    await d.context().close();
   }
 
   // 伪元素背板维度(2026-10-11 悬案1): 勾选态复选框的白钩画在 ::before 蓝盒上
@@ -653,6 +668,39 @@ if (SELFTEST) {
     }
     check('selftest[伪元素背板] 勾选态钩子按蓝盒测', ratio !== null && ratio >= 3,
       `ratio=${ratio}(按当前实心主色盒计算;缺失伪元素背景链会误读祖先背板)`);
+  }
+  // 浮层普通文字维度(2026-11-21): auditPhase 只枚举 button/input/select/textarea/a,
+  // 浮层里的标题/说明/空态文字此前无人看——点开首个 lc-popover,注入非交互低对比文字,
+  // axe 必须报出(与 discovery 的浮层 axe 同一原语)。
+  {
+    let seen = false, tried = 0, opened = 0;
+    for (const t of (await listTriggers(p)).slice(0, 80)) {
+      tried++;
+      await restoreContext(p); // 与发现循环同一复位: 残留的浮层/就地输入框会吞掉后续点击
+      await p.mouse.click(t.x, t.y);
+      await p.waitForTimeout(SETTLE);
+      if (await p.locator('.lc-popover').filter({ visible: true }).count()) {
+        opened++;
+        // 注入到"当前可见"的浮层上(DOM 里可能有多个 lc-popover,隐藏的在先);
+        // 注入不扰动布局,轻量扫描看不到,只有 axe 能报。
+        await injectOverlayText(p.locator('.lc-popover').filter({ visible: true }).first(), 'selftest');
+        await p.waitForTimeout(150);
+        seen = (await axeIssues(p, '.lc-popover')).some((a) => a.rule === 'color-contrast' && a.html.includes('data-states-probe="selftest"'));
+        await p.keyboard.press('Escape');
+        break; // 首个浮层足以证明本维度
+      }
+      // 模态可能不吃 Esc: 关闭钮兜底(同发现循环),绝不在残留浮层上继续点
+      const stuck = await p.evaluate(() => !!document.querySelector('[role="dialog"]:not([hidden]), .modal-overlay'));
+      if (stuck) {
+        await p.evaluate(() => {
+          const btn = [...document.querySelectorAll('[role="dialog"] button, .modal-container button, .modal-overlay button')]
+            .find((b) => /关闭|取消|close|cancel|×/i.test(`${b.textContent || ''} ${b.getAttribute('title') || ''} ${b.getAttribute('aria-label') || ''}`));
+          if (btn) btn.click();
+        });
+        await p.waitForTimeout(300);
+      }
+    }
+    check('selftest[浮层普通文字] 注入必红', seen, seen ? `(第 ${tried} 个触发器)` : `试了 ${tried} 个触发器、打开 ${opened} 个浮层;未报出=恒绿风险`);
   }
   await p.close();
   const failed = results.filter((r) => !r.ok).length;
@@ -687,7 +735,8 @@ async function hoverSweepForSelftest(page) {
 // ── 主流程: 双主题 × (静态+滚动位+悬停+发现) ──
 let totalFail = 0;
 for (const theme of (QUICK ? ['light'] : ['light', 'dark'])) {
-  const p = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+  const p = await context.newPage();
   await p.addInitScript(({ a, th }) => {
     localStorage.setItem('capacinator_current_user', JSON.stringify(a.user ?? { id: 'eb8ecaf7-44a3-4384-a74b-2c18e9e894b1', name: '陈主管' }));
     localStorage.setItem('auth_token', a.accessToken);
@@ -706,10 +755,10 @@ for (const theme of (QUICK ? ['light'] : ['light', 'dark'])) {
   const actualTheme = await p.evaluate(() => document.documentElement.getAttribute('data-theme'));
   if (actualTheme !== theme) {
     check(`[${theme}] 主题前置断言`, false, `data-theme=${actualTheme} ≠ ${theme},本主题结果作废`);
-    await p.close();
+    await context.close();
     continue;
   }
-  if (await assertNoSessionDialog(p, theme)) { await p.close(); continue; }
+  if (await assertNoSessionDialog(p, theme)) { await context.close(); continue; }
 
   totalFail += await auditPhase(p, theme, '静态(首屏)', null);
 
@@ -728,7 +777,7 @@ for (const theme of (QUICK ? ['light'] : ['light', 'dark'])) {
   totalFail += await hoverSweep(p, theme);
   // 上下文前置(全称原则的推广): 页面上出现的复选框=状态开关,勾选前两个
   // 启用被交互前置 gating 的元素(批量条及其气泡——应用钮 1.10 校准例在此入管)
-  if (await assertNoSessionDialog(p, theme)) { await p.close(); continue; }
+  if (await assertNoSessionDialog(p, theme)) { await context.close(); continue; }
   const toggled = await p.evaluate(() => {
     const boxes = [...document.querySelectorAll('.projects-board [role="checkbox"], .projects-board input[type=checkbox]')]
       .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.top >= 0 && r.bottom <= innerHeight; });
@@ -741,7 +790,7 @@ for (const theme of (QUICK ? ['light'] : ['light', 'dark'])) {
     totalFail += await hoverSweep(p, theme);
   }
   totalFail += await discovery(p, theme);
-  await p.close();
+  await context.close();
 }
 
 await browser.close();

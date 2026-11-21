@@ -123,7 +123,7 @@
     "docs:links": "node scripts/check-doc-links.mjs --strict",
     "docs:lint": "markdownlint-cli2 \"docs/plans/2026-11-14-tooling-efficiency-plan.md\" \"docs/quality/**/*.md\"",
     "docs:lint:all": "markdownlint-cli2 \"docs/**/*.md\" \"*.md\"",
-    "verify:states:selftest": "node scripts/verify-states.mjs --selftest",
+    "verify:states:selftest": "node scripts/verify-states.mjs --selftest && node scripts/verify-states.mjs --profile person-workload --selftest && node scripts/verify-states.mjs --profile scenarios --selftest",
     "verify:visual:update": "UPDATE_BASELINES=1 node scripts/verify-visual.mjs",
     "debug:board": "node scripts/debug-board.mjs",
     "shot": "node scripts/analyze-screenshot.mjs",

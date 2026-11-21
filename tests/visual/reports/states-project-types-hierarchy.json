@@ -872,6 +872,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "staticGaps": [],
       "axe": [],
@@ -1748,6 +1749,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -2623,6 +2625,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -3498,6 +3501,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -4373,6 +4377,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -5248,6 +5253,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -6123,6 +6129,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -6998,6 +7005,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -7873,6 +7881,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -8748,6 +8757,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "staticGaps": [],
       "axe": [],
@@ -9624,6 +9634,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -10499,6 +10510,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -11374,6 +11386,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -12249,6 +12262,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -12358,7 +12372,7 @@
           "family": "btn btn-icon btn-sm expand-toggle|",
           "text": "",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgba(31, 41, 55, 1)",
           "effectiveBackground": [
             31,
             41,
@@ -13124,6 +13138,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -13999,6 +14014,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -14874,6 +14890,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -15749,6 +15766,7 @@
       ],
       "issues": [],
       "domNodes": 487,
+      "signature": "60|235|1209204168",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []

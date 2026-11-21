@@ -392,6 +392,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "staticGaps": [],
       "axe": [],
@@ -788,6 +789,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -1183,6 +1185,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -1220,7 +1223,7 @@
           "family": "btn btn-sm btn-secondary|",
           "text": "层级",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(243, 244, 246)",
+          "background": "rgba(243, 244, 246, 1)",
           "effectiveBackground": [
             243,
             244,
@@ -1578,6 +1581,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -1973,6 +1977,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -2368,6 +2373,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -2763,6 +2769,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -3158,6 +3165,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -3553,6 +3561,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "staticGaps": [],
       "axe": [],
@@ -3949,6 +3958,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -4344,6 +4354,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -4739,6 +4750,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -5134,6 +5146,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -5529,6 +5542,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -5924,6 +5938,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []
@@ -6319,6 +6334,7 @@
       ],
       "issues": [],
       "domNodes": 375,
+      "signature": "22|127|1497780266",
       "scope": ".unified-tab-content .page-container",
       "axe": [],
       "newIssues": []

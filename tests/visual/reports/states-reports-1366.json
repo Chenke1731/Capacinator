@@ -176,6 +176,7 @@
       ],
       "issues": [],
       "domNodes": 650,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "staticGaps": [],
       "axe": [],
@@ -356,6 +357,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -369,7 +371,7 @@
           "family": "btn btn-secondary|",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(249, 250, 251, 1)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
             249,
             250,
@@ -535,6 +537,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -714,6 +717,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -893,6 +897,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1072,6 +1077,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1251,6 +1257,7 @@
       ],
       "issues": [],
       "domNodes": 650,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "staticGaps": [],
       "axe": [],
@@ -1431,6 +1438,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1444,7 +1452,7 @@
           "family": "btn btn-secondary|",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgba(31, 41, 55, 1)",
           "effectiveBackground": [
             31,
             41,
@@ -1610,6 +1618,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1789,6 +1798,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1958,9 +1968,9 @@
           "width": 66.015625,
           "height": 24,
           "font": 12,
-          "top": 501.796875,
+          "top": 501.80474853515625,
           "clipTop": 100,
-          "offsetTop": 401.796875,
+          "offsetTop": 401.80474853515625,
           "left": 641.484375,
           "clipLeft": 250,
           "offsetLeft": 391.484375
@@ -1968,6 +1978,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -2147,6 +2158,7 @@
       ],
       "issues": [],
       "domNodes": 663,
+      "signature": "28|106|3466539671",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []

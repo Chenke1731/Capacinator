@@ -517,6 +517,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "staticGaps": [],
       "axe": [],
@@ -1038,6 +1039,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -1558,6 +1560,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -2078,6 +2081,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -2163,7 +2167,7 @@
           "family": "quick-filter-btn |",
           "text": "🚫 隐藏已合并",
           "foreground": "rgb(55, 65, 81)",
-          "background": "rgba(141, 142, 142, 0.07)",
+          "background": "rgba(141, 142, 143, 0.07)",
           "effectiveBackground": [
             247.0235294117647,
             247.0235294117647,
@@ -2598,6 +2602,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3118,6 +3123,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3638,6 +3644,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -4158,6 +4165,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -4678,6 +4686,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -5198,6 +5207,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -5718,6 +5728,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -6238,6 +6249,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -6758,6 +6770,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -7278,6 +7291,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -7798,6 +7812,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -7953,6 +7968,7 @@
       ],
       "issues": [],
       "domNodes": 416,
+      "signature": "8|50|389689517",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -8014,7 +8030,7 @@
           "family": "filter-button |",
           "text": "筛选",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(0, 0, 0, 0.03)",
+          "background": "rgba(87, 87, 87, 0.047)",
           "effectiveBackground": [
             247,
             247,
@@ -8593,6 +8609,7 @@
         }
       ],
       "domNodes": 402,
+      "signature": "42|186|1682457537",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -8724,6 +8741,7 @@
       ],
       "issues": [],
       "domNodes": 407,
+      "signature": "7|31|3736636660",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -8831,6 +8849,7 @@
       ],
       "issues": [],
       "domNodes": 423,
+      "signature": "10|62|99032912",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -9010,6 +9029,7 @@
       ],
       "issues": [],
       "domNodes": 454,
+      "signature": "21|201|4253775604",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -9530,6 +9550,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "staticGaps": [],
       "axe": [],
@@ -10051,6 +10072,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -10571,6 +10593,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -11091,6 +11114,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -11611,6 +11635,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -12131,6 +12156,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -12651,6 +12677,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -13171,6 +13198,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -13327,14 +13355,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > button:nth-of-type(1)",
           "family": "action-button branch|",
           "text": "",
-          "foreground": "oklab(0.846906 -0.0238684 -0.0717835)",
-          "background": "rgb(31, 41, 56)",
+          "foreground": "color(srgb 0.661177 0.818039 0.993725)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
             31,
             41,
-            56
+            55
           ],
-          "contrast": 9.232235753397372,
+          "contrast": 9.244740162065797,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -13351,14 +13379,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > button:nth-of-type(2)",
           "family": "action-button compare|",
           "text": "",
-          "foreground": "oklab(0.999201 0.000227903 -0.000364559)",
-          "background": "oklab(0.518183 0.0449399 -0.102306)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "color(srgb 0.425686 0.354314 0.637255)",
           "effectiveBackground": [
-            108,
+            109,
             90,
-            162
+            163
           ],
-          "contrast": 5.798187032550336,
+          "contrast": 5.766733177407816,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -13691,6 +13719,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -13871,14 +13900,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > button:nth-of-type(2)",
           "family": "action-button compare|",
           "text": "",
-          "foreground": "oklab(0.795742 0.0470267 -0.0990889)",
-          "background": "oklab(0.279009 -0.00652066 -0.0290993)",
+          "foreground": "color(srgb 0.758431 0.681569 0.986275)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
             31,
             41,
             55
           ],
-          "contrast": 7.517066505635629,
+          "contrast": 7.498629870149106,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -13895,14 +13924,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > button:nth-of-type(3)",
           "family": "action-button edit|",
           "text": "",
-          "foreground": "rgb(255, 255, 254)",
-          "background": "rgb(244, 158, 11)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(245, 158, 11)",
           "effectiveBackground": [
-            244,
+            245,
             158,
             11
           ],
-          "contrast": 2.1542527160087186,
+          "contrast": 2.1476626917618766,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -14211,6 +14240,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -14415,14 +14445,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > button:nth-of-type(3)",
           "family": "action-button edit|",
           "text": "",
-          "foreground": "rgb(253, 224, 72)",
-          "background": "rgb(32, 41, 55)",
+          "foreground": "rgb(253, 224, 71)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            32,
+            31,
             41,
             55
           ],
-          "contrast": 11.112315814191058,
+          "contrast": 11.135004428014248,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -14731,6 +14761,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -15251,6 +15282,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -15600,13 +15632,13 @@
           "family": "action-button delete|",
           "text": "",
           "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(184, 28, 28)",
+          "background": "rgb(185, 28, 28)",
           "effectiveBackground": [
-            184,
+            185,
             28,
             28
           ],
-          "contrast": 6.519837735910778,
+          "contrast": 6.4700447145121895,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -15771,6 +15803,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -16120,13 +16153,13 @@
           "family": "action-button delete|",
           "text": "",
           "foreground": "rgb(254, 202, 202)",
-          "background": "rgb(32, 41, 55)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            32,
+            31,
             41,
             55
           ],
-          "contrast": 10.1239092224266,
+          "contrast": 10.146228796901738,
           "textual": false,
           "disabled": false,
           "width": 32,
@@ -16291,6 +16324,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -16811,6 +16845,7 @@
         }
       ],
       "domNodes": 380,
+      "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -16966,6 +17001,7 @@
       ],
       "issues": [],
       "domNodes": 416,
+      "signature": "8|50|389689517",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -17606,6 +17642,7 @@
         }
       ],
       "domNodes": 402,
+      "signature": "42|186|1682457537",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -17737,6 +17774,7 @@
       ],
       "issues": [],
       "domNodes": 407,
+      "signature": "7|31|3736636660",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -17844,6 +17882,7 @@
       ],
       "issues": [],
       "domNodes": 423,
+      "signature": "10|62|99032912",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []
@@ -18023,6 +18062,7 @@
       ],
       "issues": [],
       "domNodes": 454,
+      "signature": "21|201|4253775604",
       "scope": "[role=\"dialog\"]",
       "axe": [],
       "newIssues": []

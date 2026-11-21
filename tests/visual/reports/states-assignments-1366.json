@@ -1088,6 +1088,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -2180,6 +2181,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3271,6 +3273,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -4362,6 +4365,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -5453,6 +5457,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -6544,6 +6549,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -6725,7 +6731,7 @@
           "family": "inline-edit-input|",
           "text": "",
           "foreground": "rgb(255, 255, 255)",
-          "background": "rgba(249, 250, 251, 0)",
+          "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
             4,
             120,
@@ -6749,7 +6755,7 @@
           "family": "inline-edit-input|",
           "text": "",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(249, 250, 251, 1)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
             249,
             250,
@@ -7635,6 +7641,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -8726,6 +8733,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -9817,6 +9825,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -10908,6 +10917,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -11999,6 +12009,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -13091,6 +13102,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -14182,6 +14194,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -15273,6 +15286,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -16364,6 +16378,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -16545,7 +16560,7 @@
           "family": "inline-edit-input|",
           "text": "",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgba(31, 41, 55, 1)",
           "effectiveBackground": [
             31,
             41,
@@ -17455,6 +17470,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -18546,6 +18562,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -18751,7 +18768,7 @@
           "family": "inline-edit-input|",
           "text": "",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgba(31, 41, 55, 0)",
           "effectiveBackground": [
             17,
             24,
@@ -19637,6 +19654,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -20728,6 +20746,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -21819,6 +21838,7 @@
       ],
       "issues": [],
       "domNodes": 1214,
+      "signature": "61|280|2002127729",
       "scope": "main",
       "axe": [],
       "newIssues": []

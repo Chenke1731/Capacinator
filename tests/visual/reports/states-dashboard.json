@@ -128,6 +128,7 @@
       ],
       "issues": [],
       "domNodes": 534,
+      "signature": "36|179|3476098974",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -260,6 +261,7 @@
       ],
       "issues": [],
       "domNodes": 537,
+      "signature": "36|179|3476098974",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -285,9 +287,9 @@
           "width": 259.5,
           "height": 216.796875,
           "font": 16,
-          "top": 679.46875,
+          "top": 679.9852294921875,
           "clipTop": 40,
-          "offsetTop": 639.46875,
+          "offsetTop": 639.9852294921875,
           "left": 307,
           "clipLeft": 250,
           "offsetLeft": 57
@@ -367,6 +369,7 @@
       ],
       "issues": [],
       "domNodes": 537,
+      "signature": "47|292|1311589555",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -498,6 +501,7 @@
       ],
       "issues": [],
       "domNodes": 537,
+      "signature": "36|179|3476098974",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -629,6 +633,7 @@
       ],
       "issues": [],
       "domNodes": 534,
+      "signature": "36|179|3476098974",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -761,6 +766,7 @@
       ],
       "issues": [],
       "domNodes": 537,
+      "signature": "36|179|3476098974",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -786,9 +792,9 @@
           "width": 259.5,
           "height": 216.796875,
           "font": 16,
-          "top": 679.46875,
+          "top": 679.9857177734375,
           "clipTop": 40,
-          "offsetTop": 639.46875,
+          "offsetTop": 639.9857177734375,
           "left": 307,
           "clipLeft": 250,
           "offsetLeft": 57
@@ -868,6 +874,7 @@
       ],
       "issues": [],
       "domNodes": 537,
+      "signature": "47|292|1311589555",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -999,6 +1006,7 @@
       ],
       "issues": [],
       "domNodes": 537,
+      "signature": "36|179|3476098974",
       "scope": "main",
       "axe": [],
       "newIssues": []

@@ -344,6 +344,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "staticGaps": [],
       "axe": [],
@@ -692,6 +693,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -1039,6 +1041,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -1386,6 +1389,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -1733,6 +1737,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -2080,6 +2085,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -2427,6 +2433,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -2774,6 +2781,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -3121,6 +3129,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -3468,6 +3477,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -3815,6 +3825,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -4162,6 +4173,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|309|2859296703",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -4509,6 +4521,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|309|2859296703",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -4856,6 +4869,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|309|2859296703",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -5108,14 +5122,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
           "family": "chart-tab|",
           "text": "需求",
-          "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(79, 70, 229)",
+          "foreground": "rgb(101, 117, 139)",
+          "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            79,
-            70,
-            229
+            255,
+            255,
+            255
           ],
-          "contrast": 6.287528596095884,
+          "contrast": 4.697280155912882,
           "textual": true,
           "disabled": false,
           "width": 48.015625,
@@ -5132,14 +5146,14 @@
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
           "family": "chart-tab|",
           "text": "产能",
-          "foreground": "rgb(101, 117, 139)",
-          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            79,
+            70,
+            229
           ],
-          "contrast": 4.697280155912882,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": false,
           "width": 48.015625,
@@ -5203,6 +5217,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|321|1572717714",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -5550,6 +5565,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|317|522282135",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -5897,6 +5913,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "staticGaps": [],
       "axe": [],
@@ -6245,6 +6262,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -6592,6 +6610,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -6939,6 +6958,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -7048,7 +7068,7 @@
           "family": "lifecycle-state-badge lifecycle-state-badge--in_iteration lifecycle-badge-btn|",
           "text": "已启动",
           "foreground": "rgb(134, 239, 172)",
-          "background": "oklab(1.19540e-10 -2.44149e-11 7.71098e-12 / 0.22)",
+          "background": "oklab(1.58100e-8 -3.22905e-9 1.01983e-9 / 0.22)",
           "effectiveBackground": [
             13.266666666666667,
             18.729411764705883,
@@ -7286,6 +7306,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -7395,7 +7416,7 @@
           "family": "lifecycle-state-badge lifecycle-state-badge--in_iteration lifecycle-badge-btn|",
           "text": "已启动",
           "foreground": "rgb(134, 239, 172)",
-          "background": "oklab(0.695867 -0.142125 0.0448873 / 0.2)",
+          "background": "oklab(0.695866 -0.142125 0.0448873 / 0.2)",
           "effectiveBackground": [
             16.6,
             56.2,
@@ -7633,6 +7654,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -7980,6 +8002,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -8327,6 +8350,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -8674,6 +8698,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -9021,6 +9046,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -9368,6 +9394,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "41|273|3305337871",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -9715,6 +9742,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|309|2859296703",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -10062,6 +10090,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|309|2859296703",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -10409,6 +10438,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|309|2859296703",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -10756,6 +10786,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|321|1572717714",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []
@@ -11103,6 +11134,7 @@
       ],
       "issues": [],
       "domNodes": 684,
+      "signature": "50|317|522282135",
       "scope": "main > .max-w-7xl",
       "axe": [],
       "newIssues": []

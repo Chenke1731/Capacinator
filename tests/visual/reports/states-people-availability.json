@@ -224,6 +224,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "staticGaps": [
         {
@@ -468,6 +469,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -695,6 +697,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -922,6 +925,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -1149,6 +1153,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -1258,7 +1263,7 @@
           "family": "btn btn-secondary|",
           "text": "列表视图",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(243, 244, 246, 1)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
             243,
             244,
@@ -1376,6 +1381,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -1603,6 +1609,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -1830,6 +1837,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -2057,6 +2065,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "staticGaps": [
         {
@@ -2301,6 +2310,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -2528,6 +2538,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -2755,6 +2766,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -2982,6 +2994,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3091,13 +3104,13 @@
           "family": "btn btn-secondary|",
           "text": "列表视图",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(55, 65, 81, 1)",
+          "background": "rgba(55, 65, 81, 0.996)",
           "effectiveBackground": [
-            55,
-            65,
-            81
+            54.850980392156856,
+            64.83921568627451,
+            80.83529411764707
           ],
-          "contrast": 9.863254791756054,
+          "contrast": 9.887622185028155,
           "textual": true,
           "disabled": false,
           "width": 90,
@@ -3209,6 +3222,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3436,6 +3450,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3663,6 +3678,7 @@
       ],
       "issues": [],
       "domNodes": 301,
+      "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
       "newIssues": []

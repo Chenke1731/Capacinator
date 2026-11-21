@@ -272,6 +272,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "staticGaps": [],
       "axe": [],
@@ -548,6 +549,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -584,14 +586,14 @@
           "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(5) > button:nth-of-type(1)",
           "family": "it-icon-btn|",
           "text": "",
-          "foreground": "rgb(25, 32, 47)",
-          "background": "rgba(249, 250, 251, 0.87)",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            247.98906574394465,
-            248.9850057670127,
-            250.85153402537486
+            249,
+            250,
+            251
           ],
-          "contrast": 15.462105169225943,
+          "contrast": 16.97538624440406,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -823,6 +825,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -883,14 +886,14 @@
           "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(5) > button:nth-of-type(2)",
           "family": "it-icon-btn it-icon-btn--danger|",
           "text": "",
-          "foreground": "rgb(171, 35, 37)",
-          "background": "rgba(249, 250, 251, 0.87)",
+          "foreground": "rgb(185, 28, 28)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            247.98906574394465,
-            248.9850057670127,
-            250.85153402537486
+            249,
+            250,
+            251
           ],
-          "contrast": 6.646334499420896,
+          "contrast": 6.191277348008749,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -1098,6 +1101,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1373,6 +1377,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1648,6 +1653,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1923,6 +1929,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "staticGaps": [],
       "axe": [],
@@ -2199,6 +2206,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2236,7 +2244,7 @@
           "family": "it-icon-btn|",
           "text": "",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(31, 41, 55, 1)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
             31,
             41,
@@ -2474,6 +2482,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2534,14 +2543,14 @@
           "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(5) > button:nth-of-type(2)",
           "family": "it-icon-btn it-icon-btn--danger|",
           "text": "",
-          "foreground": "rgb(237, 76, 76)",
-          "background": "rgba(31, 41, 55, 0.945)",
+          "foreground": "rgb(239, 68, 68)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            31.626958861976163,
-            41.598969627066516,
-            55.559784698193
+            31,
+            41,
+            55
           ],
-          "contrast": 3.979921082648386,
+          "contrast": 3.9007760898120396,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -2749,6 +2758,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -3024,6 +3034,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -3299,6 +3310,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []

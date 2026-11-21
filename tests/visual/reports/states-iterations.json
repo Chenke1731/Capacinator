@@ -272,6 +272,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "staticGaps": [],
       "axe": [],
@@ -548,6 +549,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -584,14 +586,14 @@
           "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(5) > button:nth-of-type(1)",
           "family": "it-icon-btn|",
           "text": "",
-          "foreground": "rgb(18, 25, 40)",
-          "background": "rgba(249, 250, 251, 0.99)",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            248.90809688581317,
-            249.90772779700114,
-            250.90735870818915
+            249,
+            250,
+            251
           ],
-          "contrast": 16.79687192228624,
+          "contrast": 16.97538624440406,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -823,6 +825,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -883,14 +886,14 @@
           "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(5) > button:nth-of-type(2)",
           "family": "it-icon-btn it-icon-btn--danger|",
           "text": "",
-          "foreground": "rgb(184, 29, 29)",
-          "background": "rgba(249, 250, 251, 0.99)",
+          "foreground": "rgb(185, 28, 28)",
+          "background": "rgba(249, 250, 251, 1)",
           "effectiveBackground": [
-            248.90809688581317,
-            249.90772779700114,
-            250.90735870818915
+            249,
+            250,
+            251
           ],
-          "contrast": 6.21347080576753,
+          "contrast": 6.191277348008749,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -1098,6 +1101,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1373,6 +1377,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1648,6 +1653,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1923,6 +1929,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "staticGaps": [],
       "axe": [],
@@ -2199,6 +2206,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2474,6 +2482,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2535,7 +2544,7 @@
           "family": "it-icon-btn it-icon-btn--danger|",
           "text": "",
           "foreground": "rgb(239, 68, 68)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgba(31, 41, 55, 1)",
           "effectiveBackground": [
             31,
             41,
@@ -2749,6 +2758,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "60|517|3455238342",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -3024,6 +3034,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -3299,6 +3310,7 @@
       ],
       "issues": [],
       "domNodes": 764,
+      "signature": "65|543|1229285939",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []

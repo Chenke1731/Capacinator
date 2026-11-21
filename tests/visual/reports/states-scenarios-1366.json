@@ -200,6 +200,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "staticGaps": [],
       "axe": [],
@@ -404,6 +405,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -607,6 +609,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -810,6 +813,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -871,7 +875,7 @@
           "family": "filter-button |",
           "text": "筛选",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(249, 250, 251, 1)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
             249,
             250,
@@ -1013,6 +1017,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -1216,6 +1221,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -1419,6 +1425,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -1622,6 +1629,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -1825,6 +1833,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -2028,6 +2037,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -2231,6 +2241,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "staticGaps": [],
       "axe": [],
@@ -2435,6 +2446,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -2638,6 +2650,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -2841,6 +2854,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3044,6 +3058,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3247,6 +3262,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3450,6 +3466,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3653,6 +3670,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -3856,6 +3874,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []
@@ -4059,6 +4078,7 @@
       ],
       "issues": [],
       "domNodes": 251,
+      "signature": "22|90|2812973775",
       "scope": ".scenarios-page",
       "axe": [],
       "newIssues": []

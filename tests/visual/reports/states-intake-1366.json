@@ -392,6 +392,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "staticGaps": [],
       "axe": [],
@@ -788,6 +789,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -1183,6 +1185,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -1578,6 +1581,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -1687,13 +1691,13 @@
           "family": "intake-toggle|",
           "text": "",
           "foreground": "rgb(55, 65, 81)",
-          "background": "rgba(243, 244, 246, 0.984)",
+          "background": "rgba(243, 244, 246, 0.99)",
           "effectiveBackground": [
-            243.18823529411765,
-            244.17254901960786,
-            246.14117647058822
+            243.14117647058825,
+            244.12941176470588,
+            246.1058823529412
           ],
-          "contrast": 9.380277851253533,
+          "contrast": 9.376691738326647,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -1973,6 +1977,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -2368,6 +2373,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -2763,6 +2769,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -3158,6 +3165,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -3553,6 +3561,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -3948,6 +3957,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "staticGaps": [],
       "axe": [],
@@ -4344,6 +4354,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -4739,6 +4750,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -5134,6 +5146,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -5529,6 +5542,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -5638,13 +5652,13 @@
           "family": "intake-toggle|",
           "text": "",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgba(55, 65, 81, 0.016)",
+          "background": "rgba(55, 65, 81, 0.01)",
           "effectiveBackground": [
-            17.737254901960785,
-            24.627450980392158,
-            39.3921568627451
+            17.8,
+            24.71764705882353,
+            39.54117647058824
           ],
-          "contrast": 14.242396489813837,
+          "contrast": 14.22946807165944,
           "textual": false,
           "disabled": false,
           "width": 40,
@@ -5924,6 +5938,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -6319,6 +6334,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -6714,6 +6730,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []
@@ -7109,6 +7126,7 @@
       ],
       "issues": [],
       "domNodes": 323,
+      "signature": "29|125|3805730088",
       "scope": ".intake-inbox",
       "axe": [],
       "newIssues": []

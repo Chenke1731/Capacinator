@@ -80,6 +80,7 @@
       ],
       "issues": [],
       "domNodes": 649,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "staticGaps": [],
       "axe": [],
@@ -164,6 +165,7 @@
       ],
       "issues": [],
       "domNodes": 649,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -247,6 +249,7 @@
       ],
       "issues": [],
       "domNodes": 629,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -330,6 +333,7 @@
       ],
       "issues": [],
       "domNodes": 629,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -413,6 +417,7 @@
       ],
       "issues": [],
       "domNodes": 629,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -496,6 +501,7 @@
       ],
       "issues": [],
       "domNodes": 649,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "staticGaps": [],
       "axe": [],
@@ -580,6 +586,7 @@
       ],
       "issues": [],
       "domNodes": 649,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -662,7 +669,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 629,
+      "domNodes": 649,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -746,6 +754,7 @@
       ],
       "issues": [],
       "domNodes": 629,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []
@@ -829,6 +838,7 @@
       ],
       "issues": [],
       "domNodes": 629,
+      "signature": "31|136|428780695",
       "scope": ".person-details",
       "axe": [],
       "newIssues": []

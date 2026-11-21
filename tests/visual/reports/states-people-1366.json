@@ -1112,6 +1112,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "staticGaps": [
         {
@@ -2244,6 +2245,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3359,6 +3361,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -4474,6 +4477,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -5589,6 +5593,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -6704,6 +6709,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -7819,6 +7825,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -8934,6 +8941,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -10049,6 +10057,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -11164,6 +11173,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -12279,6 +12289,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -13394,6 +13405,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -14509,6 +14521,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -14930,7 +14943,7 @@
           "family": "btn btn-sm btn-danger quick-action-btn|",
           "text": "调整分配",
           "foreground": "rgb(185, 28, 28)",
-          "background": "rgba(254, 226, 226, 1)",
+          "background": "rgb(254, 226, 226)",
           "effectiveBackground": [
             254,
             226,
@@ -15624,6 +15637,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -16739,6 +16753,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -17854,6 +17869,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "staticGaps": [
         {
@@ -18986,6 +19002,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -20101,6 +20118,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -21216,6 +21234,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -22331,6 +22350,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -23446,6 +23466,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -24561,6 +24582,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -25676,6 +25698,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -26791,6 +26814,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -27906,6 +27930,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -29021,6 +29046,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -30136,6 +30162,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -30461,7 +30488,7 @@
           "family": "btn btn-outline btn-sm quick-action-icon|",
           "text": "",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(255, 255, 255, 0)",
+          "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
             17,
             24,
@@ -31251,6 +31278,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -32366,6 +32394,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -33481,6 +33510,7 @@
       ],
       "issues": [],
       "domNodes": 790,
+      "signature": "90|426|3812456794",
       "scope": "main",
       "axe": [],
       "newIssues": []

@@ -80,6 +80,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "staticGaps": [],
       "axe": [],
@@ -164,6 +165,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -224,14 +226,14 @@
           "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
           "family": "btn btn-sm btn-ghost|",
           "text": "高级设置",
-          "foreground": "rgb(19, 26, 41)",
+          "foreground": "rgb(18, 26, 41)",
           "background": "rgba(243, 244, 246, 0.96)",
           "effectiveBackground": [
             243,
             244,
             246
           ],
-          "contrast": 15.803318994726698,
+          "contrast": 15.829141496431388,
           "textual": true,
           "disabled": false,
           "width": 102,
@@ -247,6 +249,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -330,6 +333,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -533,6 +537,7 @@
       ],
       "issues": [],
       "domNodes": 254,
+      "signature": "18|164|1972427489",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -616,6 +621,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "staticGaps": [],
       "axe": [],
@@ -700,6 +706,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -783,6 +790,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -866,6 +874,7 @@
       ],
       "issues": [],
       "domNodes": 230,
+      "signature": "14|145|2951653392",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1069,6 +1078,7 @@
       ],
       "issues": [],
       "domNodes": 254,
+      "signature": "18|164|1972427489",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []

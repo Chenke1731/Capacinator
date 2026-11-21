@@ -34,7 +34,7 @@ if(PROFILE.name!=='projects'){
 }
 if(cli.includes('--record-existing'))throw new Error('Projects legacy profile is a zero-debt gate; it cannot record exceptions');
 const TOKEN_CACHE = '/tmp/verify-boards-token.json';
-const FONT_TOKENS = [14, 13, 12.5, 11, 10]; // --b-fs-* + 气泡标题档,从令牌定义推导
+const FONT_TOKENS = [12, 14, 18, 24]; // 5-step scale (2026-11-21): 0.75/0.875/1.125/1.5rem
 const ELEMENT_CAP = 700; // fail-loud 上限: 截断必须响,静默通过=假绿(静态审计是单次 evaluate,数百元素成本低)
 const DANGER = /删除|确认|保存|创建|新建|提交|登出|delete|confirm|save|create|submit|signout|trash/i;
 const SETTLE = 450; // ≥ transition 0.25s,防插值中间帧(1.42 vs 1.10 事故)

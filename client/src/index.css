@@ -408,7 +408,7 @@ input:focus, select:focus, textarea:focus {
 
 .calendar-header h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 /* Month-flip buttons are standalone icon buttons (no adjacent controls), so
@@ -571,7 +571,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .metric {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--primary-text);
 }
@@ -634,7 +634,7 @@ input:focus, select:focus, textarea:focus {
 .recharts-legend-item-text {
   color: var(--text-secondary) !important;
   fill: hsl(var(--muted-foreground)) !important;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .recharts-default-tooltip .recharts-tooltip-item {
@@ -676,7 +676,7 @@ input:focus, select:focus, textarea:focus {
 .chart-container .recharts-xaxis text,
 .chart-container .recharts-yaxis text {
   fill: hsl(var(--muted-foreground));
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .chart-container .recharts-xaxis .recharts-cartesian-axis-label,
@@ -719,7 +719,7 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   justify-content: center;
   height: 200px;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: hsl(var(--muted-foreground));
 }
 
@@ -761,7 +761,7 @@ input:focus, select:focus, textarea:focus {
 .chart-breakdown h4 {
   margin: 0 0 15px 0;
   color: hsl(var(--foreground));
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -857,7 +857,7 @@ input:focus, select:focus, textarea:focus {
 .tooltip-project {
   margin: 0 0 4px 0;
   color: hsl(var(--muted-foreground));
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   padding-left: 8px;
   position: relative;
 }
@@ -873,7 +873,7 @@ input:focus, select:focus, textarea:focus {
   margin: 8px 0 0 0;
   color: var(--status-danger-text);
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   background: var(--status-danger-soft);
   padding: 4px 8px;
   border-radius: 4px;
@@ -898,7 +898,7 @@ input:focus, select:focus, textarea:focus {
 
 .actionable-table-container h3 {
   margin: 0 0 1.5rem 0;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: var(--text-primary);
 }
 
@@ -914,7 +914,7 @@ input:focus, select:focus, textarea:focus {
 
 .table-section h4 {
   margin: 0 0 1rem 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   font-weight: 600;
 }
@@ -1144,7 +1144,7 @@ input:focus, select:focus, textarea:focus {
 
 .help-text {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   margin-top: 0.5rem;
   line-height: 1.4;
@@ -1152,7 +1152,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .setting-description {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   margin-top: 0.5rem;
   line-height: 1.4;
@@ -1379,7 +1379,7 @@ input:focus, select:focus, textarea:focus {
 
 .template-header h4 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -1461,7 +1461,7 @@ input:focus, select:focus, textarea:focus {
 
 .permission-category h4 {
   margin: 0 0 1rem 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--text-primary);
   text-transform: capitalize;
   border-bottom: 1px solid var(--border-color);

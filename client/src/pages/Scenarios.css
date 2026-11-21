@@ -44,14 +44,14 @@
 .header-content h1 {
   margin: 0 0 0.5rem 0;
   color: var(--text-primary);
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 
 .header-content p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 
 :where(.scenarios-page) .btn-primary {
@@ -528,7 +528,7 @@
   padding: 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.875rem;
   background: var(--bg-primary);
   color: var(--text-primary);
 }
@@ -547,7 +547,7 @@
 
 :where(.scenarios-page) .comparison-actions .btn-primary {
   padding: 0.75rem 2rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   background: var(--primary-solid);
   color: var(--primary-text);
@@ -597,7 +597,7 @@
   padding: 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.875rem;
   background: var(--bg-primary);
   color: var(--text-primary);
   transition: border-color 0.2s;
@@ -638,12 +638,12 @@
 .page-error h3 {
   margin: 1rem 0 0.5rem 0;
   color: var(--text-primary);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 .page-error p {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 
 /* View Controls */
@@ -1221,7 +1221,7 @@
   .hierarchy-row {
     grid-template-columns: 1fr 100px 80px 120px 100px 140px;
     gap: 0.75rem;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
   
   .column-header {
@@ -1538,7 +1538,7 @@
   .action-button {
     min-width: 100%;
     padding: 1rem;
-    font-size: 1rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -1621,7 +1621,7 @@
 
 .group-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -1783,7 +1783,7 @@
   gap: 0.25rem;
   padding: 0.125rem 0.375rem;
   border-radius: 3px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   margin-left: 0.25rem;
   opacity: 0.9;

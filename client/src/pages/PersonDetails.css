@@ -162,7 +162,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--text-primary);
 }
 
@@ -197,7 +197,7 @@
 
 .role-info h4 {
   margin: 0 0 0.5rem 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -261,7 +261,7 @@
 }
 
 .assignment-project {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--primary);
   text-decoration: none;
@@ -320,7 +320,7 @@
 }
 
 .summary-value {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -331,7 +331,7 @@
 
 .overrides-list h4 {
   margin: 0 0 1rem 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -548,7 +548,7 @@
 }
 
 .insight-value {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1;
   color: var(--text-primary);
@@ -675,7 +675,7 @@
 .quick-actions h4 {
   margin: 0 0 1rem 0;
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 

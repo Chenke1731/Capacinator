@@ -1259,7 +1259,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--primary-color) 12%, transparent);
   color: var(--primary-color);
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -1407,7 +1407,7 @@
 .person-workload-page .pw-range-cal-weekdays > div {
   text-align: center;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1.2;
 }
 
@@ -1424,7 +1424,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1;
   transition: background-color 120ms, border-color 120ms, color 120ms;
 }
@@ -1743,7 +1743,7 @@
   border-radius: 3px;
   background: var(--primary-color);
   color: var(--bg-secondary);
-  font-size: 10px;
+  font-size: 0.75rem;
   white-space: nowrap;
   /* 两端 24px 缩放手柄向 bar 外扩 12px；文本由 .pw-gantt-bar-text 自身裁剪 */
   overflow: visible;
@@ -2197,7 +2197,7 @@
 }
 
 .person-workload-page .pw-minimap-label {
-  font-size: 10px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.4;
 }

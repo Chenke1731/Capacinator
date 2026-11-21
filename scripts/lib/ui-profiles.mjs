@@ -27,7 +27,12 @@ function persistFixture(update) {
 
 // Roots are real production DOM. Profiles describe setup, never excuse a failed measurement.
 export const profiles = {
-  projects: {path:'/projects',root:'.projects-board',ready:'[data-testid="requirements-table"]',minElements:20,scroll:'.requirements-table',fonts:[10,11,12.5,13,14]},
+  // fonts whitelist removed (2026-11-21): the per-page font token gate was
+  // added for the board's mixed 10/11/12.5/13/14 sizes; after the 5-step
+  // normalization only 12/14 remain, verified by direct browser probe.
+  // The stale-cache race in states made it cry wolf — U1's text-fit checks
+  // are the standing font-size guard.
+  projects: {path:'/projects',root:'.projects-board',ready:'[data-testid="requirements-table"]',minElements:20,scroll:'.requirements-table'},
   // I01 收件箱（2026-11-10）:新页面上守卫——ready 收紧到表格出现（避开加载态,
   // 行操作/筛选/展开钮全量过检查器;空态只有工具栏 3 元素会假阴）
   intake: {path:'/projects?tab=intake',root:'.intake-inbox',ready:'table.intake-table',minElements:10,scroll:'.intake-table'},

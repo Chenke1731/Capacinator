@@ -76,7 +76,7 @@
 
 .project-type-title {
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.2;
@@ -149,7 +149,7 @@
   }
   
   .description-section .info-value {
-    font-size: 1rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -216,7 +216,7 @@
 
 .sub-type-name h4 {
   margin: 0;
-  font-size: 16px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -231,7 +231,7 @@
 .sub-type-description {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -254,13 +254,13 @@
   color: var(--text-secondary);
   padding: 2px 8px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
 .phases-count {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -275,7 +275,7 @@
 .add-child-form h3 {
   margin: 0 0 16px 0;
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
@@ -292,7 +292,7 @@
   padding: 8px 12px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -323,7 +323,7 @@
 
 .role-details-page .empty-state p {
   margin: 0;
-  font-size: 16px;
+  font-size: 0.875rem;
 }
 
 /* Project Phases Section */
@@ -375,7 +375,7 @@
 .parent-info-card p {
   margin: 0 0 8px 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .parent-info-card p:last-child {
@@ -402,7 +402,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
@@ -438,7 +438,7 @@
 .default-badge {
   background: var(--status-warning-solid);
   color: var(--solid-foreground);
-  font-size: 11px;
+  font-size: 0.75rem;
   padding: 2px 6px;
   border-radius: 4px;
   margin-left: 8px;
@@ -448,7 +448,7 @@
 .read-only-note {
   display: block;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-style: italic;
   margin-top: 4px;
 }
@@ -456,7 +456,7 @@
 .default-indicator {
   background: var(--status-warning-soft);
   color: var(--status-warning-text);
-  font-size: 11px;
+  font-size: 0.75rem;
   padding: 2px 6px;
   border-radius: 4px;
   font-weight: 500;
@@ -469,7 +469,7 @@
   padding: 12px;
   margin-top: 12px;
   color: var(--status-danger-text);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .read-only-warning strong {

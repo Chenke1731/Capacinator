@@ -86,7 +86,7 @@
 
 .advanced-settings h5 {
   margin: 0 0 0.75rem 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -136,7 +136,7 @@
   align-items: center;
   gap: 0.75rem;
   cursor: pointer;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 500;
 }
@@ -434,7 +434,7 @@
 }
 
 .help-card-icon {
-  font-size: 2rem;
+  font-size: 1.5rem;
   margin-bottom: 1rem;
   text-align: center;
 }
@@ -449,7 +449,7 @@
 .help-card-content p {
   color: var(--text-secondary);
   margin: 0 0 1rem 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 /* Sheet List Styling */
@@ -542,7 +542,7 @@
 }
 
 .card-header p {
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   margin: 0;
   max-width: 500px;
@@ -651,7 +651,7 @@
 }
 
 .export-option p {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.6;
@@ -709,7 +709,7 @@
 .export-action-button {
   margin-top: 1.5rem;
   padding: 1rem 2rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   border-radius: 12px;
   min-height: 52px;
@@ -829,7 +829,7 @@
 /* Button Size Variants */
 .import-container .btn-sm {
   padding: 0.375rem 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   min-height: 32px;
   gap: 0.375rem;
 }
@@ -871,7 +871,7 @@
 }
 
 .import-container .text-base {
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -881,7 +881,7 @@
 }
 
 .text-xl {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
@@ -1032,7 +1032,7 @@ legend {
   
   .export-action-button {
     padding: 0.875rem 1.5rem;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   
   .import-container .form-group {
@@ -1042,7 +1042,7 @@ legend {
   }
   
   .export-divider {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     padding: 1.5rem 0;
   }
 }

@@ -175,7 +175,7 @@
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem 0.625rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   border-radius: 4px;
   transition: all 0.2s;
@@ -453,7 +453,7 @@
 }
 
 .page-header h1 {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
   color: var(--text-primary);
@@ -621,7 +621,7 @@ input[type="checkbox"] {
 }
 
 .setting-description, .help-text {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   margin-top: 0.5rem;
   line-height: 1.4;
@@ -808,7 +808,7 @@ input[type="checkbox"] {
 
 .filter-group label {
   font-size: 0.875rem;
-  font-size: 14px; /* 2026-09-23 终版: 表头靠字号(比正文大 1.5px)区分,不靠字重/背景 */
+  font-size: 0.875rem; /* 2026-09-23 终版: 表头靠字号(比正文大 1.5px)区分,不靠字重/背景 */
   font-weight: 400;
   color: var(--text-secondary);
 }
@@ -1080,7 +1080,7 @@ input[type="checkbox"] {
 }
 
 .lifecycle-state-badge {
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 500;
   padding: 3px 10px;
   border-radius: 3px;
@@ -1098,7 +1098,7 @@ input[type="checkbox"] {
 .lifecycle-state-badge--cancelled { background: var(--status-danger-soft); color: var(--status-danger-text); } /* 深 ~4.0→5.4; 浅色 2771 行压深 */
 
 .lifecycle-deadline {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -1129,7 +1129,7 @@ input[type="checkbox"] {
 .project-ref-code:hover { color: var(--text-secondary); border-color: var(--border-color-hover, var(--border-color)); background: none; }
 
 /* 标签管理器: 新建+改色(Q4 2026-09-22) */
-.tag-manager-guideline { font-size: var(--b-fs-meta, 12.5px); color: var(--text-tertiary, var(--text-secondary)); margin: 0 0 10px; }
+.tag-manager-guideline { font-size: var(--b-fs-meta); color: var(--text-tertiary, var(--text-secondary)); margin: 0 0 10px; }
 .tag-manager-create { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .tag-new-input { max-width: 160px; }
 .tag-palette { display: inline-flex; gap: 4px; align-items: center; }
@@ -1146,7 +1146,7 @@ input[type="checkbox"] {
 .tag-palette--row { margin-left: auto; }
 
 .lifecycle-number-chip {
-  font-size: 12px;
+  font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 6px;
   border: 1px dashed var(--border-color);
@@ -1162,7 +1162,7 @@ input[type="checkbox"] {
 }
 
 .lifecycle-btn {
-  font-size: 13px;
+  font-size: 0.875rem;
   padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
@@ -1255,7 +1255,7 @@ input[type="checkbox"] {
 }
 
 .lifecycle-step-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -1270,7 +1270,7 @@ input[type="checkbox"] {
 }
 
 .lifecycle-gate {
-  font-size: 11px;
+  font-size: 0.75rem;
   color: var(--status-warning-text);
   border: 1px dashed var(--status-warning-border);
   border-radius: 4px;
@@ -1286,12 +1286,12 @@ input[type="checkbox"] {
   gap: 8px;
 }
 .lifecycle-inline-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   white-space: nowrap;
 }
 .lifecycle-number-input {
-  font-size: 13px;
+  font-size: 0.875rem;
   padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
@@ -1312,7 +1312,7 @@ input[type="checkbox"] {
   gap: 8px;
 }
 .lifecycle-expand-title {
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-primary);
 }
@@ -1326,12 +1326,12 @@ input[type="checkbox"] {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 .lifecycle-expand-form select,
 .lifecycle-expand-form input {
-  font-size: 13px;
+  font-size: 0.875rem;
   padding: 5px 8px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
@@ -1346,12 +1346,12 @@ input[type="checkbox"] {
   flex-wrap: wrap;
 }
 .lifecycle-expand-hint {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-tertiary, var(--text-secondary));
 }
 
 .lifecycle-error {
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--status-danger-text);
 }
 
@@ -1369,7 +1369,7 @@ input[type="checkbox"] {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 8%, transparent));
   border-radius: 6px;
@@ -1395,7 +1395,7 @@ input[type="checkbox"] {
 .staffing-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .staffing-table th {
   text-align: left;
@@ -1435,7 +1435,7 @@ input[type="checkbox"] {
   gap: 10px;
   background: var(--bg-primary);
 }
-.staffing-naming-title { font-size: 13px; font-weight: 600; }
+.staffing-naming-title { font-size: 0.875rem; font-weight: 600; }
 .staffing-naming-form {
   display: flex;
   align-items: flex-end;
@@ -1446,19 +1446,19 @@ input[type="checkbox"] {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 .staffing-naming-form select,
 .staffing-naming-form input {
-  font-size: 13px;
+  font-size: 0.875rem;
   padding: 5px 8px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
   background: transparent;
   color: var(--text-primary);
 }
-.staffing-naming-progress { font-size: 12px; color: var(--text-secondary); margin-left: auto; }
+.staffing-naming-progress { font-size: 0.75rem; color: var(--text-secondary); margin-left: auto; }
 
 .staffing-candidates {
   display: flex;
@@ -1475,7 +1475,7 @@ input[type="checkbox"] {
   border: 1px solid var(--border-color);
   border-radius: 6px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .staffing-candidate:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 8%, transparent)); }
 .staffing-candidate--picked {
@@ -1492,11 +1492,11 @@ input[type="checkbox"] {
   padding: 12px;
   text-align: center;
   color: var(--text-tertiary, var(--text-secondary));
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .staffing-naming-actions { display: flex; gap: 8px; }
 .staffing-pool-form { display: flex; flex-direction: column; gap: 8px; }
-.staffing-error { font-size: 13px; color: var(--status-danger-text); }
+.staffing-error { font-size: 0.875rem; color: var(--status-danger-text); }
 
 /* ============================================================
    Lifecycle cell controls (列表页就地推进生命周期)
@@ -1646,13 +1646,13 @@ input[type="checkbox"] {
   display: inline-flex;
   align-items: center;
   padding: 3px 8px 3px 10px;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 500;
   font-family: inherit;
 }
 
 .lifecycle-quick-btn {
-  font-size: 12px;
+  font-size: 0.75rem;
   padding: 3px 10px;
   border-radius: 3px;
 }
@@ -1682,7 +1682,7 @@ input[type="checkbox"] {
 }
 
 .lc-popover-title {
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -1708,12 +1708,12 @@ input[type="checkbox"] {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 .lc-popover-form select,
 .lc-popover-form input {
-  font-size: 13px;
+  font-size: 0.875rem;
   padding: 5px 8px;
   border-radius: 4px;
   border: 1px solid var(--border-color);
@@ -1732,7 +1732,7 @@ input[type="checkbox"] {
   color: var(--text-tertiary, var(--text-secondary));
 }
 .lc-popover-error {
-  font-size: 12.5px;
+  font-size: 0.75rem;
   color: var(--status-danger-text);
 }
 
@@ -1794,7 +1794,7 @@ input[type="checkbox"] {
 .role-pop-draft { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 6px 4px; }
 .role-pop-draft-title { font-size: var(--b-fs-body); font-weight: 600; color: var(--text-primary); }
 .role-pop-draft-loads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
-.role-pop-draft-loads dt { font-size: 11px; color: var(--text-secondary); margin: 0 0 2px; }
+.role-pop-draft-loads dt { font-size: 0.75rem; color: var(--text-secondary); margin: 0 0 2px; }
 .role-pop-draft-loads dd { margin: 0; font-size: var(--b-fs-body); color: var(--text-primary); }
 .role-pop-draft-loads input { width: 56px; padding: 1px 4px; }
 .role-pop-over { color: var(--status-danger-text); font-weight: 600; }
@@ -1803,9 +1803,9 @@ input[type="checkbox"] {
    flex 子项默认 min-width:auto 不肯收缩, 两个并排把草稿面板撑到 322px,
    弹层 max-width:300 封顶后日期/警告/After 列整体被右缘裁切——
    允许收缩到 ~133px, ISO 日期仍完整可读 */
-.role-pop-draft-window label { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 11px; color: var(--text-secondary); }
+.role-pop-draft-window label { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 0.75rem; color: var(--text-secondary); }
 .role-pop-draft-window input { width: 100%; }
-.role-pop-draft-error { font-size: 12px; color: var(--status-danger-text); }
+.role-pop-draft-error { font-size: 0.75rem; color: var(--status-danger-text); }
 .role-pop-draft-actions { display: flex; justify-content: flex-end; gap: 6px; }
 .role-pop-zero { color: var(--status-warning-text); }
 /* 弹层经 Portal 到 body,深色主题下的选中/危险项(浅色意图色曾 3.43/2.84) */
@@ -1897,7 +1897,7 @@ input[type="checkbox"] {
   cursor: default;
   display: inline-flex;
   align-items: center;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 6px;
@@ -1905,7 +1905,7 @@ input[type="checkbox"] {
 }
 .lc-state-current-tag {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 400;
   color: var(--text-secondary);
 }
@@ -1935,7 +1935,7 @@ input[type="checkbox"] {
   border: 1px solid var(--status-warning-border);
   background: var(--status-warning-soft);
   color: var(--status-warning-text);
-  font-size: 12.5px;
+  font-size: 0.75rem;
 }
 .lifecycle-warning-strip svg { align-self: center; }
 .lifecycle-warning-title { font-weight: 500; white-space: nowrap; }
@@ -1965,18 +1965,19 @@ input[type="checkbox"] {
    var(--b-fs-body/meta) 回到 12.5/11 设计档;字号"应用"仍留在板内
    (.projects-board 的 font-size 声明不动,板外页面不集体变小)。 */
 :root {
-  --b-fs-body: 12.5px;
-  --b-fs-meta: 11px;
+  /* 5 档阶梯(2026-11-21 排版收敛): 12.5/11 微调值归位到标准档 */
+  --b-fs-body: 0.75rem; /* 12px — 板级密集数据 */
+  --b-fs-meta: 0.75rem; /* 12px — 板级元数据 */
   --b-r-sm: 4px;
   --b-r-card: 8px;
   --b-r-pill: 3px;
 }
 
 /* 字阶(2026-09-22 收敛终态): 基线=数据档,容器不继承根 16px——
-     未声明字号的新元素落地即 12.5,不会再突然全板最大 */
+     未声明字号的新元素落地即 12,不会再突然全板最大 */
 .projects-board {
   font-size: var(--b-fs-body);
-  --b-fs-name: 14px; /* 已弃用: 名称走 body 档 */
+  --b-fs-name: 0.875rem; /* 已弃用: 名称走 body 档 */
   padding: 16px 24px 28px;
 }
 
@@ -2102,7 +2103,7 @@ input[type="checkbox"] {
   font-weight: 600;
 }
 .task-view-count {
-  font-size: 11px;
+  font-size: 0.75rem;
   line-height: 16px;
   min-width: 18px;
   text-align: center;
@@ -2142,14 +2143,14 @@ input[type="checkbox"] {
 .row-detail-title { font-size: var(--b-fs-body); color: var(--text-primary); overflow-wrap: anywhere; }
 .row-detail-fields { margin: 0; display: grid; gap: 6px; }
 .row-detail-field { display: grid; gap: 1px; }
-.row-detail-field dt { font-size: 11px; color: var(--text-secondary); }
+.row-detail-field dt { font-size: 0.75rem; color: var(--text-secondary); }
 .row-detail-field dd { margin: 0; font-size: var(--b-fs-body); color: var(--text-primary); overflow-wrap: anywhere; }
 .row-detail-warnings, .row-detail-children { display: grid; gap: 4px; }
-.row-detail-warnings-title { font-size: 12px; font-weight: 600; color: var(--status-warning-text); }
+.row-detail-warnings-title { font-size: 0.75rem; font-weight: 600; color: var(--status-warning-text); }
 .row-detail-warnings ul { margin: 0; padding-left: 16px; }
-.row-detail-warnings li { font-size: 12px; color: var(--text-primary); }
+.row-detail-warnings li { font-size: 0.75rem; color: var(--text-primary); }
 /* U17 问题面板(2026-10-18): 告警卡=原因/影响/动作三段+定位与同类入口 */
-.row-detail-warn-empty { font-size: 12px; color: var(--text-secondary); }
+.row-detail-warn-empty { font-size: 0.75rem; color: var(--text-secondary); }
 .row-detail-warn-card {
   display: grid;
   gap: 3px;
@@ -2157,12 +2158,12 @@ input[type="checkbox"] {
   border: 1px solid var(--border-color);
   border-radius: var(--b-r-sm, 6px);
 }
-.row-detail-warn-cause { font-size: 12px; font-weight: 600; color: var(--text-primary); }
-.row-detail-warn-impact, .row-detail-warn-action { font-size: 12px; color: var(--text-secondary); }
+.row-detail-warn-cause { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); }
+.row-detail-warn-impact, .row-detail-warn-action { font-size: 0.75rem; color: var(--text-secondary); }
 .row-detail-warn-k { color: var(--text-secondary); font-weight: 600; margin-right: 4px; }
 .row-detail-warn-ops { display: flex; align-items: center; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
-.row-detail-warn-locate { font-size: 11px; color: var(--text-secondary); }
-.row-detail-warn-ops .board-ghost-btn { min-height: 22px; padding: 0 8px; font-size: 11px; }
+.row-detail-warn-locate { font-size: 0.75rem; color: var(--text-secondary); }
+.row-detail-warn-ops .board-ghost-btn { min-height: 22px; padding: 0 8px; font-size: 0.75rem; }
 /* 定位高亮: 告警对应字段卡(建议锚点,非门禁) */
 .row-detail-field--locate { border-left: 2px solid var(--primary); padding-left: 6px; background: color-mix(in srgb, var(--primary) 6%, transparent); }
 /* U17 同类筛选 pill(挂在任务视图行) */
@@ -2177,7 +2178,7 @@ input[type="checkbox"] {
 .warn-filter-clear:hover { color: var(--text-primary); }
 
 /* ── U18 批量选择可见性(2026-10-18,IP-06d): 总/可见/隐藏 + 清单 + 预检摘要 ── */
-.req-bulk-sub { font-size: 11px; color: var(--text-secondary); margin-left: 4px; }
+.req-bulk-sub { font-size: 0.75rem; color: var(--text-secondary); margin-left: 4px; }
 .req-bulk-btn--ghost { color: var(--text-secondary); }
 .bulk-roster-list { display: grid; gap: 2px; max-height: 260px; overflow-y: auto; }
 .bulk-roster-item {
@@ -2187,15 +2188,15 @@ input[type="checkbox"] {
   border-radius: var(--b-r-sm, 6px);
 }
 .bulk-roster-item:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent)); }
-.bulk-roster-kind { font-size: 10px; font-weight: 600; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 0 3px; flex: none; }
+.bulk-roster-kind { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 0 3px; flex: none; }
 .bulk-roster-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bulk-roster-flag { font-size: 10px; color: var(--status-warning-text); flex: none; }
+.bulk-roster-flag { font-size: 0.75rem; color: var(--status-warning-text); flex: none; }
 .bulk-roster-item--hidden .bulk-roster-name { color: var(--text-secondary); }
-.bulk-iter-facts { font-size: 11px; color: var(--text-secondary); padding: 2px 6px 6px; border-bottom: 1px solid var(--border-color); margin-bottom: 4px; }
-.bulk-iter-warn { font-size: 11px; color: var(--status-warning-text); font-weight: 600; margin-left: auto; flex: none; }
+.bulk-iter-facts { font-size: 0.75rem; color: var(--text-secondary); padding: 2px 6px 6px; border-bottom: 1px solid var(--border-color); margin-bottom: 4px; }
+.bulk-iter-warn { font-size: 0.75rem; color: var(--status-warning-text); font-weight: 600; margin-left: auto; flex: none; }
 .bulk-version-dist { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
-.bulk-version-dist-chip { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 0 5px; }
-.bulk-version-hint { font-size: 11px; color: var(--status-warning-text); margin-bottom: 6px; }
+.bulk-version-dist-chip { font-size: 0.75rem; color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 0 5px; }
+.bulk-version-hint { font-size: 0.75rem; color: var(--status-warning-text); margin-bottom: 6px; }
 
 /* ── U19 命中/上下文区分(2026-10-18,IP-06d): 树语义保留的上下文行弱化, ──
    真命中行左缘主色高亮——"哪些是搜出来的、哪些只是陪着"一眼可分 */
@@ -2209,8 +2210,8 @@ input[type="checkbox"] {
 /* U20 同级位次(2026-10-18,IP-06d): P 级表达等级,位次表达组内队列序。
    批 C（2026-11-11）：去掉 opacity 0.75 弱化——10px 文本需 4.5:1，透明压
    制实测破线（axe 实锤，verify:visual 复活后首红）；层级感由字号差承担 */
-.req-pri-rank { font-size: 10px; margin-left: 1px; }
-.row-detail-children-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.req-pri-rank { font-size: 0.75rem; margin-left: 1px; }
+.row-detail-children-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
 .row-detail-children ul { margin: 0; padding-left: 16px; }
 .row-detail-children li { font-size: var(--b-fs-body); color: var(--text-primary); }
 .projects-board .board-ghost-btn {
@@ -2259,7 +2260,7 @@ input[type="checkbox"] {
   min-height: 36px;
   padding: 0 14px;
   font-size: var(--b-fs-body);
-  font-size: 14px; /* 2026-09-23 终版: 表头靠字号(比正文大 1.5px)区分,不靠字重/背景 */
+  font-size: 0.875rem; /* 2026-09-23 终版: 表头靠字号(比正文大 1.5px)区分,不靠字重/背景 */
   font-weight: 400;
   color: var(--text-secondary);
   background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent));
@@ -2351,7 +2352,7 @@ body.req-col-dragging * {
 /* min-width:0 (grid item 标配): 无它时长名+chip 的 min-content 撑爆轨道,
    横滚与列预算漂移——ellipsis 依赖它才生效 */
 .requirements-name-text {
-  font-size: 14px; /* P7(2026-09-23): 名称比数据值大 1.5px,恢复层级感 */
+  font-size: 0.875rem; /* P7(2026-09-23): 名称比数据值大 1.5px,恢复层级感 */
   font-weight: 500;
   white-space: nowrap;
   /* 名称是扫读首轴: flex 弹性但保底 5 字(70px);色点标签也是弹性——两者
@@ -2399,7 +2400,7 @@ body.req-col-dragging * {
   width: 18px; height: 18px;
   border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 10px; font-weight: 500; line-height: 1;
+  font-size: 0.75rem; font-weight: 500; line-height: 1;
 }
 
 /* 规模/人月格: 编辑词汇与其他格一致(可点+hover 淡底+就地输入) */
@@ -2982,7 +2983,7 @@ body.req-col-dragging * {
 .tickets-board, .affairs-board { display: flex; flex-direction: column; gap: 12px; }
 
 .tickets-ledger-note {
-  font-size: 12.5px;
+  font-size: 0.75rem;
   color: var(--text-tertiary, var(--text-secondary));
   border: 1px dashed var(--border-color);
   border-radius: 6px;
@@ -3004,7 +3005,7 @@ body.req-col-dragging * {
   border-bottom: 1px solid var(--border-color);
   background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 5%, transparent));
 }
-.tickets-stat { font-size: 13px; color: var(--text-secondary); }
+.tickets-stat { font-size: 0.875rem; color: var(--text-secondary); }
 
 .affairs-row {
   display: flex;
@@ -3025,7 +3026,7 @@ body.req-col-dragging * {
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
 }
-.affairs-stat { font-size: 12.5px; color: var(--text-secondary); }
+.affairs-stat { font-size: 0.75rem; color: var(--text-secondary); }
 .affairs-stat--month { margin-left: auto; color: var(--text-primary); font-weight: 600; }
 .affairs-detail { border-top: none; border-radius: 0 0 8px 8px; }
 
@@ -3038,7 +3039,7 @@ body.req-col-dragging * {
 }
 .dashboard-toolbar .page-subtitle.dashboard-subtitle {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 /* DateRangeSelector 自带 Card 包装 — 工具栏里去壳 */
 .dashboard-toolbar > *:last-child {
@@ -3155,7 +3156,7 @@ body.req-col-dragging * {
   border: 1px solid var(--status-danger-border);
   border-radius: 6px;
   padding: 8px 16px;
-  font-size: 12.5px;
+  font-size: 0.75rem;
   font-weight: 500;
   animation: reqToastIn 0.2s ease-out;
 }
@@ -3197,7 +3198,7 @@ body.req-col-dragging * {
   background: none;
   border: none;
   color: var(--solid-foreground);
-  font-size: 12.5px; /* 显式声明字号字重: button 全局继承 500;12.5 对齐排版矩阵档 */
+  font-size: 0.75rem; /* 显式声明字号字重: button 全局继承 500;12.5 对齐排版矩阵档 */
   font-weight: 400;
   cursor: pointer;
 }
@@ -3253,7 +3254,7 @@ body.req-col-dragging * {
   from { transform: translateY(12px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-.req-bulk-count { font-size: 13px; font-weight: 500; color: var(--text-primary); padding: 0 6px; white-space: nowrap; }
+.req-bulk-count { font-size: 0.875rem; font-weight: 500; color: var(--text-primary); padding: 0 6px; white-space: nowrap; }
 .req-bulk-anchor { display: inline-flex; }
 .req-bulk-btn {
   display: inline-flex;
@@ -3261,7 +3262,7 @@ body.req-col-dragging * {
   gap: 4px;
   min-height: 32px;
   padding: 0 12px; /* 自定义小按钮: 显式 padding */
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--text-primary);
   background: var(--bg-secondary);
@@ -3297,7 +3298,7 @@ body.req-col-dragging * {
 .bulk-apply-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 30px; padding: 0 10px;
-  font-size: 12.5px; font-weight: 500;
+  font-size: 0.75rem; font-weight: 500;
   color: var(--solid-foreground); background: var(--primary-solid);
   border: none; border-radius: var(--b-r-sm, 6px); cursor: pointer;
 }
@@ -3315,7 +3316,7 @@ body.req-col-dragging * {
 .bulk-tag-chip {
   display: inline-flex; align-items: center; gap: 3px;
   min-height: 24px; padding: 0 9px;
-  font-size: var(--b-fs-body, 12.5px); font-weight: 400;
+  font-size: var(--b-fs-body); font-weight: 400;
   color: var(--text-primary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -3332,10 +3333,10 @@ body.req-col-dragging * {
 /* 两段互斥(2026-10-11 审视#7): 勾一侧禁用对侧同名 chip——服务端 remove 静默
    胜出曾与可见的 Add 勾选意图相反 */
 .bulk-tag-chip:disabled { opacity: 0.4; cursor: not-allowed; }
-.bulk-pop-empty { font-size: 12.5px; color: var(--text-secondary); padding: 4px 12px; }
+.bulk-pop-empty { font-size: 0.75rem; color: var(--text-secondary); padding: 4px 12px; }
 .bulk-pop-window { margin-left: auto; font-size: var(--b-fs-meta, 11px); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 /* 版本输入对齐令牌(原先因令牌出作用域回落根 14px——令牌已提升 :root) */
-.bulk-version-input { width: 100%; font-size: var(--b-fs-body, 12.5px); }
+.bulk-version-input { width: 100%; font-size: var(--b-fs-body); }
 
 /* P5(2026-09-23): SR 行 ＋AR 常驻显示——新用户可发现可以分解 */
 .requirements-row--sr .req-ar-add { display: inline-flex; opacity: 0.6; }

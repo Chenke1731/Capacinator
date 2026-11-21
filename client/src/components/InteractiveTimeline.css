@@ -178,7 +178,7 @@
   position: absolute;
   top: -22px;
   left: -16px;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: hsl(var(--destructive));
   background: hsl(var(--background));
@@ -194,7 +194,7 @@
   position: absolute;
   top: -28px;
   left: 4px;
-  font-size: 11px;
+  font-size: 0.75rem;
   color: hsl(var(--muted-foreground));
   font-weight: 400;
   white-space: nowrap;
@@ -217,7 +217,7 @@
   color: var(--solid-foreground);
   padding: 8px 12px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 0.75rem;
   white-space: nowrap;
   pointer-events: none;
   z-index: 1000;
@@ -254,7 +254,7 @@
   border: none;
   background: transparent;
   text-align: left;
-  font-size: 13px;
+  font-size: 0.875rem;
   color: hsl(var(--muted-foreground));
   cursor: pointer;
   transition: background-color 0.1s ease;
@@ -318,7 +318,7 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .interactive-timeline {
-    font-size: 11px;
+    font-size: 0.75rem;
   }
   
   .timeline-item {
@@ -326,7 +326,7 @@
   }
   
   .grid-label {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
   
   .resize-handle {
@@ -366,7 +366,7 @@
 .interactive-timeline .btn {
   padding: 8px 16px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;

@@ -83,7 +83,7 @@
 }
 
 .stat-card-value {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;

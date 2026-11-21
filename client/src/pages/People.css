@@ -62,7 +62,7 @@
   justify-content: flex-start;
   border-radius: 0;
   background: none;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -151,7 +151,7 @@
 }
 
 .people-page .people-status-label {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   letter-spacing: 0.3px;
   font-weight: 700;
 }
@@ -184,7 +184,7 @@
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem 0.625rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   border-radius: 4px;
   transition: all 0.2s;
@@ -351,11 +351,11 @@
   }
   
   .insight-item {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   
   .quick-action-btn {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     padding: 0.25rem 0.5rem;
   }
   

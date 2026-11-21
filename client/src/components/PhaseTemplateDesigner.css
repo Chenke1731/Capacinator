@@ -15,7 +15,7 @@
 .designer-header h3 {
   margin: 0 0 8px 0;
   color: var(--text-primary);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
@@ -57,7 +57,7 @@
   text-align: left;
   font-weight: 600;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.025em;
   /* U1 表头单行契约（2026-11-20）：en-US 的 DEFAULT/MIN/MAX DAYS 在窄列换行；
@@ -224,7 +224,7 @@
 .inline-duration-display .placeholder-text {
   color: var(--status-info-text);
   font-style: italic;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .inline-duration-edit {
@@ -297,14 +297,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
 .phase-details h4 {
   margin: 0 0 4px 0;
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -426,7 +426,7 @@
 }
 
 .input-group label {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -450,7 +450,7 @@
 .add-phase-panel h4 {
   margin: 0 0 16px 0;
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -481,7 +481,7 @@
 .available-phase .phase-info p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .panel-actions {

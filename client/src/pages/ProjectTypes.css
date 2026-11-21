@@ -87,7 +87,7 @@
 .project-type-name .name {
   font-weight: 500;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .project-type-color {
@@ -102,7 +102,7 @@
   color: var(--status-info-text);
   padding: 2px 8px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -113,7 +113,7 @@
   color: var(--status-warning-text);
   padding: 2px 8px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -136,7 +136,7 @@
 
 .project-type-meta .description {
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 
 .level-badge {
@@ -144,7 +144,7 @@
   color: var(--text-secondary);
   padding: 2px 6px;
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -192,7 +192,7 @@
 
 :where(.project-types-page) .empty-state p {
   margin: 0;
-  font-size: 16px;
+  font-size: 0.875rem;
 }
 
 /* Project Type Name Styling for Both Views */

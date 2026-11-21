@@ -45,7 +45,10 @@ test.describe('Assignment Inline Editing', () => {
     bulk = await testDataHelpers.createBulkTestData(testContext, {
       projects: 1,
       people: 2,
-      assignments: 4
+      // 1 project × 2 people gives only 2 unique keys; the previous request for
+      // 4 silently dropped 2 on ASSIGNMENT_DUPLICATE. The spec needs one row
+      // per person (assertion: >= 2 rows).
+      assignments: 2
     });
 
     // Navigate to Assignments page and isolate this context's rows

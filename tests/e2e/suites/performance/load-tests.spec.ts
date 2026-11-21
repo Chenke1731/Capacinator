@@ -52,7 +52,9 @@ test.describe('Performance and Load Testing', () => {
     testData = await testDataHelpers.createBulkTestData(testContext, {
       projects: 5,
       people: 10,
-      assignments: 20
+      // lcm(5, 10) = 10 unique project/person keys; the old 20 silently
+      // dropped 10 rows on ASSIGNMENT_DUPLICATE.
+      assignments: 10
     });
   });
   test.afterEach(async ({ testDataHelpers }) => {
@@ -295,25 +297,60 @@ test.describe('Performance and Load Testing', () => {
         !process.env.RUN_PERFORMANCE_TESTS,
         'Set RUN_PERFORMANCE_TESTS=1 to run the bulk-data performance test'
       );
+      // Opt-in bulk runs are slower than the suite timeout: 500 creates plus
+      // ~650 cleanup deletes.
+      test.setTimeout(180_000);
       console.log('⚡ Testing with large dataset');
-      // Create larger dataset
+
       const largeTestContext = testDataHelpers.createTestContext('perfbulk');
+      // Create the entities first, then generate 500 assignments over distinct
+      // project/person keys. The generic createBulkTestData loop pairs
+      // i % projects with i % people, so 500 rows would repeat after
+      // lcm(50, 100) = 100 keys and used to drop 400 on ASSIGNMENT_DUPLICATE
+      // while still reporting success.
       const largeTestData = await testDataHelpers.createBulkTestData(largeTestContext, {
         projects: 50,
         people: 100,
-        assignments: 500
+        assignments: 0
       });
+      const rolesResponse = await apiContext.get('/api/roles');
+      const rolesBody = await rolesResponse.json();
+      const role = rolesBody.data?.[0] ?? rolesBody?.[0];
+      expect(role?.id, 'a role fixture is required for the bulk dataset').toBeTruthy();
+
       try {
-        // Test API performance with large dataset
+        const targetAssignments = 500;
+        for (let i = 0; i < targetAssignments; i++) {
+          await testDataHelpers.createTestAssignment(largeTestContext, {
+            project: largeTestData.projects[i % largeTestData.projects.length],
+            person: largeTestData.people[Math.floor(i / largeTestData.projects.length)],
+            role
+          });
+        }
+
+        // Read back the rows from the API: a create that silently failed must
+        // fail here instead of being averaged into the timings below.
+        const listResponse = await apiContext.get('/api/assignments?limit=2000');
+        const listBody = await listResponse.json();
+        const listedRows = listBody?.data?.data ?? listBody?.data ?? [];
+        const bulkProjectIds = new Set(largeTestData.projects.map((project: any) => String(project.id)));
+        const bulkRows = listedRows.filter((row: any) => bulkProjectIds.has(String(row.project_id)));
+        console.log(`Bulk assignments read back: ${bulkRows.length}/${targetAssignments}`);
+        expect(bulkRows.length, 'bulk dataset size read back from the API').toBe(targetAssignments);
+
+        // Measure paginated list endpoints at a page size that covers the
+        // dataset (default limit=50 would hide it). Each request must succeed:
+        // a fast 4xx/5xx is not a performance pass.
         const endpoints = [
-          { url: '/api/projects', name: 'Projects' },
-          { url: '/api/people', name: 'People' },
-          { url: '/api/assignments', name: 'Assignments' }
+          { url: '/api/projects?limit=500', name: 'Projects' },
+          { url: '/api/people?limit=500', name: 'People' },
+          { url: '/api/assignments?limit=500', name: 'Assignments' }
         ];
         for (const endpoint of endpoints) {
           const result = await measureApiResponse(apiContext, endpoint.url);
-          console.log(`${endpoint.name} with large dataset: ${result.duration}ms (${result.size} bytes)`);
-          // Even with large dataset, should respond within reasonable time
+          console.log(`${endpoint.name} with large dataset: ${result.duration}ms (${result.size} bytes, status ${result.status})`);
+          expect(result.status, `${endpoint.name} must answer 200`).toBe(200);
+          expect(result.success, `${endpoint.name} must not be an error response`).toBe(true);
           expect(result.duration).toBeLessThan(2000);
         }
       } finally {

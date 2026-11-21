@@ -18,6 +18,9 @@ export interface TestDataContext {
   };
 }
 
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+const lcm = (a: number, b: number): number => Math.abs(a * b) / gcd(a, b);
+
 export class TestDataHelpers {
   private testData: TestDataGenerator;
   private baseURL: string;
@@ -355,13 +358,20 @@ export class TestDataHelpers {
       });
 
       const body = await response.json();
+      // A 4xx/5xx must not be logged as a created assignment: the caller uses
+      // the returned id for edits/deletes, and the old silent path let tests
+      // pass against a dataset that was never created (ASSIGNMENT_DUPLICATE).
+      if (!response.ok()) {
+        const detail = body?.message ?? body?.error ?? JSON.stringify(body);
+        throw new Error(`Failed to create assignment: HTTP ${response.status()} — ${detail}`);
+      }
       // envelope: {success, data}
       const assignment = body.data || body;
-
-      if (assignment.id) {
-        context.createdIds.assignments.push(assignment.id);
+      if (!assignment?.id) {
+        throw new Error(`Assignment creation returned no id: ${JSON.stringify(body)}`);
       }
-      
+
+      context.createdIds.assignments.push(assignment.id);
       console.log(`✅ Created test assignment (id: ${assignment.id})`);
       return assignment;
     } catch (error) {
@@ -563,6 +573,25 @@ export class TestDataHelpers {
       roles: [] as any[]
     };
 
+    // The assignment loop pairs projects[i % P] with people[i % Q]; that key
+    // repeats every lcm(P, Q), and the server rejects the repeat with
+    // ASSIGNMENT_DUPLICATE. Fail before creating anything so a fixture can
+    // never again look like it made N rows when it made fewer (and no partial
+    // fixture is left behind when the guard trips).
+    const requestedProjects = options.projects || 0;
+    const requestedPeople = options.people || 0;
+    const requestedAssignments = options.assignments || 0;
+    if (requestedProjects > 0 && requestedPeople > 0) {
+      const uniqueKeys = lcm(requestedProjects, requestedPeople);
+      if (requestedAssignments > uniqueKeys) {
+        throw new Error(
+          `createBulkTestData: ${requestedAssignments} assignments would repeat keys ` +
+          `(projects=${requestedProjects} × people=${requestedPeople} gives ${uniqueKeys} unique ` +
+          `project/person pairs). Lower assignments or add projects/people.`
+        );
+      }
+    }
+
     // Populate reference arrays from the seeded catalogs
     const [typesRes, locationsRes, rolesRes] = await Promise.all([
       this.apiContext.get(`${this.baseURL}/api/project-types`),
@@ -607,8 +636,8 @@ export class TestDataHelpers {
       result.scenarios.push(scenario);
     }
     
-    // Create assignments
-    for (let i = 0; i < (options.assignments || 0); i++) {
+    // Create assignments (count and uniqueness already checked above)
+    for (let i = 0; i < requestedAssignments; i++) {
       const assignment = await this.createTestAssignment(context, {
         project: result.projects[i % result.projects.length],
         person: result.people[i % result.people.length],

@@ -260,7 +260,10 @@ test.describe('Export Scenario Functionality', () => {
     await testDataHelpers.createBulkTestData(testContext, {
       projects: 25,
       people: 50,
-      assignments: 75
+      // lcm(25, 50) = 50 unique project/person keys; the old 75 silently
+      // dropped 25 on ASSIGNMENT_DUPLICATE. The export assertions only need a
+      // large dataset, not a specific count.
+      assignments: 50
     });
 
     await page.reload({ waitUntil: 'domcontentloaded' });

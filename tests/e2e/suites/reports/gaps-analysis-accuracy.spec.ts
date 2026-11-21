@@ -16,7 +16,9 @@ test.describe('Gaps Analysis Report Accuracy', () => {
     testData = await testDataHelpers.createBulkTestData(testContext, {
       projects: 6,
       people: 4,
-      assignments: 20 // Many assignments to create capacity gaps
+      // 6 × 4 project/person pairs repeat after lcm = 12; asking for 20 used
+      // to create 12 and silently drop 8 on ASSIGNMENT_DUPLICATE.
+      assignments: 12
     });
     await testHelpers.navigateTo('/reports');
     await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });

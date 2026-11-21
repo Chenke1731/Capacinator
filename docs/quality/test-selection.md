@@ -145,6 +145,28 @@ Oracle：删掉附件后重跑单个组合——`dashboard` 4 组合像素判定
 待决（基线子集化）：观察 1–2 次全量重采——若单次仍改 >100 个文件或 >25MB，按"事故史 + 规则盲区"选 10–11 个 profile（people/projects/assignments/dashboard/reports×4/roadmap/project-detail(-phases)/person-workload/scenarios-rich）做像素基线子集，约 40 组合；否则维持全量。注意基线缺失当前是硬失败，子集化需配 subset 策略。
 已实施（提速）：视觉矩阵每组合的固定 1800ms 等待收敛为 400ms（networkidle 已等数据/图片安静，assertProfileReady + fonts.ready + 动画冻结 + 300ms 收尾）。同输入实测：分片全量 300.8s → **247.1s（−17.9%）**，160/160 组合像素判定全 0.00%，冒烟 3/3。
 
+## 重试策略（门禁 vs 收敛诊断，2026-11-22）
+
+- **门禁保留重试**：`verify-affected` / `verify-tier` 的映射 E2E 用 `--retries=1`；主 config 本地 1 / CI 2，场景 config 本地 0 / CI 1。重试让偶发失败不阻塞合入，但 **exit 0 不等于首跑稳定**。
+- **收敛诊断必须关重试并保留并发干扰**：
+  - `npm run test:e2e:strict -- <spec> --repeat-each N --workers 4`
+  - 场景 lane 追加 `--config playwright.scenario.config.ts`。
+- **判定口径**：目标用例在 no-retry + repeat 下首跑全绿，才算收敛证据；一次带重试的绿、或单次全量 T2 的绿，都不单独构成收敛证明。
+
+### 已知跳过债（2026-11-22）
+
+以下整段 `describe.skip` 是旧世代死套件（API/schema 已漂移），复活前不得计入覆盖。处置顺序：先确认已执行替代（主题级 oracle），再删除；**禁止只取消 skip 期望转绿**。
+
+- `tests/integration/allocation-validation.test.ts`
+- `tests/integration/controllers/enhancedControllerAudit-fixed.test.ts`
+- `tests/integration/audit/service-layer-audit.test.ts`
+- `tests/integration/audit/controller-audit.test.ts`
+- `tests/integration/import-export-workflow.test.ts`
+- `tests/integration/gaps-analysis.test.ts`
+- `tests/integration/controllers/ImportController.test.ts`
+
+已处置：`tests/integration/utilization-report-api.test.ts` 删除，替换为已执行的 `tests/integration/api/utilization-report-service.test.ts`（日期窗口/聚合/aspiration 回退/超额告警/场景头；`test.failing` 钉住 `summary` 分档的已知产品 bug）。
+
 ## 代理预算
 
 Explore/评审子代理派发时必须给预算和问题清单；无预算的"全面查一遍"会自然扩展成审计。

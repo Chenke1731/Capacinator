@@ -139,11 +139,6 @@ jest.mock('../../../client/src/components/modals/PersonModal', () => {
   };
 });
 
-// Mock SmartAssignmentModal
-jest.mock('../../../client/src/components/modals/SmartAssignmentModal', () => ({
-  SmartAssignmentModal: ({ isOpen }: any) => isOpen ? <div data-testid="smart-assignment-modal">Mock Smart Assignment</div> : null,
-}));
-
 // Mock UI components
 jest.mock('../../../client/src/components/ui/FilterBar', () => ({
   FilterBar: ({ children }: any) => <div data-testid="filter-bar">{children}</div>,

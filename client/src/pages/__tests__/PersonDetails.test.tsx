@@ -65,14 +65,6 @@ jest.mock('../../components/modals/PersonRoleModal', () => ({
     </div> : null
 }));
 
-// Mock SmartAssignmentModal
-jest.mock('../../components/modals/SmartAssignmentModal', () => ({
-  SmartAssignmentModal: ({ isOpen, onClose }: any) =>
-    isOpen ? <div data-testid="smart-assignment-modal">
-      <button onClick={onClose} data-testid="assignment-modal-close">Close</button>
-    </div> : null
-}));
-
 // Mock fetch for utilization timeline
 globalThis.fetch = jest.fn();
 globalThis.confirm = jest.fn(() => true);

@@ -125,19 +125,6 @@ jest.mock('../../components/modals/PersonModal', () => ({
     ) : null,
 }));
 
-jest.mock('../../components/modals/SmartAssignmentModal', () => ({
-  SmartAssignmentModal: ({ isOpen, onClose, personId, triggerContext, actionType }: any) =>
-    isOpen ? (
-      <div data-testid="smart-assignment-modal">
-        <h2>Smart Assignment</h2>
-        <div>Person ID: {personId}</div>
-        <div>Context: {triggerContext}</div>
-        <div>Action: {actionType}</div>
-        <button onClick={onClose}>Close</button>
-      </div>
-    ) : null,
-}));
-
 jest.mock('../../hooks/useModal', () => ({
   useModal: () => ({
     isOpen: false,

@@ -400,23 +400,30 @@ test('audit: assignment update appears in audit log', async ({ apiContext }) => 
   expect(updateRes.ok()).toBe(true);
 
   try {
-    // The audit write is async — poll until the assignment entry lands
-    // (up to ~3s) instead of racing the middleware
-    let asgnLog: unknown = null;
-    let logs: any[] = [];
-    for (let attempt = 0; attempt < 6 && !asgnLog; attempt++) {
+    // The audit write is async — poll for THIS assignment's UPDATE entry. The
+    // earlier predicate ("some log whose table name includes 'assignment'") was
+    // already satisfied by the CREATE entry above, so it could not see the
+    // UPDATE audit disappearing — the exact mutation this test exists to kill.
+    // Scenario rows carry an `spa-` prefix in the API; the audit trail records
+    // the bare row id.
+    const recordId = String(created.id).replace(/^spa-/, '');
+    let updateEntry: Record<string, any> | undefined;
+    for (let attempt = 0; attempt < 6 && !updateEntry; attempt++) {
       if (attempt > 0) await new Promise((r) => setTimeout(r, 500));
-      const auditRes = await apiContext.get('/api/audit/search?limit=50');
+      const auditRes = await apiContext.get(`/api/audit/search?recordId=${recordId}&action=UPDATE&limit=50`);
       expect(auditRes.ok()).toBe(true);
       const auditBody = await auditRes.json();
-      logs = auditBody.data || auditBody;
-      asgnLog = (logs as any[]).find((l: any) =>
-        String(l.table_name || l.tableName || '').includes('assignment')
+      updateEntry = ((auditBody.data ?? []) as Record<string, any>[]).find(
+        (l) =>
+          String(l.table_name || l.tableName || '').includes('assignment') &&
+          l.record_id === recordId &&
+          l.new_values?.allocation_percentage === 60,
       );
     }
-    expect(Array.isArray(logs)).toBe(true);
-    expect(logs.length).toBeGreaterThan(0);
-    expect(asgnLog).toBeTruthy();
+    expect(
+      updateEntry,
+      `no UPDATE audit entry bound to assignment ${recordId} carries allocation_percentage=60`,
+    ).toBeTruthy();
   } finally {
     await apiContext.delete(`/api/assignments/${created.id}`).catch(() => {});
   }

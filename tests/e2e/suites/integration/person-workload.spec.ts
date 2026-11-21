@@ -325,20 +325,34 @@ test.describe('Person workbench v2 (dialog selection → ghost → commit)', () 
 test.describe('Person workbench v2 (S1/S2/S6 committed drag + panel + undo)', () => {
   const iso = (offsetDays: number) => new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
 
+  // Owned fixture: the drag test used the shared projects[0] and the same
+  // person/dates across runs, so a parallel or repeated instance could hit the
+  // duplicate guard (409) or lose the project to another spec's cleanup.
+  let ownedData: TestDataContext | null = null;
+  test.afterEach(async ({ testDataHelpers }) => {
+    if (!ownedData) return;
+    const context = ownedData;
+    ownedData = null;
+    await testDataHelpers.cleanupTestContext(context);
+  });
+
   test(`${tags.integration} drag committed bar, save in place, undo restores dates/allocation`, async ({
     authenticatedPage,
     apiContext,
+    testDataHelpers,
   }) => {
     const person = await firstPerson(apiContext);
     test.skip(!person, 'No people fixture in e2e database');
 
-    const projectsBody = await (await apiContext.get('/api/projects')).json();
-    const projects = projectsBody?.data?.data ?? projectsBody?.data ?? [];
     const rolesBody = await (await apiContext.get('/api/roles')).json();
     const roles = rolesBody?.data?.data ?? rolesBody?.data ?? [];
     const roleId = person.roles?.[0]?.role_id ?? roles[0]?.id;
-    const project = projects[0];
-    test.skip(!project || !roleId, 'No project/role fixture in e2e database');
+    test.skip(!roleId, 'No role fixture in e2e database');
+
+    ownedData = testDataHelpers.createTestContext('pw-drag');
+    const project = await testDataHelpers.createTestProject(ownedData, {
+      name: `pw-drag-${Date.now()}`,
+    });
 
     const originalStart = iso(-20);
     const originalEnd = iso(60);
@@ -376,7 +390,10 @@ test.describe('Person workbench v2 (S1/S2/S6 committed drag + panel + undo)', ()
       );
       await expect(bar).toBeVisible({ timeout: 15000 });
 
-      // 拖动整段（中心按下，避开两端缩放手柄）
+      // 拖动整段（中心按下，避开两端缩放手柄）。先 hover：720px 视口下泳道
+      // 可能落在折叠线以下，raw mouse.down 在视口外不会命中 bar，拖动状态
+      // 不激活 → drag tip 永不出现（10s 后误报为产品问题）。
+      await bar.hover();
       const box = await bar.boundingBox();
       expect(box).toBeTruthy();
       const cx = box!.x + box!.width / 2;
@@ -403,6 +420,8 @@ test.describe('Person workbench v2 (S1/S2/S6 committed drag + panel + undo)', ()
       await expect(panel.getByLabel('End date')).not.toHaveValue(originalEnd);
 
       // 面板保持打开，直接进行第二次拖动：必须从"当前预览"继续，不能跳回原始日期
+      // 面板可能改变布局/滚动位置，重新 hover 让 bar 处于视口内再取坐标
+      await bar.hover();
       const box2 = await bar.boundingBox();
       expect(box2).toBeTruthy();
       const cx2 = box2!.x + box2!.width / 2;

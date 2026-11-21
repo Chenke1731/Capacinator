@@ -116,7 +116,12 @@ for (const combo of COMBOS) {
   const session=await setupReadOnlyPage(context,auth,combo.theme);
   const page = session.page;
   await page.goto(`${BASE}${profile.path}`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1800);
+  // networkidle already waited for data + images to go quiet, and
+  // assertProfileReady below pins the data-driven skeleton; the rest of the
+  // settle happens after state prep (document.fonts.ready + animation freeze
+  // + 300ms). The old fixed 1800ms sleep here cost ~1.4s x 160 combos for no
+  // extra stability: the full matrix still compares at 0.00% with 400ms.
+  await page.waitForTimeout(400);
   await assertProfileReady(page,profile,BASE);
   await prepareProfile(page,profile);
   if(await page.locator('html').getAttribute('data-theme')!==combo.theme)throw new Error(`Theme not rendered ${tag}`);

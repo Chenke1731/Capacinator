@@ -259,6 +259,14 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       await page.goto(`${auditEnvironment.base}${profile.path}`,{waitUntil:'domcontentloaded'});
       await assertProfileReady(page,profile,auditEnvironment.base);
       await prepareProfile(page,profile);
+      // 动画冻结（与 projects 自带管线 / visual 管线同款）：主题切换与悬停走
+      // transition，三 profile 并行时 axe 会在插值中间帧测得过渡色 → 按钮对比
+      // 度批量假红（T2 2026-11-22 #4：people-availability|dark|default 38 条
+      // axe 红，紧随的 hover-0 全绿、同帧自算对比度无告警）。758630f1 只把
+      // 冻结加进了 verify-states.mjs 的 projects 自带管线，本管线（其余 39
+      // 档）漏了——T2#5 该档转绿是 1/3 概率的运气，不是修复生效。
+      // 冻结后 :hover/:focus 态即时生效；悬停几何/对比度检查不受影响。
+      await page.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important}'});
       await page.evaluate(installContrastHelpers);
       if(await page.locator('html').getAttribute('data-theme')!==theme)throw new Error('Theme did not render');
       let hoverBase=null,sigBase=null;

@@ -79,13 +79,15 @@ test.describe('Capacinator Installer - App Launch and Health', () => {
       const window = await electronApp.firstWindow({ timeout: 30000 });
       console.log('Main window appeared');
 
-      // Wait for server to be healthy
+      // Wait for server to be healthy. Every failed attempt — connection
+      // refused OR a non-200/non-ok response — consumes budget and backs off:
+      // a persistently-503 endpoint used to spin request-after-request with
+      // no sleep until the 5-minute test timeout.
       console.log('Waiting for server health...');
       let healthOk = false;
-      let attempts = 0;
-      const maxAttempts = 30; // 30 seconds
+      const healthDeadline = Date.now() + 30_000;
 
-      while (!healthOk && attempts < maxAttempts) {
+      while (!healthOk && Date.now() < healthDeadline) {
         try {
           const response = await window.request.get('http://localhost:3456/api/health');
           if (response.status() === 200) {
@@ -95,11 +97,10 @@ test.describe('Capacinator Installer - App Launch and Health', () => {
               console.log('Server health check passed');
             }
           }
-        } catch (error) {
-          // Server not ready yet
-          await new Promise(resolve => setTimeout(resolve, 1000));
-          attempts++;
+        } catch {
+          // Server not listening yet
         }
+        if (!healthOk) await new Promise(resolve => setTimeout(resolve, 1000));
       }
 
       expect(healthOk, 'Server health check failed after 30 seconds').toBe(true);
@@ -175,20 +176,21 @@ test.describe('Capacinator Installer - App Launch and Health', () => {
     try {
       const window = await electronApp.firstWindow({ timeout: 30000 });
 
-      // Wait for server health
+      // Wait for server health — same budget rule as the launch test: every
+      // failed attempt (refused or non-200) consumes budget and backs off.
       let healthOk = false;
-      let attempts = 0;
+      const healthDeadline = Date.now() + 30_000;
 
-      while (!healthOk && attempts < 30) {
+      while (!healthOk && Date.now() < healthDeadline) {
         try {
           const response = await window.request.get('http://localhost:3456/api/health');
           if (response.status() === 200) {
             healthOk = true;
           }
         } catch {
-          await new Promise(resolve => setTimeout(resolve, 1000));
-          attempts++;
+          // Server not listening yet
         }
+        if (!healthOk) await new Promise(resolve => setTimeout(resolve, 1000));
       }
 
       expect(healthOk).toBe(true);

@@ -715,6 +715,9 @@ export default function Assignments() {
             style={{
               padding: '0.75rem 1rem',
               border: 'none',
+              /* 2026-11-22: 显式 0 圆角——全局 button 8px 会把 2px 底边指示线
+                 两端弯成弧形(verify:focus-rings 运行期面 B 抓到) */
+              borderRadius: 0,
               background: 'transparent',
               borderBottom: `2px solid ${activeTab === 'assignments' ? 'var(--primary-color)' : 'transparent'}`,
               color: activeTab === 'assignments' ? 'var(--primary-color)' : 'var(--text-secondary)',

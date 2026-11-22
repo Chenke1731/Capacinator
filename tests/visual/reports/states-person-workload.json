@@ -14288,7 +14288,7 @@
           "family": "pw-gantt-range pw-gantt-range-trigger|",
           "text": "2026-11-01 ~ 2027-02-13",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgba(17, 24, 39, 0)",
           "effectiveBackground": [
             31,
             41,

@@ -2171,6 +2171,9 @@
   min-width: 32px; /* 10px 标签 + 呼吸间距，保持 axe ≥24×24 */
   min-height: 0; /* 解除全局 button 40px 最小高（容器 34px） */
   height: 100%;
+  /* 2026-11-22: 显式 0 圆角——全局 button 8px 会把激活月段的 2px 底边线
+     两端弯成弧形(verify:focus-rings 静态面 B 抓到;minimap 段应平直拼接) */
+  border-radius: 0;
   border: none;
   background: transparent;
   padding: 0;

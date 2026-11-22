@@ -31,7 +31,56 @@ const RUNTIME_ONLY = args.includes('--runtime-only');
 const STRICT = args.includes('--strict');
 const ROUTE_ARG = args.find((a) => a.startsWith('--routes='));
 const MAX_TABS = Number(args.find((a) => a.startsWith('--max-tabs='))?.split('=')[1] ?? 250) || 250;
-const ROUTES = (ROUTE_ARG?.split('=')[1] ?? '/,/projects,/people,/assignments,/scenarios,/reports,/settings').split(',').filter(Boolean);
+const ROUTES = (ROUTE_ARG?.split('=')[1] ?? '/,/projects,/people,/assignments,/scenarios,/reports,/settings,/people/eb8ecaf7-44a3-4384-a74b-2c18e9e894b1/workload').split(',').filter(Boolean);
+
+/* ── ①b 静态面(指示线几何): 状态用单边 border-color 画指示线 ──
+   全局 `button { border-radius: 8px }` 会把底/右边线两端弯成弧形(激活页签
+   U 形事故: 鼠标点击后 :focus:not(:focus-visible) 压掉焦点环,弯线即暴露)。
+   静态无法解析级联后的圆角,故按"候选"报告: 状态选择器 + 单边 border-color。 */
+function tsxCorpus() {
+  const parts = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) { if (!/__tests__|node_modules/.test(e.name)) walk(p); }
+      else if (e.name.endsWith('.tsx')) parts.push(readFileSync(p, 'utf8'));
+    }
+  };
+  walk('client/src');
+  return parts.join('\n');
+}
+
+function scanSingleSideIndicators() {
+  const issues = [];
+  const notes = [];
+  const tsx = tsxCorpus();
+  for (const rel of cssFiles()) {
+    const text = readFileSync(rel, 'utf8');
+    const stripped = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+    for (const m of stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const sel = m[1].replace(/\s+/g, ' ').trim();
+      const body = m[2];
+      if (!sel || sel.startsWith('@') || sel.includes('@')) continue;
+      if (!/active|selected|current|focus/.test(sel)) continue;
+      const m2 = body.match(/(?:^|[;\s])border-(bottom|right)-color\s*:\s*([^;]+)/);
+      if (!m2 || /transparent|none|inherit|initial|unset/.test(m2[2])) continue;
+      const line = text.slice(0, m.index).split('\n').length;
+      /* 无 TSX 消费者=死 CSS: 标注而非报告(不阻塞 --strict,提示清理) */
+      const token = (sel.match(/\.([\w-]+)/) || [])[1];
+      if (token && !tsx.includes(token)) {
+        notes.push(`${rel}:${line} 「${sel.slice(-80)}」 单边 border 指示线,但 .${token} 无 TSX 消费者——疑似死 CSS,确认后删除`);
+        continue;
+      }
+      /* 同文件 base 规则已显式 border-radius:0 → 已修,降级为提示 */
+      if (token && new RegExp(`\\.${token}\\b[^{}]*\\{[^}]*border-radius\\s*:\\s*0`).test(stripped)) {
+        notes.push(`${rel}:${line} 「${sel.slice(-80)}」 单边指示线,同文件已声明 border-radius:0(运行期面确认)`);
+        continue;
+      }
+      issues.push(`${rel}:${line} 「${sel.slice(-90)}」 单边 border-${m2[1]} 作状态指示线——若元素继承 button 8px 圆角,线段两端会弯成弧形(激活页签 U 形事故);改用 ::after 直线或显式 border-radius:0`);
+    }
+  }
+  return { issues, notes };
+}
 
 /* ── ① 静态面: CSS `:focus`(非 focus-visible)画环 ── */
 function cssFiles() {
@@ -92,6 +141,39 @@ function scanStatic() {
 }
 
 /* ── ② 运行期面: Tab 走查 + 环盒越界判定 ── */
+/* 运行期面 B: 单边指示线 × 圆角弧化(激活页签 U 形事故)。
+   级联后的真实圆角只有运行期能算: 扫描所有可交互/状态元素的计算样式,
+   命中=某侧可见 2px 边框(其余侧透明/无) && border-radius≥4 → 线段两端必弯弧。 */
+const SCAN_INDICATORS = () => {
+  const out = [];
+  const seen = new Set();
+  const els = document.querySelectorAll('button, a, [role="tab"], [role="button"], [class*="--active"], [class*="active"], [aria-selected="true"]');
+  for (const el of els) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) continue;
+    const cs = getComputedStyle(el);
+    const radius = Math.max(...cs.borderRadius.split(' ').map((v) => parseFloat(v) || 0));
+    if (radius < 4) continue;
+    for (const side of ['Bottom', 'Right']) {
+      const w = parseFloat(cs[`border${side}Width`]) || 0;
+      if (w < 1.5 || cs[`border${side}Style`] === 'none') continue;
+      const color = cs[`border${side}Color`];
+      if (/transparent|rgba\(0, 0, 0, 0\)/.test(color)) continue;
+      const others = side === 'Bottom' ? ['Left', 'Right', 'Top'] : ['Left', 'Top', 'Bottom'];
+      const single = others.every((k) => {
+        const bw = parseFloat(cs[`border${k}Width`]) || 0;
+        return bw === 0 || /transparent|rgba\(0, 0, 0, 0\)/.test(cs[`border${k}Color`]);
+      });
+      if (!single) continue;
+      const key = `${el.tagName}.${String(el.className).slice(0, 50)}:${side}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ tag: el.tagName.toLowerCase(), cls: String(el.className).slice(0, 70), side, w, radius, label: (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20) });
+    }
+  }
+  return out;
+};
+
 const CHECK_FN = () => {
   const el = document.activeElement;
   if (!el || el === document.body || el === document.documentElement) return { end: true };
@@ -148,8 +230,9 @@ async function scanRoute(browser, auth, route) {
       visited.push(info);
       if (info.clipped) clipped.push(info);
     }
+    const bent = await s.page.evaluate(SCAN_INDICATORS);
     if (s.errors.length) return { route, skipped: `page errors: ${s.errors[0].slice(0, 120)}`, visited: visited.length };
-    return { route, visited: visited.length, outlined: visited.filter((v) => v.fv && v.ow > 0).length, clipped };
+    return { route, visited: visited.length, outlined: visited.filter((v) => v.fv && v.ow > 0).length, clipped, bent };
   } catch (e) {
     return { route, skipped: String(e.message).split('\n')[0].slice(0, 160), visited: visited.length };
   } finally {
@@ -159,10 +242,15 @@ async function scanRoute(browser, auth, route) {
 
 const findings = [];
 if (!RUNTIME_ONLY) {
-  console.log('── 静态面: :focus 画环(鼠标点击留环) ──');
+  console.log('── 静态面 A: :focus 画环(鼠标点击留环) ──');
   const stat = scanStatic();
   if (stat.length) stat.forEach((s) => console.log('  ' + s));
   else console.log('  0 处');
+  console.log('\n── 静态面 B: 单边 border 指示线候选(运行期面 B 权威确认) ──');
+  const ind = scanSingleSideIndicators();
+  if (ind.issues.length) ind.issues.forEach((s) => console.log('  candidate: ' + s));
+  else console.log('  0 处');
+  if (ind.notes.length) { console.log('  (以下为死 CSS 提示,不阻塞):'); ind.notes.forEach((s) => console.log('  note: ' + s)); }
   findings.push(...stat);
 }
 
@@ -174,8 +262,14 @@ if (!STATIC_ONLY) {
     for (const route of ROUTES) {
       const r = await scanRoute(browser, auth, route);
       if (r.skipped) { console.log(`  SKIP ${route} — ${r.skipped}`); continue; }
-      if (r.clipped.length === 0) {
-        console.log(`  PASS ${route} — 焦点 ${r.visited} 个/带环 ${r.outlined} 个,环盒零裁切`);
+      if (r.clipped.length === 0 && r.bent.length === 0) {
+        console.log(`  PASS ${route} — 焦点 ${r.visited} 个/带环 ${r.outlined} 个,环盒零裁切,单边指示线零弧化`);
+      } else if (r.clipped.length === 0) {
+        console.log(`  FAIL ${route} — 单边指示线弧化 ${r.bent.length} 处:`);
+        for (const b of r.bent) {
+          console.log(`       <${b.tag}> ${b.cls} 「${b.label}」border-${b.side.toLowerCase()} ${b.w}px × radius ${b.radius}px → 线段两端弯弧`);
+          findings.push(`${route} <${b.tag}.${b.cls}> 单边指示线弧化(border-${b.side.toLowerCase()} ${b.w}px × radius ${b.radius}px)`);
+        }
       } else {
         console.log(`  FAIL ${route} — 焦点 ${r.visited} 个,裁切 ${r.clipped.length} 处:`);
         for (const c of r.clipped) {

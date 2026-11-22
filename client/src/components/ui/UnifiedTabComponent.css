@@ -110,9 +110,25 @@
   background: var(--bg-active) !important;
 }
 
+/* 2026-11-22: 激活指示线改用 ::after 直线——.unified-tab 是 button,全局
+   `button { border-radius: 8px }` 会把单边 border-bottom 的底边两端弯成
+   U 形(鼠标点击后 :focus:not(:focus-visible) 压掉焦点环,弯线即暴露,
+   用户红框事故);伪元素不受父级圆角影响,与 8px 圆角焦点环并存。
+   透明 border 保留用于盒高稳定。 */
 .unified-tab-list--primary .unified-tab--active,
 .unified-tab-list--secondary .unified-tab--active {
-  border-bottom-color: var(--primary);
+  border-bottom-color: transparent;
+}
+.unified-tab-list--primary .unified-tab--active::after,
+.unified-tab-list--secondary .unified-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 0;
 }
 
 .unified-tab-list--minimal .unified-tab--active {
@@ -187,9 +203,20 @@
   width: 100%;
 }
 
+/* 2026-11-22 同上: 竖向右侧指示线改 ::after,圆角不再把线段弯成 C 形 */
 .unified-tab-list--vertical .unified-tab--active {
-  border-right-color: var(--primary);
+  border-right-color: transparent;
   border-bottom-color: transparent;
+}
+.unified-tab-list--vertical .unified-tab--active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: var(--primary);
+  border-radius: 0;
 }
 
 /* Tab Content */

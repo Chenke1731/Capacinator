@@ -8519,7 +8519,7 @@
           "family": "inline-edit-input|",
           "text": "",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(249, 250, 251, 0)",
+          "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
             255,
             255,
@@ -20400,7 +20400,7 @@
           "family": "inline-edit-input|",
           "text": "",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgba(31, 41, 55, 0)",
           "effectiveBackground": [
             17,
             24,

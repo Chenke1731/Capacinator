@@ -143,6 +143,31 @@ function selftest() {
     ['multi-lane E2E runs in the serial group', dry.status === 0 && serialSection.includes('playwright.config.ts') && serialSection.includes('playwright.scenario.config.ts')],
     ['multi-lane E2E stays out of the parallel browser group', !parallelSection.includes('E2E mapped specs')],
   );
+  // Tooling-coverage guard (2026-11-22 review): a verify-tool change must
+  // select its selftests, unwired tooling must fail instead of silently
+  // passing, and a shared e2e fixture must select consumers — never itself.
+  // Mutations: drop the ui-state-audit wiring → check 1 fails; drop the
+  // effectiveChecks guard → the ui-profiles check fails; revert the
+  // tests/e2e classifier split → the fixture check fails.
+  const dryPlan = (argv) => {
+    const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', argv, '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
+    return { status: result.status, output: `${result.stdout ?? ''}${result.stderr ?? ''}` };
+  };
+  const audit = dryPlan('scripts/lib/ui-state-audit.mjs');
+  const visual = dryPlan('scripts/verify-visual.mjs');
+  const unwired = dryPlan('scripts/lib/ui-profiles.mjs');
+  const fixture = dryPlan('tests/e2e/utils/test-data-helpers.ts');
+  checks.push(
+    ['ui-state-audit change selects both states-pipeline selftests', audit.status === 0 && audit.output.includes('selftest verify-states (projects pipeline)') && audit.output.includes('selftest verify-states-many (profile pipeline)')],
+    ['verify-visual change selects its selftest', visual.status === 0 && visual.output.includes('selftest verify-visual')],
+    ['unwired tooling change fails instead of silently passing', unwired.status === 1 && unwired.output.includes('no check was selected')],
+    ['shared e2e fixture change warns about e2e specs not run', fixture.status === 0 && fixture.output.includes('e2e spec(s) mapped but NOT run')],
+  );
+  const fixtureE2e = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', 'tests/e2e/utils/test-data-helpers.ts', '--e2e', '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
+  const fixtureE2eOut = `${fixtureE2e.stdout ?? ''}${fixtureE2e.stderr ?? ''}`;
+  checks.push(
+    ['shared e2e fixture selects consumer specs, not itself', fixtureE2e.status === 0 && !fixtureE2eOut.includes('test-data-helpers.ts --config') && fixtureE2eOut.includes('utilization-report-accuracy.spec.ts')],
+  );
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
 }
@@ -226,6 +251,15 @@ if (files.includes('scripts/verify-state-completeness.mjs')) addSelftest('selfte
 if (files.some((file) => file === 'scripts/lib/verify-map.mjs' || file === 'scripts/verify-tier.mjs')) {
   addSelftest('selftest verify-tier/map', 'scripts/verify-tier.mjs', ['--self-test']);
 }
+// Both states pipelines consume lib/ui-state-audit.mjs; verify-visual carries
+// its own selftest. Without this wiring a tooling-only change planned ZERO
+// checks and still printed "verify:affected passed" (repro: --files
+// scripts/lib/ui-state-audit.mjs).
+if (files.includes('scripts/lib/ui-state-audit.mjs')) {
+  addSelftest('selftest verify-states (projects pipeline)', 'scripts/verify-states.mjs');
+  addSelftest('selftest verify-states-many (profile pipeline)', 'scripts/verify-states-many.mjs');
+}
+if (files.includes('scripts/verify-visual.mjs')) addSelftest('selftest verify-visual', 'scripts/verify-visual.mjs');
 if (files.some((file) => file.endsWith('.css'))) {
   staticSteps.push({ label: 'lint:ui', command: 'npm', args: ['run', 'lint:ui'] });
 }
@@ -235,7 +269,7 @@ if (plan.clientChanged || plan.plan.clientTests.length) {
 if (plan.plan.serverTests.length || plan.plan.integrationTests.length || plan.plan.full) {
   staticSteps.push({ label: 'typecheck:root', command: 'npm', args: ['run', 'typecheck'] });
 }
-const lintFiles = plan.plan.eslintFiles.filter((file) => /\.(ts|tsx)$/.test(file));
+const lintFiles = plan.plan.eslintFiles.filter((file) => /\.(ts|tsx|mjs|cjs)$/.test(file));
 if (lintFiles.length) {
   staticSteps.push({ label: 'eslint changed', command: 'npx', args: ['eslint', ...lintFiles] });
 }
@@ -308,6 +342,42 @@ if (!has('--skip-browser') && plan.e2eSpecs.length) {
 }
 
 console.log(`changed files (${files.length}); client=${plan.plan.clientTests.length} server=${plan.plan.serverTests.length} profiles=${plan.statesProfiles.length} u4=${plan.u4Pages.length}${plan.plan.wide ? ' wide' : ''}`);
+if (!has('--e2e') && plan.plan.e2e.length) {
+  console.log(`· ${plan.plan.e2e.length} e2e spec(s) mapped but NOT run — pass --e2e to include them`);
+}
+
+// Verification-tooling guard (review 2026-11-22): a tooling-only change used
+// to plan zero checks and still print "verify:affected passed". Wire every
+// verify/ui lib+script to a selftest above; what has none must fail loudly so
+// the human picks the checks instead of trusting a silent pass.
+const VERIFY_INFRA = /^scripts\/(verify-[\w-]+\.(mjs|ts)|lib\/(ui-[\w-]+\.(mjs|ts)|verify-[\w-]+\.(mjs|ts)|invariants\/.*))$/;
+const SELFTEST_WIRED = (file) =>
+  file === 'scripts/verify-affected.mjs' ||
+  file === 'scripts/verify-states-many.mjs' ||
+  file === 'scripts/verify-invariants.mjs' ||
+  file === 'scripts/verify-css-isolation.mjs' ||
+  file === 'scripts/verify-state-completeness.mjs' ||
+  file === 'scripts/verify-tier.mjs' ||
+  file === 'scripts/lib/verify-map.mjs' ||
+  file === 'scripts/lib/ui-state-audit.mjs' ||
+  file === 'scripts/verify-visual.mjs' ||
+  file.startsWith('scripts/lib/invariants/');
+const infraFiles = files.filter((file) => VERIFY_INFRA.test(file));
+const unwiredInfra = infraFiles.filter((file) => !SELFTEST_WIRED(file));
+// Lint alone is not verification of tooling behavior — exclude it when asking
+// "did this change select any real check?".
+const effectiveChecks =
+  staticSteps.filter((step) => step.label !== 'eslint changed').length +
+  testSteps.length + browserSteps.length + serialBrowserSteps.length;
+if (infraFiles.length && effectiveChecks === 0) {
+  console.error(`✗ verification tooling changed but no check was selected: ${infraFiles.join(', ')}`);
+  console.error('  wire a selftest in scripts/verify-affected.mjs (see the addSelftest block) or run the checks manually.');
+  process.exit(1);
+}
+if (unwiredInfra.length) {
+  console.log(`⚠ changed verify tooling has no selftest wiring (run its checks manually): ${unwiredInfra.join(', ')}`);
+}
+
 if (!(await runGroup('Static / type / lint', staticSteps))) process.exit(1);
 if (!(await runGroup('Targeted tests', testSteps))) process.exit(1);
 if (!(await runGroup('Affected browser checks', browserSteps))) process.exit(1);

@@ -105,6 +105,21 @@ export const E2E_LANES = [
   { config: 'playwright.scenario.config.ts', match: (spec) => /scenario.*\.spec\.ts$/.test(spec) },
   { config: 'playwright.config.ts', match: () => true },
 ];
+
+// Shared E2E fixtures/helpers (tests/e2e/utils|helpers|fixtures) are consumed
+// by these specs. The set is the bulk-fixture regression set verified on
+// 2026-11-22 (one representative per consumer family + both lanes). A helper
+// path itself must never reach Playwright: it answers "No tests found" after
+// booting the whole E2E world (~40s wasted, then exit 1).
+export const E2E_SUPPORT_CONSUMERS = [
+  `${E2E}/crud/assignments.spec.ts`,
+  `${E2E}/tables/assignment-inline-editing.spec.ts`,
+  `${E2E}/reports/utilization-report-accuracy.spec.ts`,
+  `${E2E}/reports/gaps-analysis-accuracy.spec.ts`,
+  `${E2E}/features/dashboard/dashboard-charts.spec.ts`,
+  `${E2E}/features/import-export/export-scenario.spec.ts`,
+  `${E2E}/performance/load-tests.spec.ts`,
+];
 export function e2eConfigFor(spec) {
   const lane = E2E_LANES.find((candidate) => candidate.match(spec));
   if (!lane) throw new Error(`No E2E lane for ${spec}`);
@@ -260,7 +275,24 @@ export function classifyChangedFile(file) {
     return out;
   }
   if (p.startsWith('tests/e2e/')) {
-    out.e2e.push(p);
+    if (p.includes('/archived/')) {
+      out.reasons.push('archived e2e asset');
+      return out;
+    }
+    if (p.endsWith('.spec.ts')) {
+      out.e2e.push(p);
+      return out;
+    }
+    if (/\.(ts|tsx|js|mjs)$/.test(p)) {
+      // Shared fixture/helper (utils/, helpers/, fixtures/, config): the file
+      // itself is NOT a spec — handing it to Playwright boots the whole E2E
+      // world and then fails with "No tests found". Select its consumers.
+      out.e2e.push(...E2E_SUPPORT_CONSUMERS);
+      out.eslintFiles.push(p);
+      out.reasons.push('shared e2e fixture → consumer specs');
+      return out;
+    }
+    out.reasons.push('e2e non-code asset');
     return out;
   }
 
@@ -288,6 +320,11 @@ export function classifyChangedFile(file) {
     p === 'CLAUDE.md' ||
     p === 'AGENTS.md'
   ) {
+    if (p.startsWith('scripts/') && /\.(mjs|cjs|ts)$/.test(p)) {
+      // Tooling code lints even when it maps to no gate — a scripts-only
+      // change used to plan zero checks and still print "passed".
+      out.eslintFiles.push(p);
+    }
     out.reasons.push('meta/tooling file');
     return out;
   }
@@ -372,6 +409,28 @@ export function selfTest() {
   const lanes = groupE2eByLane([scenarioSpec, scenarioNamedSpec, mainSpec]);
   if (lanes.length !== 2 || lanes.reduce((total, lane) => total + lane.specs.length, 0) !== 3) {
     throw new Error('self-test failed: lane grouping must cover every spec exactly once');
+  }
+  // Shared e2e fixtures select their consumers, never themselves; specs still
+  // select themselves (a helper path handed to Playwright boots the E2E world
+  // and then fails "No tests found").
+  const fixtureHelper = classifyChangedFile('tests/e2e/utils/test-data-helpers.ts');
+  if (fixtureHelper.e2e.some((spec) => spec.includes('test-data-helpers'))) {
+    throw new Error('self-test failed: a shared fixture path must not reach the e2e bucket');
+  }
+  if (!fixtureHelper.e2e.some((spec) => spec.includes('utilization-report-accuracy')) ||
+      !fixtureHelper.e2e.some((spec) => spec.includes('assignment-inline-editing'))) {
+    throw new Error('self-test failed: shared fixtures must select consumer specs');
+  }
+  if (E2E_SUPPORT_CONSUMERS.some((spec) => { try { e2eConfigFor(spec); return false; } catch { return true; } })) {
+    throw new Error('self-test failed: every E2E_SUPPORT_CONSUMER must resolve to a lane');
+  }
+  const plainSpec = classifyChangedFile('tests/e2e/suites/crud/people.spec.ts');
+  if (!plainSpec.e2e.includes('tests/e2e/suites/crud/people.spec.ts')) {
+    throw new Error('self-test failed: a spec file must select itself');
+  }
+  const archivedAsset = classifyChangedFile('tests/e2e/archived/old.spec.ts');
+  if (archivedAsset.e2e.length) {
+    throw new Error('self-test failed: archived e2e assets must not select specs');
   }
   for (const [pageName, entry] of Object.entries(pageEntries)) {
     for (const spec of entry.e2e ?? []) {

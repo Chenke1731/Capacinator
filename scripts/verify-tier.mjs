@@ -172,9 +172,60 @@ function main() {
   }
 
   // Changed-file ESLint (pre-commit does not run lint).
-  const lintFiles = existing(plan.eslintFiles).filter((f) => /\.(ts|tsx)$/.test(f));
+  const lintFiles = existing(plan.eslintFiles).filter((f) => /\.(ts|tsx|mjs|cjs)$/.test(f));
   if (lintFiles.length) {
     if (!run('ESLint (changed files)', 'npx', ['eslint', ...lintFiles])) return 1;
+  }
+
+  // Verification tooling (2026-11-22 review): mirror verify-affected's wiring
+  // so a tooling change selects its selftests at batch end too. Tooling with
+  // no wired selftest fails loudly instead of skipping silently.
+  const infraChanged = changed.filter((f) =>
+    /^scripts\/(verify-[\w-]+\.(mjs|ts)|lib\/(ui-[\w-]+\.(mjs|ts)|verify-[\w-]+\.(mjs|ts)|invariants\/.*))$/.test(f)
+  );
+  const toolingSteps = [];
+  const pushTooling = (label, script, args = ['--selftest']) => {
+    if (!toolingSteps.some((step) => step.label === label)) toolingSteps.push({ label, script, args });
+  };
+  for (const file of infraChanged) {
+    if (file === 'scripts/verify-affected.mjs') pushTooling('selftest verify-affected', 'scripts/verify-affected.mjs');
+    else if (file === 'scripts/verify-states-many.mjs') pushTooling('selftest verify-states-many', 'scripts/verify-states-many.mjs');
+    else if (file === 'scripts/verify-invariants.mjs') pushTooling('selftest verify-invariants', 'scripts/verify-invariants.mjs');
+    else if (file === 'scripts/verify-css-isolation.mjs') pushTooling('selftest verify-css-isolation', 'scripts/verify-css-isolation.mjs');
+    else if (file === 'scripts/verify-state-completeness.mjs') pushTooling('selftest verify-state-completeness', 'scripts/verify-state-completeness.mjs');
+    else if (file === 'scripts/lib/ui-state-audit.mjs') {
+      pushTooling('selftest verify-states (projects pipeline)', 'scripts/verify-states.mjs');
+      pushTooling('selftest verify-states-many (profile pipeline)', 'scripts/verify-states-many.mjs');
+    } else if (file === 'scripts/verify-visual.mjs') pushTooling('selftest verify-visual', 'scripts/verify-visual.mjs');
+    else if (file === 'scripts/lib/verify-map.mjs' || file === 'scripts/verify-tier.mjs') {
+      pushTooling('selftest verify-tier/map', 'scripts/verify-tier.mjs', ['--self-test']);
+    } else if (file.startsWith('scripts/lib/invariants/')) {
+      pushTooling('selftest verify-invariants', 'scripts/verify-invariants.mjs');
+      pushTooling('selftest verify-css-isolation', 'scripts/verify-css-isolation.mjs');
+    }
+  }
+  const TOOLING_WIRED = (file) =>
+    file === 'scripts/verify-affected.mjs' ||
+    file === 'scripts/verify-states-many.mjs' ||
+    file === 'scripts/verify-invariants.mjs' ||
+    file === 'scripts/verify-css-isolation.mjs' ||
+    file === 'scripts/verify-state-completeness.mjs' ||
+    file === 'scripts/lib/ui-state-audit.mjs' ||
+    file === 'scripts/verify-visual.mjs' ||
+    file === 'scripts/lib/verify-map.mjs' ||
+    file === 'scripts/verify-tier.mjs' ||
+    file.startsWith('scripts/lib/invariants/');
+  const unwiredTooling = infraChanged.filter((file) => !TOOLING_WIRED(file));
+  if (infraChanged.length && !toolingSteps.length) {
+    console.error(`✗ verification tooling changed but no check was selected: ${infraChanged.join(', ')}`);
+    console.error('  wire a selftest in scripts/verify-tier.mjs (tooling block) or run the checks manually.');
+    return 1;
+  }
+  if (unwiredTooling.length) {
+    console.log(`⚠ changed verify tooling has no selftest wiring (run its checks manually): ${unwiredTooling.join(', ')}`);
+  }
+  for (const step of toolingSteps) {
+    if (!run(step.label, 'node', [step.script, ...step.args])) return 1;
   }
 
   // Related Jest tests, split by project.

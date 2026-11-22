@@ -57,7 +57,9 @@ See [docs/BUILD_AND_TEST_SETUP.md](docs/BUILD_AND_TEST_SETUP.md) for build syste
 - **Node 基线**：`.nvmrc` = 22（本机 22.23.1 + npm 12.0.2）；先 `nvm use`，再 `npm run verify:doctor`。vlmkit 0.24 的 `>=24` 是已记录例外（夜审实测可运行），Node 24 升级拆独立 spike。
 - **干净检出**：`npm run setup:env` 生成本地 `.env.development`（随机 JWT/ENCRYPTION）；`.env.test`/`.env.e2e` 是 test-only 模板，不提交真实凭证。
 - **验证分级**：`npm run verify:t0`（批内）→ `verify:t1`（批末）→ `verify:t2`（里程碑，先 `--dry-run`）；`verify:map` 拦页面/profile/E2E 映射缺口，`verify:arch` 拦新增循环/跨层依赖。
-- **本地 PR 门禁**：`npm run verify:pr -- --skip-e2e`（lint/typecheck/arch/unit/collection/redline/build+bundle）；全量去掉 `--skip-e2e`。**不使用 GitHub CI**，PR 推送能力保留。
+- **本地 PR 门禁**：`npm run verify:pr -- --skip-e2e` = doctor/lint/arch/文档镜像与链接/颜色守卫自检/静态界面不变量（U3+D2，不开浏览器）/焦点环静态/跳过预算/typecheck×3/前端构建+包体预算/全量 Jest/collection/redline；去掉 `--skip-e2e` 只**追加** Playwright 冒烟档与 L3 红线档——不是全量 E2E（全量在 T2）。**不使用 GitHub CI**，PR 推送能力保留。
+- **两套环境，别混**：E2E 环境（后端 3111 / 前端 3122，每次运行重建库）只归 Playwright；状态检查（states）、视觉（visual）、U1/U3/U2/U4 打的是**开发栈**（3110/3120，读真实开发库）。所以它们彼此可以并行，但任何一个 Playwright 运行都不能和另一个 Playwright 运行共享 E2E 环境（见下文锁说明）。
+- **工具脚本也要有检查**：`scripts/` 下的脚本不在任何 tsconfig 的 include 里，eslint 也不扫 `.mjs`。新增脚本必须登记自检（`TOOLING_SELFTESTS`），或写进 `scripts/lib/tooling-frozen.json` 并注明理由（存量冻结，2026-12-31 到期）；都没有则改到它时验证直接红。根目录配置（playwright/jest/tsconfig/vite/eslint…）由 `ROOT_FILE_RULES` 映射到对口的检查，没登记的根目录代码文件同样拦下。
 - **安全**：`npm run security:audit`（gitleaks + OSV baseline + signatures）；永不把新告警直接改 baseline 当修复。
 - **代码健康**：`npm run quality:knip`（report-only）、`npm run mutation`（手动定向，无排期）、`npm run bundle:check`、`npm run verify:skips`（静态/无理由跳过零基线；pre-commit 只扫暂存测试文件）。
 - **AGENTS.md 是生成镜像**：改本文件后跑 `npm run agents:sync`；`verify:agents` 拦漂移。
@@ -363,6 +365,8 @@ npm run dist:linux       # Linux package (.AppImage)
 | judged 层三节（I03g） | `judged-layer × 规则 ID`：DV-1..8/CP-1..4/IX-1..6 以契约 ID 为锚，评审必填段+接线守卫互引；**守卫限度：守互引完整，守不住"评审被派发"本身** | 评审时刻（必填块）+ 提交时刻（接线守卫 check-ui-contract-wiring.mjs） |
 | useCellPopover DEV 自检 | 浮层贴锚/层顶/越界(几何闭包) | 产物时刻(每次打开) |
 | 条件断言基线（check-conditional-assert.mjs，2026-11-22 盲审 B3） | **断言闭包**：`expect 调用 × 条件祖先`（if 分支/三元/`&&`·`??` 右侧）+ `if 分支含 return/continue/test.skip × 同函数其后仍有 expect`——此前各层只管"选没选中、跑没跑"，不管"跑了但断言被运行时条件跳过"（settings-permissions 在接口全 500 的页面上绿了 16 个月；存量 371 处/39 文件冻结于 tests/e2e/.conditional-assert-baseline.json，只降不升） | 迭代（任何 spec 变更，verify-affected）+ 批末 T1 + 里程碑 T2（排在 Playwright 之前）+ 提交时刻（pre-commit `--check` 只读，不改工作区） |
+| E2E 环境锁（e2e-world-lock.ts，2026-11-22 盲审 D） | **运行 × 共享环境**（进程闭包：两个 Playwright 运行不得共用 3111/3122/库/登录态；主 lane 的 outputDir 独立成子目录，启动清目录不再连带删掉场景 lane 的报告）。在配置加载时拿锁——Playwright 的顺序是「清 outputDir → 起/复用 webServer → globalSetup」，等 globalSetup 已经晚了；工作进程也加载配置，所以工作进程不拿也不判 | 每次运行入口（被拒即带着持有者 pid/命令退出；`--list` 不拿锁）+ 锁自检 12 例（改锁或改任一配置时） |
+| 就地编辑气泡锚定（useCellPopover，2026-11-22 盲审 E） | **锚点矩形 × 视口 × 停靠侧**（几何闭包：气泡与触发器间距≈6px 且不得盖住它）**+ 锚点位移 × 气泡开合**（滚动后不得悬空）**+ 外点事件路径 × 关闭**（鼠标按下与键盘触发的 click 都算外点，同一时刻只开一个）。靠下的行原先被上钳位公式平移到单元格上面；原语自检在开发期标了 `selfcheck-fail` 但没有门禁读它，状态检查的发现式扫描又被触发器上限 70 静默截断（实测 82 族）——12 个族从未点开 | 单测（纯函数 + 钩子 13 例，三种忠实变异分别 5 红/2 红）+ E2E（demand-board-cell-popovers：下方/上方/重复打开/选最后一项/滚动即关/键盘不叠开）+ 状态检查发现式（超上限即红；贴锚断言）+ 原语开发期自检（现在也判"盖住锚点"） |
 | jest 语义测试 | 业务语义 | 提交前 |
 | pre-commit | 类型/迁移不可变/CSS 语法 | 提交时刻 |
 

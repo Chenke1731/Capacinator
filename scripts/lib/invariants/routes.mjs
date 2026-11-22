@@ -122,12 +122,17 @@ function routesForChangedFiles(files) {
 /**
  * Resolve the routes an invariant run should cover.
  *
- * `fallbackToCurated` controls what happens when an explicit file/change scope
- * maps to no page route (lib/util/component edits). The historical default is
- * to fall back to the curated route list, which silently turns a one-file
- * change into the full matrix. Callers that already own the scope (verify-tier
- * T1, verify-affected) pass `fallbackToCurated: false` together with
- * `--allow-empty` so an empty scope is an explicit SKIP instead.
+ * `fallbackToCurated` only matters when the scope maps to NO route at all —
+ * i.e. it contains no client file. A client file that is not a known page
+ * (lib / util / component: anything under client/src without a pageEntries
+ * basename) ALWAYS escalates to the curated route list, whatever the flag
+ * says, because such a change can reach any page (pinned by the
+ * verify-invariants selftest: "unknown client file falls back to curated
+ * routes"). The historical default is to fall back to the curated list, which
+ * silently turns a one-file change into the full matrix. Callers that already
+ * own the scope (verify-tier T1, verify-affected) pass
+ * `fallbackToCurated: false` together with `--allow-empty`, so a scope without
+ * client files is an explicit SKIP instead.
  */
 export function resolveRoutes({ changed = false, files = [], all = false, route, profile, fallbackToCurated = true } = {}) {
   if (route) return uniqueByPath([{ id: route, path: route }]);

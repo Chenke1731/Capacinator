@@ -7,8 +7,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const E2E = 'tests/e2e/suites';
 
@@ -187,10 +189,40 @@ export const E2E_HELPER_REGISTRY = {
 // Verification tooling → selftest registry (2026-11-22 review #2): ONE map
 // shared by verify-affected and verify-tier. The guard treats every scripts
 // code file as verification tooling: registered → run its selftest(s);
-// unregistered → fail when it is the only change, warn when mixed. ESLint is
-// NOT evidence here — eslint.config.mjs ignores **/*.mjs globally.
+// frozen stock (scripts/lib/tooling-frozen.json) → parse check only; anything
+// else → fail, even when other checks were selected. ESLint is NOT evidence
+// here — eslint.config.mjs ignores **/*.mjs globally, and no tsconfig includes
+// scripts/ (root covers src + shared only), so a broken script used to pass
+// with zero real checks.
+const CODE_FILE = /\.(ts|tsx|js|mjs|cjs)$/;
 export function isVerificationTooling(file) {
-  return file.startsWith('scripts/') && /\.(mjs|cjs|ts)$/.test(file);
+  const p = file.replace(/\\/g, '/');
+  if (p.startsWith('scripts/')) return CODE_FILE.test(p);
+  if (p === 'lib/board-probes.mjs') return true;
+  // Root-level code without an explicit ROOT_FILE_RULES entry.
+  return !p.includes('/') && CODE_FILE.test(p) && !ROOT_FILE_RULES[p];
+}
+let frozenTooling = null;
+function loadFrozenTooling() {
+  if (frozenTooling) return frozenTooling;
+  const file = path.join(ROOT, 'scripts/lib/tooling-frozen.json');
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (parsed && typeof parsed.expires === 'string' && parsed.files && typeof parsed.files === 'object') {
+      frozenTooling = parsed;
+      return frozenTooling;
+    }
+  } catch {
+    // fall through: a missing or corrupt list must not become "nothing is frozen"
+  }
+  throw new Error(`cannot read ${file} — the frozen-tooling list is part of the guard`);
+}
+/** Reason string when `file` is frozen stock (no selftest), else null. */
+export function toolingFrozenReason(file) {
+  return loadFrozenTooling().files[file.replace(/\\/g, '/')] ?? null;
+}
+export function toolingFrozenExpires() {
+  return loadFrozenTooling().expires;
 }
 const selftest = (script, args = ['--selftest']) => ({ script, args });
 export const TOOLING_SELFTESTS = {
@@ -220,7 +252,70 @@ export const TOOLING_SELFTESTS = {
     selftest('scripts/tests/svg-chart-guard.integration.mjs', []),
   ],
   'scripts/lib/probe.mjs': [selftest('scripts/lib/probe.mjs')],
+  'scripts/check-script-syntax.mjs': [selftest('scripts/check-script-syntax.mjs')],
 };
+/**
+ * Named checks → commands (blind review 2026-11-22, C). classifyChangedFile
+ * selects by NAME; both entry points (verify-affected, verify-tier) turn the
+ * same name into the same command, so a check mapped here cannot be selected
+ * by one runner and dropped by the other. `node` is replaced with
+ * process.execPath by the callers that pin the binary.
+ */
+export const CHECK_STEPS = {
+  'typecheck:root': { group: 'static', label: 'typecheck:root', command: 'npm', args: ['run', 'typecheck'] },
+  'typecheck:client': { group: 'static', label: 'typecheck:client (budget)', command: 'node', args: ['scripts/client-typecheck-budget.mjs'] },
+  'typecheck:spec': { group: 'static', label: 'typecheck:spec', command: 'node', args: ['scripts/spec-typecheck-budget.mjs'] },
+  'typecheck:production': { group: 'static', label: 'typecheck:production', command: 'npx', args: ['tsc', '-p', 'tsconfig.production.json', '--noEmit'] },
+  lint: { group: 'static', label: 'lint', command: 'npm', args: ['run', 'lint'] },
+  arch: { group: 'static', label: 'verify:arch', command: 'node', args: ['scripts/check-architecture.mjs'] },
+  'migrations-immutable': { group: 'static', label: 'migration immutability', command: 'node', args: ['scripts/check-migrations-immutable.mjs'] },
+  'conditional-assert': { group: 'static', label: 'conditional assertions (E2E specs)', command: 'node', args: ['scripts/check-conditional-assert.mjs'] },
+  'tooling-syntax': { group: 'static', label: 'tooling syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--parse'], takesFiles: true },
+  'sh-syntax': { group: 'static', label: 'shell syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--sh'], takesFiles: true },
+  collection: { group: 'test', label: 'E2E collection ledger', command: 'node', args: ['scripts/check-collection.mjs'] },
+  'jest:smoke': { group: 'test', label: 'Jest config smoke (jest.config.cjs)', command: 'node', args: ['scripts/check-script-syntax.mjs', '--jest', 'jest.config.cjs'] },
+  'jest:smoke:client': { group: 'test', label: 'Jest config smoke (jest.config.client.cjs)', command: 'node', args: ['scripts/check-script-syntax.mjs', '--jest', 'jest.config.client.cjs'] },
+  // A migration is loaded with readdirSync at test time: no test file imports
+  // it, so `--findRelatedTests` selects nothing for a new one (2026-11-22).
+  // The integration project is BUILT from the migrations — all of it, ~7s.
+  'jest:integration-all': { group: 'test', label: 'Jest server-integration (all; migration changed)', command: 'npx', args: ['jest', '--config', 'jest.config.cjs', '--selectProjects', 'server-integration'] },
+  'build:client': { group: 'test', label: 'client production build', command: 'npm', args: ['run', 'build:client'] },
+};
+/**
+ * Root-level files (blind review 2026-11-22, C). Until now every one of these
+ * threw "Unmapped path", so a change to playwright.config.ts, jest.config.cjs,
+ * eslint.config.mjs or any tsconfig could not be verified at T0/T1 at all.
+ * checks → CHECK_STEPS names; parse → syntax check as well; reason → no check
+ * applies and this says why. A root CODE file without an entry still throws.
+ */
+const ROOT_FILE_RULES = {
+  'tsconfig.json': { checks: ['typecheck:root', 'typecheck:client', 'typecheck:production'] },
+  'tsconfig.production.json': { checks: ['typecheck:production'] },
+  'tsconfig.client.json': { checks: ['typecheck:client'] },
+  'tsconfig.spec.json': { checks: ['typecheck:spec'] },
+  'tsconfig.test.json': { reason: 'not consumed by any runner (jest inlines its ts-jest options) — no check applies' },
+  'eslint.config.mjs': { checks: ['lint'] },
+  'playwright.config.ts': { checks: ['collection'], parse: true },
+  'playwright.scenario.config.ts': { checks: ['collection'], parse: true },
+  'playwright.e2e.config.ts': { parse: true, reason: 'standalone Playwright config outside the two lanes — syntax check only' },
+  'playwright.installer.config.ts': { parse: true, reason: 'installer suite config (needs a packaged build) — syntax check only' },
+  'jest.config.cjs': { checks: ['jest:smoke'] },
+  'jest.config.client.cjs': { checks: ['jest:smoke:client'] },
+  'vite.config.ts': { checks: ['build:client'] },
+  'client-vite.config.ts': { checks: ['build:client'] },
+  'tailwind.config.js': { checks: ['build:client'] },
+  'postcss.config.js': { checks: ['build:client'] },
+  'index.html': { checks: ['build:client'] },
+  '.dependency-cruiser.cjs': { checks: ['arch'], parse: true },
+  '.dependency-cruiser-known-violations.json': { checks: ['arch'] },
+  'bundle-budget.json': { reason: 'read by check-bundle-size after a build — run: npm run build && npm run bundle:check' },
+  'renovate.json': { reason: 'dependency-update bot config — no local check' },
+  'knip.jsonc': { reason: 'knip config (report-only) — no local check' },
+  '.markdownlint-cli2.jsonc': { reason: 'markdownlint config — no local check' },
+  '.stylelintrc.json': { reason: 'stylelint config — no local check' },
+  '.dockerignore': { reason: 'container build input — no local check' },
+};
+const ROOT_DOCUMENTS = new Set(['LICENSE', 'Jenkinsfile']);
 export function toolingSelftestsFor(file) {
   if (file.startsWith('scripts/lib/invariants/')) {
     return [selftest('scripts/verify-invariants.mjs'), selftest('scripts/verify-css-isolation.mjs')];
@@ -266,6 +361,11 @@ const base = () => ({
   profiles: [],
   e2e: [],
   eslintFiles: [],
+  // Named checks (CHECK_STEPS) and files for the syntax checker; see ROOT_FILE_RULES.
+  checks: [],
+  shFiles: [],
+  parseFiles: [],
+  unregisteredTooling: false,
   wide: false,
   full: false,
   reasons: [],
@@ -352,7 +452,17 @@ export function classifyChangedFile(file) {
     return out;
   }
 
-  if (p.startsWith('src/server/database/') || p.startsWith('migrations/')) {
+  if (p.startsWith('src/server/database/migrations/')) {
+    out.eslintFiles.push(p);
+    // Deliberately in NEITHER test bucket: both are handed to
+    // `jest --findRelatedTests`, and nothing imports a migration (the suite
+    // loads the directory with readdirSync). server-unit answered "No tests
+    // found" → exit 1 → every migration-only change was red at T0, while the
+    // self-test still said "selects integration" and zero tests ran.
+    out.checks.push('typecheck:root', 'jest:integration-all', 'migrations-immutable');
+    return out;
+  }
+  if (p.startsWith('src/server/database/')) {
     out.serverTests.push(p);
     out.integrationTests.push(p);
     out.eslintFiles.push(p);
@@ -386,8 +496,21 @@ export function classifyChangedFile(file) {
       out.reasons.push('archived e2e asset');
       return out;
     }
+    // The two ledgers are gates: raising either one is how tests get lost or
+    // conditional assertions get laundered, so both re-run their own guard.
+    if (p === 'tests/e2e/.collection-floor.json') {
+      out.checks.push('collection');
+      out.reasons.push('collection ledger — collected counts must equal the floor');
+      return out;
+    }
+    if (p === 'tests/e2e/.conditional-assert-baseline.json') {
+      out.checks.push('conditional-assert');
+      out.reasons.push('conditional-assertion baseline — may only go down');
+      return out;
+    }
     if (p.endsWith('.spec.ts')) {
       out.e2e.push(p);
+      out.checks.push('conditional-assert');
       return out;
     }
     if (/\.(ts|tsx|js|mjs)$/.test(p)) {
@@ -410,38 +533,99 @@ export function classifyChangedFile(file) {
     return out;
   }
 
+  // ── Root-level files ─────────────────────────────────────────────────────
+  if (!p.includes('/')) {
+    const rule = ROOT_FILE_RULES[p];
+    if (rule) {
+      out.checks.push(...(rule.checks ?? []));
+      if (rule.parse) out.parseFiles.push(p);
+      if (rule.reason) out.reasons.push(rule.reason);
+      return out;
+    }
+    if (p.endsWith('.sh')) {
+      out.shFiles.push(p);
+      out.reasons.push('shell script — syntax check only');
+      return out;
+    }
+    if (p.endsWith('.md') || ROOT_DOCUMENTS.has(p)) {
+      out.reasons.push('document — no build input');
+      return out;
+    }
+    if (!CODE_FILE.test(p)) {
+      throw new Error(`Unmapped root file: ${p} (add it to ROOT_FILE_RULES or ROOT_DOCUMENTS in scripts/lib/verify-map.mjs)`);
+    }
+    // Root code without a rule falls through to the tooling branch.
+  }
+
+  // ── Verification tooling (scripts/, lib/board-probes.mjs, root code) ─────
+  if (isVerificationTooling(p)) {
+    out.parseFiles.push(p);
+    if (toolingSelftestsFor(p).length > 0) {
+      out.reasons.push('verify tooling → registered selftest(s)');
+    } else {
+      const frozen = toolingFrozenReason(p);
+      if (!frozen) {
+        out.unregisteredTooling = true;
+        out.reasons.push('⚠ verify tooling WITHOUT a registered selftest and NOT in scripts/lib/tooling-frozen.json');
+      } else {
+        out.reasons.push(`verify tooling without a selftest — frozen stock (${frozen}); parse check only`);
+      }
+    }
+    return out;
+  }
+
+  // ── Git hooks ────────────────────────────────────────────────────────────
+  if (p.startsWith('.githooks/')) {
+    // The hook gates every commit; nothing gates the hook. Syntax is the
+    // least a change must keep.
+    (path.extname(p) === '.sh' || !path.extname(p) ? out.shFiles : out.parseFiles).push(p);
+    out.reasons.push('git hook — syntax check only');
+    return out;
+  }
+  if (p.startsWith('test-data/')) {
+    if (CODE_FILE.test(p)) out.parseFiles.push(p);
+    out.reasons.push('import fixture — generators get a syntax check, data files none');
+    return out;
+  }
+
+  const META_PREFIXES = [
+    ['docs/', 'documentation'],
+    ['specs/', 'spec-kit documents'],
+    ['.claude/', 'agent command docs'],
+    ['.zcode/', 'user/tooling metadata'],
+    ['.specify/', 'spec-kit tooling'],
+    ['assets/', 'packaging assets'],
+    ['build/', 'electron packaging assets'],
+    ['systemd/', 'deployment unit'],
+    ['nginx/', 'deployment config'],
+    ['.github/', 'CI config (no CI runs here)'],
+    ['security/', 'security baseline'],
+    ['ssl/', 'TLS material'],
+    ['tmp/', 'scratch'],
+    ['test-results/', 'test artifacts'],
+    ['dist/', 'build output'],
+    ['dist-client/', 'build output'],
+    ['dist-electron/', 'build output'],
+    ['.e2e-data/', 'E2E database'],
+  ];
+  const meta = META_PREFIXES.find(([prefix]) => p.startsWith(prefix));
+  if (meta) {
+    out.reasons.push(`${meta[1]} — no check applies`);
+    return out;
+  }
+  if (p.startsWith('tests/visual/')) {
+    out.reasons.push('visual evidence artifact — regenerate with verify:visual / verify:states; a changed baseline needs a human look');
+    return out;
+  }
   if (
-    p.startsWith('scripts/') ||
-    p.startsWith('docs/') ||
-    p.startsWith('.zcode/') ||
-    p.startsWith('tests/visual/') ||
-    p.startsWith('tmp/') ||
-    p.startsWith('test-results/') ||
-    p.startsWith('dist/') ||
-    p.startsWith('dist-client/') ||
-    p.startsWith('dist-electron/') ||
-    p.startsWith('.e2e-data/') ||
-    p.startsWith('.githooks/') ||
-    p.startsWith('.github/') ||
-    p.startsWith('security/') ||
-    p.startsWith('ssl/') ||
     p.startsWith('.env') ||
     p === 'gitleaks.toml' ||
     p === '.gitleaksignore' ||
     p === '.nvmrc' ||
-    p === 'tsconfig.client.json' ||
     p === '.gitignore' ||
     p === 'CLAUDE.md' ||
     p === 'AGENTS.md'
   ) {
-    if (p.startsWith('scripts/') && /\.(mjs|cjs|ts)$/.test(p)) {
-      // Verification tooling: selection is driven by TOOLING_SELFTESTS in
-      // verify-affected/verify-tier. Deliberately NOT pushed to eslintFiles —
-      // eslint.config.mjs ignores **/*.mjs, so an "eslint PASS" here was an
-      // ignored-file warning, i.e. zero real checking.
-      const wired = toolingSelftestsFor(p).length > 0;
-      out.reasons.push(wired ? 'verify tooling → registered selftest(s)' : '⚠ verify tooling WITHOUT registered selftest');
-    }
     out.reasons.push('meta/tooling file');
     return out;
   }
@@ -454,14 +638,15 @@ export function classifyFiles(files) {
   const mergedReasons = [];
   for (const file of files) {
     const one = classifyChangedFile(file);
-    for (const key of ['clientTests', 'serverTests', 'integrationTests', 'profiles', 'e2e', 'eslintFiles']) {
+    for (const key of ['clientTests', 'serverTests', 'integrationTests', 'profiles', 'e2e', 'eslintFiles', 'checks', 'shFiles', 'parseFiles']) {
       merged[key].push(...one[key]);
     }
     merged.wide ||= one.wide;
     merged.full ||= one.full;
+    merged.unregisteredTooling ||= one.unregisteredTooling;
     mergedReasons.push(...one.reasons);
   }
-  for (const key of ['clientTests', 'serverTests', 'integrationTests', 'profiles', 'e2e', 'eslintFiles']) {
+  for (const key of ['clientTests', 'serverTests', 'integrationTests', 'profiles', 'e2e', 'eslintFiles', 'checks', 'shFiles', 'parseFiles']) {
     merged[key] = uniq(merged[key]);
   }
   merged.reasons = uniq(mergedReasons);
@@ -486,8 +671,13 @@ export function selfTest() {
   // each pinned to the oracle that can see the failure.
   const controller = classifyChangedFile('src/server/api/controllers/AssignmentsController.ts');
   if (!controller.integrationTests.length) throw new Error('self-test failed: server code must select related server-integration (real-schema semantics)');
+  // A migration must select the WHOLE integration project: nothing imports a
+  // migration, so --findRelatedTests selected zero tests for a new one while
+  // this assertion still said "selects integration".
   const schema = classifyChangedFile('src/server/database/migrations/0099_example.ts');
-  if (!schema.integrationTests.length) throw new Error('self-test failed: schema changes must select server-integration at every tier');
+  if (!schema.checks.includes('jest:integration-all') || schema.integrationTests.length || schema.serverTests.length) {
+    throw new Error('self-test failed: a migration must select the whole server-integration project, not --findRelatedTests buckets');
+  }
   const pageCss = classifyChangedFile('client/src/pages/Import.css');
   if (!pageCss.profiles.includes('import')) throw new Error('self-test failed: Import.css must classify through its page (PAGE_CSS_ALIASES)');
   const pageTest = classifyChangedFile('client/src/pages/__tests__/Dashboard.test.tsx');
@@ -509,6 +699,64 @@ export function selfTest() {
   let threw = false;
   try { classifyChangedFile('unknown-root/thing.ts'); } catch { threw = true; }
   if (!threw) throw new Error('self-test failed: unknown path must throw');
+  // Root-level files (blind review 2026-11-22): every one of these used to
+  // throw "Unmapped path", so T0/T1 could not verify the change at all.
+  const expectChecks = (file, ...names) => {
+    const plan = classifyChangedFile(file);
+    if (!names.every((name) => plan.checks.includes(name))) {
+      throw new Error(`self-test failed: ${file} must select ${names.join(', ')} (got: ${plan.checks.join(', ') || 'nothing'})`);
+    }
+    return plan;
+  };
+  expectChecks('playwright.config.ts', 'collection');
+  expectChecks('playwright.scenario.config.ts', 'collection');
+  expectChecks('tsconfig.client.json', 'typecheck:client');
+  expectChecks('tsconfig.spec.json', 'typecheck:spec');
+  expectChecks('tsconfig.production.json', 'typecheck:production');
+  expectChecks('tsconfig.json', 'typecheck:root', 'typecheck:client', 'typecheck:production');
+  expectChecks('eslint.config.mjs', 'lint');
+  expectChecks('jest.config.cjs', 'jest:smoke');
+  expectChecks('client-vite.config.ts', 'build:client');
+  expectChecks('tests/e2e/.collection-floor.json', 'collection');
+  expectChecks('tests/e2e/.conditional-assert-baseline.json', 'conditional-assert');
+  expectChecks('tests/e2e/suites/crud/roles.spec.ts', 'conditional-assert');
+  if (classifyChangedFile('README.md').checks.length || classifyChangedFile('LICENSE').checks.length) {
+    throw new Error('self-test failed: documents select no check');
+  }
+  if (!classifyChangedFile('.githooks/pre-commit').shFiles.includes('.githooks/pre-commit')) {
+    throw new Error('self-test failed: a git hook must get a syntax check');
+  }
+  threw = false;
+  try { classifyChangedFile('vitest.config.ts'); } catch { threw = true; }
+  if (threw || !classifyChangedFile('vitest.config.ts').unregisteredTooling) {
+    throw new Error('self-test failed: root code without a ROOT_FILE_RULES entry must be flagged as unregistered tooling');
+  }
+  threw = false;
+  try { classifyChangedFile('renovate-alt.json'); } catch { threw = true; }
+  if (!threw) throw new Error('self-test failed: an unknown root non-code file must throw');
+  // Tooling: every code extension counts (.js used to be invisible), frozen
+  // stock is explicit and gets the parse check, and a script with neither a
+  // selftest nor a frozen entry is flagged no matter what else was selected.
+  if (!isVerificationTooling('scripts/create-icons.js') || !isVerificationTooling('lib/board-probes.mjs')) {
+    throw new Error('self-test failed: .js scripts and lib/board-probes.mjs count as verification tooling');
+  }
+  const frozenFile = classifyChangedFile('scripts/lib/ui-profiles.mjs');
+  if (frozenFile.unregisteredTooling || !frozenFile.parseFiles.length) {
+    throw new Error('self-test failed: frozen tooling must get the parse check and must not be flagged');
+  }
+  if (!classifyChangedFile('scripts/check-brand-new-guard.mjs').unregisteredTooling) {
+    throw new Error('self-test failed: tooling with neither a selftest nor a frozen entry must be flagged');
+  }
+  const frozen = loadFrozenTooling();
+  for (const [file, reason] of Object.entries(frozen.files)) {
+    if (typeof reason !== 'string' || !reason.trim()) throw new Error(`self-test failed: frozen tooling ${file} needs a reason`);
+    if (!fs.existsSync(path.join(ROOT, file))) throw new Error(`self-test failed: frozen tooling ${file} no longer exists — remove the entry`);
+    if (!isVerificationTooling(file)) throw new Error(`self-test failed: frozen tooling ${file} is not tooling any more — remove the entry`);
+    if (toolingSelftestsFor(file).length) throw new Error(`self-test failed: frozen tooling ${file} has a selftest now — remove the entry`);
+  }
+  if (Date.now() > Date.parse(`${frozen.expires}T23:59:59Z`)) {
+    throw new Error(`self-test failed: the frozen-tooling list expired on ${frozen.expires} (${Object.keys(frozen.files).length} scripts still without a selftest) — register selftests or move the date deliberately`);
+  }
   for (const pageName of Object.keys(pageEntries)) {
     const entry = pageEntries[pageName];
     if ((!entry.profiles || entry.profiles.length === 0) && !entry.reason) {
@@ -549,11 +797,38 @@ export function selfTest() {
     return out;
   };
   const allSpecs = walkSuites();
-  const readsSpec = (spec, needle) => fs.readFileSync(path.join(ROOT, spec), 'utf8').includes(needle);
+  // Consumer census by syntax tree, not text: a comment mentioning
+  // `testDataHelpers` or a double-quoted import path used to decide membership.
+  const ts = require('typescript');
+  const specUses = (spec, { module, identifier }) => {
+    const source = ts.createSourceFile(spec, fs.readFileSync(path.join(ROOT, spec), 'utf8'), ts.ScriptTarget.Latest, true);
+    const target = module.replace(/\.ts$/, '').replace(/\.js$/, '');
+    let uses = false;
+    const isModuleText = (node) =>
+      ts.isStringLiteral(node) && node.text.replace(/\.js$/, '').endsWith(target);
+    const visit = (node) => {
+      if (uses) return;
+      if (module) {
+        if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && isModuleText(node.moduleSpecifier)) uses = true;
+        if (
+          ts.isCallExpression(node) &&
+          node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+          node.arguments.length === 1 &&
+          isModuleText(node.arguments[0])
+        ) {
+          uses = true;
+        }
+      }
+      if (identifier && ts.isIdentifier(node) && node.text === identifier) uses = true;
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return uses;
+  };
   // Bulk-fixture census: testDataHelpers NAME usage covers direct importers
   // AND fixture-injected consumers in one union.
-  const assertCensusEquals = (label, censusNeedle, registryFile) => {
-    const census = allSpecs.filter((spec) => readsSpec(spec, censusNeedle)).sort();
+  const assertCensusEquals = (label, uses, registryFile) => {
+    const census = allSpecs.filter((spec) => uses(spec)).sort();
     const registered = [...E2E_HELPER_REGISTRY[registryFile].specs].sort();
     if (JSON.stringify(census) !== JSON.stringify(registered)) {
       const missing = census.filter((spec) => !registered.includes(spec));
@@ -564,8 +839,16 @@ export function selfTest() {
       );
     }
   };
-  assertCensusEquals('test-data-helpers', 'testDataHelpers', 'tests/e2e/utils/test-data-helpers.ts');
-  assertCensusEquals('scenario-test-utils', "helpers/scenario-test-utils'", 'tests/e2e/helpers/scenario-test-utils.ts');
+  assertCensusEquals(
+    'test-data-helpers',
+    (spec) => specUses(spec, { module: 'utils/test-data-helpers', identifier: 'testDataHelpers' }),
+    'tests/e2e/utils/test-data-helpers.ts'
+  );
+  assertCensusEquals(
+    'scenario-test-utils',
+    (spec) => specUses(spec, { module: 'helpers/scenario-test-utils' }),
+    'tests/e2e/helpers/scenario-test-utils.ts'
+  );
   const scenarioUtils = classifyChangedFile('tests/e2e/helpers/scenario-test-utils.ts');
   if (!scenarioUtils.e2e.some((spec) => spec.includes('scenarios/basic-operations.spec.ts'))
       || !scenarioUtils.e2e.every((spec) => spec.startsWith('tests/e2e/suites/scenarios/'))) {

@@ -23,7 +23,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { classifyFiles, u4PagesFor, e2eConfigFor, groupE2eByLane, toolingSelftestsFor, isVerificationTooling } from './lib/verify-map.mjs';
+import {
+  classifyFiles,
+  u4PagesFor,
+  e2eConfigFor,
+  groupE2eByLane,
+  toolingSelftestsFor,
+  toolingFrozenReason,
+  isVerificationTooling,
+  CHECK_STEPS,
+} from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -85,8 +94,12 @@ export function buildPlan(files, options = {}) {
   // when explicitly opted in (--with-states / --with-u4), keeping the
   // iteration lane under a minute. --all-states is that opt-in for the full
   // matrix: on its own it used to be accepted and silently ignored.
+  const allProfiles = Object.keys(profiles);
+  // A wide change (shared component / global CSS) maps to no single profile.
+  // With --with-states / --visual that used to select zero profiles and print
+  // nothing — the opt-in was accepted and silently ignored (2026-11-22).
   const statesProfiles = options.withStates || options.allStates
-    ? (options.allStates ? Object.keys(profiles) : plan.profiles)
+    ? (options.allStates || plan.wide ? [...allProfiles] : plan.profiles)
     : [];
   const u4Pages = options.u4 ? u4PagesFor(plan.profiles, plan.wide || sharedUi) : [];
   return {
@@ -100,7 +113,7 @@ export function buildPlan(files, options = {}) {
     u2: cssChanged || sharedUi,
     u4Pages,
     statesProfiles: [...new Set(statesProfiles)],
-    visualProfiles: options.visual ? [...new Set(plan.profiles)] : [],
+    visualProfiles: options.visual ? (plan.wide ? [...allProfiles] : [...new Set(plan.profiles)]) : [],
     e2eSpecs: options.e2e ? plan.e2e : [],
   };
 }
@@ -163,23 +176,45 @@ function selftest() {
   const audit = dryPlan('scripts/lib/ui-state-audit.mjs');
   const visual = dryPlan('scripts/verify-visual.mjs');
   const colorDebt = dryPlan('scripts/lib/color-debt.mjs');
-  const unwired = dryPlan('scripts/lib/ui-profiles.mjs');
+  // Frozen stock (ui-profiles.mjs has no selftest): the plan must still
+  // contain a REAL check — the parse step. A script with neither a selftest
+  // nor a frozen entry fails even though nothing else is selected for it.
+  const frozenTooling = dryPlan('scripts/lib/ui-profiles.mjs');
+  const brandNewTooling = dryPlan('scripts/check-brand-new-guard.mjs');
+  // …and it must also fail when real work is mixed in (the old guard only
+  // failed when the tooling file was the ONLY change, and warned otherwise).
+  const launderedTooling = dryPlan('client/src/pages/People.tsx,scripts/check-brand-new-guard.mjs');
   const fixture = dryPlan('tests/e2e/utils/test-data-helpers.ts');
   const scenarioUtils = dryPlan('tests/e2e/helpers/scenario-test-utils.ts');
   checks.push(
     ['ui-state-audit change selects both states-pipeline selftests', audit.status === 0 && audit.output.includes('selftest verify-states.mjs') && audit.output.includes('selftest verify-states-many.mjs')],
     ['verify-visual change selects its selftest', visual.status === 0 && visual.output.includes('selftest verify-visual.mjs')],
     ['color-debt change selects audit-color-debt selftest', colorDebt.status === 0 && colorDebt.output.includes('selftest audit-color-debt.mjs')],
-    ['unwired tooling change fails instead of silently passing', unwired.status === 1 && unwired.output.includes('no check was selected')],
+    ['frozen tooling change gets the parse check instead of nothing', frozenTooling.status === 0 && frozenTooling.output.includes('check-script-syntax.mjs --parse scripts/lib/ui-profiles.mjs')],
+    ['unregistered tooling change fails instead of silently passing', brandNewTooling.status === 1 && brandNewTooling.output.includes('not frozen stock')],
+    ['unregistered tooling fails even when mixed with real work', launderedTooling.status === 1 && launderedTooling.output.includes('not frozen stock')],
     ['shared e2e fixture change warns about e2e specs not run', fixture.status === 0 && fixture.output.includes('e2e spec(s) mapped but NOT run')],
     ['scenario-utils change announces its scenario consumers', scenarioUtils.status === 0 && scenarioUtils.output.includes('8 e2e spec(s) mapped but NOT run')],
-    // Conditional-assertion baseline (2026-11-22): an E2E spec change must
-    // select the guard; a page-only change must not pay for it.
-    ['e2e spec change selects the conditional-assertion baseline', (() => {
-      const spec = dryPlan('tests/e2e/suites/crud/roles.spec.ts');
-      return spec.status === 0 && spec.output.includes('check-conditional-assert.mjs');
+    // Per-file coverage (2026-11-22): paths that used to select nothing or throw.
+    ['migration change runs the whole integration project and the immutability guard', (() => {
+      const plan = dryPlan('src/server/database/migrations/0099_example.ts');
+      return plan.status === 0
+        && plan.output.includes('jest --config jest.config.cjs --selectProjects server-integration')
+        && plan.output.includes('check-migrations-immutable.mjs')
+        && plan.output.includes('typecheck')
+        && !plan.output.includes('--findRelatedTests src/server/database/migrations');
     })()],
-    ['page-only change skips the conditional-assertion baseline', !dryPlan('client/src/pages/People.tsx').output.includes('check-conditional-assert.mjs')],
+    ['playwright config change runs the collection ledger', dryPlan('playwright.config.ts').output.includes('check-collection.mjs')],
+    ['tsconfig.client.json change runs the client typecheck', dryPlan('tsconfig.client.json').output.includes('typecheck:client')],
+    ['git hook change runs the shell syntax check', dryPlan('.githooks/pre-commit').output.includes('--sh .githooks/pre-commit')],
+    ['root document change selects no check and does not throw', (() => {
+      const plan = dryPlan('README.md');
+      return plan.status === 0 && !/\[dry-run\]/.test(plan.output);
+    })()],
+    ['wide change with --with-states / --visual covers every profile', (() => {
+      const wide = buildPlan(['client/src/components/ui/button.tsx'], { withStates: true, visual: true });
+      return wide.statesProfiles.length === Object.keys(profiles).length && wide.visualProfiles.length === Object.keys(profiles).length;
+    })()],
   );
   const fixtureE2e = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', 'tests/e2e/utils/test-data-helpers.ts', '--e2e', '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
   const fixtureE2eOut = `${fixtureE2e.stdout ?? ''}${fixtureE2e.stderr ?? ''}`;
@@ -300,26 +335,41 @@ const lintFiles = plan.plan.eslintFiles.filter((file) => /\.(ts|tsx|mjs|cjs)$/.t
 if (lintFiles.length) {
   staticSteps.push({ label: 'eslint changed', command: 'npx', args: ['eslint', ...lintFiles] });
 }
-// Conditional-assertion baseline (2026-11-22): any E2E spec change re-checks
-// that no assertion became conditional on runtime state — the shape that let
-// settings-permissions.spec.ts pass while every endpoint of its page answered
-// 500 ("if the control exists, assert…", "no content → return").
-if (files.some((file) => /^tests\/e2e\/.*\.spec\.ts$/.test(file) && !file.includes('/archived/'))) {
-  staticSteps.push({
-    label: 'conditional assertions (E2E specs)',
-    command: process.execPath,
-    args: ['scripts/check-conditional-assert.mjs'],
-  });
-}
 
 const testSteps = [];
+// Named checks (CHECK_STEPS in verify-map): the classifier selects by name,
+// this is the only place that turns a name into a command, so a check cannot
+// be selected by the map and dropped by the runner.
+const checkStep = (name, extraFiles = []) => {
+  const step = CHECK_STEPS[name];
+  if (!step) throw new Error(`unknown check "${name}" — add it to CHECK_STEPS in scripts/lib/verify-map.mjs`);
+  return {
+    label: step.label,
+    command: step.command === 'node' ? process.execPath : step.command,
+    args: [...step.args, ...extraFiles],
+  };
+};
+const addStep = (bucket, step) => {
+  if (!bucket.some((existing) => existing.label === step.label)) bucket.push(step);
+};
+for (const name of plan.plan.checks) {
+  addStep(CHECK_STEPS[name].group === 'test' ? testSteps : staticSteps, checkStep(name));
+}
+// Tooling and hooks without a selftest still have to parse (no tsconfig
+// includes scripts/, eslint ignores *.mjs — this used to be zero checks).
+if (plan.plan.parseFiles.length) addStep(staticSteps, checkStep('tooling-syntax', plan.plan.parseFiles));
+if (plan.plan.shFiles.length) addStep(staticSteps, checkStep('sh-syntax', plan.plan.shFiles));
+
 if (plan.plan.full) {
   testSteps.push({ label: 'Jest full', command: 'npx', args: ['jest', '--config', 'jest.config.cjs', '--runInBand'] });
 } else {
   const relation = (project, list, label) => {
     const present = list.filter((file) => /\.(ts|tsx|js|jsx|mjs|cjs)$/.test(file) && (file.startsWith('client/') || file.startsWith('src/') || file.startsWith('shared/') || file.startsWith('tests/')));
     if (!present.length) return;
-    testSteps.push({ label, command: 'npx', args: ['jest', '--config', 'jest.config.cjs', '--selectProjects', project, '--findRelatedTests', ...present, '--runInBand'] });
+    // --passWithNoTests: "this file has no test in THIS project" is a fact,
+    // not a failure — without it Jest exits 1 and the whole lane went red for
+    // any file a project does not cover (migrations were red every time).
+    testSteps.push({ label, command: 'npx', args: ['jest', '--config', 'jest.config.cjs', '--selectProjects', project, '--findRelatedTests', ...present, '--runInBand', '--passWithNoTests'] });
   };
   relation('client', plan.plan.clientTests, 'Jest related client');
   relation('server-unit', plan.plan.serverTests, 'Jest related server-unit');
@@ -390,10 +440,22 @@ if (!has('--e2e') && plan.plan.e2e.length) {
 // Verification-tooling guard (review 2026-11-22 #2): EVERY scripts code file
 // counts as tooling — the old name-prefix regex let e.g. lib/color-debt.mjs
 // pass with zero real checks (eslint ignores **/*.mjs, so "eslint PASS" was an
-// ignored-file warning). Registered → selftests ran above; unregistered →
-// fail when no other check was selected, warn otherwise.
+// ignored-file warning). Registered → selftests ran above. Frozen stock → the
+// parse step above is its real check. Anything else fails, even when other
+// checks were selected: "mixed with real work" must not launder a blind spot.
 const toolingFiles = files.filter((file) => isVerificationTooling(file));
-const unwiredTooling = toolingFiles.filter((file) => toolingSelftestsFor(file).length === 0);
+const unregistered = toolingFiles.filter(
+  (file) => toolingSelftestsFor(file).length === 0 && !toolingFrozenReason(file)
+);
+if (unregistered.length) {
+  console.error(`✗ verification tooling changed without a selftest and is not frozen stock: ${unregistered.join(', ')}`);
+  console.error('  register a selftest in TOOLING_SELFTESTS (scripts/lib/verify-map.mjs), or add the file to scripts/lib/tooling-frozen.json with a reason.');
+  process.exit(1);
+}
+const frozenFiles = toolingFiles.filter((file) => toolingSelftestsFor(file).length === 0);
+if (frozenFiles.length) {
+  console.log(`· frozen tooling without a selftest (parse check only): ${frozenFiles.join(', ')}`);
+}
 const effectiveChecks =
   staticSteps.filter((step) => step.label !== 'eslint changed').length +
   testSteps.length + browserSteps.length + serialBrowserSteps.length;
@@ -402,12 +464,20 @@ if (toolingFiles.length && effectiveChecks === 0) {
   console.error('  register a selftest in TOOLING_SELFTESTS (scripts/lib/verify-map.mjs) or verify the change manually.');
   process.exit(1);
 }
-if (unwiredTooling.length) {
-  console.log(`⚠ changed verify tooling has no registered selftest (verify manually): ${unwiredTooling.join(', ')}`);
-}
 
 if (!(await runGroup('Static / type / lint', staticSteps))) process.exit(1);
 if (!(await runGroup('Targeted tests', testSteps))) process.exit(1);
 if (!(await runGroup('Affected browser checks', browserSteps))) process.exit(1);
 if (!(await runGroup('Shared-environment E2E (serial)', serialBrowserSteps, { parallel: 1 }))) process.exit(1);
-console.log('\n✓ verify:affected passed');
+// "Passed" must mean something ran. A documents-only or artifacts-only change
+// legitimately selects no check — say that, instead of printing a pass for a
+// plan that executed zero steps.
+if (!staticSteps.length && !testSteps.length && !browserSteps.length && !serialBrowserSteps.length) {
+  const why = plan.plan.reasons.filter((reason) => !reasonsArePaths(reason));
+  console.log(`\n· no check applies to these files — nothing was verified (${why.join('; ') || 'no reason recorded'})`);
+} else {
+  console.log('\n✓ verify:affected passed');
+}
+function reasonsArePaths(reason) {
+  return reason.includes('/') || /\.(md|json|txt|lock|toml|ya?ml)$/.test(reason);
+}

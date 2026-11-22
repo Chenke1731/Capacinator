@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { classifyFiles, selfTest, u4PagesFor, groupE2eByLane, toolingSelftestsFor, isVerificationTooling } from './lib/verify-map.mjs';
+import { classifyFiles, selfTest, u4PagesFor, groupE2eByLane, toolingSelftestsFor, toolingFrozenReason, isVerificationTooling, CHECK_STEPS } from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -184,8 +184,10 @@ function main() {
 
   // Verification tooling: ONE shared registry (TOOLING_SELFTESTS in
   // scripts/lib/verify-map.mjs) drives both entry points — verify-affected
-  // consumes the same map. Unregistered scripts code fails when nothing else
-  // was selected; eslint is not evidence (it ignores **/*.mjs).
+  // consumes the same map. Registered → selftests. Frozen stock
+  // (scripts/lib/tooling-frozen.json) → the parse step is its real check.
+  // Anything else fails even when other checks were selected; eslint is not
+  // evidence (it ignores **/*.mjs) and no tsconfig includes scripts/.
   const toolingFiles = changed.filter((file) => isVerificationTooling(file));
   const toolingSteps = [];
   const seenToolingLabels = new Set();
@@ -198,24 +200,46 @@ function main() {
       }
     }
   }
-  const unwiredTooling = toolingFiles.filter((file) => toolingSelftestsFor(file).length === 0);
-  if (toolingFiles.length && toolingSteps.length === 0) {
-    console.error(`✗ verification tooling changed but no check was selected: ${toolingFiles.join(', ')}`);
-    console.error('  register a selftest in TOOLING_SELFTESTS (scripts/lib/verify-map.mjs) or verify the change manually.');
+  const unregisteredTooling = toolingFiles.filter(
+    (file) => toolingSelftestsFor(file).length === 0 && !toolingFrozenReason(file)
+  );
+  if (unregisteredTooling.length) {
+    console.error(`✗ verification tooling changed without a selftest and is not frozen stock: ${unregisteredTooling.join(', ')}`);
+    console.error('  register a selftest in TOOLING_SELFTESTS (scripts/lib/verify-map.mjs), or add the file to scripts/lib/tooling-frozen.json with a reason.');
     return 1;
   }
-  if (unwiredTooling.length) {
-    console.log(`⚠ changed verify tooling has no registered selftest (verify manually): ${unwiredTooling.join(', ')}`);
+  const frozenToolingFiles = toolingFiles.filter((file) => toolingSelftestsFor(file).length === 0);
+  if (frozenToolingFiles.length) {
+    console.log(`· frozen tooling without a selftest (parse check only): ${frozenToolingFiles.join(', ')}`);
   }
   for (const step of toolingSteps) {
     if (!run(step.label, 'node', [step.script, ...step.args])) return 1;
+  }
+  // Syntax for tooling and hooks that have no selftest, and every named
+  // check the classifier selected (CHECK_STEPS — the same table verify-affected
+  // consumes, so a mapped check cannot be dropped by one of the two runners).
+  if (plan.parseFiles.length) {
+    if (!run('Tooling syntax', 'node', ['scripts/check-script-syntax.mjs', '--parse', ...plan.parseFiles])) return 1;
+  }
+  if (plan.shFiles.length) {
+    if (!run('Shell syntax', 'node', ['scripts/check-script-syntax.mjs', '--sh', ...plan.shFiles])) return 1;
+  }
+  for (const name of plan.checks) {
+    const step = CHECK_STEPS[name];
+    if (!step) {
+      console.error(`✗ unknown check "${name}" — add it to CHECK_STEPS in scripts/lib/verify-map.mjs`);
+      return 1;
+    }
+    if (!run(step.label, step.command, step.args)) return 1;
   }
 
   // Related Jest tests, split by project.
   const jest = (project, files, label) => {
     const present = existing(files);
     if (!present.length) return true;
-    return run(label, 'npx', ['jest', '--config', 'jest.config.cjs', '--selectProjects', project, '--findRelatedTests', ...present]);
+    // --passWithNoTests: "no test in THIS project relates to the file" is a
+    // fact, not a failure — Jest otherwise exits 1 and the tier went red.
+    return run(label, 'npx', ['jest', '--config', 'jest.config.cjs', '--selectProjects', project, '--findRelatedTests', ...present, '--passWithNoTests']);
   };
   if (plan.full) {
     if (!run('Jest (all projects; dependency manifest changed)', 'npx', ['jest', '--config', 'jest.config.cjs'])) return 1;
@@ -231,9 +255,6 @@ function main() {
   }
   if (plan.clientTests.length) {
     if (!run('Cache-key pairing', 'node', ['scripts/verify-cache-keys.mjs'])) return 1;
-  }
-  if (changed.some((f) => f.startsWith('migrations/'))) {
-    if (!run('Migration immutability', 'node', ['scripts/check-migrations-immutable.mjs'])) return 1;
   }
 
   // States profiles.
@@ -280,9 +301,9 @@ function main() {
   // config ignores suites/scenarios/** and the scenario config is their sole
   // runner, so a single-config call would answer "No tests found".
   if (tier === 't1' && plan.e2e.length) {
-    // Static first: a spec whose assertions became conditional must not be
-    // laundered by a green Playwright run (2026-11-22).
-    if (!run('Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs'])) return 1;
+    // (The conditional-assertion guard for these specs already ran above as a
+    // named check — a spec whose assertions became conditional must not be
+    // laundered by a green Playwright run.)
     const specs = existing(plan.e2e);
     for (const lane of groupE2eByLane(specs)) {
       if (!run(`Playwright (mapped specs → ${path.basename(lane.config)})`, 'npx', ['playwright', 'test', ...lane.specs, '--config', lane.config, '--retries=1'])) return 1;

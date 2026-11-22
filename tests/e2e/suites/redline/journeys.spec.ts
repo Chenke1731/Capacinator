@@ -285,20 +285,68 @@ test('concurrency: parallel assignment requests succeed', async ({ apiContext })
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 16. Dashboard stats are non-zero with seed data
+// 16. Dashboard stats are non-zero (self-sufficient data)
 // ─────────────────────────────────────────────────────────────────────────────
-test('dashboard: total people and active projects are non-zero', async ({ authenticatedPage }) => {
-  // kill-mutation: break the dashboard metrics API (→ zeros)
-  await authenticatedPage.goto('/dashboard');
-  await authenticatedPage.waitForSelector('.stats-grid', { timeout: 15000 });
+test('dashboard: total people and active projects are non-zero', async ({ authenticatedPage, apiContext }) => {
+  // "Active Projects" counts projects with a phase overlapping the window the
+  // BROWSER asks for. Two stacked fixture traps made this test order-dependent:
+  // 1) the seed's phase rows start on the SERVER's today, while the E2E browser
+  //    runs at timezoneId America/New_York — for ~13h a day the server is a
+  //    calendar day ahead, so every seeded phase starts AFTER the browser's
+  //    "today" and the count is a real 0 (T2 2026-11-22 morning: both attempts
+  //    got 0; the previous evening both days matched and it passed);
+  // 2) the seed projects have phases but earlier passes also leaned on other
+  //    specs' data. Own the data with a window wide enough to cover any
+  //    browser/server day skew (start a week back).
+  const stamp = Date.now();
+  const iso = (offsetDays: number) => new Date(Date.now() + offsetDays * 86400000).toISOString().split('T')[0];
+  const projectRes = await apiContext.post('/api/projects', {
+    data: {
+      name: `redline-dash-${stamp}`,
+      project_type_id: 'ptype-e2e-web',
+      project_sub_type_id: 'psub-e2e-webapp',
+      location_id: 'loc-e2e-office',
+      priority: 2,
+      include_in_demand: true,
+      aspiration_start: iso(-7),
+      aspiration_finish: iso(90),
+    },
+  });
+  expect(projectRes.ok(), 'project fixture').toBe(true);
+  const project = ((await projectRes.json()) as any).data;
 
-  const activeProjects = authenticatedPage.locator('text=Active Projects').locator('..').locator('p.text-2xl');
-  const projectsText = await activeProjects.textContent();
-  expect(parseInt(projectsText?.replace(/[^\d]/g, '') || '0')).toBeGreaterThan(0);
+  const phaseRes = await apiContext.post('/api/project-phases/create-custom', {
+    data: {
+      project_id: project.id,
+      phase_name: `redline-dash-phase-${stamp}`,
+      start_date: iso(-7),
+      end_date: iso(30),
+      order_index: 1,
+    },
+  });
+  expect(phaseRes.ok(), 'phase fixture').toBe(true);
 
-  const totalPeople = authenticatedPage.locator('text=Total People').locator('..').locator('p.text-2xl');
-  const peopleText = await totalPeople.textContent();
-  expect(parseInt(peopleText?.replace(/[^\d]/g, '') || '0')).toBeGreaterThan(0);
+  try {
+    // kill-mutation: break the dashboard metrics API (→ zeros)
+    await authenticatedPage.goto('/dashboard');
+    await authenticatedPage.waitForSelector('.stats-grid', { timeout: 15000 });
+
+    // .stats-grid is a static shell — the counters fill asynchronously from
+    // the dashboard API. Poll until the numbers arrive; a genuinely broken
+    // API stays 0 and still fails here.
+    const counterValue = (label: string) =>
+      authenticatedPage
+        .locator(`text=${label}`)
+        .locator('..')
+        .locator('p.text-2xl')
+        .textContent()
+        .then((text) => parseInt(text?.replace(/[^\d]/g, '') || '0', 10));
+
+    await expect.poll(() => counterValue('Active Projects')).toBeGreaterThan(0);
+    await expect.poll(() => counterValue('Total People')).toBeGreaterThan(0);
+  } finally {
+    await apiContext.delete(`/api/projects/${project.id}`).catch(() => undefined);
+  }
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

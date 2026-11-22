@@ -301,3 +301,39 @@ verification: done 2026-11-14 — 浏览器实测：入口在新位置、旧独�
 status: candidate
 note: 按钮必须与其作用对象同区块；当只读投影（跨人员面板）与可编辑对象（本人员表）同屏且入口夹在两者之间时，位置会被读成作用域。跨对象编辑需求给"导航到正路"，而不是把写能力塞进只读投影
 ```
+
+```yaml exp
+id: EXP-025
+source: review/2026-11-22-demand-board-cell-popovers（盲评 delivery：气泡开着滚动看板，单元格上移 120/300px 而气泡停在 y 374–583；此时点选项改的仍是原来那一行的项目）
+class: 固定定位气泡随滚动容器脱锚
+mechanism_slice: fixed-anchor × scroll-detach × once-computed-position
+disposition: GUARD
+guard: enabled — useCellPopover 打开期间在捕获阶段监听 scroll，锚点矩形相对打开时位移 >0.5px 即关闭（气泡自身内部滚动不动锚点，不受影响）。断言：E2E tests/e2e/suites/tables/demand-board-cell-popovers.spec.ts「滚动看板后气泡 hidden」+ 钩子单测 client/src/hooks/__tests__/useCellPopover.test.ts「锚点移动→open=false；不动锚点的滚动→保持打开」
+verification: done 2026-11-22 — 变异自证：移除 scroll 监听 → 单测 1 红、E2E 1 红（滚动后气泡仍 visible），恢复后绿；开发栈探针：滚动 120/300px 后气泡消失（修复前停在 y 374–583）
+status: enforced
+note: 位置只在打开时按锚点矩形算一次；看板的滚动容器是内层（window.scrollY 恒 0），只听 window 滚动抓不到；scroll 不冒泡，必须捕获。裁决 D-1 取「滚动即关」而非「跟随重定位」：最简，且重定位后仍有遮住邻行的问题。与 EXP-024 同族提示（操作入口×邻近误导）：悬空的列表浮在别的行上，会被读成在编辑那一行。盲评原编号 F1 / G-A / EXP-NEW-1
+```
+
+```yaml exp
+id: EXP-026
+source: review/2026-11-22-demand-board-cell-popovers（盲评 delivery：气泡 A 开着，Tab 到相邻单元格按 Enter，两个 .pri-pop 同时可见且重叠 167px；开发期自检 querySelector 取到别人的气泡，误标 selfcheck-fail）
+class: 外点关闭只听鼠标按下×键盘激活
+mechanism_slice: mousedown-only-outside-close × keyboard-activation
+disposition: GUARD
+guard: enabled — useCellPopover 另听 click（捕获阶段）：目标既不在锚点内也不在本气泡内即关闭。捕获是必须的：单元格容器对 click 调 stopPropagation（防止点单元格触发行点击），冒泡阶段的 document 监听收不到键盘触发的 click。断言：E2E 同文件「Enter 打开第二个单元格后 .lc-popover 恰为 1」+ 钩子单测「经 stopPropagation 包装的元素派发 click → open=false」
+verification: done 2026-11-22 — 变异自证：移除 click/scroll 两个监听 → 单测 2 红、E2E 1 红；第一版用冒泡监听时单测全绿而真实浏览器里是 2 个气泡——单测加上 stopPropagation 包装后才能区分捕获与冒泡；开发栈探针修复后键盘路径 1 个（修复前 2 个）
+status: enforced
+note: 键盘激活（Enter/空格）只派发 click、没有 mousedown；「外点关闭」必须同时覆盖 mousedown 与 click，且要考虑 React 合成事件里的 stopPropagation 会截断后续原生冒泡。jsdom 没有真实的停止传播链，单测绿不代表浏览器里成立——这类问题只有真实浏览器用例能抓。盲评原编号 F3 / G-C / EXP-NEW-2
+```
+
+```yaml exp
+id: EXP-027
+source: review/2026-11-22-demand-board-cell-popovers（盲评 delivery：气泡里选中即存，choose() 先关气泡再 await、无 catch；接口失败时气泡已关、按钮恢复、界面无任何提示，单元格仍是旧值）
+class: 选中即存×失败零反馈
+mechanism_slice: close-before-await × no-catch × direct-call-outside-mutation-cache
+disposition: GUARD
+guard: enabled — 看板单元格的写入统一走 useCellSave（client/src/components/boards/useCellSave.ts）：经 React Query mutation（项目页已有的失败提示条只观察 mutation 缓存）、瞬时失败（断网/超时/5xx/429）自动重试两次、提示带字段名（projects:cellSave.failed）、重试按钮用同一请求再发一次。裁决 D-2：用户选「重试」。断言：单测 tests/unit/client/components/boards/useCellSave.test.tsx（成功一次 / 瞬时失败重试两次后提示 / 非瞬时失败不重试并显示服务端原因 / 手动重试一次后按钮消失 / 重试成功提示消失）+ client/src/lib/__tests__/retryableSave.test.ts + E2E 同文件「断线两次后自动重试成功且无提示；一直 409 时提示条出现并可重试一次」
+verification: done 2026-11-22 — 变异自证：useCellSave 退回直接调接口（修复前写法）→ 单测 6 红、E2E 1 红（单元格停在 P3）；去掉自动重试 → 单测 1 红。修复范围 = 当时的全量清单：BoardCells.tsx 与 EditableCells.tsx 共 9 个函数 14 处写入
+status: enforced
+note: 失败提示机制只认它看得见的通道——绕过通道的写入失败是静默的，写的时候不会发现。改测试模拟时注意：不带 response 的错误等同于断网，会被重试；要模拟 4xx 就带上 response.status。盲评原编号 F7 / G-E / EXP-NEW-3
+```

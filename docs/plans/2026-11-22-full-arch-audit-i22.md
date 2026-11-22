@@ -47,6 +47,7 @@
 - 说明：收编项目记忆中两项「未决」——assignment-workflows:299 即上述平凡断言块；helper `/custom 404` 的路由已不存在（多轮 grep 无命中），真身是 error-handler 的 404 判定，本项一并关账。
 - 修复目标：soft-return 改显式 `test.skip` 且 summary 聚合 skip 数；计数断言前先 `expect(count).toBeGreaterThan(0)`；404 判定改白名单精确匹配（非 recommendations 的 404 = critical）。
 - 验收：空数据场景报告显示 skip 而非 pass；注入死路由 404 的探针用例必红。
+- **已完成（2026-11-22，`271714ed`；404 半部 `09b6b980`）**：assignment-workflows 的 5 处 `console.log + return` 全部改 `test.skip(condition, reason)`（无可用人员 / 无分配人员 / 无配人 phase 行 / 首行人员不在 API，各带明确理由）；跨页计数比较前加 `apiAssignments.length > 0`（原 0 vs 0 必过）；原 `phase timeline updates affect...` 测试实际只打日志、无断言，改名 `phase-linked assignments expose their dates...` 并断言日期可见。404 白名单与死路由探针已在 `09b6b980` 落地（`network-error-policy.ts` + `tests/unit/meta/network-error-policy.test.ts`）；本轮变异复验——把 404 改回非致命后 2/6 用例红，恢复后 6/6 绿。证据：该 spec 实跑 6 条 = 4 passed / 2 skipped（phase seed 缺口 + 一条数据依赖用例），跳过项带 annotation；条件断言基线该文件 5→2（全局 307→304，只降不升）；skip-budget、collection（main 282 exact）、spec typecheck 105=105 全绿。
 
 ### ④ 债-9 切片表索引缺口（一个迁移文件）
 - 位置（2026-11-22 复核修正）：`scenario_project_assignments` 建表时已有 `scenario_id`/`project_id`/`person_id`/`role_id` 单列索引（`001_baseline_schema.ts` 索引区块，430-434 行），原结论“仅 scenario_id 前缀索引”不成立；真实缺口只在复合形状——`PeopleController.ts:250` 按 person_id 计数可走单列索引，`ProjectsController.ts:418-421` 的 `project_id + is_primary + status`、`services/demand/DemandCalculationService.ts:147-157` 的 `scenario_id + status + start/end` 才可能需要复合索引。

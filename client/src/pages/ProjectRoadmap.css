@@ -1263,12 +1263,14 @@ body.dragging * {
 [data-theme='dark'] .project-name-link:hover,
 .dark .project-name-link:hover,
 [data-theme='dark'] .project-name-link:focus,
-.dark .project-name-link:focus {
+.dark .project-name-link:focus-visible {
   color: var(--status-info-text);
   background: color-mix(in srgb, var(--status-info-border) 18%, transparent);
 }
 
-:where(.project-roadmap) .project-name-link:focus {
+/* 2026-11-22 焦点族收口: 焦点底色/下划线只给键盘焦点——鼠标点击后
+   常驻高亮会被误读为"选中项" */
+:where(.project-roadmap) .project-name-link:focus-visible {
   outline: none;
   color: var(--status-info-text);
   background: var(--status-info-soft);

@@ -797,7 +797,8 @@
   transform: none !important;
 }
 
-.import-container .btn:focus {
+/* 2026-11-22 焦点族收口: 鼠标点击不留环,键盘焦点不变 */
+.import-container .btn:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }

@@ -270,7 +270,9 @@
   border-color: var(--border-hover);
 }
 
-.action-button:focus {
+/* 2026-11-22 焦点族收口(折叠钮紫竖条事故同族排查): 只用 :focus-visible,
+   鼠标点击不留环 */
+.action-button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -719,7 +721,7 @@
   border-color: var(--border-hover);
 }
 
-.filter-button:focus {
+.filter-button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -1971,9 +1973,12 @@
   outline: none;
 }
 
-.hierarchy-row:focus {
+/* 2026-11-22: 层级行在 .scenarios-hierarchy/.scenarios-content(overflow:hidden)
+   内,外扩环被裁掉左/右/下边(verify:focus-rings 运行期实测);改 :focus-visible
+   + 内缩环——完整可见,鼠标点击不留环 */
+.hierarchy-row:focus-visible {
   outline: 2px solid var(--primary, var(--status-info-border));
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* Expand/collapse button styles */
@@ -1998,7 +2003,7 @@
   background: var(--bg-primary);
 }
 
-.connector-expand-button:focus {
+.connector-expand-button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -2028,9 +2033,10 @@
 }
 
 /* Enhanced tree focus indicators */
+/* 树容器同样在 overflow:hidden 链内: 外扩环只剩上边 → 内缩环完整可见 */
 .hierarchy-content[role="tree"]:focus-within {
   outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline-offset: -2px;
   border-radius: 4px;
 }
 

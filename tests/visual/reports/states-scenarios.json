@@ -2255,13 +2255,13 @@
           "family": "filter-button |",
           "text": "筛选",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(205, 205, 206, 0.153)",
+          "background": "rgba(180, 180, 181, 0.106)",
           "effectiveBackground": [
-            247.04705882352943,
-            247.04705882352943,
-            247.96470588235294
+            246.95294117647057,
+            246.95294117647057,
+            246.95294117647057
           ],
-          "contrast": 16.57534095984482,
+          "contrast": 16.552143740327992,
           "textual": true,
           "disabled": false,
           "width": 108,
@@ -3708,7 +3708,7 @@
           "family": "quick-filter-btn |",
           "text": "🚫 隐藏已合并",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgba(31, 41, 55, 1)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
             31,
             41,

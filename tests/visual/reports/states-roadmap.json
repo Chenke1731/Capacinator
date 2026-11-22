@@ -1683,7 +1683,7 @@
           "family": "btn btn-sm nav-btn|",
           "text": "",
           "foreground": "rgb(101, 117, 139)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "oklab(0.510554 0.0279175 -0.228344 / 1.33373e-8)",
           "effectiveBackground": [
             255,
             255,
@@ -1707,7 +1707,7 @@
           "family": "btn btn-sm today-btn|",
           "text": "今天",
           "foreground": "rgb(255, 255, 255)",
-          "background": "color(srgb 0.309804 0.27451 0.898039 / 0.9)",
+          "background": "oklab(0.510554 0.0279175 -0.228344 / 0.9)",
           "effectiveBackground": [
             96.25490196078431,
             88.13725490196079,
@@ -3365,25 +3365,25 @@
           "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(1)",
           "family": "btn btn-sm|",
           "text": "",
-          "foreground": "rgb(101, 116, 139)",
-          "background": "oklab(0.510554 0.0279175 -0.228344 / 0.000390343)",
+          "foreground": "rgb(101, 117, 139)",
+          "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
             255,
             255,
             255
           ],
-          "contrast": 4.746499840183498,
+          "contrast": 4.697280155912882,
           "textual": false,
           "disabled": false,
-          "width": 42.00830078125,
-          "height": 40.0078125,
+          "width": 42,
+          "height": 40,
           "font": 12,
-          "top": 136.99609375,
+          "top": 137,
           "clipTop": 108,
-          "offsetTop": 28.99609375,
-          "left": 1400.948974609375,
+          "offsetTop": 29,
+          "left": 1400.953125,
           "clipLeft": 250,
-          "offsetLeft": 1150.948974609375
+          "offsetLeft": 1150.953125
         },
         {
           "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(2)",
@@ -9175,7 +9175,7 @@
           "family": "btn btn-sm today-btn|",
           "text": "今天",
           "foreground": "rgb(255, 255, 255)",
-          "background": "rgb(79, 70, 229)",
+          "background": "oklab(0.510554 0.0279175 -0.228344)",
           "effectiveBackground": [
             79,
             70,
@@ -10305,7 +10305,7 @@
           "family": "btn btn-sm|",
           "text": "",
           "foreground": "rgb(169, 177, 188)",
-          "background": "oklab(0.585387 0.0253055 -0.202469 / 1.04542e-9)",
+          "background": "oklab(0.585387 0.0253055 -0.202469 / 7.68055e-10)",
           "effectiveBackground": [
             17,
             24,

@@ -96,6 +96,7 @@
     "verify:site": "node scripts/verify-site.mjs",
     "verify:states": "node scripts/verify-states.mjs",
     "verify:req-cols": "tsx scripts/verify-req-board-alignment.mjs",
+    "verify:focus-rings": "tsx scripts/verify-focus-rings.mjs",
     "verify:cache": "node scripts/verify-cache-keys.mjs",
     "security:secrets": "node scripts/security-audit.mjs --secrets",
     "security:deps": "node scripts/security-audit.mjs --deps",

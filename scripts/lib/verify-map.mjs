@@ -279,6 +279,9 @@ export const CHECK_STEPS = {
   collection: { group: 'test', label: 'E2E collection ledger', command: 'node', args: ['scripts/check-collection.mjs'] },
   'jest:smoke': { group: 'test', label: 'Jest config smoke (jest.config.cjs)', command: 'node', args: ['scripts/check-script-syntax.mjs', '--jest', 'jest.config.cjs'] },
   'jest:smoke:client': { group: 'test', label: 'Jest config smoke (jest.config.client.cjs)', command: 'node', args: ['scripts/check-script-syntax.mjs', '--jest', 'jest.config.client.cjs'] },
+  // E2E world lock: every semantic (busy / stale takeover / pid reuse / own-token
+  // release) is proven against real external processes.
+  'e2e-world-lock-selftest': { group: 'static', label: 'E2E world lock selftest', command: 'npx', args: ['tsx', 'tests/e2e/helpers/e2e-world-lock.ts', '--selftest'] },
   // A migration is loaded with readdirSync at test time: no test file imports
   // it, so `--findRelatedTests` selects nothing for a new one (2026-11-22).
   // The integration project is BUILT from the migrations — all of it, ~7s.
@@ -299,8 +302,8 @@ const ROOT_FILE_RULES = {
   'tsconfig.spec.json': { checks: ['typecheck:spec'] },
   'tsconfig.test.json': { reason: 'not consumed by any runner (jest inlines its ts-jest options) — no check applies' },
   'eslint.config.mjs': { checks: ['lint'] },
-  'playwright.config.ts': { checks: ['collection'], parse: true },
-  'playwright.scenario.config.ts': { checks: ['collection'], parse: true },
+  'playwright.config.ts': { checks: ['collection', 'e2e-world-lock-selftest'], parse: true },
+  'playwright.scenario.config.ts': { checks: ['collection', 'e2e-world-lock-selftest'], parse: true },
   'playwright.e2e.config.ts': { parse: true, reason: 'standalone Playwright config outside the two lanes — syntax check only' },
   'playwright.installer.config.ts': { parse: true, reason: 'installer suite config (needs a packaged build) — syntax check only' },
   'jest.config.cjs': { checks: ['jest:smoke'] },
@@ -512,6 +515,13 @@ export function classifyChangedFile(file) {
       out.reasons.push('conditional-assertion baseline — may only go down');
       return out;
     }
+    // The E2E world lock is infrastructure for every spec, not a fixture: its
+    // own selftest is the check (a consumer spec would only prove the happy path).
+    if (p === 'tests/e2e/helpers/e2e-world-lock.ts') {
+      out.checks.push('e2e-world-lock-selftest');
+      out.eslintFiles.push(p);
+      return out;
+    }
     if (p.endsWith('.spec.ts')) {
       out.e2e.push(p);
       out.checks.push('conditional-assert');
@@ -712,8 +722,9 @@ export function selfTest() {
     }
     return plan;
   };
-  expectChecks('playwright.config.ts', 'collection');
-  expectChecks('playwright.scenario.config.ts', 'collection');
+  expectChecks('playwright.config.ts', 'collection', 'e2e-world-lock-selftest');
+  expectChecks('playwright.scenario.config.ts', 'collection', 'e2e-world-lock-selftest');
+  expectChecks('tests/e2e/helpers/e2e-world-lock.ts', 'e2e-world-lock-selftest');
   expectChecks('tsconfig.client.json', 'typecheck:client');
   expectChecks('tsconfig.spec.json', 'typecheck:spec');
   expectChecks('tsconfig.production.json', 'typecheck:production');

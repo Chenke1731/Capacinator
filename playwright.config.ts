@@ -1,9 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
+import { attachE2EWorldLock } from './tests/e2e/helpers/e2e-world-lock.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// E2E 环境互斥锁（盲审 2026-11-22，D 项）。两个套件（本文件与
+// playwright.scenario.config.ts）共用后端 3111 / 前端 3122 / 一个库 / 一份登录
+// 状态；此前两个运行重叠时后来者直接复用前者的服务和库，没有任何东西拦。
+// 锁必须在配置加载时拿：Playwright 的顺序是「清空 outputDir → 启动/复用
+// webServer → globalSetup」，等 globalSetup 能检查时目录已经清过了。被占用时
+// 这里抛错，Playwright 带着持有者信息退出（exit 1），不启动任何东西。
+// 任何加载本文件且不带 --list 的长驻进程（例如 IDE 的测试发现）也会持锁；
+// 被拒时的提示里有它的 pid 和命令，关掉它即可。
+// `--list` 只枚举用例、不碰环境，不拿锁（集合台账就是用它计数的）。
+// 工作进程也会加载本文件（每个 worker 一遍）：锁只属于运行器主进程，工作进程
+// 不拿也不判——否则 worker 会被自己这一轮运行拒绝，用例凭空变成 flaky。
+const isPlaywrightWorker = process.env.TEST_WORKER_INDEX !== undefined;
+if (!isPlaywrightWorker && !process.argv.includes('--list')) attachE2EWorldLock('playwright.config.ts');
 
 /**
  * Unified Playwright Configuration
@@ -126,8 +141,11 @@ export default defineConfig({
     },
   ],
 
-  /* Folder for test artifacts */
-  outputDir: 'test-results/',
+  /* Folder for test artifacts. A subfolder of its own: Playwright empties
+     outputDir when a run starts, and this used to be `test-results/` itself —
+     so every main-lane start deleted the scenario lane's html / json / junit
+     reports, which playwright.scenario.config.ts writes as siblings. */
+  outputDir: 'test-results/main-artifacts/',
 
   /* E2E world servers — owned & reaped by Playwright (must mirror E2E_PORTS
      in tests/e2e/helpers/port-cleanup.ts; never 3110/3120 = dev stack).

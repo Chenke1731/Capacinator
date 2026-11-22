@@ -1,4 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
+import { attachE2EWorldLock } from './tests/e2e/helpers/e2e-world-lock.js';
+
+// E2E 环境互斥锁（见 playwright.config.ts 里同一段说明）：与主套件共用同一个
+// 环境，配置加载时拿锁，被占用即带持有者信息退出。`--list` 不拿锁；工作进程
+// 不拿也不判。
+const isPlaywrightWorker = process.env.TEST_WORKER_INDEX !== undefined;
+if (!isPlaywrightWorker && !process.argv.includes('--list')) attachE2EWorldLock('playwright.scenario.config.ts');
 
 /**
  * Playwright configuration specifically for scenario planning tests.

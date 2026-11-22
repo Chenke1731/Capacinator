@@ -301,6 +301,7 @@ npm run dist:linux       # Linux package (.AppImage)
 - Don't forget to invalidate React Query cache after mutations
 - Scenario context must be set before API calls work correctly
 - E2E tests require the E2E database to be initialized
+- **Two Playwright runs must never overlap on the shared E2E world** (backend 3111 / frontend 3122 / one DB / one auth file). Both configs take a lock when they load (`.e2e-data/e2e-world.lock`); a second run is refused before it clears any output folder or touches a server, and the message names the holder's pid and command. Wait for it — never delete the lock while that pid is alive. A lock left behind by a killed run is taken over automatically. `--list` does not take the lock.
 - Modal state should reset when closed (useEffect on isOpen)
 - Always handle loading and error states in components
 

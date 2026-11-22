@@ -312,45 +312,6 @@ describe('ProjectRoadmap', () => {
     });
   });
 
-  it.skip('handles collapse/expand functionality without affecting scroll', async () => {
-    // This test is skipped because the collapse/expand functionality is not yet implemented
-    render(
-      <TestWrapper>
-        <ProjectRoadmap />
-      </TestWrapper>
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText('Test Project 1')).toBeInTheDocument();
-    });
-
-    // Find the first collapse toggle button
-    const collapseButtons = document.querySelectorAll('.collapse-toggle');
-    expect(collapseButtons.length).toBeGreaterThan(0);
-
-    const firstToggle = collapseButtons[0];
-    const projectRow = firstToggle.closest('.project-row');
-    
-    // Projects start collapsed by default according to the component code
-    expect(projectRow).toHaveClass('collapsed');
-    
-    // Click to expand
-    fireEvent.click(firstToggle);
-    
-    // Check that collapsed class is removed
-    await waitFor(() => {
-      expect(projectRow).not.toHaveClass('collapsed');
-    });
-    
-    // Click again to collapse
-    fireEvent.click(firstToggle);
-    
-    // Check that project row gets collapsed class again
-    await waitFor(() => {
-      expect(projectRow).toHaveClass('collapsed');
-    });
-  });
-
   it('handles keyboard navigation for timeline scrolling', async () => {
     render(
       <TestWrapper>

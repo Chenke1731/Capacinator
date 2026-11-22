@@ -68,63 +68,6 @@ describe('ProjectPhaseDependenciesController', () => {
   });
 
   describe('getAll', () => {
-    it.skip('should fetch all dependencies with pagination', async () => {
-      const mockDependencies = [
-        {
-          id: 'dep-1',
-          project_id: 'proj-1',
-          predecessor_phase_timeline_id: 'phase-1',
-          successor_phase_timeline_id: 'phase-2',
-          dependency_type: 'FS',
-          lag_days: 0,
-          predecessor_phase_name: 'Phase 1',
-          successor_phase_name: 'Phase 2'
-        }
-      ];
-
-      const mockCount = [{ total: '1' }];  // Note: array destructuring expected
-
-      // Mock for the count query
-      const countMockQuery = {
-        where: jest.fn().mockReturnThis(),
-        count: jest.fn().mockResolvedValue(mockCount)  // count returns the array directly
-      };
-
-      // Mock for the main data query
-      const dataMockQuery = {
-        join: jest.fn().mockReturnThis(),
-        select: jest.fn().mockReturnThis(),
-        where: jest.fn().mockReturnThis(),
-        orderBy: jest.fn().mockReturnThis(),
-        limit: jest.fn().mockReturnThis(),
-        offset: jest.fn().mockResolvedValue(mockDependencies)  // offset is the last call, resolves to data
-      };
-
-      // Return different query objects for different calls
-      (db as jest.Mock)
-        .mockReturnValueOnce(countMockQuery)  // First call is for count
-        .mockReturnValueOnce(dataMockQuery);  // Second call is for data
-
-      await controller.getAll(mockReq as Request, mockRes as Response);
-
-      expect(db).toHaveBeenNthCalledWith(1, 'project_phase_dependencies');  // count query
-      expect(db).toHaveBeenNthCalledWith(2, 'project_phase_dependencies as pd');  // data query
-      expect(dataMockQuery.join).toHaveBeenCalledTimes(4); // 4 joins for phase names
-      expect(dataMockQuery.select).toHaveBeenCalled();
-      expect(dataMockQuery.orderBy).toHaveBeenCalledWith('pd.created_at', 'desc');
-      expect(dataMockQuery.limit).toHaveBeenCalledWith(10); // default limit
-      expect(dataMockQuery.offset).toHaveBeenCalledWith(0); // page 1
-      expect(mockRes.json).toHaveBeenCalledWith({
-        data: mockDependencies,
-        pagination: {
-          page: 1,
-          limit: 10,
-          total: 1,
-          totalPages: 1
-        }
-      });
-    });
-
     it('should handle errors', async () => {
       const error = new Error('Database error');
       mockQuery.orderBy.mockRejectedValue(error);

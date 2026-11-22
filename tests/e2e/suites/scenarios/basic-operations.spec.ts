@@ -454,7 +454,7 @@ test.describe('Scenario Basic Operations', () => {
       // Find our draft scenario (first one in test data)
       const draftScenario = testScenarios.find(s => s.status === 'draft');
       if (!draftScenario) {
-        test.skip();
+        test.skip(true, 'No draft scenario in the seeded test data');
         return;
       }
       const scenarioRow = await scenarioUtils.getScenarioRow(draftScenario.name);
@@ -502,7 +502,7 @@ test.describe('Scenario Basic Operations', () => {
         await expect(bulkToolbar).toBeVisible();
         await expect(bulkToolbar).toContainText('2 selected');
       } else {
-        test.skip();
+        test.skip(true, 'Bulk-selection checkboxes are not available in the scenario list');
       }
     });
     test('should perform bulk delete', async ({ 
@@ -560,7 +560,7 @@ test.describe('Scenario Basic Operations', () => {
           }
         }
       } else {
-        test.skip();
+        test.skip(true, 'Bulk-delete controls are not available in the scenario list');
       }
     });
   });

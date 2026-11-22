@@ -127,7 +127,7 @@ test.describe('Scenario Comparison Modal Styling', () => {
       'button[title*="Dark"], button[title*="Light"]'
     ).first();
     if (!(await themeToggle.isVisible().catch(() => false))) {
-      test.skip();
+      test.skip(true, 'Theme toggle is not visible in the current header');
       return;
     }
 

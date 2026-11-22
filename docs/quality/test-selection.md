@@ -169,6 +169,44 @@ Oracle：删掉附件后重跑单个组合——`dashboard` 4 组合像素判定
 
 已处置：`tests/integration/utilization-report-api.test.ts` 删除，替换为已执行的 `tests/integration/api/utilization-report-service.test.ts`（日期窗口/聚合/aspiration 回退/超额告警/场景头）。
 
+### 第二轮跳过清偿（2026-11-22，债-8 同批）
+
+整段跳过文件删除，替代均为已执行套件：
+
+| 已删除 | 已执行替代 |
+|---|---|
+| `tests/integration/controllers/enhancedControllerAudit.test.ts` | `tests/integration/middleware/enhancedAuditMiddleware.test.ts`（8 例真实 HTTP+SQLite）+ AuditService 单测 + e2e 审计旅程 |
+| `tests/unit/server/controllers/ImportController.test.ts` | `ExcelImporter` 活跃 6 例 + `ExcelImporterV2` / `ExcelImporterV2.analyze` / `ExcelImporterV2.integration` + `export-scenario` / `complex-import-scenarios` e2e |
+| `tests/unit/server/controllers/PeopleController.utilization-timeline.test.ts` | `src/server/api/controllers/__tests__/PeopleController.test.ts:448` 的 timeline 三例（含 404/日期窗口） |
+| `assignment-workflows.spec.ts` 的 "bulk operations maintain data consistency" | `person-workload.spec.ts` 的批量调整用例（新工作台 `/people/:id/workload`）。旧入口 "Reduce workload" 按钮与 Smart Assignment 弹窗已无生产入口，原断言（弹窗位置/可移除项计数）无法再执行；保留它会变成永久 skip |
+
+零散 `it.skip` 处置：PeopleController 7 例、AssignmentsController 4 例、ExcelImporter 3 个 `describe.skip` + 2 例、audit-security 3 例、ProjectPhaseDependencies 1 例、ProjectRoadmap 1 例——均先确认同主题活跃替代后删除；其中 audit-security 的敏感字段顶层脱敏由 `enhancedAuditMiddleware.test.ts:301` 覆盖，保留期由 `audit-edge-cases.test.ts:587` 覆盖，安全事件告警端点从未实现（删除的是空想测试）。ProjectRoadmap 折叠/展开同理（组件无 `collapse-toggle`）。
+
+一例翻正并修正测试自身缺陷：`enhancedAuditMiddleware` 错误路径用例（Express 4 不接 async 拒绝 → 请求永久悬挂，改同步 throw；审计计数改为前后差值，不再假定全局为 0）。`scenario-operations` 的外键用例实测仍非确定（单跑过、全量 Jest 偶发"未抛错"；SQLite `PRAGMA foreign_keys` 是连接作用域），删除并在本段登记：约束仍由迁移声明、应用层有校验，不再保留软跳过。
+
+E2E 条件跳过全部带理由（`test.skip(true, reason)`），不再有 `test.skip()` 空参；数据缺失时报告计为 skipped 而不是 passed。
+
+**残余覆盖缺口（登记，不静默）**：`AuditService.filterSensitiveFields` 只对顶层字段名做精确匹配（默认 password/token/secret/key/hash），`api_key`、`auth_token`、嵌套 JSON 字符串里的敏感键目前不会脱敏。原跳过用例断言了这层能力，删除时在此登记；修复需先定敏感字段策略（派生键/嵌套解析），不能靠测试断言倒逼。
+
+## 测试实现经验（EXP-T01…T07，2026-11-22 入库）
+
+都是本仓库已实际踩过并修过的坑；写 E2E/集成测试前对照本节，能省一轮诊断。
+
+**EXP-T01 `networkidle` 紧跟动作会等"动作之前"的网络。** `click()` 刚发起请求时网络本来就是 idle，`waitForLoadState('networkidle')` 立刻返回，读到的是旧列表。用数据锚点（目标行/卡片可见）或 `expect.poll` 等目标条件，不要拿 networkidle 当数据就绪信号。实证：`scenario-data-refresh.spec.ts:173` 的项目必须在切换前后可见，单次读取会抢在 board-feed 重取之前。
+
+**EXP-T02 多选择器顺序读取 = 跨提交快照。** 循环里逐个 `isVisible()` + `textContent()` 会跨越 React 渲染提交，读到"后缀子集"（utilization 用例实测 5/2/2 读成 2）。要么一个 `expect(...).toBeVisible()` 锚定后一次性 `evaluate` 原子读，要么只读单值并 poll。
+
+**EXP-T03 `retries=1` 会把确定性失败伪装成 flaky。** 门禁保留重试是为了不阻塞合入，但"exit 0"不证明首跑稳定。收敛诊断必须 `--retries=0` + `--repeat-each` + 保留并发干扰（`npm run test:e2e:strict`），否则一次带重试的绿不算证据。实证：assignment 审计用例删掉审计写入后仍 3/3 重试绿，隔离后 3/3 确定性红。
+
+**EXP-T04 虚拟化列表的 DOM 行数不是总数。** 需求台只渲染视口内的行，其他并行 spec 增删项目会让"渲染行数"漂移（全套 w5 实测 12→11，单跑必过）。断言固定种子项目/ID 的存活，或从 API 读总数；不要比较两次 `.requirements-row` 的 count。
+
+**EXP-T05 并行 lane 里的异步下载要单独给预算。** 导出 xlsx 由服务端现场生成，10s 的动作超时在 workers=5 下会先于 `download` 事件触发（全套偶发、单跑通过）。`page.waitForEvent('download', { timeout: 30000 })`；不要把动作超时当下载预算。
+
+**EXP-T06 `--list` 会触发 config reporter 写产物。** 对 Playwright config 跑 `npx playwright test --list` 会按 config 挂的 html/json/junit reporter 重写 `test-results/*`，把上次真实运行的每条时长覆盖成 0 时长空壳。要计数用 `--reporter=list`；要时长读 config 自带的 JSON，并在其他分析前另存一份。
+
+**EXP-T07 Playwright 路径过滤的"0 测试"两种行为不对称。** 非 spec 路径 `--list` 打印 "Total: 0 tests" 且 exit 0；同一命令真实运行会先启动整个 E2E world（global setup + webServer）再 `Error: No tests found.` exit 1。把 helper/非 spec 路径传给 lane 执行器既浪费又必红；spec 路径要在分类层判定，不能靠 Playwright 兜底。
+
+
 ## 代理预算
 
 Explore/评审子代理派发时必须给预算和问题清单；无预算的"全面查一遍"会自然扩展成审计。

@@ -433,8 +433,11 @@ describe('Enhanced Audit Middleware Integration Tests', () => {
     expect(auditEntry.changed_by).toBe('test-user-123');
   });
 
-  test.skip('should handle errors gracefully', async () => {
-    app.post('/projects', autoAuditMiddleware('projects'), async (req: any, res: Response) => {
+  test('should handle errors gracefully', async () => {
+    // Express 4 does not catch rejected promises from async handlers, so a
+    // throwing async route would hang the request forever. Throw synchronously
+    // to exercise the real error path this test is about.
+    app.post('/projects', autoAuditMiddleware('projects'), (req: any, res: Response) => {
       // Force an error
       throw new Error('Database error');
     });
@@ -444,20 +447,25 @@ describe('Enhanced Audit Middleware Integration Tests', () => {
       res.status(500).json({ error: 'Server error' });
     });
 
+    const countProjectsAudit = async () => {
+      const row = await db('audit_log')
+        .where('table_name', 'projects')
+        .count('* as count')
+        .first();
+      return Number(row?.count || 0);
+    };
+    // Earlier tests in this suite share the database and legitimately wrote
+    // audit rows; compare the delta for this failed request instead of zero.
+    const before = await countProjectsAudit();
+
     const response = await request(app)
       .post('/projects')
       .send({ name: 'Error Test Project' });
 
     expect(response.status).toBe(500);
 
-    // Audit log should not have incomplete entries for failed operations
-    const auditCount = await db('audit_log')
-      .where('table_name', 'projects')
-      .count('* as count')
-      .first();
-
-    // Should have no audit entries since the operation failed
-    expect(Number(auditCount?.count || 0)).toBe(0);
+    // A failed operation must not add an audit entry.
+    expect(await countProjectsAudit()).toBe(before);
   });
 
   test('should support custom audit comments', async () => {

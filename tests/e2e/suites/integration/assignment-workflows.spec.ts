@@ -245,56 +245,6 @@ test.describe('Assignment Integration Workflows', () => {
       });
     });
   });
-  test.describe('Bulk Operations', () => {
-    test(`${tags.integration} bulk operations maintain data consistency`, async ({ 
-      authenticatedPage, 
-      testHelpers 
-    }) => {
-      // Find person with multiple assignments
-      await testHelpers.navigateTo('/people');
-      await testHelpers.waitForDataTable();
-      const personWithMultipleAssignments = await authenticatedPage.locator('tbody tr').filter({
-        has: authenticatedPage.locator('td:nth-child(4)').filter({ hasText: /[3-9]|\d{2}/ })
-      }).first();
-      if (await personWithMultipleAssignments.count() === 0) {
-        console.log('No person with multiple assignments found');
-        return;
-      }
-      const assignmentCount = await personWithMultipleAssignments.locator('td:nth-child(4)').textContent();
-      console.log(`Person has ${assignmentCount} assignments`);
-      await personWithMultipleAssignments.click();
-      await authenticatedPage.waitForSelector('text=Workload Insights', { timeout: 10000 });
-      // Count assignments on detail page
-      const assignmentRows = authenticatedPage.locator('table').filter({
-        has: authenticatedPage.locator('th:has-text("Project")')
-      }).locator('tbody tr');
-      const detailCount = await assignmentRows.count();
-      // Open reduce workload
-      await authenticatedPage.getByRole('button', { name: /reduce workload/i }).click();
-      await expect(authenticatedPage.locator('text=Smart Assignment')).toBeVisible({ timeout: 10000 });
-      // 2026-11-13 回归：未分层 .smart-assignment-modal 的 position:relative
-      // 曾覆盖 DialogContent 的 fixed，弹窗掉到文档流底部。这里用真实布局守住。
-      const dialog = authenticatedPage.getByRole('dialog');
-      expect(await dialog.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
-      const dialogBox = await dialog.boundingBox();
-      const viewport = authenticatedPage.viewportSize();
-      expect(dialogBox).not.toBeNull();
-      if (dialogBox && viewport) {
-        expect(Math.abs(dialogBox.x + dialogBox.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(4);
-        expect(dialogBox.y).toBeGreaterThanOrEqual(0);
-        expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(viewport.height + 1);
-      }
-      const manualTab = authenticatedPage.locator('button[role="tab"]:has-text("Manual Selection")');
-      if (await manualTab.isVisible()) {
-        await manualTab.click();
-      }
-      // Count removable assignments
-      const removableItems = await authenticatedPage.locator('.assignment-item, tr[data-assignment], input[type="checkbox"][name*="assignment"]').count();
-      // Should match the detail count
-      expect(removableItems).toBe(detailCount);
-      await authenticatedPage.keyboard.press('Escape');
-    });
-  });
   test.describe('Cross-Page Consistency', () => {
     test(`${tags.integration} assignment history and audit trail`, async ({
       authenticatedPage,

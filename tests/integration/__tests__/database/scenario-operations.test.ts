@@ -96,63 +96,6 @@ describe('Scenario Database Operations', () => {
       expect(created.status).toBe('active');
     });
 
-    // Skip this test - SQLite foreign key enforcement is unreliable in parallel test environments
-    // The FK constraint test passes individually but fails intermittently when run with other tests
-    // due to connection pool behavior. FK constraints are tested at the application layer.
-    it.skip('should enforce foreign key constraints', async () => {
-      // Re-enable foreign keys for this specific test connection
-      await db.raw('PRAGMA foreign_keys = ON');
-
-      const scenarioId = randomUUID();
-
-      // Test if foreign key constraints are actually enforced by trying an invalid insert
-      let foreignKeysEnforced = false;
-      try {
-        await db('scenarios').insert({
-          id: randomUUID(),
-          name: 'FK Test',
-          created_by: 'definitely-non-existent-user-id-12345',
-          scenario_type: 'branch',
-          created_at: new Date(),
-          updated_at: new Date()
-        });
-        // If we get here, FK is not enforced - clean up and skip
-        await db('scenarios').where('name', 'FK Test').del();
-      } catch {
-        foreignKeysEnforced = true;
-      }
-
-      if (!foreignKeysEnforced) {
-        console.warn('Foreign keys not enforced in SQLite test database, skipping constraint test');
-        return;
-      }
-
-      // Should fail with invalid created_by
-      await expect(
-        db('scenarios').insert({
-          id: scenarioId,
-          name: 'Invalid Creator',
-          created_by: 'non-existent-user-id',
-          scenario_type: 'branch',
-          created_at: new Date(),
-          updated_at: new Date()
-        })
-      ).rejects.toThrow();
-
-      // Should fail with invalid parent_scenario_id
-      await expect(
-        db('scenarios').insert({
-          id: scenarioId,
-          name: 'Invalid Parent',
-          parent_scenario_id: 'non-existent-scenario-id',
-          created_by: testData.people[0].id,
-          scenario_type: 'branch',
-          created_at: new Date(),
-          updated_at: new Date()
-        })
-      ).rejects.toThrow();
-    });
-
     it('should cascade delete scenario data', async () => {
       const scenarioId = randomUUID();
       

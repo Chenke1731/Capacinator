@@ -1,6 +1,7 @@
 import { Page, TestInfo, errors } from '@playwright/test';
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import { isCriticalNetworkError } from './network-error-policy';
 
 interface ErrorContext {
   testName: string;
@@ -240,18 +241,9 @@ export class E2EErrorHandler {
    * Determine if network error is critical
    */
   private isCriticalNetworkError(error: any): boolean {
-    // 404s for certain resources are ok
-    if (error.status === 404 && error.url.includes('/api/recommendations')) {
-      return false;
-    }
-
-    // 401s might be expected in some tests
-    if (error.status === 401 && this.testInfo.title.includes('authentication')) {
-      return false;
-    }
-
-    // 500s are always critical
-    return error.status >= 500;
+    // 分类策略收敛在 network-error-policy.ts（纯函数，Jest 对拍）：
+    // 只有 recommendations 的 404 可忽略，其余 404 是缺失路由 = 关键错误。
+    return isCriticalNetworkError(error, this.testInfo.title);
   }
 
   /**

@@ -207,6 +207,8 @@ export class UserPermissionsController extends BaseController {
       individualPermissions.forEach((perm: Record<string, any>) => {
         permissionMap.set(perm.permission_id, {
           ...perm,
+          // SQLite 的 0/1 归一成布尔：同一份列表里角色条目的 granted 是布尔
+          granted: !!perm.granted,
           source: 'override'
         });
       });
@@ -518,7 +520,8 @@ export class UserPermissionsController extends BaseController {
       .first();
     
     if (individualPermission) {
-      return individualPermission.granted;
+      // SQLite 把布尔存成 0/1：归一成布尔，与下面两条路径的返回类型一致
+      return !!individualPermission.granted;
     }
     
     // Check role-based permission

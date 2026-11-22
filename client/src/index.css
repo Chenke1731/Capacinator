@@ -102,7 +102,9 @@ button:hover {
   border-color: var(--primary-text);
   background-color: var(--bg-tertiary);
 }
-button:focus,
+/* 2026-11-22: 只给 :focus-visible 画环(旧规则含 :focus——鼠标点击任何按钮都
+   会留下 2px 主色环,需求台折叠钮的"点击后右侧紫竖条"即由此触发);
+   键盘焦点行为不变,与 design-system 的 *:focus-visible 同约定。 */
 button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;

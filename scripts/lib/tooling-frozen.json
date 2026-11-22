@@ -22,7 +22,6 @@
     "scripts/check-backend-review-experiences.mjs": "gate / analysis script without a selftest",
     "scripts/check-build-paths.mjs": "gate / analysis script without a selftest",
     "scripts/check-bundle-size.mjs": "gate / analysis script without a selftest",
-    "scripts/check-collection.mjs": "gate / analysis script without a selftest",
     "scripts/check-color-debt-ci.mjs": "gate / analysis script without a selftest",
     "scripts/check-css-duplicates.mjs": "gate / analysis script without a selftest",
     "scripts/check-doc-links.mjs": "gate / analysis script without a selftest",

@@ -223,7 +223,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 704,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "staticGaps": [],
@@ -452,7 +452,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -680,7 +680,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -908,7 +908,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -1079,9 +1079,9 @@
           "width": 66.015625,
           "height": 24,
           "font": 12,
-          "top": 427.8046569824219,
+          "top": 427.796875,
           "clipTop": 100,
-          "offsetTop": 327.8046569824219,
+          "offsetTop": 327.796875,
           "left": 403.734375,
           "clipLeft": 250,
           "offsetLeft": 153.734375
@@ -1136,7 +1136,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -1364,7 +1364,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -1592,7 +1592,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 704,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "staticGaps": [],
@@ -1821,7 +1821,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -2049,7 +2049,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -2277,7 +2277,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -2448,9 +2448,9 @@
           "width": 66.015625,
           "height": 24,
           "font": 12,
-          "top": 427.80462646484375,
+          "top": 427.796875,
           "clipTop": 100,
-          "offsetTop": 327.80462646484375,
+          "offsetTop": 327.796875,
           "left": 403.734375,
           "clipLeft": 250,
           "offsetLeft": 153.734375
@@ -2505,7 +2505,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],
@@ -2733,7 +2733,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 708,
+      "domNodes": 709,
       "signature": "52|255|2741089467",
       "scope": ".reports-tab-content",
       "axe": [],

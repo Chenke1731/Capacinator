@@ -516,7 +516,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "staticGaps": [],
@@ -1038,7 +1038,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -1559,7 +1559,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -2080,7 +2080,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -2143,13 +2143,13 @@
           "family": "filter-button |",
           "text": "筛选",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(249, 250, 251, 0.96)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            249.23529411764707,
-            250.19607843137257,
-            251.15686274509804
+            249,
+            250,
+            251
           ],
-          "contrast": 17.00496765500572,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 108,
@@ -2167,13 +2167,13 @@
           "family": "quick-filter-btn |",
           "text": "🚫 隐藏已合并",
           "foreground": "rgb(55, 65, 81)",
-          "background": "rgba(141, 142, 143, 0.07)",
+          "background": "rgba(0, 0, 0, 0.03)",
           "effectiveBackground": [
-            247.0235294117647,
-            247.0235294117647,
-            247.0235294117647
+            247,
+            247,
+            247
           ],
-          "contrast": 9.623262573485114,
+          "contrast": 9.621287149598901,
           "textual": true,
           "disabled": false,
           "width": 117.921875,
@@ -2601,7 +2601,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -3122,7 +3122,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -3643,7 +3643,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -4164,7 +4164,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -4685,7 +4685,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -5206,7 +5206,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -5727,7 +5727,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -6248,7 +6248,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -6769,7 +6769,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -7290,7 +7290,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -7811,7 +7811,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -7967,7 +7967,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 416,
+      "domNodes": 417,
       "signature": "8|50|389689517",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -8030,7 +8030,7 @@
           "family": "filter-button |",
           "text": "筛选",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(87, 87, 87, 0.047)",
+          "background": "rgba(0, 0, 0, 0.03)",
           "effectiveBackground": [
             247,
             247,
@@ -8608,7 +8608,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 402,
+      "domNodes": 403,
       "signature": "42|186|1682457537",
       "scope": ".scenarios-page",
       "axe": [],
@@ -8740,7 +8740,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 407,
+      "domNodes": 408,
       "signature": "7|31|3736636660",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -8848,7 +8848,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 423,
+      "domNodes": 424,
       "signature": "10|62|99032912",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -9028,7 +9028,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 454,
+      "domNodes": 455,
       "signature": "21|201|4253775604",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -9549,7 +9549,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "staticGaps": [],
@@ -10071,7 +10071,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -10592,7 +10592,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -11113,7 +11113,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -11176,13 +11176,13 @@
           "family": "filter-button |",
           "text": "筛选",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(31, 41, 55, 0.96)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            30.450980392156865,
-            40.33333333333333,
-            54.372549019607845
+            31,
+            41,
+            55
           ],
-          "contrast": 14.165786838724765,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 108,
@@ -11200,13 +11200,13 @@
           "family": "quick-filter-btn |",
           "text": "🚫 隐藏已合并",
           "foreground": "rgb(229, 231, 235)",
-          "background": "rgba(155, 159, 166, 0.09)",
+          "background": "rgba(255, 255, 255, 0.05)",
           "effectiveBackground": [
-            29.44705882352941,
-            35.8156862745098,
-            50.45490196078431
+            29.133333333333333,
+            35.77647058823529,
+            50.01176470588235
           ],
-          "contrast": 12.559250701380725,
+          "contrast": 12.579406583788993,
           "textual": true,
           "disabled": false,
           "width": 117.921875,
@@ -11634,7 +11634,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -12155,7 +12155,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -12676,7 +12676,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -13197,7 +13197,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -13718,7 +13718,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -14239,7 +14239,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -14760,7 +14760,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -15281,7 +15281,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -15802,7 +15802,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -16323,7 +16323,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -16844,7 +16844,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 380,
+      "domNodes": 381,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -17000,7 +17000,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 416,
+      "domNodes": 417,
       "signature": "8|50|389689517",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -17641,7 +17641,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 402,
+      "domNodes": 403,
       "signature": "42|186|1682457537",
       "scope": ".scenarios-page",
       "axe": [],
@@ -17773,7 +17773,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 407,
+      "domNodes": 408,
       "signature": "7|31|3736636660",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -17881,7 +17881,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 423,
+      "domNodes": 424,
       "signature": "10|62|99032912",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -18061,7 +18061,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 454,
+      "domNodes": 455,
       "signature": "21|201|4253775604",
       "scope": "[role=\"dialog\"]",
       "axe": [],

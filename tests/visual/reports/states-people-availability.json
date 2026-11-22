@@ -58,13 +58,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -223,7 +223,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "staticGaps": [
@@ -255,13 +255,13 @@
           "family": "unified-tab   |",
           "text": "人员",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(0, 0, 0, 0.03)",
+          "background": "color(srgb 0.882039 0.887843 0.899765)",
           "effectiveBackground": [
-            241.18823529411765,
-            242.15686274509804,
-            243.12549019607843
+            225,
+            226,
+            229
           ],
-          "contrast": 15.84921187458464,
+          "contrast": 13.694623433489715,
           "textual": true,
           "disabled": false,
           "width": 100,
@@ -303,13 +303,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -468,7 +468,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -531,13 +531,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "color(srgb 0.926353 0.93098 0.940353)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            236,
+            237,
+            240
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.370897413771368,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -696,7 +696,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -759,13 +759,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -924,7 +924,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -987,13 +987,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -1035,13 +1035,13 @@
           "family": "btn btn-secondary|",
           "text": "列表视图",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(27, 27, 27, 0.035)",
+          "background": "rgba(0, 0, 0, 0.03)",
           "effectiveBackground": [
-            246.98823529411766,
-            246.98823529411766,
-            246.98823529411766
+            247,
+            247,
+            247
           ],
-          "contrast": 16.557242388628644,
+          "contrast": 16.55894215257156,
           "textual": true,
           "disabled": false,
           "width": 90,
@@ -1152,7 +1152,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -1215,13 +1215,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -1380,7 +1380,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -1443,13 +1443,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -1608,7 +1608,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -1671,13 +1671,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(79, 70, 229)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(243, 244, 246)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            243,
+            244,
+            246
           ],
-          "contrast": 6.016625091423448,
+          "contrast": 5.7132601447254086,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -1836,7 +1836,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -1899,13 +1899,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -2064,7 +2064,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "staticGaps": [
@@ -2096,13 +2096,13 @@
           "family": "unified-tab   |",
           "text": "人员",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(255, 255, 255, 0.05)",
+          "background": "color(srgb 0.276549 0.312941 0.37098)",
           "effectiveBackground": [
-            42.41960784313726,
-            51.909803921568624,
-            65.19607843137254
+            71,
+            80,
+            95
           ],
-          "contrast": 12.057594670859316,
+          "contrast": 7.7869419441189365,
           "textual": true,
           "disabled": false,
           "width": 100,
@@ -2144,13 +2144,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -2309,7 +2309,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -2372,13 +2372,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "color(srgb 0.23851 0.276667 0.337647)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            61,
+            71,
+            86
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 4.715124990755974,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -2537,7 +2537,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -2600,13 +2600,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -2765,7 +2765,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -2828,13 +2828,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -2876,13 +2876,13 @@
           "family": "btn btn-secondary|",
           "text": "列表视图",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(241, 241, 243, 0.055)",
+          "background": "rgba(255, 255, 255, 0.05)",
           "effectiveBackground": [
-            29.07843137254902,
-            35.69411764705882,
-            49.87058823529412
+            29.133333333333333,
+            35.77647058823529,
+            50.01176470588235
           ],
-          "contrast": 14.918828250557397,
+          "contrast": 14.903408662771534,
           "textual": true,
           "disabled": false,
           "width": 90,
@@ -2993,7 +2993,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -3056,13 +3056,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -3104,13 +3104,13 @@
           "family": "btn btn-secondary|",
           "text": "列表视图",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(55, 65, 81, 0.996)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            54.850980392156856,
-            64.83921568627451,
-            80.83529411764707
+            55,
+            65,
+            81
           ],
-          "contrast": 9.887622185028155,
+          "contrast": 9.863254791756054,
           "textual": true,
           "disabled": false,
           "width": 90,
@@ -3221,7 +3221,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -3284,13 +3284,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -3449,7 +3449,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],
@@ -3512,13 +3512,13 @@
           "family": "unified-tab unified-tab--active unified-tab--focused |",
           "text": "可用率",
           "foreground": "rgb(165, 180, 252)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "rgb(55, 65, 81)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            55,
+            65,
+            81
           ],
-          "contrast": 7.363342781260568,
+          "contrast": 5.170378268237968,
           "textual": true,
           "disabled": false,
           "width": 114,
@@ -3677,7 +3677,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 301,
+      "domNodes": 302,
       "signature": "50|102|175906475",
       "scope": "main",
       "axe": [],

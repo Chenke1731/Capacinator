@@ -337,3 +337,27 @@ verification: done 2026-11-22 — 变异自证：useCellSave 退回直接调接�
 status: enforced
 note: 失败提示机制只认它看得见的通道——绕过通道的写入失败是静默的，写的时候不会发现。改测试模拟时注意：不带 response 的错误等同于断网，会被重试；要模拟 4xx 就带上 response.status。盲评原编号 F7 / G-E / EXP-NEW-3
 ```
+
+```yaml exp
+id: EXP-028
+source: review/2026-11-22-demand-board-owner-row（盲评 delivery：owner 行淡底在子行/需求行上被行族 :hover 覆盖，同一状态按行族变样；CSS 注释写"悬停时 :hover 底色优先"，与实现相反）
+class: 行级状态标记×同特异度源序竞争
+mechanism_slice: row-state-marker × equal-specificity-source-order × row-family-hover
+disposition: GUARD
+guard: proposed — 给看板行加状态样式时，若同一行类族里存在书写在后、特异度相同的 :hover/:focus 规则会覆盖它，须提特异度（如 .requirements-row.requirements-row[data-…]）或把状态规则移到族规则之后；断言草案 = 静态扫描 App.css 中 .requirements-row* 的状态规则与普通/需求/子行/警示行的 :hover 规则，按"同选择器族 + 特异度相等 + 书写顺序在后"配对报错（机制切片与 lint:ui 规则 6/7 的 owner×顺序面相邻，但对象是"行族悬停覆盖状态"）
+verification: partial 2026-11-22 — 已修（提交 65539852：owner 规则特异度 (0,3,0)；四种行 × 悬停 × 双主题实测淡底与环都在）；缺口 = 真实浏览器用例只有普通行，没有常驻断言覆盖子行/需求行/警示行，故不标 enforced
+status: candidate
+note: 主色 7% 的 owner 淡底被 .requirements-row--sr:hover / --child:hover（同特异度、书写在后）盖掉，plain/warned 却保留——同一状态四种行两种样子；修后统一。教训：行级状态样式的"存在与否"不能由行族或悬停决定；注释里写的"优先级更高/悬停优先"不可信，要量 computed style。盲评原编号 U-1 / D-1
+```
+
+```yaml exp
+id: EXP-029
+source: review/2026-11-22-demand-board-owner-row（盲评 delivery：标记断言只查 outlineStyle !== 'none'，把描边改成透明或 0 宽时仍绿——环实际不可见）
+class: 状态标记测试×只测声明不测计算可见
+mechanism_slice: state-marker-test × computed-visibility-assertion
+disposition: GUARD
+guard: enforced — E2E（tests/e2e/suites/tables/demand-board-cell-popovers.spec.ts）在气泡打开时读 owner 行的 computed outlineWidth / outlineColor 与行底，断言宽度 ≥1px、颜色 alpha ≥0.3、合成对比度 ≥2:1；同用例另断言关闭后标记消失、重开重新出现、换行后恰 1 行被标且属于新行
+verification: done 2026-11-22 — 变异自证三处：outline-color: transparent → 红（alpha 0 < 0.3）；outline-width: 0 → 红（宽度 0 < 1）；去掉标记 effect → 红（属性缺失）；恢复后全绿。单测另覆盖"只在打开时标记 / 行重渲染后重新标记 / 锚点无行时无害"
+status: enforced
+note: "样式声明存在"和"屏幕上看得见"是两件事：outline-style 与 width/color 独立，transparent 或 0 宽仍报 solid。状态高亮的断言要落到 computed 值（宽度/alpha/与背景的合成对比度），只查类名或"是否声明过"等于没测。同族思路见 EXP-025/EXP-026 的"探针必须自证看到了东西"。盲评原编号 U-3 / EXP-NEW
+```

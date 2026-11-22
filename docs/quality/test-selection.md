@@ -153,19 +153,21 @@ Oracle：删掉附件后重跑单个组合——`dashboard` 4 组合像素判定
   - 场景 lane 追加 `--config playwright.scenario.config.ts`。
 - **判定口径**：目标用例在 no-retry + repeat 下首跑全绿，才算收敛证据；一次带重试的绿、或单次全量 T2 的绿，都不单独构成收敛证明。
 
-### 已知跳过债（2026-11-22）
+### 已知跳过债（2026-11-22；同日处置完毕）
 
-以下整段 `describe.skip` 是旧世代死套件（API/schema 已漂移），复活前不得计入覆盖。处置顺序：先确认已执行替代（主题级 oracle），再删除；**禁止只取消 skip 期望转绿**。
+原 7 个整段 `describe.skip` 死套件已按"先确认替代、再删除"政策清偿（2026-11-22）。逐套件替代映射：
 
-- `tests/integration/allocation-validation.test.ts`
-- `tests/integration/controllers/enhancedControllerAudit-fixed.test.ts`
-- `tests/integration/audit/service-layer-audit.test.ts`
-- `tests/integration/audit/controller-audit.test.ts`
-- `tests/integration/import-export-workflow.test.ts`
-- `tests/integration/gaps-analysis.test.ts`
-- `tests/integration/controllers/ImportController.test.ts`
+| 已删除套件 | 已执行替代 |
+|---|---|
+| `allocation-validation.test.ts` | redline journeys（create 0/>200 拒绝）+ **新增** `tests/integration/api/assignment-allocation-bounds.test.ts`（200 边界接受 + update 路径界外拒绝 + 超载警告不阻断；真实 schema/HTTP，变异自证：放宽服务端边界必红） |
+| `gaps-analysis.test.ts` | `report-scenario-slice`（roleCapacityGaps≡视图、场景切片、旧表兼容）+ `gaps-analysis-accuracy` e2e |
+| `audit/service-layer-audit.test.ts` | `AuditService.simple/standalone` 单测 + INV-1/INV-4 静态守卫 + e2e 审计旅程 |
+| `audit/controller-audit.test.ts` | `enhancedAuditMiddleware` 单测 + e2e 审计旅程（scenario create / assignment update 入审计日志） |
+| `controllers/enhancedControllerAudit-fixed.test.ts` | 同上 |
+| `import-export-workflow.test.ts` | `export-scenario` e2e（导出成功/指定场景/省略 sheets/错误/大数据）+ `complex-import-scenarios` e2e（模板下载、导入成功/回滚/大文件）+ `ExcelImporter(V2)/ImportError/importClearTables` 单测 |
+| `controllers/ImportController.test.ts` | 同上（导入器单测 + e2e 导入路径） |
 
-已处置：`tests/integration/utilization-report-api.test.ts` 删除，替换为已执行的 `tests/integration/api/utilization-report-service.test.ts`（日期窗口/聚合/aspiration 回退/超额告警/场景头；`test.failing` 钉住 `summary` 分档的已知产品 bug）。
+已处置：`tests/integration/utilization-report-api.test.ts` 删除，替换为已执行的 `tests/integration/api/utilization-report-service.test.ts`（日期窗口/聚合/aspiration 回退/超额告警/场景头）。
 
 ## 代理预算
 

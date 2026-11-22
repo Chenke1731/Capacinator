@@ -40,11 +40,22 @@ export function chunk(items, size) {
   return out;
 }
 
+/**
+ * 已知长杆优先出队。动态池的墙钟 ≈ max(串行和/N, 最长单 job)；长杆若排到
+ * 队尾，它开工前其他槽位已无事可做，墙钟 = 前面全部 + 长杆。projects
+ * (T2 实测 269s) 是唯一已知长杆，排到队首让它从 t=0 就占住一个槽位。
+ */
+export function prioritize(items) {
+  return items.includes('projects') ? ['projects', ...items.filter((name) => name !== 'projects')] : [...items];
+}
+
 function selftest() {
   const checks = [
     ['parse/dedupe', JSON.stringify(parseProfiles('people, assignments,people')) === JSON.stringify(['people', 'assignments'])],
     ['chunk 2', JSON.stringify(chunk(['a', 'b', 'c'], 2)) === JSON.stringify([['a', 'b'], ['c']])],
     ['chunk 3', JSON.stringify(chunk(['a', 'b', 'c'], 3)) === JSON.stringify([['a', 'b', 'c']])],
+    ['long pole first', JSON.stringify(prioritize(['a', 'projects', 'b'])) === JSON.stringify(['projects', 'a', 'b'])],
+    ['no long pole keeps order', JSON.stringify(prioritize(['b', 'a'])) === JSON.stringify(['b', 'a'])],
     ['known profile', Boolean(profiles.people)],
     ['unknown profile', !profiles['not-a-profile']],
   ];
@@ -89,19 +100,26 @@ function runOne(profile) {
   });
 }
 
+// 动态 worker 池（2026-11-22）：此前是静态分批 chunk(profiles, parallel)——每批
+// 必须等最慢的成员才开下一批。projects(269s) 那一批里另两个 ~25s 的 profile
+// 跑完后两个槽位空转 ~240s，这就是 T2 实测效率 1.58（串行和 731s / 墙钟
+// 463s / parallel 3）的主因。改为常驻队列：槽位一空立刻取下一个，墙钟
+// ≈ max(串行和/N, 最长单 job)。
 const startedAll = Date.now();
 const results = [];
-for (const batch of chunk(profilesToRun, parallel)) {
-  const batchResults = await Promise.all(batch.map(runOne));
-  for (const result of batchResults) {
-    results.push(result);
-    console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.profile} ${result.seconds.toFixed(1)}s`);
-    if (!result.ok) {
-      const lines = result.output.split('\n').filter(Boolean);
-      console.log(lines.slice(-30).map((line) => `  ${line}`).join('\n'));
-    }
+const queue = prioritize(profilesToRun);
+const report = (result) => {
+  results.push(result);
+  console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.profile} ${result.seconds.toFixed(1)}s`);
+  if (!result.ok) {
+    const lines = result.output.split('\n').filter(Boolean);
+    console.log(lines.slice(-30).map((line) => `  ${line}`).join('\n'));
   }
-}
+};
+const worker = async () => {
+  while (queue.length) report(await runOne(queue.shift()));
+};
+await Promise.all(Array.from({ length: Math.min(parallel, queue.length) }, () => worker()));
 const failed = results.filter((result) => !result.ok);
 const wall = ((Date.now() - startedAll) / 1000).toFixed(1);
 console.log(`\n${failed.length ? 'FAIL' : 'PASS'} verify-states-many: ${results.length - failed.length}/${results.length} passed, wall=${wall}s, parallel=${parallel}`);

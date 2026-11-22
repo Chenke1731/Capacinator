@@ -10,8 +10,9 @@
  * T0 = fast iteration (typecheck + eslint changed + related Jest + at most 2 states profiles)
  * T1 = batch end (T0 + full states for affected profiles + cache keys + mapped E2E
  *      + related server-integration for server code)
- * T2 = milestone (unconditional full run: doctor/lint/typecheck/Jest/collection/
- *      redline/colors/states/visual/E2E — never derived from the working tree)
+ * T2 = milestone (unconditional full run: doctor/lint/typecheck (root, production,
+ *      client and spec budgets)/Jest/collection/redline/colors/states/visual/
+ *      U2/U4/E2E — never derived from the working tree)
  *
  * Exit codes: 0 = pass/printed plan, 1 = a command failed, 2 = cannot cover the
  * change at this tier (e.g. wide UI change at T0) or no tools.
@@ -20,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { classifyFiles, selfTest, u4PagesFor, groupE2eByLane, toolingSelftestsFor, toolingFrozenReason, isVerificationTooling, CHECK_STEPS } from './lib/verify-map.mjs';
+import { classifyFiles, selfTest, u4PagesFor, groupE2eByLane, toolingSelftestsFor, toolingFrozenReason, isVerificationTooling, CHECK_STEPS, U4_PAGE_IDS } from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,6 +62,9 @@ const T2_STEPS = [
   ['doctor', 'Environment doctor', 'node', ['scripts/verify-doctor.mjs']],
   ['lint', 'Lint', 'npm', ['run', 'lint']],
   ['typecheck', 'Typecheck (root)', 'npm', ['run', 'typecheck']],
+  // strict:false differs from the root config (2026-10-16: a narrowing that
+  // passed the root check broke `npm run build`). pre-commit ran it; T2 did not.
+  ['typecheck', 'Typecheck (production config)', 'npx', ['tsc', '-p', 'tsconfig.production.json', '--noEmit']],
   ['typecheck', 'Typecheck (client budget)', 'node', ['scripts/client-typecheck-budget.mjs']],
   ['typecheck', 'Typecheck (spec budget)', 'node', ['scripts/spec-typecheck-budget.mjs']],
   ['jest', 'Jest (all projects)', 'npx', ['jest', '--config', 'jest.config.cjs']],
@@ -69,13 +73,19 @@ const T2_STEPS = [
   ['colors', 'Color inventory (verify:colors)', 'npm', ['run', 'verify:colors']],
   ['states', 'States matrix (all profiles)', 'node', ['scripts/verify-states-many.mjs', '--profiles', Object.keys(profiles).join(','), '--parallel', '3']],
   ['visual', 'Visual matrix (4 shards)', 'npm', ['run', 'verify:visual:shards', '--', '--shards', '4']],
+  // U2/U4 ran at T1 only when a change touched their surface, so a milestone
+  // could pass without them (blind review 2026-11-22, G). Measured 2026-11-22:
+  // U2 strict 82s, U4 all pages 36s — both green on the current tree.
+  ['u2', 'U2 CSS isolation (strict)', 'node', ['scripts/verify-css-isolation.mjs', '--all', '--strict']],
+  ['u4', 'U4 state matrix (all pages)', 'node', ['scripts/verify-state-completeness.mjs', '--pages', U4_PAGE_IDS.join(','), '--states', 'loading,empty,error,forbidden', '--strict']],
   ['e2e', 'Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs']],
   ['e2e', 'Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
   ['e2e', 'Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],
 ];
 // Families the milestone rule names (states 全量 + visual + jest + verify:colors
-// + E2E, plus the lint/typecheck preamble). The manifest may add more, never fewer.
-const T2_RULE_FAMILIES = ['lint', 'typecheck', 'jest', 'colors', 'states', 'visual', 'e2e'];
+// + U2 + U4 + E2E, plus the lint/typecheck preamble). The manifest may add
+// more, never fewer.
+const T2_RULE_FAMILIES = ['lint', 'typecheck', 'jest', 'colors', 'states', 'visual', 'u2', 'u4', 'e2e'];
 
 // Only the change-derived tiers may short-circuit on a clean tree.
 const nothingToVerify = (tier, changedCount) => changedCount === 0 && tier !== 't2';
@@ -97,6 +107,10 @@ function tierSelfTest() {
     ['T0/T1 run when files changed', !nothingToVerify('t0', 1) && !nothingToVerify('t1', 2)],
     ['T2 manifest covers every family the rule names', T2_RULE_FAMILIES.every((family) => families.includes(family))],
     ['T2 re-checks the conditional-assertion baseline before running E2E', T2_STEPS.some(([, , , cmdArgs]) => cmdArgs.includes('scripts/check-conditional-assert.mjs'))],
+    ['T2 compiles the production config', T2_STEPS.some(([, , cmd, cmdArgs]) => cmd === 'npx' && cmdArgs.includes('tsconfig.production.json'))],
+    // A typo in the manifest used to surface only when that step ran — at
+    // minute 25 of a milestone. Every node script must exist before T2 starts.
+    ['every T2 node script exists', T2_STEPS.filter(([, , cmd]) => cmd === 'node').every(([, , , cmdArgs]) => fs.existsSync(path.join(ROOT, cmdArgs[0])))],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);

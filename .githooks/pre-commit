@@ -80,7 +80,11 @@ if [ -n "$STAGED_TS" ]; then
   # 生产配置独立跑(strict:false 与根配置不同——2026-10-16 曾漏网:
   # BackfillParseResult 判别收窄在 strict 下通过、在生产配置下失败,
   # npm run build 断而 pre-commit 全绿)
-  STAGED_SERVER_TS=$(echo "$STAGED_TS" | grep -c "^src/server/" || true)
+  # 2026-11-22：按完整暂存集判断。原先只看"第一个"暂存的 ts 文件——客户端或
+  # 测试文件排在前面时，后面的 src/server 改动会让这一步被整段跳过。
+  # 用名单+前缀，不用 'src/server/**/*.ts'：那种写法匹配不到直接放在
+  # src/server/ 下的 index.ts / app.ts / env.ts。
+  STAGED_SERVER_TS=$(git diff --cached --name-only -- '*.ts' '*.tsx' | grep -c "^src/server/" || true)
   if [ "$STAGED_SERVER_TS" -gt 0 ]; then
     echo "── Server production tsc (--noEmit) ──"
     npx tsc -p tsconfig.production.json --noEmit 2>/dev/null
@@ -127,7 +131,7 @@ fi
 # （if (response.ok()) { expect } / 没内容就 return 跳过后面的断言……）。
 # settings-permissions 靠这种写法在一个接口全 500 的页面上绿了 16 个月。
 # --check 只读：下调基线走验证流程，钩子不改工作区。
-STAGED_E2E_SPEC=$(git diff --cached --name-only -- 'tests/e2e/**/*.spec.ts' | head -1)
+STAGED_E2E_SPEC=$(git diff --cached --name-only -- 'tests/e2e/**' | grep '\.spec\.ts$' | grep -v '/archived/' | head -1)
 if [ -n "$STAGED_E2E_SPEC" ]; then
   echo "── Conditional assertions (E2E specs, baseline only-down) ──"
   node scripts/check-conditional-assert.mjs --check

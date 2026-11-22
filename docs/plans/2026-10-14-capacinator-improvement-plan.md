@@ -446,7 +446,7 @@ UI代码定位：[People](../../client/src/pages/People.tsx)、[Projects](../../
 
 ### 台账维护规则（2026-11-22 拆分时立）
 
-- 新批次行写 `docs/plans/ledger.md`（热账，目标 ≤30KB、单次可整读）；行=结论+指针（提交 hash、一句验收、file:line），实施长文留 commit body 或当批独立 plan 文档。
+- 新批次行写 `docs/plans/ledger.md`（热账，目标 ≤30KB、单次可整读）；行=结论+指针（提交 hash、一句验收、file:line），实施长文留 commit body 或当批独立 plan 文档。**可读性铁律（2026-11-22 用户反馈）：单行目标 ≤600B**——表格行不能换行，超出即拆详卡文档（per-batch），行内只留范围+出口+详卡链接（I21 系列是样例）。
 - 行关闭即移入当期归档卷（当前 2026-10/2026-11 两卷）；归档动作绑 t2-* tag/里程碑机械触发，批中不做。热账超 30KB 或归档卷超 200KB 时按月开新卷。
 - 领号/查重：`node scripts/check-ledger.mjs --next <前缀>`（已覆盖计划+全部 ledger 卷）；快照：`--status`。
 

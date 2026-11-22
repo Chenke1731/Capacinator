@@ -216,18 +216,42 @@ describe('utilization report: date window', () => {
     expect(report.overutilized[0].allocation_status).toBe('OVER_ALLOCATED');
   });
 
-  test('relative availability shapes the bucket (80% person counts as over at 100 total)', async () => {
-    // Person with 80% availability: 100% window load is 125% relative → over.
-    await db('people').where({ id: PERSON_ID }).update({ default_availability_percentage: 80 });
-    await seedAssignment(BASELINE_SCENARIO_ID, PROJECT_A, 100);
+  // 复审 #4（2026-11-22）：行分类 → 分组数组 → 汇总人数 三层一致性，
+  // 覆盖共享原语 utilizationTier 的全部分支与阈值边界（含可用率 0 →
+  // Unavailable 前置分支，此前手抄版漏掉；100 严格大于 → 满载不算超载）。
+  // 该文件只有这一个 person，故 summary 计数非 0 即 1，无歧义。
+  test.each([
+    // [availability%, window load%, expected row status, in over group, in under group]
+    [0, 50, 'UNAVAILABLE', false, false],
+    [0, 0, 'UNAVAILABLE', false, false],
+    [100, 0, 'AVAILABLE', false, true],
+    [100, 50, 'PARTIALLY_ALLOCATED', false, true],
+    [100, 80, 'FULLY_ALLOCATED', false, false],
+    [100, 100, 'FULLY_ALLOCATED', false, false],
+    [100, 101, 'OVER_ALLOCATED', true, false],
+    [80, 100, 'OVER_ALLOCATED', true, false],
+  ])(
+    'tier consistency: availability %d%%, load %d%% -> %s',
+    async (availability, load, expectedStatus, inOver, inUnder) => {
+      await db('people').where({ id: PERSON_ID }).update({ default_availability_percentage: availability });
+      if (load > 0) await seedAssignment(BASELINE_SCENARIO_ID, PROJECT_A, load);
 
-    const report = await service().getUtilizationReport({
-      startDate: '2026-01-15',
-      endDate: '2026-02-15',
-    });
-    expect(report.summary.peopleOverutilized).toBe(1);
-    await db('people').where({ id: PERSON_ID }).update({ default_availability_percentage: 100 });
-  });
+      const report = await service().getUtilizationReport({
+        startDate: '2026-01-15',
+        endDate: '2026-02-15',
+      });
+      const row = personRow(report);
+      expect(row.allocation_status).toBe(expectedStatus);
+
+      const inOverGroup = report.overutilized.some((p: any) => String(p.person_id) === PERSON_ID);
+      const inUnderGroup = report.underutilized.some((p: any) => String(p.person_id) === PERSON_ID);
+      expect(inOverGroup).toBe(inOver);
+      expect(inUnderGroup).toBe(inUnder);
+
+      expect(report.summary.peopleOverutilized).toBe(inOver ? 1 : 0);
+      expect(report.summary.peopleUnderutilized).toBe(inUnder ? 1 : 0);
+    }
+  );
 });
 
 describe('utilization report: scenario header', () => {

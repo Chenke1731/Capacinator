@@ -103,6 +103,10 @@
 .unified-tab:hover:not(.unified-tab--disabled) {
   color: var(--text-primary);
   background: var(--bg-hover);
+  /* 2026-11-22: 全局 button:hover { border-color: --primary-text } 会把页签
+     为占位保留的透明 border-bottom 染成紫色,半径 8px 再弯起两端=截断紫条;
+     页签悬停语义只是底色,显式透明覆盖 */
+  border-color: transparent;
 }
 
 .unified-tab--active {

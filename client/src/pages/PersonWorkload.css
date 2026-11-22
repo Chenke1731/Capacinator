@@ -2185,6 +2185,12 @@
   border-bottom-color: var(--primary-color);
   background: color-mix(in srgb, var(--primary-color) 10%, transparent);
 }
+/* 2026-11-22: 全局 button:hover { border-color: --primary-text } 会把未激活月段
+   为占位保留的透明底边染成紫线(悬停泄漏,verify:focus-rings 运行期面 C);
+   激活月段自己的 border-bottom-color 保留(规则特异度更高,悬停不丢指示) */
+.person-workload-page .pw-minimap-month:not(.pw-minimap-month--active):hover {
+  border-color: transparent;
+}
 
 .person-workload-page .pw-minimap-bar {
   width: 8px;

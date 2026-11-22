@@ -140,6 +140,33 @@ function scanStatic() {
   return issues;
 }
 
+/* ── ②c 运行期面 C: 悬停边框泄漏 ──
+   控件为占位/几何保留的"透明单边边框"(如页签的 border-bottom 2px transparent),
+   会被全局 `button:hover { border-color: var(--primary-text) }` 在悬停时染色——
+   激活页签 U 形事故的同族变体(悬停态,静态读 CSS 算不出级联)。 */
+const HOVER_CANDIDATES = () => {
+  const els = [...document.querySelectorAll('button, a, [role="button"]')];
+  const out = [];
+  els.forEach((el, idx) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return;
+    const cs = getComputedStyle(el);
+    const radius = Math.max(...cs.borderRadius.split(' ').map((v) => parseFloat(v) || 0));
+    if (radius < 4) return; // 无圆角不会把线弯成截断条,不属本缺陷面
+    const sides = ['Top', 'Right', 'Bottom', 'Left'];
+    const widths = Object.fromEntries(sides.map((s) => [s, parseFloat(cs[`border${s}Width`]) || 0]));
+    const single = sides.filter((s) => widths[s] >= 1.5);
+    /* 只认"单边占位边框": 恰好一条边 ≥1.5px 且其余边全 0(指示线形状);
+       四边 1px 的透明边框是全局 button 悬停描边的正常载体,不在此列 */
+    if (single.length !== 1) return;
+    const side = single[0];
+    if (!sides.filter((s) => s !== side).every((s) => widths[s] === 0)) return;
+    if (!/transparent|rgba\(0, 0, 0, 0\)/.test(cs[`border${side}Color`])) return;
+    out.push({ idx, side, cls: `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 44)}`, label: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 18) });
+  });
+  return out;
+};
+
 /* ── ② 运行期面: Tab 走查 + 环盒越界判定 ── */
 /* 运行期面 B: 单边指示线 × 圆角弧化(激活页签 U 形事故)。
    级联后的真实圆角只有运行期能算: 扫描所有可交互/状态元素的计算样式,
@@ -231,8 +258,21 @@ async function scanRoute(browser, auth, route) {
       if (info.clipped) clipped.push(info);
     }
     const bent = await s.page.evaluate(SCAN_INDICATORS);
+    /* 面 C: 逐个悬停"透明单边边框"候选,看是否被全局 hover 规则染色 */
+    const cands = await s.page.evaluate(HOVER_CANDIDATES);
+    const hoverLeaks = [];
+    const all = s.page.locator('button, a, [role="button"]');
+    for (const c of cands.slice(0, 40)) {
+      const el = all.nth(c.idx);
+      try {
+        await el.hover({ timeout: 800 });
+        await s.page.waitForTimeout(260); // 等 0.2s 过渡走完,读终值而非中间色
+        const color = await el.evaluate((e, side) => getComputedStyle(e)[`border${side}Color`], c.side);
+        if (!/transparent|rgba\(0, 0, 0, 0\)/.test(color)) hoverLeaks.push({ ...c, color });
+      } catch { /* 被遮挡/不可悬停,跳过 */ }
+    }
     if (s.errors.length) return { route, skipped: `page errors: ${s.errors[0].slice(0, 120)}`, visited: visited.length };
-    return { route, visited: visited.length, outlined: visited.filter((v) => v.fv && v.ow > 0).length, clipped, bent };
+    return { route, visited: visited.length, outlined: visited.filter((v) => v.fv && v.ow > 0).length, clipped, bent, hoverLeaks };
   } catch (e) {
     return { route, skipped: String(e.message).split('\n')[0].slice(0, 160), visited: visited.length };
   } finally {
@@ -262,8 +302,15 @@ if (!STATIC_ONLY) {
     for (const route of ROUTES) {
       const r = await scanRoute(browser, auth, route);
       if (r.skipped) { console.log(`  SKIP ${route} — ${r.skipped}`); continue; }
-      if (r.clipped.length === 0 && r.bent.length === 0) {
-        console.log(`  PASS ${route} — 焦点 ${r.visited} 个/带环 ${r.outlined} 个,环盒零裁切,单边指示线零弧化`);
+      if (r.clipped.length === 0 && r.bent.length === 0 && r.hoverLeaks.length === 0) {
+        console.log(`  PASS ${route} — 焦点 ${r.visited} 个/带环 ${r.outlined} 个,环盒零裁切,单边指示线零弧化,悬停边框零泄漏`);
+      } else if (r.hoverLeaks.length > 0) {
+        console.log(`  FAIL ${route} — 悬停边框泄漏 ${r.hoverLeaks.length} 处:`);
+        for (const h of r.hoverLeaks) {
+          console.log(`       <${h.cls}> 「${h.label}」border-${h.side.toLowerCase()} 静止 transparent → 悬停 ${h.color}(全局 button:hover 染色)`);
+          findings.push(`${route} <${h.cls}> 悬停边框泄漏(border-${h.side.toLowerCase()} → ${h.color})`);
+        }
+        if (r.clipped.length || r.bent.length) console.log(`       (另有环裁切 ${r.clipped.length} / 指示线弧化 ${r.bent.length})`);
       } else if (r.clipped.length === 0) {
         console.log(`  FAIL ${route} — 单边指示线弧化 ${r.bent.length} 处:`);
         for (const b of r.bent) {
@@ -285,7 +332,11 @@ if (!STATIC_ONLY) {
 
 console.log(findingSummary(findings));
 function findingSummary(list) {
-  if (!list.length) return '\n焦点环排查: 0 处问题(静态面 + 运行期面)';
-  return `\n焦点环排查: ${list.length} 处问题(静态 ${list.filter((x) => x.includes(':focus')).length} / 运行期 ${list.filter((x) => x.includes('焦点环被裁')).length})`;
+  if (!list.length) return '\n焦点环排查: 0 处问题(静态面 A/B + 运行期面 A/B/C)';
+  const hover = list.filter((x) => x.includes('悬停边框泄漏')).length;
+  const bent = list.filter((x) => x.includes('弧化')).length;
+  const clip = list.filter((x) => x.includes('被裁')).length;
+  const stat = list.length - hover - bent - clip;
+  return `\n焦点环排查: ${list.length} 处问题(静态 ${stat} / 环裁切 ${clip} / 指示线弧化 ${bent} / 悬停边框泄漏 ${hover})`;
 }
 process.exit(STRICT && findings.length ? 1 : 0);

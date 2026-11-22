@@ -188,7 +188,7 @@ describe('enhancedAuditMiddleware', () => {
 
       await new Promise(resolve => setImmediate(resolve));
 
-      expect(mockReq.logger.error).toHaveBeenCalledWith('Auto-audit failed', expect.any(Error));
+      expect(mockReq.logger.error).toHaveBeenCalledWith('Auto-audit failed: no audit row and no outbox row', expect.any(Error));
     });
 
     it('should only audit successful responses', async () => {

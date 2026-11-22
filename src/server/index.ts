@@ -1,8 +1,9 @@
 import { config as dotenvConfig } from 'dotenv';
 import { createExpressApp } from './app.js';
-import { initializeDatabase } from './database/index.js';
+import { initializeDatabase, getDb } from './database/index.js';
 import { initializeAutomaticBackups } from './services/backup/scheduler.js';
 import { initializeE2EDatabase } from './database/init-e2e.js';
+import { AuditOutboxService } from './services/audit/AuditOutboxService.js';
 import { setupGlobalErrorHandlers } from './middleware/enhancedErrorHandler.js';
 import { logger } from './services/logging/config.js';
 import { getConfig } from './config/index.js';
@@ -54,6 +55,10 @@ async function startServer() {
     }
     logger.info('Database ready');
 
+    // I22 债-1: audit rows queued by a previous process (or a failed inline
+    // delivery) are retried here; the loop also sweeps periodically.
+    const stopAuditOutbox = new AuditOutboxService(getDb()).startDeliveryLoop(30_000);
+
     // Create Express app
     const app = await createExpressApp();
 
@@ -79,6 +84,7 @@ async function startServer() {
     // Graceful shutdown
     process.on('SIGTERM', () => {
       logger.info('SIGTERM received, shutting down gracefully');
+      stopAuditOutbox();
       server.close(() => {
         logger.info('Server closed');
         process.exit(0);
@@ -87,6 +93,7 @@ async function startServer() {
 
     process.on('SIGINT', () => {
       logger.info('SIGINT received, shutting down gracefully');
+      stopAuditOutbox();
       server.close(() => {
         logger.info('Server closed');
         process.exit(0);

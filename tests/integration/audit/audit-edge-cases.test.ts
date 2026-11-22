@@ -5,6 +5,7 @@ import request from 'supertest';
 import knex, { Knex } from 'knex';
 import { createEnhancedAuditMiddleware } from '../../../src/server/middleware/enhancedAuditMiddleware.js';
 import { Logger } from '../../../src/server/services/logging/Logger.js';
+import { up as createAuditOutboxTable } from '../../../src/server/database/migrations/079_audit_outbox';
 
 // Mock the config module
 jest.mock('../../../src/server/config/index.js', () => ({
@@ -73,6 +74,9 @@ describe('Audit System Edge Cases and Error Scenarios', () => {
       table.index(['table_name', 'record_id']);
       table.index('changed_at');
     });
+
+    // I22 债-1: audit writes require the outbox table (migration 079).
+    await createAuditOutboxTable(db);
 
     await db.schema.createTable('test_entities', (table) => {
       table.uuid('id').primary();

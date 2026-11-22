@@ -147,7 +147,10 @@ export function createAutoAuditMiddleware(database: Knex, tableName: string) {
               );
             }
           } catch (error) {
-            req.logger?.error('Auto-audit failed', error);
+            // I22 债-1: auto-audit cannot change the response after res.send.
+            // If even the outbox enqueue failed, this response has neither an
+            // audit_log row nor an outbox row — the only signal is this error.
+            req.logger?.error('Auto-audit failed: no audit row and no outbox row', error);
           }
         })();
       }
@@ -322,7 +325,10 @@ export function autoAuditMiddleware(tableName: string) {
               );
             }
           } catch (error) {
-            req.logger.error('Auto-audit failed', error);
+            // I22 债-1: same as createAutoAuditMiddleware — the response is
+            // already committed, so an enqueue failure has no user-visible
+            // signal beyond this error log.
+            req.logger.error('Auto-audit failed: no audit row and no outbox row', error);
           }
         })();
       }

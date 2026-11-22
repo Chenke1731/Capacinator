@@ -1,6 +1,7 @@
 import { describe, test, it, expect, beforeAll, afterAll, beforeEach, afterEach, jest } from '@jest/globals';
 
 import { AuditService, AuditConfig } from '../../../../src/server/services/audit/AuditService';
+import { up as createAuditOutboxTable } from '../../../../src/server/database/migrations/079_audit_outbox';
 import knex, { Knex } from 'knex';
 
 describe('AuditService - Simple Tests', () => {
@@ -35,6 +36,9 @@ describe('AuditService - Simple Tests', () => {
       table.index(['table_name', 'record_id']);
       table.index('changed_at');
     });
+
+    // I22 债-1: audit writes require the outbox table (migration 079).
+    await createAuditOutboxTable(db);
 
     testConfig = {
       maxHistoryEntries: 10,
@@ -420,5 +424,47 @@ describe('AuditService - Simple Tests', () => {
     expect(actualHistory[0].action).toBe('UPDATE');
     expect(actualHistory[1].action).toBe('CREATE');
     expect(actualHistory.every(entry => !entry.comment || !entry.comment.includes('Undo'))).toBe(true);
+  });
+
+  // I22 债-1 review G-1: every DB call after enqueue is inside the failure
+  // boundary. A failed pending read must leave the row queued, not reject
+  // logChange (the business write/response is already past).
+  test('a failed outbox read never rejects logChange after enqueue succeeds', async () => {
+    const inserted: Array<Record<string, unknown>> = [];
+    const auditLogCalls: string[] = [];
+    const fakeDb = ((tableName: string) => {
+      if (tableName === 'audit_outbox') {
+        return {
+          insert: async (row: Record<string, unknown>) => {
+            inserted.push(row);
+          },
+          where: () => ({
+            first: async () => {
+              throw new Error('outbox read failed');
+            },
+            update: async () => {
+              throw new Error('retry metadata update failed');
+            },
+            del: async () => {
+              throw new Error('outbox delete failed');
+            }
+          })
+        };
+      }
+      auditLogCalls.push(tableName);
+      throw new Error(`unexpected table ${tableName}`);
+    }) as any;
+
+    const service = new AuditService(fakeDb, testConfig);
+    const id = await service.logChange({
+      tableName: 'people',
+      recordId: 'person-1',
+      action: 'CREATE',
+      newValues: { name: 'probe' }
+    });
+
+    expect(id).toBeTruthy();
+    expect(inserted).toHaveLength(1); // durable intent
+    expect(auditLogCalls).toEqual([]); // delivery never reached audit_log
   });
 });

@@ -1,6 +1,7 @@
 import { describe, test, it, expect, beforeAll, afterAll, beforeEach, afterEach, jest } from '@jest/globals';
 
 import { AuditService, AuditConfig } from '../../../../src/server/services/audit/AuditService';
+import { up as createAuditOutboxTable } from '../../../../src/server/database/migrations/079_audit_outbox';
 import knex, { Knex } from 'knex';
 
 // No setup file interference here
@@ -37,6 +38,9 @@ describe('AuditService - Standalone Tests', () => {
       table.index(['table_name', 'record_id']);
       table.index('changed_at');
     });
+
+    // I22 债-1: audit writes require the outbox table (migration 079).
+    await createAuditOutboxTable(db);
 
     testConfig = {
       maxHistoryEntries: 10,

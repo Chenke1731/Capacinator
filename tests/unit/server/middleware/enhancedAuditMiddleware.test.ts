@@ -417,7 +417,7 @@ describe('Enhanced Audit Middleware', () => {
       await new Promise(resolve => setTimeout(resolve, 10));
 
       expect(mockLogger.error).toHaveBeenCalledWith(
-        'Auto-audit failed',
+        'Auto-audit failed: no audit row and no outbox row',
         expect.any(Error)
       );
     });

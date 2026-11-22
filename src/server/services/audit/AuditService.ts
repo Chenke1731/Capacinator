@@ -1,5 +1,6 @@
 import { Knex } from 'knex';
-import { v4 as uuidv4 } from 'uuid';
+import { buildAuditLogRow } from './auditEntry.js';
+import { AuditOutboxService } from './AuditOutboxService.js';
 
 export interface AuditLogEntry {
   id: string;
@@ -50,6 +51,12 @@ export class AuditService {
     this.config = config;
   }
 
+  /**
+   * Build the audit row, persist the intent to audit_outbox, then try to
+   * deliver it to audit_log. A rejected promise means neither the audit row nor
+   * the outbox row exists (enqueue failed). A resolved id means the intent is
+   * durable; the audit_log row is present now or will be after a retry.
+   */
   async logChange(params: {
     tableName: string;
     recordId: string;
@@ -62,41 +69,20 @@ export class AuditService {
     userAgent?: string;
     comment?: string;
   }): Promise<string> {
-    const auditId = uuidv4();
-    
-    // Filter sensitive fields
-    const filteredOldValues = this.filterSensitiveFields(params.oldValues);
-    const filteredNewValues = this.filterSensitiveFields(params.newValues);
-    
-    // Calculate changed fields for UPDATE operations
-    // I01v 交付评审 N5：业务域前缀事件（INTAKE_UPDATE 等）同样应记变更字段
-    const isUpdateAction = params.action === 'UPDATE' || String(params.action).endsWith('_UPDATE');
-    const changedFields = isUpdateAction
-      ? this.getChangedFields(filteredOldValues || undefined, filteredNewValues || undefined)
-      : null;
+    // I22 债-1：审计意图先持久化到 outbox，再尝试投递 audit_log。
+    // enqueue 失败 = 连排队都做不到 → 抛给调用方（没有审计也没有 outbox）。
+    // 投递失败不抛：行留在 outbox，由启动/定时重试，业务响应不受影响。
+    const auditEntry = buildAuditLogRow(params, this.config.sensitiveFields);
+    const outbox = new AuditOutboxService(this.db);
+    await outbox.enqueue(auditEntry);
 
-    const auditEntry: Partial<AuditLogDbEntry> = {
-      id: auditId,
-      table_name: params.tableName,
-      record_id: params.recordId,
-      action: params.action,
-      changed_by: params.changedBy || null,
-      old_values: filteredOldValues ? JSON.stringify(filteredOldValues) : null,
-      new_values: filteredNewValues ? JSON.stringify(filteredNewValues) : null,
-      changed_fields: changedFields ? JSON.stringify(changedFields) : null,
-      request_id: params.requestId || null,
-      ip_address: params.ipAddress || null,
-      user_agent: params.userAgent || null,
-      comment: params.comment || null,
-      changed_at: new Date()
-    };
+    const delivered = await outbox.deliver(auditEntry.id);
+    if (delivered) {
+      // Cleanup old entries if needed
+      await this.cleanupOldEntries(params.tableName, params.recordId);
+    }
 
-    await this.db('audit_log').insert(auditEntry);
-    
-    // Cleanup old entries if needed
-    await this.cleanupOldEntries(params.tableName, params.recordId);
-    
-    return auditId;
+    return auditEntry.id;
   }
 
   async getAuditHistory(
@@ -390,37 +376,6 @@ export class AuditService {
       total: (total as any)?.count || 0,
       entries: entries.map(this.parseAuditEntry)
     };
-  }
-
-  private filterSensitiveFields(values?: Record<string, any>): Record<string, any> | null {
-    if (!values) return null;
-    
-    const filtered = { ...values };
-    this.config.sensitiveFields.forEach(field => {
-      if (field in filtered) {
-        filtered[field] = '[REDACTED]';
-      }
-    });
-    
-    return filtered;
-  }
-
-  private getChangedFields(
-    oldValues?: Record<string, any>, 
-    newValues?: Record<string, any>
-  ): string[] | null {
-    if (!oldValues || !newValues) return null;
-    
-    const changed: string[] = [];
-    const allKeys = new Set([...Object.keys(oldValues), ...Object.keys(newValues)]);
-    
-    for (const key of allKeys) {
-      if (JSON.stringify(oldValues[key]) !== JSON.stringify(newValues[key])) {
-        changed.push(key);
-      }
-    }
-    
-    return changed.length > 0 ? changed : null;
   }
 
   private async cleanupOldEntries(tableName: string, recordId: string): Promise<void> {

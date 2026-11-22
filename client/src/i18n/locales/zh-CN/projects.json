@@ -457,6 +457,7 @@
     },
     "arCountNote": "({{count}} AR)",
     "colIteration": "迭代",
+    "srStatesMore": "另 {{count}} 态",
     "selectAll": "全选当前筛选结果",
     "selectRow": "选择「{{name}}」",
     "selectTree": "选择「{{name}}」及其 {{count}} 个子项",

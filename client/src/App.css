@@ -1094,7 +1094,9 @@ input[type="checkbox"] {
 .lifecycle-state-badge--backlog { background: var(--bg-secondary); color: var(--text-tertiary); }
 .lifecycle-state-badge--scheduled { background: var(--primary-light); color: var(--primary-text); } /* 深 3.47→5.2; 浅色 2768 行压深 */
 .lifecycle-state-badge--in_iteration { background: var(--status-success-soft); color: var(--status-success-text); }
-.lifecycle-state-badge--delivered { background: var(--lifecycle-delivered-soft); color: var(--lifecycle-delivered-text); }
+/* 批 3F: delivered 降为终态中性(同 backlog 族)——绿色留给"进行中",
+   终态不再与告警/风险抢注意力;teal 文字保留在行详情/图例语义里 */
+.lifecycle-state-badge--delivered { background: var(--bg-secondary); color: var(--text-secondary); }
 .lifecycle-state-badge--cancelled { background: var(--status-danger-soft); color: var(--status-danger-text); } /* 深 ~4.0→5.4; 浅色 2771 行压深 */
 
 .lifecycle-deadline {
@@ -2121,6 +2123,13 @@ input[type="checkbox"] {
   color: var(--solid-foreground);
   background: var(--primary-solid);
 }
+/* 批 3F: 风险队列非零态——冲突=危险红,逾期=警示琥珀(旧实现 13/3 与待办 18 同灰,
+   "正常信息轻,待处理问题重");激活态(紫)优先级高于风险色,由上方规则承接 */
+.task-view-chip--alert { font-weight: 500; }
+.task-view-chip--conflict { color: var(--status-danger-text); border-color: var(--status-danger-border, var(--status-danger-text)); }
+.task-view-chip--conflict .task-view-count { color: var(--status-danger-text); background: var(--status-danger-soft); }
+.task-view-chip--overdue { color: var(--status-warning-text); border-color: var(--status-warning-border, var(--status-warning-text)); }
+.task-view-chip--overdue .task-view-count { color: var(--status-warning-text); background: var(--status-warning-soft); }
 .personal-views { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
 .personal-views .board-select { min-height: 26px; }
 .personal-view-name { min-height: 26px; width: 130px; font-size: var(--b-fs-body); }
@@ -2266,7 +2275,16 @@ input[type="checkbox"] {
   overflow: hidden;
 }
 
-.requirements-thead > span { position: relative; }
+/* 批 3I: 表头单行+右侧为拖拽 grip 让位 8px(旧宽度=文字宽,标签贴住手柄);
+   选择列豁免——其 24px 勾选框命中盒会被 overflow 裁到 18px(states 实测) */
+.requirements-thead > span:not(.req-select--head) {
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 8px;
+}
+.requirements-thead > span.req-select--head { position: relative; }
 .requirements-thead {
   display: grid;
     /* 批 2C: 全列档字面量=内容地板(见 lib/reqBoardColumns 注释);名称封顶
@@ -2426,9 +2444,12 @@ body.req-col-dragging * {
 .req-kloc--deviated, .req-effort--deviated { color: var(--status-warning-text); font-weight: 600; }
 [data-theme='dark'] .req-kloc--deviated, [data-theme='dark'] .req-effort--deviated { color: var(--status-warning-text); }
 
+/* 批 3I: 数字列右对齐+tabular-nums(契约视觉战术 7;col-r 样式此前定义了
+   但零消费——表头与数据同轴右读);按钮需 width:100% 才吃满轨道 */
 .req-kloc.req-editable, .req-effort.req-editable {
   background: none; border: none; padding: 1px 4px;
-  cursor: pointer; text-align: left;
+  cursor: pointer; text-align: right; width: 100%;
+  font-variant-numeric: tabular-nums;
 }
 .req-kloc.req-editable:hover, .req-effort.req-editable:hover { background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent); }
 
@@ -2631,6 +2652,10 @@ body.req-col-dragging * {
 .req-staff-row--ro { opacity: 0.9; }
 /* 子行(AR): 名称缩进+箭头,整行略弱化 */
 .requirements-row--child { background: color-mix(in srgb, var(--neutral-surface-tint) 2%, transparent); }
+/* 批 3G: 组行底色上浮一级(5%)——契约视觉战术 4(用底色分区,不加框);
+   30+ 行时组边界一眼可扫;悬停仍由 .requirements-row:hover 接管(特异度更高) */
+.requirements-row--sr { background: color-mix(in srgb, var(--neutral-surface-tint) 5%, transparent); }
+.requirements-row--sr.requirements-row--hit { background: color-mix(in srgb, var(--primary) 5%, transparent); }
 .requirements-row--child:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent)); }
 .requirements-name--child { padding-left: 18px; }
 .req-child-arrow { color: var(--text-tertiary, var(--text-secondary)); flex: none; }
@@ -2841,7 +2866,8 @@ body.req-col-dragging * {
   text-align: center;
 }
 .req-pri.req-editable { padding: 3px 10px; min-width: 44px; }
-.req-pri--1 { color: var(--status-danger-text); }
+/* 批 3F: P1 加字重——风险 chip 成为最响的红后,P1 靠字重而非纯色阶占位 */
+.req-pri--1 { color: var(--status-danger-text); font-weight: 600; }
 .req-pri--2 { color: var(--status-warning-text); }
 .req-pri--3, .req-pri--4, .req-pri--5 { color: var(--text-secondary); font-weight: 400; }
 .req-pri.req-editable:hover { background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent); }
@@ -3094,7 +3120,7 @@ body.req-col-dragging * {
 [data-theme='light'] .projects-board .lifecycle-state-badge--backlog { color: var(--text-tertiary); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--scheduled { color: var(--primary-text); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--in_iteration { color: var(--status-success-text); }
-[data-theme='light'] .projects-board .lifecycle-state-badge--delivered { color: var(--lifecycle-delivered-text); }
+[data-theme='light'] .projects-board .lifecycle-state-badge--delivered { color: var(--text-secondary); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--cancelled { color: var(--status-danger-text); }
 [data-theme='light'] .projects-board .lifecycle-warn-chip { color: var(--status-warning-text); }
 [data-theme='light'] .projects-board .lifecycle-deadline--inline.lifecycle-deadline--overdue { color: var(--status-warning-text); }

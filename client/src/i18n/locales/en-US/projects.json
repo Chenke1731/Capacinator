@@ -459,6 +459,7 @@
     },
     "arCountNote": "({{count}} AR)",
     "colIteration": "Iteration",
+    "srStatesMore": "+{{count}} more",
     "selectAll": "Select all filtered rows",
     "selectRow": "Select \"{{name}}\"",
     "selectTree": "Select \"{{name}}\" and its {{count}} child items",

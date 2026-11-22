@@ -300,7 +300,10 @@ export function TagsCell({
             type="button"
             className={`req-tag req-tag--filter ${String(activeTagId) === String(tag.id) ? 'req-tag--filtering' : ''}`}
             title={t('projects:tagSelect.filterHint')}
-            style={{ color: `color-mix(in srgb, ${tag.color || 'var(--tag-default-color)'} ${Math.round(tagInkRatio(tag.color) * 100)}%, var(--tag-ink))` }}
+            /* 批 3F: 标签只留色点,文字中性——彩色文字与琥珀告警/红字 P1 抢注意力
+               (DV-2 判定问句: 去掉文字色读数不变=装饰);过滤态圈线随 currentColor 转中性,
+               点内颜色仍在,足够辨认 */
+            style={{ color: 'var(--text-secondary)' }}
             onClick={(e) => { e.stopPropagation(); onFilterByTag(tag.id); }}
           >
             <span className="req-tag-dot" style={{ background: tag.color || 'var(--tag-default-color)' }} />

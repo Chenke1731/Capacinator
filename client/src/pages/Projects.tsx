@@ -352,7 +352,7 @@ export function Projects() {
   /** U15 个人视图: 任务视图+属性筛选快照,localStorage 按 profile 分键(保存/恢复/删除) */
   const { currentUser } = useUser();
   const personalViewsKey = `capacinator-req-personal-views:${currentUser?.id ?? 'default'}`;
-  const [personalViews, setPersonalViews] = useState<{ name: string; taskView: TaskViewId | ''; filters: Record<string, string> }[]>([]);
+  const [personalViews, setPersonalViews] = useState<{ name: string; taskView: TaskViewId | ''; colPreset?: ColPresetId; filters: Record<string, string> }[]>([]);
   const [appliedPersonalView, setAppliedPersonalView] = useState('');
   const [namingView, setNamingView] = useState(false);
   const [viewName, setViewName] = useState('');
@@ -645,7 +645,9 @@ export function Projects() {
     || taskView || warningFilter
   );
 
-  // ── U15 个人视图动作: 快照=任务视图+属性筛选(含未防抖搜索词),恢复全量回放 ──
+  // ── U15 个人视图动作: 快照=任务视图+列布局+属性筛选(含未防抖搜索词),恢复全量回放 ──
+  // 批 3H: 快照纳入 colPreset——"保存视图"名实相符(旧实现只存筛选,切了列布局的
+  // 用户恢复视图时列布局被静默丢掉);旧 localStorage 条目缺字段回落 'default'
   const persistPersonalViews = (next: typeof personalViews) => {
     setPersonalViews(next);
     localStorage.setItem(personalViewsKey, JSON.stringify(next));
@@ -656,6 +658,7 @@ export function Projects() {
     const snapshot = {
       name,
       taskView,
+      colPreset,
       filters: { ...filters, search: searchInput }
     };
     persistPersonalViews([...personalViews.filter((v) => v.name !== name), snapshot]);
@@ -678,6 +681,7 @@ export function Projects() {
       release_version: v.filters.release_version ?? ''
     });
     setTaskView(v.taskView ?? '');
+    applyColPreset((v as { colPreset?: ColPresetId }).colPreset ?? 'default');
   };
   const deletePersonalView = () => {
     if (!appliedPersonalView) return;
@@ -1115,7 +1119,9 @@ export function Projects() {
             key={v}
             type="button"
             data-testid={`task-view-${v}`}
-            className="task-view-chip hit-24"
+            /* 批 3F: 风险队列(hasConflict/overdue)非零时上色——"正常信息轻,待处理
+               问题重";零值保持中性(健康不与待办抢注意力,旧实现 13/3 与 18 同灰) */
+            className={`task-view-chip hit-24${(v === 'hasConflict' || v === 'overdue') && taskCounts[v] > 0 ? ` task-view-chip--alert task-view-chip--${v === 'hasConflict' ? 'conflict' : 'overdue'}` : ''}`}
             aria-pressed={taskView === v}
             title={t(`projects:taskViews.${v}Hint`)}
             onClick={() => setTaskView((cur) => (cur === v ? '' : v))}
@@ -1231,7 +1237,7 @@ export function Projects() {
             ['projects:board.colPrimary', 'primary'],
             ['common:actions', 'actions']
           ] as const).filter(([, colKey]) => colVisible(colKey)).map(([key, colKey]) => (
-            <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ''}`}
+            <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ['kloc', 'effort'].includes(colKey) ? ' col-r' : ''}`}
                   title={t(`projects:board.colHints.${colKey}`, { defaultValue: t(key) })}>
               {t(key)}
               {colKey !== 'actions' && ( /* 2026-09-23 修: 硬编码 i<10 漏掉后加的列 */
@@ -1406,11 +1412,21 @@ export function Projects() {
               {colVisible('component') && <ComponentCell project={project} options={componentOptions} onSaved={() => handleCellSaved(project.id)} />}
 
               <span className="req-cell-center req-state-dist req-col--lifecycle">
-                {agg.states.map((s: any) => (
+                {/* 批 3G: 组状态封顶 top2+"另 N 态"——flex-wrap 多态时撑破 43px
+                   固定虚拟行高(Projects.tsx:643/1647),且长串难扫读;title 全量 */}
+                {agg.states.slice(0, 2).map((s: any) => (
                   <span key={s.state ?? 'none'} className="req-state-dist-item">
                     {s.count}·{s.state ? t(`projects:lifecycle.state.${s.state}`) : '—'}
                   </span>
                 ))}
+                {agg.states.length > 2 && (
+                  <span
+                    className="req-state-dist-item"
+                    title={agg.states.map((s: any) => `${s.count}·${s.state ? t(`projects:lifecycle.state.${s.state}`) : '—'}`).join(' ')}
+                  >
+                    {t('projects:board.srStatesMore', { count: agg.states.length - 2 })}
+                  </span>
+                )}
               </span>
 
               {/* SR 规模/人月(2026-09-23 用户裁决"参数都可调"):
@@ -1486,7 +1502,16 @@ export function Projects() {
           }
 
           // ── AR 子行: 平铺后独立渲染单元(原 .requirements-children 容器无自身样式,虚线边框转由 --child 类承担) ──
-          const renderChildRow = (child: any) => (
+          /* 批 3G: 子行名称去父前缀显示差异段(父名+分隔符剥离;非前缀关系/剥空回退全名)
+             ——旧实现子行重复父长前缀,列窄时截断后多行同名,辨识度归零;
+             title/搜索/详情仍用全名 */
+          const childDisplayName = (child: any, parent?: any) => {
+            const parentName = parent?.name;
+            if (!parentName || typeof child.name !== 'string' || !child.name.startsWith(parentName)) return child.name;
+            const rest = child.name.slice(parentName.length).replace(/^[\s:：\-—·/]+/, '');
+            return rest || child.name;
+          };
+          const renderChildRow = (child: any, parent?: any) => (
                   <div
                     key={child.id}
                     className={`requirements-row requirements-row--child ${hitIds ? (hitIds.has(child.id) ? 'requirements-row--hit' : 'requirements-row--context') : ''} ${child.id === flashId ? 'requirements-row--flash' : ''}`}
@@ -1501,7 +1526,7 @@ export function Projects() {
                     </span>
                     <span className="requirements-name requirements-name--child req-col--name">
                       <CornerDownRight size={13} className="req-child-arrow" />
-                      <span className="requirements-name-text" title={child.name}>{child.name}</span>
+                      <span className="requirements-name-text" title={child.name}>{childDisplayName(child, parent)}</span>
                       <TagsCell project={child} allTags={tags} onSaved={() => handleCellSaved(child.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
                     </span>
 
@@ -1555,7 +1580,7 @@ export function Projects() {
                   </div>
           );
 
-          return renderChildRow(project);
+          return renderChildRow(project, row.parent);
           };
 
           return (

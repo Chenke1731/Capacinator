@@ -20,6 +20,9 @@ export interface FlatRow<P = any, A = any> {
   agg?: A;
   /** Only present on 'sr' rows — the raw children (iter window needs them). */
   children?: P[];
+  /** Only present on 'child' rows — the parent SR (批 3G: 名称格去父前缀显示差异段,
+   *  title/搜索/详情仍用全名)。 */
+  parent?: P;
 }
 
 export function flattenTrees(
@@ -35,6 +38,6 @@ export function flattenTrees(
     };
     if (!isSR) return [head];
     if (collapsed.has(tree.project.id)) return [head];
-    return [head, ...tree.children.map((c) => ({ project: c, kind: 'child' as const }))];
+    return [head, ...tree.children.map((c) => ({ project: c, kind: 'child' as const, parent: tree.project }))];
   });
 }

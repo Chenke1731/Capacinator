@@ -102,16 +102,21 @@
 /* Tab States */
 .unified-tab:hover:not(.unified-tab--disabled) {
   color: var(--text-primary);
-  background: var(--bg-hover);
-  /* 2026-11-22: 全局 button:hover { border-color: --primary-text } 会把页签
-     为占位保留的透明 border-bottom 染成紫色,半径 8px 再弯起两端=截断紫条;
-     页签悬停语义只是底色,显式透明覆盖 */
+  /* 2026-11-22: 旧 --bg-hover(3% 透明黑)压深仅 ~3%,与栏底对比 1.12:1,
+     悬停几乎无感;改'文字墨色 8% 混入表面'——浅色压深/深色提亮同一公式,
+     与栏底对比 1.24:1(浅)/1.78:1(深),明显但不压过激活态(主色字+底线) */
+  background: color-mix(in srgb, var(--text-primary) 8%, var(--bg-tertiary));
+  /* 全局 button:hover { border-color: --primary-text } 会把页签为占位保留的
+     透明 border-bottom 染成紫色;页签悬停语义只有底色,显式透明覆盖 */
   border-color: transparent;
 }
 
 .unified-tab--active {
   color: var(--primary-text) !important;
-  background: var(--bg-active) !important;
+  /* 2026-11-22: 原 background: var(--bg-active) !important 双重死声明——
+     token 全库未定义(无效值被丢) 且本规则特异度低于三个变体规则
+     (.unified-tab-list--primary/--secondary/--minimal .unified-tab);
+     激活底色一直由变体规则决定,删除以免误导。 */
 }
 
 /* 2026-11-22: 激活指示线改用 ::after 直线——.unified-tab 是 button,全局

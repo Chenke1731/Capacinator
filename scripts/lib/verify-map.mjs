@@ -5,7 +5,11 @@
  * `scripts/check-verify-map.mjs` enforces it). Entries may explicitly say
  * `no-profile` / `no-e2e` with a reason; silence is not allowed.
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const E2E = 'tests/e2e/suites';
 
 export const pageEntries = {
@@ -126,6 +130,10 @@ const BULK_FIXTURE_CONSUMERS = [
   `${E2E}/api/assignment-contracts.spec.ts`,
   `${E2E}/api/estimation-backfill.spec.ts`,
   `${E2E}/crud/assignments.spec.ts`,
+  // Fixture-injected consumer (2026-11-22 review #3): this spec destructures
+  // testDataHelpers from the fixtures without importing the module directly,
+  // so a direct-import census missed it. The live census below now pins the
+  // union (direct imports ∪ testDataHelpers name usage).
   `${E2E}/crud/people.spec.ts`,
   `${E2E}/features/dashboard/dashboard-charts.spec.ts`,
   `${E2E}/features/import-export/complex-import-scenarios.spec.ts`,
@@ -134,6 +142,7 @@ const BULK_FIXTURE_CONSUMERS = [
   `${E2E}/integration/transaction-safety.spec.ts`,
   `${E2E}/performance/load-tests.spec.ts`,
   `${E2E}/reports/capacity-report-accuracy.spec.ts`,
+  `${E2E}/reports/capacity-report-data-structure.spec.ts`,
   `${E2E}/reports/demand-report-accuracy.spec.ts`,
   `${E2E}/reports/gaps-analysis-accuracy.spec.ts`,
   `${E2E}/reports/utilization-assignment-workflow.spec.ts`,
@@ -521,15 +530,41 @@ export function selfTest() {
   // specs still select themselves (a helper path handed to Playwright boots
   // the E2E world and then fails "No tests found"). The registry must pin the
   // ACTUAL consumers per family — the fixed-set version missed all of
-  // scenario-test-utils' real consumers (2026-11-22 review #2).
+  // scenario-test-utils' real consumers (2026-11-22 review #2), and the
+  // frozen-count version missed capacity-report-data-structure, which uses
+  // testDataHelpers purely through fixture injection (review #3). The census
+  // is now LIVE: scan the suite and demand set equality with the registry, so
+  // a new consumer can never be silently dropped from the list.
   const fixtureHelper = classifyChangedFile('tests/e2e/utils/test-data-helpers.ts');
   if (fixtureHelper.e2e.some((spec) => spec.includes('test-data-helpers'))) {
     throw new Error('self-test failed: a shared fixture path must not reach the e2e bucket');
   }
-  if (fixtureHelper.e2e.length !== 23 || !fixtureHelper.e2e.some((spec) => spec.includes('crud/assignments'))
-      || !fixtureHelper.e2e.some((spec) => spec.includes('security/authentication'))) {
-    throw new Error('self-test failed: test-data-helpers must select its full 23-spec consumer census');
-  }
+  const walkSuites = (dir = E2E) => {
+    const out = [];
+    for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      if (entry.isDirectory()) out.push(...walkSuites(`${dir}/${entry.name}`));
+      else if (entry.name.endsWith('.spec.ts')) out.push(`${dir}/${entry.name}`);
+    }
+    return out;
+  };
+  const allSpecs = walkSuites();
+  const readsSpec = (spec, needle) => fs.readFileSync(path.join(ROOT, spec), 'utf8').includes(needle);
+  // Bulk-fixture census: testDataHelpers NAME usage covers direct importers
+  // AND fixture-injected consumers in one union.
+  const assertCensusEquals = (label, censusNeedle, registryFile) => {
+    const census = allSpecs.filter((spec) => readsSpec(spec, censusNeedle)).sort();
+    const registered = [...E2E_HELPER_REGISTRY[registryFile].specs].sort();
+    if (JSON.stringify(census) !== JSON.stringify(registered)) {
+      const missing = census.filter((spec) => !registered.includes(spec));
+      const extra = registered.filter((spec) => !census.includes(spec));
+      throw new Error(
+        `self-test failed: ${label} consumer census drift — missing from registry: ${missing.join(', ') || 'none'}; ` +
+        `registered but not consumers: ${extra.join(', ') || 'none'}`
+      );
+    }
+  };
+  assertCensusEquals('test-data-helpers', 'testDataHelpers', 'tests/e2e/utils/test-data-helpers.ts');
+  assertCensusEquals('scenario-test-utils', "helpers/scenario-test-utils'", 'tests/e2e/helpers/scenario-test-utils.ts');
   const scenarioUtils = classifyChangedFile('tests/e2e/helpers/scenario-test-utils.ts');
   if (!scenarioUtils.e2e.some((spec) => spec.includes('scenarios/basic-operations.spec.ts'))
       || !scenarioUtils.e2e.every((spec) => spec.startsWith('tests/e2e/suites/scenarios/'))) {

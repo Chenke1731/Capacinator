@@ -498,42 +498,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* Reports Page Styles */
-.report-tabs {
-  display: flex;
-  gap: 0.5rem;
-  border-bottom: 2px solid var(--border-color);
-  margin-bottom: 2rem;
-  position: sticky;
-  top: 0;
-  background: var(--bg-primary);
-  z-index: 10;
-  padding: 1rem 0 0 0;
-  margin-top: -1rem;
-}
-
-.report-tabs .tab {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.report-tabs .tab:hover {
-  color: var(--primary-text);
-  background: var(--bg-secondary);
-}
-
-.report-tabs .tab.active {
-  color: var(--primary-text);
-  border-bottom-color: var(--primary-text);
-}
-
+/* 2026-11-22: .report-tabs 家族删除——全库零组件引用(焦点环排查工具持续标注);
+   .report-content 仍在使用,保留 */
 .report-content {
   background: var(--bg-secondary);
   border-radius: 8px;
@@ -1040,42 +1006,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* Settings Page Styles */
-.settings-tabs {
-  display: flex;
-  gap: 0.5rem;
-  border-bottom: 2px solid var(--border-color);
-  margin-bottom: 2rem;
-}
-
-.settings-tabs .tab {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.settings-tabs .tab:hover {
-  color: var(--primary-text);
-  background: var(--bg-secondary);
-}
-
-.settings-tabs .tab.active {
-  color: var(--primary-text);
-  border-bottom-color: var(--primary-text);
-}
-
-.settings-content {
-  background: var(--bg-secondary);
-  border-radius: 8px;
-  padding: 2rem;
-}
-
+/* 2026-11-22: .settings-tabs/.settings-content 删除——全库零组件引用;
+   .settings-section 仍在使用,保留 */
 .settings-section {
   padding: 1.5rem 0;
 }

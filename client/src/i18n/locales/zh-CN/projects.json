@@ -457,6 +457,8 @@
     },
     "arCountNote": "({{count}} AR)",
     "colIteration": "迭代",
+    "moreActions": "更多",
+    "retryLoad": "重新加载",
     "srStatesMore": "另 {{count}} 态",
     "selectAll": "全选当前筛选结果",
     "selectRow": "选择「{{name}}」",

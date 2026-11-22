@@ -24,7 +24,7 @@ const waitFor = <T = void,>(cb: () => T | Promise<T>) => rtlWaitFor(cb, { interv
 // 尾行 req-release-iter)/优先级/实名投入(PrimaryDevCell)/操作。
 // 退役格 → 新格用例映射(OwnerCell/StaffingCell 已从看板退役):
 //   - "staffing column header carries the named+pool legend" → 并入 "renders the new column set"
-//     (KLOC/Effort(pm)/SE/MDE/Primary Dev 列头断言)
+//     (KLOC/Effort (PM)/SE/MDE/Staffing 列头断言)
 //   - "staffing popover lists named people with percentages" → 并入
 //     "role popover lists people (name + primary role) and detaches"(当前人 · % 档)
 //   - "owner popover lists/clears" / "assigns from the unassigned row" → 改写为
@@ -315,8 +315,8 @@ describe('Requirements Board (需求台)', () => {
       // 其后 B3a 14 列: 名称|编号|组件|状态|代码规模|人力人月|SE|MDE|
       // 版本规划|交付计划|迭代|优先级|实名投入|操作(标签已并入名称格)
       expect(headers).toEqual([
-        '', 'Name', 'External No.', 'Component', 'Lifecycle', 'KLOC', 'Effort(pm)',
-        'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Primary Dev', 'Actions'
+        '', 'Name', 'External No.', 'Component', 'Lifecycle', 'KLOC', 'Effort (PM)',
+        'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Staffing', 'Actions'
       ]);
     });
 
@@ -1240,20 +1240,23 @@ describe('Requirements Board (需求台)', () => {
   });
 
   describe('States', () => {
-    test('shows loading state (skeleton, 2026-09-23 P3)', () => {
-      (api.projects.list as jest.Mock).mockImplementation(() => new Promise(() => {}));
+    test('shows loading state (column-shaped skeleton)', () => {
+      (api.projects.boardFeed as jest.Mock).mockImplementation(() => new Promise(() => {}));
       renderComponent();
-      // 骨架屏 3 行占位(替代旧的转圈 spinner)
-      expect(document.querySelectorAll('.req-skeleton-row').length).toBe(3);
+      // 骨架屏 6 行 × 单元格占位(列形状,替代旧的转圈 spinner)
+      expect(document.querySelectorAll('.req-skeleton-row').length).toBe(6);
+      expect(document.querySelectorAll('.req-skeleton-cell').length).toBeGreaterThan(0);
+      expect(document.querySelector('.req-skeleton')?.getAttribute('aria-busy')).toBe('true');
     });
 
-    test('shows error state', async () => {
+    test('shows error state with a retry action', async () => {
       (api.projects.boardFeed as jest.Mock).mockRejectedValueOnce(new Error('Failed to load'));
       renderComponent();
 
       await waitFor(() => {
         expect(screen.getByTestId('error-message')).toBeInTheDocument();
       });
+      expect(screen.getByRole('button', { name: /reload|重新加载/i })).toBeInTheDocument();
     });
 
     test('shows empty state when no demand items', async () => {
@@ -1707,8 +1710,8 @@ describe('Column presets & row detail (U16)', () => {
 
   const HEADER_LABELS: Record<string, string> = {
     name: 'Name', number: 'External No.', component: 'Component', lifecycle: 'Lifecycle',
-    kloc: 'KLOC', effort: 'Effort(pm)', se: 'SE', mde: 'MDE',
-    version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Primary Dev'
+    kloc: 'KLOC', effort: 'Effort (PM)', se: 'SE', mde: 'MDE',
+    version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Staffing'
   };
   const setPreset = (v: string) =>
     fireEvent.change(screen.getByTestId('col-preset-select'), { target: { value: v } });
@@ -1729,7 +1732,7 @@ describe('Column presets & row detail (U16)', () => {
     setPreset('estimate');
     await waitFor(() => expect(headText()).not.toContain('Component'));
     // 预设集(1700 全列档∪空集): component/iter/primary 藏
-    expect(headText()).not.toContain('Primary Dev');
+    expect(headText()).not.toContain('Staffing');
     expect(headText()).not.toContain('Iteration');
     // 非预设列仍在(1700 档无联合隐藏;批 2C 后 1700=中档,预设不吃档位隐藏)
     expect(headText()).toContain('External No.');
@@ -1752,7 +1755,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(headText()).not.toContain('External No.');
     expect(headText()).not.toContain('Release');
     expect(headText()).not.toContain('Iteration');
-    expect(headText()).toContain('Primary Dev'); // 配人域列(1700 档无联合隐藏)
+    expect(headText()).toContain('Staffing'); // 配人域列(1700 档无联合隐藏)
     expect(headText()).toContain('SE');
     expect(headText()).toContain('MDE');
     expect(headText()).toContain('Name');
@@ -1764,7 +1767,7 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
     setPreset('delivery');
     await waitFor(() => expect(headText()).not.toContain('KLOC'));
-    expect(headText()).not.toContain('Effort(pm)');
+    expect(headText()).not.toContain('Effort (PM)');
     expect(headText()).not.toContain('SE');
     expect(headText()).not.toContain('MDE');
     expect(headText()).not.toContain('Number');

@@ -56,6 +56,17 @@ if [ -n "$STAGED_CSS" ]; then
     echo "CSS PARSE ERROR — commit blocked"
     exit 1
   fi
+
+  # 焦点类缺陷静态面(2026-11-22): :focus 画环(鼠标点击留环) + 单边指示线候选;
+  # 无需启动服务。运行期面(环被裁/线被弯/悬停被染色)仍需页面,挂在批末检查。
+  echo "── Focus-ring static scan ──"
+  node --import tsx scripts/verify-focus-rings.mjs --static-only --strict > /tmp/focus-ring-static.log 2>&1
+  if [ $? -ne 0 ]; then
+    echo "✗ Focus-ring static findings — commit blocked"
+    tail -20 /tmp/focus-ring-static.log
+    exit 1
+  fi
+  echo "✓ focus-ring static scan clean"
 fi
 
 if [ -n "$STAGED_TS" ]; then

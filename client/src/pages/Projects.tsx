@@ -5,7 +5,8 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { flattenTrees, type FlatRow } from '../lib/demandTree';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, Edit2, Trash2, Tag, ChevronDown, ChevronRight, Search, X, GitBranch, CornerDownRight, Info } from 'lucide-react';
+import { Plus, Edit2, Trash2, Tag, ChevronDown, ChevronRight, Search, X, GitBranch, CornerDownRight, Info, MoreHorizontal } from 'lucide-react';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
 import { queryKeys } from '../lib/queryKeys';
@@ -382,7 +383,7 @@ export function Projects() {
   const editProjectModal = useModal();
   const [editingProject, setEditingProject] = useState<Project | null>(null);
 
-  const { data: projects, isLoading, error } = useQuery({
+  const { data: projects, isLoading, error, refetch } = useQuery({
     // board-feed 裸 {data} 信封与 list 分页信封不同形——专用键,不再借
     // list 键(2026-10-13 缓存键守卫首战: 同签名换端点即互投毒)
     queryKey: queryKeys.projects.boardFeed(filters.lifecycle_state, currentScenario?.id, referenceDate),
@@ -977,12 +978,32 @@ export function Projects() {
     flashRow(projectId);
   };
 
+  /* 加载态: 按表格列形给占位(不是三条通栏色块)——用户能预期即将出现的结构 */
   if (isLoading) return (
-    <div className='projects-board req-skeleton'>
-      {[1,2,3].map(i => <div key={i} className='req-skeleton-row' />)}
+    <div className='projects-board req-skeleton' aria-busy='true'>
+      <div className='req-skeleton-head' />
+      {[1,2,3,4,5,6].map(i => (
+        <div key={i} className='req-skeleton-row'>
+          <span className='req-skeleton-cell' style={{ width: '34%' }} />
+          <span className='req-skeleton-cell' style={{ width: '10%' }} />
+          <span className='req-skeleton-cell' style={{ width: '12%' }} />
+          <span className='req-skeleton-cell' style={{ width: '9%' }} />
+          <span className='req-skeleton-cell' style={{ width: '9%' }} />
+        </div>
+      ))}
     </div>
   );
-  if (error) return <ErrorMessage message={(error as any)?.message || t('projects:loadError')} />;
+  /* 出错态: 说明发生了什么,并给一次就地重试;不把整页留白当结果 */
+  if (error) return (
+    <div className='projects-board'>
+      <ErrorMessage message={(error as any)?.message || t('projects:loadError')} />
+      <div className='req-error-actions'>
+        <button type='button' className='board-ghost-btn' onClick={() => { void refetch(); }}>
+          {t('projects:board.retryLoad')}
+        </button>
+      </div>
+    </div>
+  );
 
   return (
     <div className={`projects-board ${selectedIds.size > 0 ? 'has-bulk' : ''}`}>
@@ -1085,15 +1106,36 @@ export function Projects() {
           </button>
         )}
         <div className="board-toolbar-right">
-          <button className="board-ghost-btn" onClick={() => setTagManagerOpen(true)}>
+          <button className="board-ghost-btn board-toolbar-secondary" onClick={() => setTagManagerOpen(true)}>
             <Tag size={14} />
             {t('projects:tags.manageButton')}
           </button>
           {/* I01 快速录入：与顶栏/Alt+N 同一捕捉 Dialog（板内按钮被板级 reset，须带 hit-24） */}
-          <button className="board-ghost-btn" onClick={openCapture} data-testid="board-capture-btn">
+          <button className="board-ghost-btn board-toolbar-secondary" onClick={openCapture} data-testid="board-capture-btn">
             <Plus size={14} />
             {t('intake:capture.boardButton')}
           </button>
+          {/* 2026-11-22 窄窗口(<1440): 两个低频入口收进"更多",让搜索/任务队列/新增
+              优先;Radix 菜单自带键盘、点外关闭、Esc 与焦点管理 */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="board-ghost-btn board-more-btn" data-testid="board-more-btn"
+                      aria-label={t('projects:board.moreActions')}>
+                <MoreHorizontal size={15} />
+                {t('projects:board.moreActions')}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="board-more-menu">
+              <DropdownMenuItem onSelect={() => setTagManagerOpen(true)}>
+                <Tag size={14} />
+                {t('projects:tags.manageButton')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={openCapture}>
+                <Plus size={14} />
+                {t('intake:capture.boardButton')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <button className="board-primary-btn" onClick={addProjectModal.open}>
             <Plus size={15} />
             {t('projects:addNewProject')}

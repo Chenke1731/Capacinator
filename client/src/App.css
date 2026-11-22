@@ -2267,6 +2267,14 @@ input[type="checkbox"] {
   flex: none;
 }
 .projects-board .board-primary-btn:hover { filter: brightness(0.92); }
+/* 2026-11-22 窄窗口(<1440): 低频入口收进"更多"菜单,搜索/任务队列/新增优先。
+   宽屏保持原布局;菜单为 Radix 原语(键盘/点外/Esc/焦点由原语承担)。
+   选择器须压过 .projects-board .board-ghost-btn 的 display,且置于其后。 */
+.projects-board .board-more-btn { display: none; }
+@media (max-width: 1439px) {
+  .projects-toolbar .board-toolbar-secondary { display: none; }
+  .projects-toolbar .board-more-btn { display: inline-flex; }
+}
 
 /* ── 表格: 行高 40 栅格, 行间留白分隔(无线) ── */
 .requirements-table {
@@ -2623,7 +2631,10 @@ body.req-col-dragging * {
 }
 /* 渐进披露(2026-10-11 L2 收尾,锚 .requirements-name 容器查询): 列窄时低优先
    信息让位保动作钮——SR 注释可展开得知(title 兜底)退场,警示 chip 收窄到
-   短码(title 保全文);保 名称底 70/折叠/分解/+ 标签入口 全存活 */
+   短码(title 保全文);保 名称底 70/折叠/分解/+ 标签入口 全存活。
+   批 2C 阈值复核(2026-11-22): 默认轨 236/238 仍必须隐藏注释——带标签行
+   实测固定件 24+24+48+24+5×6=150,加注释 37 后名称仅剩 51<70 底,必裁 +AR;
+   240 阈值维持,不放宽。 */
 @container (max-width: 240px) {
   .req-sr-note { display: none; }
   /* 22→24(2026-10-21): U17 后是 button,命中档 ≥24 接管;title 保全文不变 */
@@ -3178,16 +3189,31 @@ body.req-col-dragging * {
 /* 深色下 SR 计数胶囊提亮(同因 AA) */
 [data-theme='dark'] .req-sr-chip { color: var(--status-info-text); }
 
-/* 骨架屏(2026-09-23 P3): 数据加载中 3 行占位 */
+/* 骨架屏(2026-09-23 P3;2026-11-22 改列形状): 表头条 + 6 行 × 多格占位 */
 .req-skeleton { padding: 16px 24px; }
-.req-skeleton-row {
-  height: 40px;
-  margin-bottom: 1px;
+.req-skeleton-head {
+  height: 36px;
+  margin-bottom: 8px;
   border-radius: 4px;
   background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-hover, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent)) 50%, var(--bg-secondary) 75%);
   background-size: 200% 100%;
   animation: reqSkeletonWave 1.5s ease-in-out infinite;
 }
+.req-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+  margin-bottom: 1px;
+}
+.req-skeleton-cell {
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-hover, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent)) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: reqSkeletonWave 1.5s ease-in-out infinite;
+}
+.req-error-actions { display: flex; justify-content: center; margin-top: 12px; }
 @keyframes reqSkeletonWave {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }

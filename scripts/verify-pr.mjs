@@ -45,6 +45,8 @@ const steps = [
   // unrelated debt; the PR gate only proves the guard itself is alive.
   ['Color guard self-test', 'npm', ['run', 'verify:colors:selftest']],
   ['UI invariants (static: U3 + D2)', 'node', ['scripts/verify-invariants.mjs', '--id', 'U3,D2', '--static-only']],
+  // 焦点类缺陷静态面(2026-11-22): 鼠标点击留环 + 单边指示线候选;无需服务
+  ['Focus-ring static scan', 'node', ['--import', 'tsx', 'scripts/verify-focus-rings.mjs', '--static-only', '--strict']],
   ['Typecheck (root)', 'npm', ['run', 'typecheck']],
   ['Typecheck (client budget)', 'node', ['scripts/client-typecheck-budget.mjs']],
   ['Typecheck (spec budget)', 'node', ['scripts/spec-typecheck-budget.mjs']],

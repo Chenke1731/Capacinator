@@ -89,7 +89,11 @@ test.describe('Capacinator Installer - App Launch and Health', () => {
 
       while (!healthOk && Date.now() < healthDeadline) {
         try {
-          const response = await window.request.get('http://localhost:3456/api/health');
+          const response = await window.request.get('http://localhost:3456/api/health', {
+            // Bound every request by the remaining budget so a slow/hung
+            // final request cannot push the wait past the 30s deadline.
+            timeout: Math.max(1, healthDeadline - Date.now())
+          });
           if (response.status() === 200) {
             const data = await response.json();
             if (data.status === 'ok') {
@@ -98,7 +102,7 @@ test.describe('Capacinator Installer - App Launch and Health', () => {
             }
           }
         } catch {
-          // Server not listening yet
+          // Server not listening yet (or request hit the remaining budget)
         }
         if (!healthOk) await new Promise(resolve => setTimeout(resolve, 1000));
       }
@@ -183,12 +187,14 @@ test.describe('Capacinator Installer - App Launch and Health', () => {
 
       while (!healthOk && Date.now() < healthDeadline) {
         try {
-          const response = await window.request.get('http://localhost:3456/api/health');
+          const response = await window.request.get('http://localhost:3456/api/health', {
+            timeout: Math.max(1, healthDeadline - Date.now())
+          });
           if (response.status() === 200) {
             healthOk = true;
           }
         } catch {
-          // Server not listening yet
+          // Server not listening yet (or request hit the remaining budget)
         }
         if (!healthOk) await new Promise(resolve => setTimeout(resolve, 1000));
       }

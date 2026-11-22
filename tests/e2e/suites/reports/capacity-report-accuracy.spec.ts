@@ -164,8 +164,12 @@ test.describe('Capacity Report Accuracy', () => {
           await expect(headerElement.first()).toBeVisible();
         }
       }
-      // Check for data rows (should include our test people)
+      // Check for data rows (should include our test people). The table shell
+      // is visible before the report response fills it — an immediate count()
+      // read 0 under 5-worker load (2026-11-22 w5 probe: expected >= 6, got 0).
+      // Poll until the rows land; a genuinely broken report still fails here.
       const peopleRows = peopleTable.locator('tbody tr');
+      await expect.poll(() => peopleRows.count(), { timeout: 15000 }).toBeGreaterThanOrEqual(testData.people.length);
       const peopleRowCount = await peopleRows.count();
       expect(peopleRowCount).toBeGreaterThanOrEqual(testData.people.length);
       // Validate first row data quality

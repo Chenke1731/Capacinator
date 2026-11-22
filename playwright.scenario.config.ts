@@ -19,7 +19,12 @@ export default defineConfig({
   // 2026-09-24 (D13): raised 1 → 2 after the suite moved to per-run DB
   // rebuild + prefix-isolated API data; files no longer share mutable state.
   // If cross-file flakes appear (e.g. auto-select stealing), drop back to 1.
-  workers: 2,
+  // 2026-11-22: local 2 → 5 (CI stays 2). Measured with --retries=0 on the
+  // full 141-test lane: 2 workers 786s → 3 workers 534s → 5 workers 366s,
+  // 141/141 green at each. Utilization ~92% at 2 workers proved the lane was
+  // parallelism-bound (19 files, longest 184s serial ≪ ideal), and no
+  // cross-file interference appeared up to 5.
+  workers: process.env.CI ? 2 : 5,
   
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,

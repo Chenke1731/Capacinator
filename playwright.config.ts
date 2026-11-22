@@ -23,8 +23,14 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 1,
   
-  /* Limit workers for better stability */
-  workers: process.env.CI ? 2 : 4,
+  /* Limit workers for better stability.
+     Local 4 → 5 (2026-11-22): measured on the full 278-test run with
+     --retries=0: 719s → 606s (−16%); the lane is fullyParallel=false with 34
+     files (longest 246s ≪ ideal 487s), so the 5th worker is pure gain. The
+     single zero-retry failure in that run (capacity tables read before data,
+     9a0d6650) was a test defect, not concurrency. CI stays at 2 (never
+     measured there). */
+  workers: process.env.CI ? 2 : 5,
   
   /* Reporter configuration */
   reporter: process.env.CI 

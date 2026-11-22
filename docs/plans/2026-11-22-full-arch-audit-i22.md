@@ -1,0 +1,85 @@
+# 全库架构与技术债评审详卡（I22 系列）
+
+> 2026-11-22，用户授权全量评审（原话：「全量审视本项目源码设计架构和实现逻辑，进行代码 review，要站在 committer 和项目负责人的角度来看，当前实现扩展性是否好……还有哪些代码技术债，或不利于你来开发的地方，是否可以……开启多个 agent 并行识别」）。
+> 评审基线：`899560d7`（main）。规模：前端 9.0 万 / 后端 7.9 万 / 测试 13.4 万 / 脚本 2.4 万行；47 页面、约 40 控制器、67 迁移、178 脚本。
+
+## 1. 评审事实与限制
+
+- 执行方式：4 个只读评审代理并行（后端架构 / 前端架构 / 数据层 / 测试与工具链），各带必答问题清单与工具预算（≤25–60 次调用），产出要求 file:line 证据。
+- 背书抽查：对四线头部结论逐条读源码对行号核对，5/5 属实；计数口径误差 ±10% 以内（any 前端 ~430/后端 ~520、res.json 179 处等按两种口径复测一致）。
+- **一处代理误报已修正**：测试链代理称「无任何提交钩子」——实际 `git config core.hooksPath = .githooks`，代理只查了默认 `.git/hooks`。修正后的真实强制面：pre-commit 约 20 项静态守卫（迁移不可变、staged 密钥扫描、根/生产双配置 tsc、客户端类型预算、缓存键配对、IME 守卫、UI 契约接线、CSS 作用域、台账查重等）+ pre-push 架构守卫（阻断）与布局体检（advisory）+ commitlint，均物理生效；**语义层（ESLint、全部测试、客户端构建、E2E）仅存在于手动 `verify:pr`，零强制**。
+- 证据分级：全部发现以静态代码证据（file:line）为准；未做运行时性能实测、渲染重渲染取证、生产库行为核验。
+- **领单前复核修正（2026-11-22，债-14 批次）**：两处结论与代码现状不符，已在 §3④ / §5 就地标注——ExcelImporter V1 并非零生产引用（`ImportController.ts:4/271/500/687` 仍直接实例化）；`scenario_project_assignments` 也并非只有 `scenario_id` 前缀索引（`001_baseline_schema.ts` 建表已有 person_id/project_id/role_id 单列索引）。领用 I22a/I22c 前按修正后的范围复核，勿按原文直接删除。
+
+## 2. 总评与冻结裁决
+
+| 领域 | 评级 | 一句话瓶颈 |
+|---|---|---|
+| 后端 | 一般 | 写路径三件套（写-刷新-登记）有变异红证守卫；但 33/37 控制器直持 `db: any`（BaseController.ts:78），领域逻辑住在 2000 行级控制器，读侧 scenario 过滤无收敛约束（20 文件直查切片表） |
+| 前端 | 一般 | 原语骨架齐全（queryKeys 工厂/shared 类型/useModalForm/apiPayload）；但每个强原语旁有旁路（约 30 处字面量缓存键、约 430 处 any、三套表单模式），26 个 >500 行组件（最大 PersonWorkload 3434 行） |
+| 数据层 | 一般 | FK 全开、WAL、统一迁移链、dev/e2e 同源；切片表索引缺口 + 双表结构分叉 + 回填迁移无事务 |
+| 测试链 | 存在但分层 | 静态守卫物理生效、核心服务有真实 DB 必红式集成测试；语义层零强制 + E2E 静默跳过 |
+
+无 P0。扩展性真实形状：新增实体 = 12–15 文件 + 5 张手维护注册表（路由挂载、审计白名单×3 环境、缓存键配对、页面注册、API 文档）；修 bug 三层迷雾（防御解析 + any + 缓存键旁路）。
+
+**冻结裁决（工程决策，按项目授权由实现方自决；用户可否决）**：
+- **D-1 审计持久性 → outbox 表 + 重试**。三选项中：同事务写审计与「单连接池禁事务内审计」约束冲突；接受现状则与「生产永不绕过审计」承诺永久背离。outbox 在低写量下成本可控。
+- **D-2 DI 脚手架 → 删除**（ControllerFactory + ServiceContainer ~370 行，生产零接线，36/41 路由直接 new）。接线收益不抵改造成本；用户如要求真接线则改判。
+- **维持既有裁决不动**：信封存量约 149 响应位按触碰轮换；响应类型双头按触碰钉契约测试；迁移编号不重排（新增一律取当前最大值+1——034/035 重复为历史遗留）。
+
+## 3. I22a 第一批：低风险还债（两 P1 + 防线可信度）
+
+### ① 债-1 生产审计可静默丢失（P1）
+- 位置：`src/server/middleware/enhancedAuditMiddleware.ts:149-151`（catch 只 `req.logger?.error`）、`:210-215`、`:478-481` 同模式，无重试无补偿。
+- 影响：业务写提交成功 + 审计写失败 = 审计行永久丢失且不可见，客户端收 2xx；与 AGENTS「Never bypass audit logging in production」背离。
+- 修复目标：按 D-1 落 audit outbox（请求事务内落 pending 行，异步投递重试）；补守卫「2xx 响应必伴随审计行或 outbox 行」。
+- 验收：集成测试注入 audit_log 写故障 → 断言 outbox 行存在且最终投递；守卫变异自证（去掉 outbox 写必红）。
+
+### ② 债-3 缓存键字面量旁路（P1）
+- 位置：约 30 处手写字面量键；3 处真实旧值窗口——`client/src/pages/RoleDetails.tsx:27`（`['role',id]` 与 `Roles.tsx:47` 失效的 `queryKeys.roles.all`=`['roles']` 前缀不匹配）、`pages/Iterations.tsx:428`（锚点键在 `['projects']` 前缀外）、`components/intake/IntakeTriageDialog.tsx:65`（`['people-active-intake']` 在 `['people']` 前缀外）；`lib/invalidateSchedulingReads.ts:24` 注释已点名 `['people-utilization']` 旧键特判与迁移清单。
+- 影响：全局 staleTime 5 分钟（App.tsx:54）下每个前缀错配 = 最长 5 分钟用户可见旧数据；verify-cache-keys 只看工厂键，风险全在守卫盲区。
+- 修复目标：字面量键逐批迁入 `lib/queryKeys.ts` 工厂；守卫补「queryKey 非工厂引用即报」静态切片（存量冻结计数只降不升）。
+- 验收：迁移清单文件 grep 零字面量键；守卫 SELF_TEST（注入字面量键必红、工厂键绿）。
+
+### ③ 债-8 E2E 静默跳过与 404 判定（伤「绿」的可信度）
+- 位置：`tests/e2e/suites/integration/assignment-workflows.spec.ts:258-261`（early-return 显示 passed）、`:292-294`（两侧可同为 0 的平凡断言）、`:310`（无数据 test.skip 静默跳过）；`tests/e2e/helpers/error-handler.ts:242-254`（`isCriticalNetworkError` 白名单只写 `/api/recommendations`，但末行 `return error.status >= 500` 使一切 404 非致命）。
+- 说明：收编项目记忆中两项「未决」——assignment-workflows:299 即上述平凡断言块；helper `/custom 404` 的路由已不存在（多轮 grep 无命中），真身是 error-handler 的 404 判定，本项一并关账。
+- 修复目标：soft-return 改显式 `test.skip` 且 summary 聚合 skip 数；计数断言前先 `expect(count).toBeGreaterThan(0)`；404 判定改白名单精确匹配（非 recommendations 的 404 = critical）。
+- 验收：空数据场景报告显示 skip 而非 pass；注入死路由 404 的探针用例必红。
+
+### ④ 债-9 切片表索引缺口（一个迁移文件）
+- 位置（2026-11-22 复核修正）：`scenario_project_assignments` 建表时已有 `scenario_id`/`project_id`/`person_id`/`role_id` 单列索引（`001_baseline_schema.ts` 索引区块，430-434 行），原结论“仅 scenario_id 前缀索引”不成立；真实缺口只在复合形状——`PeopleController.ts:250` 按 person_id 计数可走单列索引，`ProjectsController.ts:418-421` 的 `project_id + is_primary + status`、`services/demand/DemandCalculationService.ts:147-157` 的 `scenario_id + status + start/end` 才可能需要复合索引。
+- 修复目标：先对上述两类查询跑 EXPLAIN QUERY PLAN，证明仍全表扫后再补 `spa(project_id, is_primary)` / `spa(scenario_id, status, start_date)`；不成立则不写迁移。down 可逆。
+- 验收：集成测试 EXPLAIN QUERY PLAN 断言目标查询不再全表扫（以实测计划为准，不以原结论为准）。
+
+**出口** = 2×P1 消除（①②）+ 字面量键清零与守卫切片上线 + E2E 空数据/死路由显性化 + EXPLAIN 断言绿 + 批末 T1。
+
+## 4. I22b 第二批：结构性还债（搭载功能批，不单开重写批）
+
+- 债-2 场景分叉逐行插入（P1）：`ScenariosController.ts:952-1010` 五个循环逐行 `await trx(...).insert(...)`，SQLite 单写锁下持锁随行数线性增长。修复 = 逐表批量 insert 下沉服务（先例：`AssignmentRecalculationService.ts:80-81` 分组合并注释）。守卫 = 分叉集成测试记 query 计数，断言 insert 语句数 ≤ 分组常数；变异自证 = 还原逐行必红。
+- 债-6 巨型文件族：后端 ProjectsController 1949 行/79 处直查 db（另 Assignments 1699、Scenarios、ResourceTemplates；F2 领域逻辑下沉服务，calc 原语层先例）；前端 26 个 >500 行组件（PersonWorkload 3434/Scenarios 1856/Projects 1758，先 Projects.tsx 列/选择/视图三块本地态下沉）。均随功能批渐进迁移。
+- 债-5 信封冻结守卫：controllers 新增 `res.json(<裸/自定义形状>)` 即红，存量 ~149 位冻结清单；客户端 apiPayload 消费计数只降不升。
+- 债-4 any 基线：top3 文件起步（前端 Projects.tsx 42/BoardCells 27/PersonDetails 22；后端 ProjectsController 74）建只降不升计数基线，为组件/控制器拆分提供安全网。
+- 债-14 Context value 未 memo：`ScenarioContext.tsx:74`、`UserContext.tsx:136-144`、`WorkingScenarioContext.tsx`；useMemo/useCallback 止住 18 消费文件全树重渲染（极廉价，可提前进 I22a 尾巴）。**已完成（2026-11-22，`ed21c030`）**：三个 provider 的 value 与回调加 memo，空场景数组提为模块常量；新增 `ContextValueStability.test.tsx` 5 例（3 条无关重渲染零渲染断言在旧代码上 3/3 红，2 条更新传播），客户端全量 101 suites / 1778 tests 绿。
+
+## 5. I22c 清障：死码删除（约半天；2026-11-22 复核后需重估范围）
+
+- ExcelImporter V1（`src/server/services/import/ExcelImporter.ts`，1193 行）：**复核修正——并非零生产引用**。`ImportController.ts:4/271/500/687` 直接 import 并在三个分支 `new ExcelImporter()`；`ImportController.test.ts` 与 `tests/unit/server/services/import/importSameName.test.ts` 也直接使用。删除/归档前必须先判定 V1 导入端点是否仍可达，或把这些分支迁到 V2 并同步测试。
+- DI 脚手架：`ControllerFactory.ts` 的 `createControllers` 无外部调用点，可删；但 `ServiceContainer` 是 28 个控制器的可选构造参数类型（`import { ServiceContainer }` 28 处，均无外部 `new ServiceContainer`）。删除它需要同步改 28 处签名，D-2 的实际范围应按此拆分为“删工厂”与“去容器参数”两步。
+- 出口 = grep 零生产引用（按修正后口径）+ typecheck/test 绿 + pre-commit 全门禁过。
+
+## 6. 登记不排期（触碰时消化）
+
+| 债 | 证据 | 处置方向 / 触发 |
+|---|---|---|
+| 债-7 语义层零强制 | lint/jest/build:client/E2E 仅手动 verify:pr；scenario lane 不在校验链 | pre-push 增挂测试档或极简 CI；触发 = 下一次「忘跑」回归事故或用户要求强制化 |
+| 债-10 回填迁移无事务+编号重复 | 067 无 trx；062 回填后建唯一索引；034/035 前缀重复 | 写下一个数据迁移时立规范（事务包裹+幂等守卫） |
+| 债-11 切片表结构分叉 | is_primary 仅切片侧（063c）；视图手工对齐两表列集 | 新增切片列时加双表列 diff 测试 |
+| 债-12 单测手写 DDL | ScenariosController.branch.test.ts:52-54 | 触碰该族测试时改跑迁移链 |
+| 债-13 守卫 selftest 23/59 | 36 个无自测（含 pre-push 拦截项 check-architecture） | 守卫季度救场时补；优先提交/推送链上的 |
+| P3 组 | GitSyncContext.tsx:319/357 与 Login.tsx:99 整页 reload 丢状态；TicketsBoard.tsx:24-31 前端 N+1 且同请求双发；audit_log 清理仅手动路由触发+每写附 count 查询（写放大）；ResourceTemplatesController.ts:504-560 模板继承递归 O(节点×3) 查询；PeopleController.ts:295 / ProjectsController.ts:1677 无分页整表读；场景标识 2 localStorage 键+2 Context 并存；esbuild 0.21.5/0.27.2 双版本 | 触碰同文件时顺手 |
+
+## 7. 未覆盖与复核触发
+
+- 未做：运行时性能实测；渲染重渲染火焰图；`ProjectsController.getById` 与 api-client 类型逐键比对；模板继承 propagateTemplateToChildren 环防护确认（parent_id 成环→无限递归风险，未读全函数）；饼图欠账与 badge 12 处硬编码色行级核验。
+- 复核触发：I22a 任一项返工；下一轮全量评审（同模式：4 并行代理+抽查背书）对照本卡消长。

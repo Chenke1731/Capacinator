@@ -57,7 +57,7 @@ GET 走冻结 fixture，写请求全部拦截，scenario 只允许 browser-only 
 3. **等待报告**：子代理只读（无 Edit/Write），网络 GET-only；不得改工作区。
 4. **落地结果**：
    - `[GUARD]` → 进守卫待办（附断言草案 + 变异自证要求）；
-   - `[DECISION]` → 进 `docs/plans/2026-10-14-capacinator-improvement-plan.md` §7 台账或请用户裁决；
+   - `[DECISION]` → 进 `docs/plans/ledger.md` 台账（热账；2026-11-22 台账已自计划 §7 拆分）或请用户裁决；
    - `[NIT]` → 记录，不阻塞。
    - **豁免证据纪律**（I03g 修订）：豁免/缓报必须附 **guard evidence（断言/量测/截图）+ 本页特定理由**；理由须实质（说明为何本页例外成立），跨页逐字复用无效。**同一族豁免连续三次 → 触发该条款适用范围复审**（复审结论可能是收紧条款、扩大豁免或维持，不自动家规化）。
 5. **经验回写（需用户批准）**：评审员只能输出 `EXP-NEW` 候选；由主代理写 `docs/ui-review/experiences.md` 并跑 `npm run verify:ui-review`。

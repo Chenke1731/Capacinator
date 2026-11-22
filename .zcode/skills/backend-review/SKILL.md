@@ -45,7 +45,7 @@ description: Capacinator 后端评审调度协议。用户说「后端评审 / �
 3. **等待报告**：子代理只读代码（无 Edit/Write），测试仅限隔离入口；不得改工作区。
 4. **落地结果**：
    - `[GUARD]` → 进守卫待办（附断言草案 + 变异自证要求）；
-   - `[DECISION]` → 进 `docs/plans/2026-10-14-capacinator-improvement-plan.md` §5/§7 台账或请用户裁决；
+   - `[DECISION]` → 进 `docs/plans/2026-10-14-capacinator-improvement-plan.md` §5（待裁决）或 `docs/plans/ledger.md` 台账（热账；2026-11-22 台账已自计划 §7 拆分）；
    - `[NIT]` → 记录，不阻塞。
 5. **经验回写（需用户批准）**：评审员只能输出 `EXP-NEW` 候选；由主代理写 `docs/backend-review/experiences.md` 并跑 `npm run verify:backend-review`。
 

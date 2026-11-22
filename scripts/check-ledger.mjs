@@ -1,23 +1,27 @@
 #!/usr/bin/env node
 /**
- * 台账完整性检查（docs/plans/2026-10-14-capacinator-improvement-plan.md）。
+ * 台账完整性检查（改进计划 §7 工作包汇总 + docs/plans/ledger.md 热账 + ledger-archive-*.md 归档卷）。
+ * 2026-11-22 台账自计划 §7 拆分为多文件后，本检查同步多文件化：
+ * 编号唯一与领号对全部卷负责；--status 只看计划 §7 + 热账（冷卷不进快照）。
  *
  * 规则：
  * 1. 表内编号唯一：同一张表（连续表格行组成的块）内，行首编号只允许指向一个任务。
- *    —— 跨表复用合法：§3 工作包 / §7 汇总 / §7 子任务登记 / §9 导航是同一任务的
+ *    —— 跨表复用合法：§3 工作包 / §7 汇总 / ledger 热账子任务登记 / §9 导航是同一任务的
  *    多张视图，同编号跨表出现是台账约定，不计数。
  *    —— 同表复用仅限历史「半边拆批」（一个 §9 任务拆多条交付行），以 HALVES
  *    白名单显式豁免；新任务需要多行交付时，有意识地扩白名单，不许静默复用。
  *    立项依据：2026-11-11 三次撞号实证（I01o、I01q、I01s），均为并行会话
  *    顺序领号未查台账——约定已失效，机械检查兜底。
+ * 1b. 卷间无复制：ledger 热账与各归档卷之间，同一编号只允许出现在一个文件——
+ *     拆分/归档是「搬移不是复制」；计划文件的 §2/§5/§9 视图复用不参与此检查。
  * 2. --next <前缀>：打印该编号族下一个空闲后缀（字母族 a-z 顺延，数字族两位递增）。
  * 3. --status：输出待领/进行中子任务与待裁决 D 项的紧凑快照，代替全文通读。
  *
  * 退出码：0 = 通过；1 = 有错误。
  * 用法：
- *   node scripts/check-ledger.mjs                 # 唯一性检查（pre-commit 用）
+ *   node scripts/check-ledger.mjs                 # 唯一性+卷间无复制（pre-commit 用）
  *   node scripts/check-ledger.mjs --next I01      # 领号
- *   node scripts/check-ledger.mjs --status        # 快照
+ *   node scripts/check-ledger.mjs --status        # 快照（计划 §7 + 热账）
  *   node scripts/check-ledger.mjs --self-test     # 自测
  */
 import fs from 'node:fs';
@@ -25,7 +29,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LEDGER = path.join(root, 'docs/plans/2026-10-14-capacinator-improvement-plan.md');
+const PLANS_DIR = path.join(root, 'docs/plans');
+const PLAN = path.join(PLANS_DIR, '2026-10-14-capacinator-improvement-plan.md'); // §7 工作包汇总 + §2/§5/§9 视图
+const LEDGER = path.join(PLANS_DIR, 'ledger.md'); // 热账（未关闭行）
+/** 全部台账文件：计划 + 热账 + 归档卷 ledger-archive-*.md（卷增减自动纳入） */
+const allLedgerFiles = () =>
+  [PLAN, ...fs.readdirSync(PLANS_DIR)
+    .filter((f) => /^ledger(-archive-.*)?\.md$/.test(f))
+    .sort()
+    .map((f) => path.join(PLANS_DIR, f))];
 
 /** 行首编号：大写字母开头、含数字、可带连字符；末尾可带单个小写字母（子任务序号） */
 const ID_RE = /^[A-Z][A-Z0-9-]*\d+[a-z]?$/;
@@ -107,6 +119,22 @@ export function nextFree(rows, prefix) {
   return { error: `前缀 ${prefix} 字母后缀 a-z 已用尽` };
 }
 
+/** 规则 1b：台账卷（热账+归档）之间同一编号只允许出现在一个文件——拆分/归档是搬移不是复制。
+ *  计划文件的 §2/§5/§9 视图复用不参与此检查（只传 ledger 卷的 rows）。 */
+export function findCrossVolumeDuplicates(volumeRows) {
+  const seen = new Map(); // id -> Set<file>
+  for (const { file, rows } of volumeRows) {
+    for (const r of rows) {
+      if (!r.id || HALVES.has(r.id)) continue;
+      if (!seen.has(r.id)) seen.set(r.id, new Set());
+      seen.get(r.id).add(file);
+    }
+  }
+  return [...seen.entries()]
+    .filter(([, files]) => files.size > 1)
+    .map(([id, files]) => ({ id, files: [...files] }));
+}
+
 /** 规则 3：待领/进行中子任务 + 待裁决 D 项 */
 export function statusDigest(rows) {
   const OPEN = /待处理|待领|进行中|待验收/;
@@ -115,24 +143,24 @@ export function statusDigest(rows) {
   return { openTasks, pendingD };
 }
 
-function runCheck(text) {
+function runCheck(text, label = '') {
   const rows = parseRows(text);
   const dups = findDuplicates(rows);
   for (const d of dups) {
-    console.error(`✗ 表块 ${d.block} 内编号重复: ${d.id} 出现在行 ${d.lines.join('、')}`);
+    console.error(`✗ ${label ? label + ' ' : ''}表块 ${d.block} 内编号重复: ${d.id} 出现在行 ${d.lines.join('、')}`);
   }
   // 规则 4（I02b 复评#3）：ID 行内未转义 || 会拆散单元格——状态列漂移导致
   // --status 快照漏行（I02a 实证：状态列被挤到第 4 格，快照与检查都"通过"）
   const brokenPipes = rows.filter((r) => r.id && r.hasBrokenPipes);
   for (const r of brokenPipes) {
-    console.error(`✗ 行 ${r.line}（${r.id}）含未转义 ||——请写成 \\|\\|：${r.firstCell.slice(0, 80)}`);
+    console.error(`✗ ${label ? label + ' ' : ''}行 ${r.line}（${r.id}）含未转义 ||——请写成 \\|\\|：${r.firstCell.slice(0, 80)}`);
   }
   return { rows, dups, brokenPipes };
 }
 
 function selfTest() {
   let pass = 0;
-  const total = 13;
+  const total = 15;
   const fail = [];
   const expect = (name, cond) => (cond ? pass++ : fail.push(name));
 
@@ -196,6 +224,19 @@ function selfTest() {
     const rows = parseRows('| I02a / 任务含 `||100` 字样 | 待处理 / — |\n');
     expect('未转义管道检出', rows[0].hasBrokenPipes === true);
   }
+  // 组11：卷间无复制——同一编号出现在两个 ledger 卷必红（拆分=搬移不是复制）
+  {
+    const a = parseRows('| I01a / 甲 |\n');
+    const b = parseRows('| I01a / 甲复制 |\n');
+    expect(
+      '卷间复制检出',
+      findCrossVolumeDuplicates([{ file: 'ledger.md', rows: a }, { file: 'ledger-archive-2026-11.md', rows: b }]).length === 1
+    );
+    expect(
+      '卷间各居其一合法',
+      findCrossVolumeDuplicates([{ file: 'ledger.md', rows: a }, { file: 'ledger-archive-2026-11.md', rows: parseRows('| I01b / 乙 |\n') }]).length === 0
+    );
+  }
 
   console.log(`SELF_TEST check-ledger: ${pass}/${total} 组通过`);
   if (fail.length) {
@@ -209,19 +250,38 @@ if (args.includes('--self-test')) {
   selfTest();
 } else if (args.includes('--next')) {
   const prefix = args[args.indexOf('--next') + 1];
-  const text = fs.readFileSync(LEDGER, 'utf8');
-  const { rows } = runCheck(text);
+  const rows = [];
+  let failed = false;
+  for (const file of allLedgerFiles()) {
+    const label = path.relative(root, file);
+    const r = runCheck(fs.readFileSync(file, 'utf8'), label);
+    if (r.dups.length || r.brokenPipes.length) failed = true;
+    r.rows.forEach((row) => rows.push(row));
+  }
+  if (failed) {
+    console.error('✗ 台账存在重复/坏行，先修复再领号');
+    process.exit(1);
+  }
   const r = nextFree(rows, prefix ?? '');
   if (r.error) {
     console.error(`✗ ${r.error}`);
     process.exit(1);
   }
-  console.log(`${r.next}（前缀 ${prefix} 的下一个空闲编号；全台账已用 ${rows.filter((x) => x.id && x.id.startsWith(prefix)).length} 个）`);
+  console.log(`${r.next}（前缀 ${prefix} 的下一个空闲编号；全台账已用 ${rows.filter((x) => x.id && x.id.startsWith(prefix)).length} 个，覆盖 ${allLedgerFiles().length} 个文件）`);
 } else if (args.includes('--status')) {
-  const text = fs.readFileSync(LEDGER, 'utf8');
-  const { rows, dups } = runCheck(text);
+  const rows = [];
+  let dupCount = 0;
+  for (const file of [PLAN, LEDGER]) {
+    if (!fs.existsSync(file)) {
+      console.error(`✗ 台账文件不存在: ${path.relative(root, file)}`);
+      process.exit(1);
+    }
+    const r = runCheck(fs.readFileSync(file, 'utf8'), path.relative(root, file));
+    dupCount += r.dups.length;
+    r.rows.forEach((row) => rows.push({ ...row, file: path.relative(root, file) }));
+  }
   const { openTasks, pendingD } = statusDigest(rows);
-  console.log(`== 台账快照（${path.relative(root, LEDGER)}）==`);
+  console.log(`== 台账快照（${path.relative(root, PLAN)} §7 工作包 + ${path.relative(root, LEDGER)} 热账）==`);
   console.log(`待领/进行中子任务 ${openTasks.length} 项：`);
   for (const t of openTasks) {
     const title = t.firstCell.split(/\s+\/\s+/).slice(1).join(' / ').slice(0, 52);
@@ -229,24 +289,34 @@ if (args.includes('--self-test')) {
     console.log(`  ${t.id.padEnd(8)} [${st}] ${title}`);
   }
   console.log(`待裁决 ${pendingD.length} 项：${pendingD.map((d) => d.id).join('、') || '无'}`);
-  if (dups.length) {
-    console.error(`✗ 存在 ${dups.length} 个表内重复编号，先修复再领号`);
+  if (dupCount) {
+    console.error(`✗ 存在 ${dupCount} 个表内重复编号，先修复再领号`);
     process.exit(1);
   }
   console.log('✓ 表内编号唯一性通过');
 } else {
-  if (!fs.existsSync(LEDGER)) {
-    console.error(`✗ 台账不存在: ${path.relative(root, LEDGER)}`);
+  const files = allLedgerFiles();
+  let failed = false;
+  const volumeRows = [];
+  for (const file of files) {
+    if (!fs.existsSync(file)) {
+      console.error(`✗ 台账文件不存在: ${path.relative(root, file)}`);
+      failed = true;
+      continue;
+    }
+    const label = path.relative(root, file);
+    const { rows, dups, brokenPipes } = runCheck(fs.readFileSync(file, 'utf8'), label);
+    if (dups.length || brokenPipes.length) failed = true;
+    if (file !== PLAN) volumeRows.push({ file: label, rows });
+  }
+  const cross = findCrossVolumeDuplicates(volumeRows);
+  for (const c of cross) {
+    console.error(`✗ 编号 ${c.id} 同时出现在 ${c.files.join('、')}——拆分/归档是搬移不是复制`);
+  }
+  if (cross.length) failed = true;
+  if (failed) {
+    console.error('✗ verify:ledger 失败');
     process.exit(1);
   }
-  const { dups, brokenPipes } = runCheck(fs.readFileSync(LEDGER, 'utf8'));
-  if (dups.length) {
-    console.error(`✗ verify:ledger 失败：${dups.length} 个表内编号重复`);
-    process.exit(1);
-  }
-  if (brokenPipes.length) {
-    console.error(`✗ verify:ledger 失败：${brokenPipes.length} 行含未转义 ||（拆散表格/快照漏行）——改为 \\|\\|`);
-    process.exit(1);
-  }
-  console.log('✓ verify:ledger 通过：表内编号唯一（跨表视图复用合法，HALVES 白名单豁免半边拆批）');
+  console.log(`✓ verify:ledger 通过：${files.length} 个台账文件表内编号唯一 + 卷间无复制（跨表视图复用合法，HALVES 白名单豁免半边拆批）`);
 }

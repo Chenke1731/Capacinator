@@ -7,12 +7,13 @@
  * request mocks). This file runs against the migration-built in-memory schema
  * and the production service/controller.
  *
- * KNOWN BUG (pinned by the test.failing case below): getUtilizationReport's
- * SQL does not select utilization_status, so transformUtilizationReportData
- * maps every row to AVAILABLE. summary.peopleOverutilized is always 0 and the
- * overutilized[] array is always empty, even for a 150% assignment. The UI
- * recomputes its cards from total_allocation_percentage, so only API/export
- * consumers see the wrong classification.
+ * FIXED 2026-11-22: getUtilizationReport used to collapse every row to
+ * AVAILABLE (its SQL never selected utilization_status), so
+ * summary.peopleOverutilized was always 0 and overutilized[] empty. The
+ * classification is now computed from the report-window total against the
+ * person's availability (same thresholds as person_utilization_view). The UI
+ * cards were never affected (they recompute from total_allocation_percentage);
+ * API/export consumers now get correct buckets.
  */
 import { describe, test, expect, beforeAll, beforeEach, jest } from '@jest/globals';
 import express from 'express';
@@ -199,11 +200,11 @@ describe('utilization report: date window', () => {
     expect(Number(row.display_allocation_percentage)).toBe(160);
   });
 
-  // When the SQL selects utilization_status (or computes the relative
-  // classification from the window total), this expectation flips and Jest
-  // reports "Failing test passed unexpectedly", which is the signal to remove
-  // the test.failing wrapper.
-  test.failing('summary classifies over-allocation (known bug: SQL omits utilization_status)', async () => {
+  // Fixed 2026-11-22: the report used to collapse every row to AVAILABLE (the
+  // SQL never selected utilization_status), so peopleOverutilized was always 0.
+  // Classification is now computed from the report-window total against the
+  // person's availability, with the same thresholds as person_utilization_view.
+  test('summary classifies over-allocation from the window total', async () => {
     await seedAssignment(BASELINE_SCENARIO_ID, PROJECT_A, 150);
 
     const report = await service().getUtilizationReport({
@@ -212,6 +213,20 @@ describe('utilization report: date window', () => {
     });
     expect(report.summary.peopleOverutilized).toBe(1);
     expect(report.overutilized).toHaveLength(1);
+    expect(report.overutilized[0].allocation_status).toBe('OVER_ALLOCATED');
+  });
+
+  test('relative availability shapes the bucket (80% person counts as over at 100 total)', async () => {
+    // Person with 80% availability: 100% window load is 125% relative → over.
+    await db('people').where({ id: PERSON_ID }).update({ default_availability_percentage: 80 });
+    await seedAssignment(BASELINE_SCENARIO_ID, PROJECT_A, 100);
+
+    const report = await service().getUtilizationReport({
+      startDate: '2026-01-15',
+      endDate: '2026-02-15',
+    });
+    expect(report.summary.peopleOverutilized).toBe(1);
+    await db('people').where({ id: PERSON_ID }).update({ default_availability_percentage: 100 });
   });
 });
 

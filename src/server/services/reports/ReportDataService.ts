@@ -697,8 +697,21 @@ export class ReportDataService {
       }
 
       // U01 收敛(2026-10-17):私设阈值(>100/>=90/>=50)废除,判档跟视图单一真相
-      // (相对可用率口径,迁移 069);UNDER_ALLOCATED 档随私设阈值一并退役
-      const allocation_status = this.mapUtilizationStatus(String(person.utilization_status ?? 'Available'));
+      // (相对可用率口径,迁移 069);UNDER_ALLOCATED 档随私设阈值一并退役。
+      // 2026-11-22 修复：该查询不返回 utilization_status（视图状态按"今天"
+      // 窗口计算，也不适用于任意报表窗口），此前每行都塌缩成 AVAILABLE，
+      // summary.peopleOverutilized 恒 0、overutilized[] 恒空。改为按本报表
+      // 窗口的 total_allocation_percentage ÷ 可用率现算相对档位，阈值与
+      // person_utilization_view（迁移 076）完全一致。
+      const availability = Number(person.default_availability_percentage ?? 100);
+      const windowTotal = Number(person.total_allocation_percentage ?? 0);
+      const relative = availability > 0 ? (windowTotal * 100) / availability : 0;
+      const viewStatus =
+        relative > 100 ? 'Over-allocated'
+        : relative >= 80 ? 'Fully-allocated'
+        : windowTotal > 0 ? 'Partially-allocated'
+        : 'Available';
+      const allocation_status = this.mapUtilizationStatus(viewStatus);
 
       return {
         person_id: person.person_id as string,

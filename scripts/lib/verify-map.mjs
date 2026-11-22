@@ -242,6 +242,10 @@ export const TOOLING_SELFTESTS = {
   'scripts/lib/ui-state-audit.mjs': [
     selftest('scripts/verify-states.mjs'),
     selftest('scripts/verify-states-many.mjs'),
+    // The two above only exercise the projects pipeline (verify-states.mjs's
+    // own). runProfileStates — the other 39 profiles — has its own mutation
+    // selftest, reachable only with an explicit non-projects profile.
+    selftest('scripts/verify-states.mjs', ['--profile', 'person-workload', '--selftest']),
   ],
   'scripts/lib/visual-budget.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/lib/color-debt.mjs': [selftest('scripts/audit-color-debt.mjs')],

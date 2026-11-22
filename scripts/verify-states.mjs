@@ -316,6 +316,33 @@ const AUDIT_FN = (scopeSelector) => `
   })()
 `;
 
+/** 同排控件等高（在页面里执行；auditPhase 与 selftest 共用——函数体必须是自包含的）。 */
+const ROW_HEIGHTS_FN = (scope) => {
+  const bad = [];
+  let comparedRows = 0;
+  const rowOf = (n) => { for (let p = n; p && p !== document.body; p = p.parentElement) { if (/toolbar|filters|filter-bar/.test(String(p.className))) return p; } return null; };
+  const groups = new Map();
+  document.querySelectorAll(`${scope} button, ${scope} input, ${scope} select, ${scope} textarea`)
+    .forEach((e) => {
+      const r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
+      if (e.closest('[hidden], [aria-hidden="true"]')) return;
+      if (e.type === 'checkbox' || e.type === 'radio') return;
+      if (!/btn|button|input|select|textarea|search/i.test(String(e.className) + e.tagName)) return;
+      const g = rowOf(e); if (!g) return;
+      const k = (g) => (g.classList.length ? `.${[...g.classList].join('.')}` : g.tagName);
+      const key = k(g);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ h: Math.round(r.height), label: (e.getAttribute('data-testid') || e.textContent || e.tagName).trim().slice(0, 14) });
+    });
+  for (const [g, arr] of groups) {
+    if (arr.length < 2) continue;
+    comparedRows += 1;
+    const min = Math.min(...arr.map((x) => x.h)), max = Math.max(...arr.map((x) => x.h));
+    if (max - min > 2) bad.push(`${g} 行 ${min}~${max}px (${arr.map((x) => `${x.label}:${x.h}`).slice(0, 4).join(',')})`);
+  }
+  return { rowIssues: bad, comparedRows };
+};
+
 async function auditPhase(page, theme, phase, scopeSelector) {
   const { issues, tested, unknownBg = 0, clipped = 0, chromeCovered = 0 } = await page.evaluate(AUDIT_FN(scopeSelector));
   // fail-loud 上限 + 信息性计数(裁切折叠/页框让位/背板未知——都不判违,但要可见)
@@ -325,31 +352,17 @@ async function auditPhase(page, theme, phase, scopeSelector) {
   // F-07（批 R，2026-11-11）：旧路径补新切片①——同排控件等高（rowGroups
   // 逻辑与 ui-state-audit 同源：toolbar/filters/filter-bar 行内交互件高度差
   // >2px 即报；checkbox/radio 天然 16/24px 不混比）。
-  if (phase === '默认态') {
-    const rowIssues = await page.evaluate((scope) => {
-      const bad = [];
-      const rowOf = (n) => { for (let p = n; p && p !== document.body; p = p.parentElement) { if (/toolbar|filters|filter-bar/.test(String(p.className))) return p; } return null; };
-      const groups = new Map();
-      document.querySelectorAll(`${scope} button, ${scope} input, ${scope} select, ${scope} textarea`)
-        .forEach((e) => {
-          const r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
-          if (e.closest('[hidden], [aria-hidden="true"]')) return;
-          if (e.type === 'checkbox' || e.type === 'radio') return;
-          if (!/btn|button|input|select|textarea|search/i.test(String(e.className) + e.tagName)) return;
-          const g = rowOf(e); if (!g) return;
-          const k = (g) => (g.classList.length ? `.${[...g.classList].join('.')}` : g.tagName);
-          const key = k(g);
-          if (!groups.has(key)) groups.set(key, []);
-          groups.get(key).push({ h: Math.round(r.height), label: (e.getAttribute('data-testid') || e.textContent || e.tagName).trim().slice(0, 14) });
-        });
-      for (const [g, arr] of groups) {
-        if (arr.length < 2) continue;
-        const min = Math.min(...arr.map((x) => x.h)), max = Math.max(...arr.map((x) => x.h));
-        if (max - min > 2) bad.push(`${g} 行 ${min}~${max}px (${arr.map((x) => `${x.label}:${x.h}`).slice(0, 4).join(',')})`);
-      }
-      return bad;
-    }, scopeSelector);
-    check(`[${theme}] 同排控件等高（row-height ≤2px 容差）`, rowIssues.length === 0, rowIssues.slice(0, 3).join(' | '));
+  // 2026-11-22 盲审 E：这段自加入起从未执行过——条件写的是 '默认态'，而本
+  // 函数只被以 '静态(首屏)' 等名字调用；且首屏调用传的 scope 是 null，
+  // 选择器会变成 "null button"。现在：只在首屏静态跑，scope 为空时取 body，
+  // 并且必须真的比较过至少一行——没看到控件组不算通过。
+  if (phase === '静态(首屏)') {
+    const { rowIssues, comparedRows } = await page.evaluate(ROW_HEIGHTS_FN, scopeSelector || 'body');
+    check(`[${theme}] 同排控件等高（row-height ≤2px 容差，比较了 ${comparedRows} 行）`,
+      rowIssues.length === 0 && comparedRows > 0,
+      comparedRows === 0
+        ? '没有找到含 ≥2 个交互件的工具栏行——检查在此页空转，不能算通过'
+        : rowIssues.slice(0, 3).join(' | '));
   }
   const byEl = new Map();
   for (const i of issues) {
@@ -615,6 +628,27 @@ if (SELFTEST) {
   await p.evaluate(() => { window.__hoverInjected = true; });
   const hoverBad = await hoverSweepForSelftest(p);
   check('selftest[悬停] 注入必红', hoverBad > 0, hoverBad ? '' : '悬停维度未报出');
+
+  // 等高维度(2026-11-22 盲审 E): 这段检查自加入起从未执行过(阶段名与范围
+  // 双错),必须补注入自证——干净页面上确实比较了行; 行内一个控件拉高必红;
+  // 空范围报"未比较任何行"(调用方据此判不通过)。
+  {
+    const clean = await p.evaluate(ROW_HEIGHTS_FN, 'body');
+    check('selftest[等高] 干净页面上确实比较了行', clean.comparedRows > 0 && clean.rowIssues.length === 0,
+      clean.comparedRows === 0 ? '工具栏行未被发现——检查空转' : clean.rowIssues.slice(0, 2).join(' | '));
+    await p.addStyleTag({ content: '.projects-toolbar [data-testid="search-input"] { height: 56px !important; }' });
+    await p.waitForTimeout(150);
+    const tall = await p.evaluate(ROW_HEIGHTS_FN, 'body');
+    check('selftest[等高] 注入必红', tall.rowIssues.length > 0, tall.rowIssues.slice(0, 2).join(' | ') || '行内 16px 高度差未报出');
+    await p.evaluate(() => {
+      const last = [...document.querySelectorAll('head style')].pop();
+      if (last?.textContent.includes('search-input"] { height: 56px')) last.remove();
+    });
+    await p.waitForTimeout(100);
+    const blind = await p.evaluate(ROW_HEIGHTS_FN, '.this-scope-does-not-exist');
+    check('selftest[等高] 空范围不算比较过', blind.comparedRows === 0 && blind.rowIssues.length === 0,
+      blind.comparedRows === 0 && blind.rowIssues.length === 0 ? '' : '空范围不应报告比较过任何行');
+  }
 
   // 幻影白维度(2026-10-11 裁决事故): 深色下行元素背板必须解析为深色元素——
   // 曾因 8 层上限+白默认, 为深底设计的浅灰前景全被算成 1.0-1.4:1 伪违例

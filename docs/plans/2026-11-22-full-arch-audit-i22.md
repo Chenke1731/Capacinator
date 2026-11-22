@@ -23,7 +23,7 @@
 无 P0。扩展性真实形状：新增实体 = 12–15 文件 + 5 张手维护注册表（路由挂载、审计白名单×3 环境、缓存键配对、页面注册、API 文档）；修 bug 三层迷雾（防御解析 + any + 缓存键旁路）。
 
 **冻结裁决（工程决策，按项目授权由实现方自决；用户可否决）**：
-- **D-1 审计持久性 → outbox 表 + 重试**。三选项中：同事务写审计与「单连接池禁事务内审计」约束冲突；接受现状则与「生产永不绕过审计」承诺永久背离。outbox 在低写量下成本可控。
+- **D-1 审计持久性 → outbox 表 + 重试**。三选项中：同事务写审计与「单连接池禁事务内审计」约束冲突；接受现状则与「生产永不绕过审计」承诺永久背离。outbox 在低写量下成本可控。（已落地：提交后 enqueue + 内联投递/定时重试；残余崩溃窗口与死信策略见 §3①）
 - **D-2 DI 脚手架 → 删除**（ControllerFactory + ServiceContainer ~370 行，生产零接线，36/41 路由直接 new）。接线收益不抵改造成本；用户如要求真接线则改判。
 - **维持既有裁决不动**：信封存量约 149 响应位按触碰轮换；响应类型双头按触碰钉契约测试；迁移编号不重排（新增一律取当前最大值+1——034/035 重复为历史遗留）。
 
@@ -34,6 +34,7 @@
 - 影响：业务写提交成功 + 审计写失败 = 审计行永久丢失且不可见，客户端收 2xx；与 AGENTS「Never bypass audit logging in production」背离。
 - 修复目标：按 D-1 落 audit outbox（请求事务内落 pending 行，异步投递重试）；补守卫「2xx 响应必伴随审计行或 outbox 行」。
 - 验收：集成测试注入 audit_log 写故障 → 断言 outbox 行存在且最终投递；守卫变异自证（去掉 outbox 写必红）。
+- **已完成（2026-11-23，`325b8512`）**：`AuditService.logChange` 统一入口——构造审计行（脱敏在入队前）→ 写 `audit_outbox` → 内联投递 `audit_log`；投递失败保留队列行（`attempts`/`last_error`/`next_attempt_at`，5s→5min 退避），启动扫一次 + 30s unref 循环重试；投递幂等（同 id + `ON CONFLICT DO NOTHING`）。迁移 079 幂等建表，down 打印未投递条数。`deliver()` 的全部 DB 调用在失败边界内（评审 G-1：pending 读取失败不再穿透 `logChange`，变异自证红）；自动审计 catch 明确记录「no audit row and no outbox row」。证据：trigger 中断 `audit_log` 插入 → 2xx 保持 + outbox 行存在；清障并过期退避后投递成功且队列清空；幂等重投不重复；集成 5/5、去 enqueue 变异 4/4 红、G-1 变异红；审计套件 24/24（269 条）、服务端全量 186/3325、verify:affected/arch/后端门禁全绿；聚焦后端评审 P0 0/P1 0 放行。**残余**：① enqueue 在业务提交之后（评审 D-2）——提交到 enqueue 之间的进程崩溃仍会丢审计，彻底关闭需把 117 个调用点改为带 trx 的事务内入队，单连接池下属独立改造；② outbox 行无限重试（封顶退避）+ backlog error 日志，不做死信/TTL（评审 D-3）——队列行是审计意图，丢弃等于丢审计；③ enqueue 本身失败时自动审计路径仍只能记日志（评审 D-1，响应已发出），不变量按「enqueue 成功后 2xx ⇒ audit|outbox」表述。
 
 ### ② 债-3 缓存键字面量旁路（P1）
 - 位置：约 30 处手写字面量键；3 处真实旧值窗口——`client/src/pages/RoleDetails.tsx:27`（`['role',id]` 与 `Roles.tsx:47` 失效的 `queryKeys.roles.all`=`['roles']` 前缀不匹配）、`pages/Iterations.tsx:428`（锚点键在 `['projects']` 前缀外）、`components/intake/IntakeTriageDialog.tsx:65`（`['people-active-intake']` 在 `['people']` 前缀外）；`lib/invalidateSchedulingReads.ts:24` 注释已点名 `['people-utilization']` 旧键特判与迁移清单。

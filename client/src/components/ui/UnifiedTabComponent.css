@@ -111,6 +111,16 @@
   border-color: transparent;
 }
 
+/* 2026-11-22 深色对比度修复（states 冻结 transition 后实测暴露）：激活页签
+   文字是主色（深色 indigo-200），悬停沿用 8% 提亮会把对比度压到 4.08
+   (<4.5，同元素 default 态 5.17)。此前管线 hover 后只等 200ms，transition
+   未走完时量到的中间色恰好合格——时序假绿。激活态已有主色字+下划线，
+   悬停只保留 3% 提亮（对比度 4.72，与栏底 1.10）；非激活页签维持 8%。
+   border-color 仍由上面的规则兜住，不因特异度丢失而回到全局 button:hover。 */
+.unified-tab--active:hover:not(.unified-tab--disabled) {
+  background: color-mix(in srgb, var(--text-primary) 3%, var(--bg-tertiary));
+}
+
 .unified-tab--active {
   color: var(--primary-text) !important;
   /* 2026-11-22: 原 background: var(--bg-active) !important 双重死声明——

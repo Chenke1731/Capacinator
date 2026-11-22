@@ -38,8 +38,9 @@
 ### ② 债-3 缓存键字面量旁路（P1）
 - 位置：约 30 处手写字面量键；3 处真实旧值窗口——`client/src/pages/RoleDetails.tsx:27`（`['role',id]` 与 `Roles.tsx:47` 失效的 `queryKeys.roles.all`=`['roles']` 前缀不匹配）、`pages/Iterations.tsx:428`（锚点键在 `['projects']` 前缀外）、`components/intake/IntakeTriageDialog.tsx:65`（`['people-active-intake']` 在 `['people']` 前缀外）；`lib/invalidateSchedulingReads.ts:24` 注释已点名 `['people-utilization']` 旧键特判与迁移清单。
 - 影响：全局 staleTime 5 分钟（App.tsx:54）下每个前缀错配 = 最长 5 分钟用户可见旧数据；verify-cache-keys 只看工厂键，风险全在守卫盲区。
-- 修复目标：字面量键逐批迁入 `lib/queryKeys.ts` 工厂；守卫补「queryKey 非工厂引用即报」静态切片（存量冻结计数只降不升）。
+- 修复目标：字面量键逐批迁入 `lib/queryKeys.ts` 工厂；守卫补「字面量键即报」静态切片（存量冻结计数只降不升）。
 - 验收：迁移清单文件 grep 零字面量键；守卫 SELF_TEST（注入字面量键必红、工厂键绿）。
+- **已完成（2026-11-22，`2e3ee8d4`）**：三处真实旧值窗口迁移——RoleDetails detail 改 `queryKeys.roles.detail(id)` 且字段编辑失效 `roles.all`（双向覆盖）、Iterations 锚点改 `projects.detail(id)`、Intake 活跃人员改 `people.list({is_active:'true',limit:500})`。守卫新增第三类切片（`queryKey`/`invalidateQueries` 字面量数组即报），存量冻结于 `scripts/lib/cache-key-literals-baseline.json`（27 处 / 25 键，只降不升，`--update-baseline` 下调）；`--selftest` 7 例（字面量必红/工厂绿/冻结放行/超量报红/下调提示）；已注册 TOOLING_SELFTESTS，基线 JSON 与 frozen 清单在 tier map 各自选中守卫。旧代码空基线跑出 31 处，其中 4 处为上述目标（RoleDetails role×2、Iterations project、Intake people-active-intake），修后 27 处。验证：客户端 103 suites / 1809 tests 绿，`verify:affected --changed --skip-browser` 全绿。
 
 ### ③ 债-8 E2E 静默跳过与 404 判定（伤「绿」的可信度）
 - 位置：`tests/e2e/suites/integration/assignment-workflows.spec.ts:258-261`（early-return 显示 passed）、`:292-294`（两侧可同为 0 的平凡断言）、`:310`（无数据 test.skip 静默跳过）；`tests/e2e/helpers/error-handler.ts:242-254`（`isCriticalNetworkError` 白名单只写 `/api/recommendations`，但末行 `return error.status >= 500` 使一切 404 非致命）。

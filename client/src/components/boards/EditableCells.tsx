@@ -8,6 +8,8 @@ import { api } from '../../lib/api-client';
 import type { Project } from '../../types';
 import { queryKeys } from '../../lib/queryKeys';
 import { useCellPopover } from '../../hooks/useCellPopover';
+import { saveWithRetry } from '../../lib/retryableSave';
+import { useCellSave } from './useCellSave';
 
 /**
  * 需求台行内编辑三件套: 优先级 / 负责人 / 标签。
@@ -20,22 +22,14 @@ const PRIORITY_LABELS = ['highest', 'high', 'medium', 'low', 'lowest'] as const;
 
 export function PriorityCell({ project, onSaved, rank }: { project: any; onSaved: () => void; rank?: number }) {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const pop = useCellPopover('pri-pop', 180, 260);
-  const [busy, setBusy] = useState(false);
+  const { save, busy } = useCellSave(onSaved);
   const level = Math.min(5, Math.max(1, Number(project.priority) || 5));
 
-  const choose = async (p: number) => {
+  const choose = (p: number) => {
     pop.setOpen(false);
     if (p === level) return;
-    setBusy(true);
-    try {
-      await api.projects.update(project.id, { priority: p });
-      await queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
-      onSaved();
-    } finally {
-      setBusy(false);
-    }
+    save(t('projects:board.colPriority'), () => api.projects.update(project.id, { priority: p }));
   };
 
   return (
@@ -104,10 +98,9 @@ export function Avatar({ name }: { name: string }) {
 
 export function OwnerCell({ project, onSaved }: { project: any; onSaved: () => void }) {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const pop = useCellPopover('owner-pop', 262, 380);
   const [q, setQ] = useState('');
-  const [busy, setBusy] = useState(false);
+  const { save, busy } = useCellSave(onSaved);
 
   const { data: peoplePayload } = useQuery({
     queryKey: queryKeys.people.lists(),
@@ -124,18 +117,11 @@ export function OwnerCell({ project, onSaved }: { project: any; onSaved: () => v
   const needle = q.trim().toLowerCase();
   const filtered = needle ? people.filter((p) => String(p.name).toLowerCase().includes(needle)) : people;
 
-  const choose = async (id: string | null) => {
+  const choose = (id: string | null) => {
     pop.setOpen(false);
     const current = project.owner_id ? String(project.owner_id) : null;
     if (current === (id ? String(id) : null)) return;
-    setBusy(true);
-    try {
-      await api.projects.update(project.id, { owner_id: id ?? undefined });
-      await queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
-      onSaved();
-    } finally {
-      setBusy(false);
-    }
+    save(t('projects:ownerSelect.title'), () => api.projects.update(project.id, { owner_id: id ?? undefined }));
   };
 
   return (
@@ -235,7 +221,7 @@ export function TagsCell({
   const pop = useCellPopover('tags-pop', 262, 400);
   const [q, setQ] = useState('');
   const [draftName, setDraftName] = useState('');
-  const [busy, setBusy] = useState(false);
+  const { save, busy } = useCellSave(onSaved);
 
   const currentIds = new Set<string>((project.tags ?? []).map((tg: any) => String(tg.id)));
   const needle = q.trim().toLowerCase();
@@ -243,16 +229,11 @@ export function TagsCell({
     ? allTags.filter((tg) => String(tg.name).toLowerCase().includes(needle))
     : allTags;
 
-  const commit = async (nextIds: Set<string>) => {
-    setBusy(true);
-    try {
-      // tag_ids 是 junction 载荷(update 端点特有),不在 Project 实体列集
-      await api.projects.update(project.id, { tag_ids: [...nextIds] } as unknown as Partial<Project>);
-      await queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
-      onSaved();
-    } finally {
-      setBusy(false);
-    }
+  const commit = (nextIds: Set<string>) => {
+    // tag_ids 是 junction 载荷(update 端点特有),不在 Project 实体列集
+    save(t('projects:tags.label'), () =>
+      api.projects.update(project.id, { tag_ids: [...nextIds] } as unknown as Partial<Project>)
+    );
   };
 
   const toggle = (tagId: string | number) => {
@@ -265,24 +246,28 @@ export function TagsCell({
   };
 
   /** 新建标签并直接打上; 重名(409 带 data)时复用已有标签 */
-  const createAndAdd = async () => {
+  const createAndAdd = () => {
     const name = draftName.trim();
     if (!name || busy) return;
     const hit = allTags.find((tg) => tg.name === name);
-    let tag = hit;
-    if (!tag) {
-      try {
-        tag = ((await api.tags.create({ name })).data as any)?.data;
-        await queryClient.invalidateQueries({ queryKey: queryKeys.tags.list() });
-      } catch (err: any) {
-        tag = err?.response?.data?.data;
+    save(t('projects:tags.label'), async () => {
+      let tag = hit;
+      if (!tag) {
+        try {
+          tag = ((await saveWithRetry(() => api.tags.create({ name }))).data as any)?.data;
+          await queryClient.invalidateQueries({ queryKey: queryKeys.tags.list() });
+        } catch (err: any) {
+          tag = err?.response?.data?.data;
+          // 不是"重名可复用"的失败：建标签没成功就到此为止，由提示条说明。
+          if (!tag) throw err;
+        }
       }
-    }
-    if (!tag) return;
-    setDraftName('');
-    const next = new Set(currentIds);
-    next.add(String(tag.id));
-    commit(next);
+      const next = new Set(currentIds);
+      next.add(String(tag.id));
+      // tag_ids 是 junction 载荷(update 端点特有),不在 Project 实体列集
+      await api.projects.update(project.id, { tag_ids: [...next] } as unknown as Partial<Project>);
+      setDraftName('');
+    });
   };
 
   const tags: any[] = project.tags ?? [];
@@ -407,24 +392,18 @@ export function ComponentCell({
   onSaved: () => void;
 }) {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const pop = useCellPopover('component-pop', 262, 320);
   const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
+  const { save, busy } = useCellSave(onSaved);
   const value = String(project.component ?? '').trim();
 
-  const commit = async (v: string) => {
+  const commit = (v: string) => {
     pop.setOpen(false);
     if (v === value) return;
-    setBusy(true);
-    try {
-      // component 是遗留自由文本列(066 组件域已迁 component_id),列外字段绕实体类型
-      await api.projects.update(project.id, { component: v || null } as unknown as Partial<Project>);
-      await queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
-      onSaved();
-    } finally {
-      setBusy(false);
-    }
+    // component 是遗留自由文本列(066 组件域已迁 component_id),列外字段绕实体类型
+    save(t('projects:board.colComponent'), () =>
+      api.projects.update(project.id, { component: v || null } as unknown as Partial<Project>)
+    );
   };
 
   const needle = draft.trim().toLowerCase();

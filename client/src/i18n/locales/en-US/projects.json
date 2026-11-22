@@ -514,6 +514,9 @@
     "productPlaceholder": "unset",
     "releasePlaceholder": "—"
   },
+  "cellSave": {
+    "failed": "{{field}} was not saved: {{reason}}"
+  },
   "prioritySelect": {
     "hint": "Click to change priority",
     "title": "Priority"

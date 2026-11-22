@@ -466,17 +466,22 @@ describe('Requirements Board (需求台)', () => {
       });
 
       test('U13: 提交失败保留草稿(弹层不关,可改后重试)', async () => {
-        (api.assignments.create as jest.Mock).mockRejectedValueOnce(new Error('409 conflict'));
+        // 带状态码的 409：冲突不是瞬时故障，不会自动重试。不带 response 的错误
+        // 等同于断网/超时，会被自动重试两次（2026-11-22）。
+        (api.assignments.create as jest.Mock).mockRejectedValueOnce(
+          Object.assign(new Error('409 conflict'), { response: { status: 409 } })
+        );
         await openSePopover('Project Beta');
         await waitCandidates();
         fireEvent.click(screen.getByText('陈主管'));
         await waitFor(() => { expect(screen.getByText(/assignment draft/i)).toBeInTheDocument(); });
         fireEvent.click(screen.getByRole('button', { name: /^confirm$/i }));
         await waitFor(() => { expect(api.assignments.create).toHaveBeenCalledTimes(1); });
+        // 错误行要等失败传回来才出现（不能同步断言）
+        expect(await screen.findByText(/draft kept/i)).toBeInTheDocument(); // 错误行可见
         // 失败后弹层不关、草稿仍在(草稿态不渲染候选 search——断言弹层本体)
         expect(document.querySelector('.role-pop')).not.toBeNull();
         expect(screen.getByText(/assignment draft/i)).toBeInTheDocument();
-        expect(screen.getByText(/draft kept/i)).toBeInTheDocument(); // 错误行可见
       });
 
       test('U14: SE 粗估为 0(未补估算)时候选禁用并提示先补估算,不再产出 0% 建议', async () => {

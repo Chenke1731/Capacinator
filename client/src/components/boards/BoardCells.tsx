@@ -9,6 +9,8 @@ import { queryKeys } from '../../lib/queryKeys';
 import { fetchPersonUtilization, personUtilizationRowsFrom } from '../../lib/personUtilizationData';
 import { useScenario } from '../../contexts/ScenarioContext';
 import { useCellPopover } from '../../hooks/useCellPopover';
+import { saveWithRetry } from '../../lib/retryableSave';
+import { useCellSave } from './useCellSave';
 import { asList } from '@/lib/apiPayload';
 
 /**
@@ -223,12 +225,17 @@ export function RoleCell({
   const pop = useCellPopover('role-pop', 268, 360);
   const [pmDraft, setPmDraft] = useState('');
   const [q, setQ] = useState('');
-  const [busy, setBusy] = useState(false);
+  const { save, busy: saving } = useCellSave(onSaved);
+  // 确认草稿有自己的就地错误提示（气泡不关、草稿保留），所以不进页面级的失败提示条。
+  const [draftBusy, setDraftBusy] = useState(false);
+  const busy = saving || draftBusy;
   // U13 两段式(2026-10-17,IP-06d):点候选只进草稿,预览负荷后确认才写入
   const [draft, setDraft] = useState<{ personId: string; personName: string; pct: number; start: string; end: string } | null>(null);
   const [draftError, setDraftError] = useState(false);
   const isSe = roleName === 'se';
   const label = isSe ? 'SE' : 'MDE';
+  // 保存失败提示里的字段名（SE / MDE 列）
+  const columnLabel = t(isSe ? 'projects:board.colSe' : 'projects:board.colMde');
 
   const { data: rolesResp } = useQuery({
     queryKey: queryKeys.roles.list(),
@@ -297,47 +304,43 @@ export function RoleCell({
     onSaved();
   };
 
-  const savePm = async () => {
+  const savePm = () => {
     const v = Number(pmDraft);
     if (!Number.isFinite(v)) return;
-    setBusy(true);
-    try {
-      await api.projects.update(project.id, (isSe ? { se_estimate_pm: v } : { mde_estimate_pm: v }) as any);
-      invalidate();
-    } finally { setBusy(false); }
+    save(columnLabel, () =>
+      api.projects.update(project.id, (isSe ? { se_estimate_pm: v } : { mde_estimate_pm: v }) as any)
+    );
   };
 
   // U13:确认草稿才写入;失败保留草稿可重试(不关弹层)
   const confirmDraft = async () => {
     if (!role || !draft) return;
-    setBusy(true);
+    setDraftBusy(true);
     setDraftError(false);
     try {
-      await api.assignments.create({
-        project_id: project.id,
-        person_id: draft.personId,
-        role_id: role.id,
-        allocation_percentage: draft.pct,
-        assignment_date_mode: 'fixed',
-        start_date: draft.start,
-        end_date: draft.end,
-        status: 'active'
-      } as any);
+      await saveWithRetry(() =>
+        api.assignments.create({
+          project_id: project.id,
+          person_id: draft.personId,
+          role_id: role.id,
+          allocation_percentage: draft.pct,
+          assignment_date_mode: 'fixed',
+          start_date: draft.start,
+          end_date: draft.end,
+          status: 'active'
+        } as any)
+      );
       setDraft(null);
       pop.setOpen(false);
       invalidate();
     } catch {
       setDraftError(true); // 草稿保留,操作者可调整后重试
-    } finally { setBusy(false); }
+    } finally { setDraftBusy(false); }
   };
 
-  const detach = async () => {
+  const detach = () => {
     if (!person?.id) return;
-    setBusy(true);
-    try {
-      await api.assignments.delete(person.id);
-      invalidate();
-    } finally { setBusy(false); }
+    save(columnLabel, () => api.assignments.delete(person.id));
   };
 
   return (
@@ -499,11 +502,14 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
   onSaved: () => void;
 }) {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const pop = useCellPopover('primary-pop', 268, 340);
   const [q, setQ] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [poolBusy, setPoolBusy] = useState(false);
+  // 选人/解除 与 池步进 各自一个出口：两处的"忙碌"互不牵连（与改动前一致）。
+  const staffingSave = useCellSave(onSaved);
+  const poolSave = useCellSave(onSaved);
+  const busy = staffingSave.busy;
+  const poolBusy = poolSave.busy;
+  const staffingLabel = t('projects:board.colPrimary');
 
   const { data: rolesResp } = useQuery({
     queryKey: queryKeys.roles.list(),
@@ -540,15 +546,9 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
     return Number(pools);
   })();
 
-  const invalidate = () => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.projects.all });
-    onSaved();
-  };
-
-  const assign = async (personId: string) => {
+  const assign = (personId: string) => {
     if (!devRole) return;
-    setBusy(true);
-    try {
+    staffingSave.save(staffingLabel, async () => {
       // 服务端保证主投入互斥(新建为主时自动清旧主标记)
       await api.assignments.create({
         project_id: project.id,
@@ -562,23 +562,20 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
         is_primary: true
       } as any);
       pop.setOpen(false);
-      invalidate();
-    } finally { setBusy(false); }
+    });
   };
 
-  const detach = async () => {
+  const detach = () => {
     if (!primary?.id) return;
-    setBusy(true);
-    try {
-      await api.assignments.update(primary.id, { is_primary: false } as any);
-      invalidate();
-    } finally { setBusy(false); }
+    staffingSave.save(staffingLabel, () =>
+      api.assignments.update(primary.id, { is_primary: false } as any)
+    );
   };
 
-  const stepPool = async (delta: number) => {
+  const stepPool = (delta: number) => {
     if (!devRole) return;
-    setPoolBusy(true);
-    try {
+    // 每次尝试都先读当前值再写：重试时按最新状态重算，不会多加一格。
+    poolSave.save(staffingLabel, async () => {
       const pools = ((await api.poolDemands.listByProject(project.id)).data as any)?.data ?? [];
       const mine = pools.find((pp: any) => pp.status === 'open' && pp.role_id === devRole.id);
       const current = mine ? Number(mine.headcount) : 0;
@@ -590,8 +587,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
       } else if (mine) {
         await api.poolDemands.update(mine.id, { headcount: next });
       }
-      invalidate();
-    } finally { setPoolBusy(false); }
+    });
   };
 
   return (
@@ -707,7 +703,9 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
   const [newName, setNewName] = useState('');
   const [newStart, setNewStart] = useState('');
   const [newEnd, setNewEnd] = useState('');
-  const [busy, setBusy] = useState(false);
+  const iterationSave = useCellSave(onSaved);
+  const busy = iterationSave.busy;
+  const iterationLabel = t('projects:board.colIteration');
 
   const { data: itersResp } = useQuery({
     queryKey: queryKeys.iterations.list(),
@@ -729,17 +727,23 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
     }
   });
 
-  const createAndAttach = async () => {
+  const createAndAttach = () => {
     if (!newName.trim() || !newStart || !newEnd) return;
-    setBusy(true);
-    try {
-      const res: any = await api.iterations.create({ name: newName.trim(), start_date: newStart, end_date: newEnd });
+    const name = newName.trim();
+    iterationSave.save(iterationLabel, async () => {
+      const res: any = await api.iterations.create({ name, start_date: newStart, end_date: newEnd });
       // 创建信封是 {success, data: row}(axios res.data=body,再 .data 才是行):
       // 原先取 res.data.id/res.id 恒 undefined,只建不挂(2026-10-13 全库审计)
       const id = res?.data?.data?.id;
-      if (id) await attach.mutateAsync(id);
+      if (id) {
+        await api.projects.update(project.id, { iteration_id: id } as any);
+        // 与上面挂接 mutation 的成功处理一致：迭代卡统计/负载服务端实时算自
+        // projects(GET /iterations),挂接后同样失效 ['iterations']
+        await queryClient.invalidateQueries({ queryKey: queryKeys.iterations.all });
+        pop.setOpen(false);
+      }
       setNewName(''); setNewStart(''); setNewEnd('');
-    } finally { setBusy(false); }
+    });
   };
 
   const fmt = (d: string) => String(d).slice(5);

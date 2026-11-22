@@ -511,6 +511,9 @@
     "productPlaceholder": "未排",
     "releasePlaceholder": "—"
   },
+  "cellSave": {
+    "failed": "{{field}}没有保存成功：{{reason}}"
+  },
   "prioritySelect": {
     "hint": "点击调整优先级",
     "title": "选择优先级"

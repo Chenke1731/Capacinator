@@ -188,4 +188,81 @@ test.describe('Demand board cell popovers', () => {
       }
     }
   });
+
+  test(`${tags.ui} a save that drops is retried quietly; one that keeps failing is reported with a retry`, async ({ authenticatedPage, apiContext }) => {
+    const template = await (await apiContext.get('/api/projects?limit=1')).json();
+    const sample = Array.isArray(template.data) ? template.data[0] : null;
+    expect(sample).toBeTruthy();
+    const name = `Popover Save ${Date.now()}`;
+    const created = await apiContext.post('/api/projects', {
+      data: {
+        name,
+        project_type_id: sample.project_type_id,
+        project_sub_type_id: sample.project_sub_type_id,
+        location_id: sample.location_id,
+        priority: 3,
+        description: 'created by demand-board-cell-popovers.spec.ts',
+      },
+    });
+    expect([200, 201]).toContain(created.status());
+    const projectId = (await created.json()).data.id as string;
+    const rowName = authenticatedPage.getByText(name, { exact: true });
+    const cellFor = () => authenticatedPage.locator('.requirements-row').filter({ has: rowName }).locator(CELL);
+    const putUrl = `**/api/projects/${projectId}`;
+    const failureBar = authenticatedPage.getByRole('alert').filter({ hasText: 'Priority was not saved' });
+    const choose = async (level: string) => {
+      await openCell(authenticatedPage, cellFor());
+      await authenticatedPage.locator(`${POPOVER} .cell-pop-item`).filter({ hasText: `P${level}` }).first().click();
+    };
+
+    try {
+      await authenticatedPage.goto('/projects');
+      await expect(rowName).toBeVisible({ timeout: 30000 });
+      await expect(cellFor()).toHaveText(/^P3/);
+
+      // 1. The first two attempts never get an answer (offline). The third goes
+      //    through: the cell shows the new value and nothing is reported.
+      let attempts = 0;
+      await authenticatedPage.route(putUrl, async (route) => {
+        if (route.request().method() !== 'PUT') return route.continue();
+        attempts += 1;
+        return attempts <= 2 ? route.abort('failed') : route.continue();
+      });
+      await choose('5');
+      await expect(cellFor()).toHaveText(/^P5/, { timeout: 20000 });
+      expect(attempts).toBe(3);
+      await expect(failureBar).toHaveCount(0);
+      await authenticatedPage.unroute(putUrl);
+
+      // 2. The server refuses every time (409 — not worth retrying): the bar
+      //    names the field, and its button sends the request once more.
+      let conflicts = 0;
+      await authenticatedPage.route(putUrl, async (route) => {
+        if (route.request().method() !== 'PUT') return route.continue();
+        conflicts += 1;
+        return route.fulfill({
+          status: 409,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Refused by the test', message: 'Refused by the test' }),
+        });
+      });
+      await choose('1');
+      await expect(failureBar).toBeVisible({ timeout: 20000 });
+      expect(conflicts).toBe(1);
+      // The cell still shows what is actually saved.
+      await expect(cellFor()).toHaveText(/^P5/);
+
+      await failureBar.getByRole('button', { name: 'Retry' }).click();
+      await expect.poll(() => conflicts).toBe(2);
+      // One manual retry: the bar stays, and there is no second retry button.
+      await expect(failureBar).toBeVisible();
+      await expect(failureBar.getByRole('button', { name: 'Retry' })).toHaveCount(0);
+
+      await failureBar.getByRole('button', { name: 'Close' }).click();
+      await expect(failureBar).toHaveCount(0);
+    } finally {
+      await authenticatedPage.unroute(putUrl).catch(() => undefined);
+      await apiContext.delete(`/api/projects/${projectId}`);
+    }
+  });
 });

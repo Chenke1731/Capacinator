@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { AuthUser } from '../types';
 import { api, saveAuthTokens, clearAuthTokens, isAuthenticated } from '../lib/api-client';
 
@@ -84,7 +84,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   }, [clearUserState]);
 
   // Login function - calls the auth API and stores tokens
-  const login = async (personId: string): Promise<void> => {
+  const login = useCallback(async (personId: string): Promise<void> => {
     setIsLoading(true);
     try {
       const response = await api.auth.login(personId);
@@ -99,10 +99,10 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   // Logout function - calls the auth API and clears tokens
-  const logout = async (): Promise<void> => {
+  const logout = useCallback(async (): Promise<void> => {
     try {
       await api.auth.logout();
     } catch {
@@ -110,10 +110,10 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     } finally {
       clearUserState();
     }
-  };
+  }, [clearUserState]);
 
   // Refresh user data from the server
-  const refreshUser = async (): Promise<void> => {
+  const refreshUser = useCallback(async (): Promise<void> => {
     if (!isAuthenticated()) {
       return;
     }
@@ -127,21 +127,22 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
       // Token invalid, clear state
       clearUserState();
     }
-  };
+  }, [clearUserState]);
 
   const isLoggedIn = currentUser !== null;
 
+  // I22 债-14: keep the value identity stable across unrelated re-renders.
+  const value = useMemo(() => ({
+    currentUser,
+    isLoggedIn,
+    isLoading,
+    login,
+    logout,
+    refreshUser,
+  }), [currentUser, isLoggedIn, isLoading, login, logout, refreshUser]);
+
   return (
-    <UserContext.Provider
-      value={{
-        currentUser,
-        isLoggedIn,
-        isLoading,
-        login,
-        logout,
-        refreshUser,
-      }}
-    >
+    <UserContext.Provider value={value}>
       {children}
     </UserContext.Provider>
   );

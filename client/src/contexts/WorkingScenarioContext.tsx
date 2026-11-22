@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { Scenario } from '../types';
 
 interface WorkingScenarioContextType {
@@ -36,7 +36,7 @@ export const WorkingScenarioProvider: React.FC<WorkingScenarioProviderProps> = (
     }
   }, []);
 
-  const setWorkingScenario = (scenario: Scenario | null) => {
+  const setWorkingScenario = useCallback((scenario: Scenario | null) => {
     setWorkingScenarioState(scenario);
     
     // Persist to localStorage
@@ -47,18 +47,21 @@ export const WorkingScenarioProvider: React.FC<WorkingScenarioProviderProps> = (
       localStorage.removeItem('workingScenarioId');
       localStorage.removeItem('workingScenario');
     }
-  };
+  }, []);
 
-  const isWorkingScenario = (scenarioId: string) => {
+  const isWorkingScenario = useCallback((scenarioId: string) => {
     return workingScenario?.id === scenarioId;
-  };
+  }, [workingScenario]);
+
+  // I22 债-14: keep the value identity stable across unrelated re-renders.
+  const value = useMemo(() => ({
+    workingScenario,
+    setWorkingScenario,
+    isWorkingScenario
+  }), [workingScenario, setWorkingScenario, isWorkingScenario]);
 
   return (
-    <WorkingScenarioContext.Provider value={{
-      workingScenario,
-      setWorkingScenario,
-      isWorkingScenario
-    }}>
+    <WorkingScenarioContext.Provider value={value}>
       {children}
     </WorkingScenarioContext.Provider>
   );

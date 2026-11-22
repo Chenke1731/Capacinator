@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api-client';
 import { queryKeys } from '../lib/queryKeys';
@@ -18,6 +18,10 @@ interface ScenarioContextType {
 
 const ScenarioContext = createContext<ScenarioContextType | undefined>(undefined);
 
+// Stable fallback so the memoized value below does not miss on every render
+// while the query is still loading.
+const NO_SCENARIOS: Scenario[] = [];
+
 interface ScenarioProviderProps {
   children: ReactNode;
 }
@@ -30,7 +34,7 @@ export function ScenarioProvider({ children }: ScenarioProviderProps) {
   const [scenarioLock, setScenarioLock] = useState<string | null>(null);
 
   // Fetch all scenarios
-  const { data: scenarios = [], isLoading, error } = useQuery({
+  const { data: scenarios = NO_SCENARIOS, isLoading, error } = useQuery({
     queryKey: queryKeys.scenarios.list(),
     queryFn: async () => {
       const response = await api.scenarios.list();
@@ -70,19 +74,35 @@ export function ScenarioProvider({ children }: ScenarioProviderProps) {
     }
   }, [scenarios]);
 
-  const value: ScenarioContextType = {
+  // I22 债-14: value identity must survive unrelated provider re-renders,
+  // otherwise every consumer re-renders with the provider's parent.
+  const selectScenario = useCallback((scenario: Scenario | null) => {
+    if (scenarioLock) return;
+    setCurrentScenario(scenario);
+  }, [scenarioLock]);
+
+  const lockScenarioSwitching = useCallback((reason: string) => setScenarioLock(reason), []);
+  const unlockScenarioSwitching = useCallback(() => setScenarioLock(null), []);
+
+  const value: ScenarioContextType = useMemo(() => ({
     currentScenario,
     scenarios,
-    setCurrentScenario: (scenario: Scenario | null) => {
-      if (scenarioLock) return;
-      setCurrentScenario(scenario);
-    },
+    setCurrentScenario: selectScenario,
     isLoading,
     error,
     scenarioLock,
-    lockScenarioSwitching: (reason: string) => setScenarioLock(reason),
-    unlockScenarioSwitching: () => setScenarioLock(null),
-  };
+    lockScenarioSwitching,
+    unlockScenarioSwitching,
+  }), [
+    currentScenario,
+    scenarios,
+    selectScenario,
+    isLoading,
+    error,
+    scenarioLock,
+    lockScenarioSwitching,
+    unlockScenarioSwitching,
+  ]);
 
   return (
     <ScenarioContext.Provider value={value}>

@@ -760,6 +760,13 @@ for (const theme of (QUICK ? ['light'] : ['light', 'dark'])) {
   }
   if (await assertNoSessionDialog(p, theme)) { await context.close(); continue; }
 
+  // 动画冻结（与 visual 管线同款收尾）：主题切换走 `transition: all .2s`，
+  // 三 profile 并行时帧慢，axe 会在插值中间帧测得过渡色 → 按钮对比度批量
+  // 假红（T2 2026-11-22 #4：people-availability|dark|default 38 条 axe 红，
+  // 紧随的 hover-0 全绿、单跑 0/6 复现、同帧 CONTRAST_FN 无告警——一次性
+  // 竞态的完整签名）。冻结后 :hover 态仍即时生效，几何/悬停检查不受影响。
+  await p.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
+
   totalFail += await auditPhase(p, theme, '静态(首屏)', null);
 
   // 滚动位(虚拟化窗口补覆盖): 表格容器滚到中/底

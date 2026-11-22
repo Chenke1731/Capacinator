@@ -2217,6 +2217,9 @@ input[type="checkbox"] {
    制实测破线（axe 实锤，verify:visual 复活后首红）；层级感由字号差承担 */
 .req-pri-rank { font-size: 0.75rem; margin-left: 1px; }
 .row-detail-children-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+/* 批 2E: 父子估值对比块——键盘可达的 Σ/! 解释入口(title 悬停只是快捷面) */
+.row-detail-child-estimate { display: grid; gap: 3px; }
+.row-detail-child-estimate-row { font-size: 0.75rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .row-detail-children ul { margin: 0; padding-left: 16px; }
 .row-detail-children li { font-size: var(--b-fs-body); color: var(--text-primary); }
 .projects-board .board-ghost-btn {
@@ -2266,11 +2269,14 @@ input[type="checkbox"] {
 .requirements-thead > span { position: relative; }
 .requirements-thead {
   display: grid;
-    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.2fr)) var(--req-w-number, 84px) var(--req-w-component, 84px) var(--req-w-lifecycle, 200px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) var(--req-w-version, 68px) var(--req-w-release, 64px) minmax(var(--req-w-iter, 78px), var(--req-cap-iter, 88px)) var(--req-w-priority, 44px) var(--req-w-primary, 88px) var(--req-w-actions, 144px) var(--req-spacer, 0fr));
+    /* 批 2C: 全列档字面量=内容地板(见 lib/reqBoardColumns 注释);名称封顶
+       var(--req-name-max,640px)——旧 1.2fr 无上限,2552 默认涨到 788px 而固定列
+       仍截断(E4);尾部 spacer 常驻 1fr 承接余量(先 gap≤24 再 spacer,左松右紧) */
+    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 236px), var(--req-name-max, 640px)) var(--req-w-number, 96px) var(--req-w-component, 96px) var(--req-w-lifecycle, 130px) var(--req-w-kloc, 64px) var(--req-w-effort, 80px) var(--req-w-se, 78px) var(--req-w-mde, 78px) var(--req-w-version, 56px) var(--req-w-release, 96px) minmax(var(--req-w-iter, 96px), var(--req-cap-iter, 112px)) var(--req-w-priority, 52px) var(--req-w-primary, 96px) var(--req-w-actions, 112px) var(--req-spacer, 1fr));
   gap: var(--req-gap, 8px); /* 余量优先摊进间距(2026-09-23),媒体档继承 */
   align-items: center;
   min-height: 36px;
-  padding: 0 14px;
+  padding: 0 12px; /* 批 2C: 基轨 28→24,让位内容地板(中档 1176+24+12×8=1296≤1298) */
   font-size: var(--b-fs-body);
   font-size: 0.875rem; /* 2026-09-23 终版: 表头靠字号(比正文大 1.5px)区分,不靠字重/背景 */
   font-weight: 400;
@@ -2281,11 +2287,11 @@ input[type="checkbox"] {
 
 .requirements-row {
   display: grid;
-    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.2fr)) var(--req-w-number, 84px) var(--req-w-component, 84px) var(--req-w-lifecycle, 200px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) var(--req-w-version, 68px) var(--req-w-release, 64px) minmax(var(--req-w-iter, 78px), var(--req-cap-iter, 88px)) var(--req-w-priority, 44px) var(--req-w-primary, 88px) var(--req-w-actions, 144px) var(--req-spacer, 0fr));
+    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 236px), var(--req-name-max, 640px)) var(--req-w-number, 96px) var(--req-w-component, 96px) var(--req-w-lifecycle, 130px) var(--req-w-kloc, 64px) var(--req-w-effort, 80px) var(--req-w-se, 78px) var(--req-w-mde, 78px) var(--req-w-version, 56px) var(--req-w-release, 96px) minmax(var(--req-w-iter, 96px), var(--req-cap-iter, 112px)) var(--req-w-priority, 52px) var(--req-w-primary, 96px) var(--req-w-actions, 112px) var(--req-spacer, 1fr));
   gap: var(--req-gap, 8px); /* 余量优先摊进间距(2026-09-23),媒体档继承 */
   align-items: center;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent));
   cursor: pointer;
 }
@@ -2788,40 +2794,42 @@ body.req-col-dragging * {
   color: var(--text-primary);
 }
 
-/* 1366 以下隐藏负责人与规模列(排博弈用大屏,窄屏保组件/人力/迭代) */
-/* 三档列预算(2026-11-22 批 1B 重算):
-   ≥1680 全列; 1560–1679 藏组件; <1560 藏 编号/组件/版本/交付计划/实名投入(iter 转正 96px)。
-   紧凑预算: 26+186+130+64+64+88+88+96+44+112+28+9×8=998≤1066@1366——不留 0 宽轨(旧 iter 0 宽表头竖排压优先级,E3)。
-   铁律: 每档默认(未拖拽)在对应容器内零横向滚动。 */
-/* cap 字面量为首帧兜底,运行时由内容自适应上限覆盖(2026-09-23) */
-/* 档位隐藏只允许按 .req-col--{key} 类选择器,头/行同一类名成对(2026-11-22 批 1A,E1):
-   非默认预设会缩短表头 DOM,nth-child 随之命中错列(staffing@1600 曾把"代码规模"
-   表头藏掉→后续表头整体左移一格)。lint:ui 规则 13 拦截 thead 的 nth-child 隐藏。 */
-/* 中档(1560–1679): 12 列藏组件(B3a 设计 §1: 编号占预算,组件让位有筛选兜底) */
-@media (min-width: 1560px) and (max-width: 1679px) {
+/* 三档列预算(2026-11-22 批 2C,按内容地板重划——旧 1680/1560 是打包预算):
+   ≥1840 全列(地板和 1388+24+15×8=1532,容器@1840≈1538);
+   [1600,1840) 中档 藏 组件/版本/代码规模(1176+24+12×8=1296≤1298@1600);
+   <1600 紧凑 藏 编号/组件/版本/交付/实名(952+24+10×8=1056≤1066@1366)。
+   版本/代码规模由 列预设(评估/交付)与行详情侧栏承接;铁律: 每档默认零横滚。 */
+/* 档位隐藏只允许按 .req-col--{key} 类选择器,头/行同一类名成对(批 1A,E1);
+   作用域 :not(--preset)——预设是列精选(评估@中档要显代码规模),不吃档位隐藏;
+   lint:ui 规则 13 拦截 thead 的 nth-child 隐藏。 */
+@media (min-width: 1600px) and (max-width: 1839px) {
   .requirements-thead,
   .requirements-row {
-    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.1fr)) var(--req-w-number, 80px) var(--req-w-lifecycle, 200px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) var(--req-w-version, 64px) var(--req-w-release, 78px) minmax(var(--req-w-iter, 78px), var(--req-cap-iter, 88px)) var(--req-w-priority, 44px) var(--req-w-primary, 80px) var(--req-w-actions, 144px) var(--req-spacer, 0fr));
+    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 236px), var(--req-name-max, 640px)) var(--req-w-number, 96px) var(--req-w-lifecycle, 130px) var(--req-w-effort, 80px) var(--req-w-se, 78px) var(--req-w-mde, 78px) var(--req-w-release, 96px) minmax(var(--req-w-iter, 96px), var(--req-cap-iter, 112px)) var(--req-w-priority, 52px) var(--req-w-primary, 96px) var(--req-w-actions, 112px) var(--req-spacer, 1fr));
   }
-  .requirements-thead > .req-col--component,
-  .requirements-row > .req-col--component { display: none; }
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--component,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--component,
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--version,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--version,
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--kloc,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--kloc { display: none; }
   .projects-board .requirements-row .lifecycle-quick-btn { min-width: 64px; }
 }
-@media (max-width: 1559px) {
+@media (max-width: 1599px) {
   .requirements-thead,
   .requirements-row {
-    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.1fr)) var(--req-w-lifecycle, 130px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) minmax(var(--req-w-iter, 96px), var(--req-cap-iter, 96px)) var(--req-w-priority, 44px) var(--req-w-actions, 112px) var(--req-spacer, 0fr));
+    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 236px), var(--req-name-max, 640px)) var(--req-w-lifecycle, 130px) var(--req-w-kloc, 64px) var(--req-w-effort, 80px) var(--req-w-se, 78px) var(--req-w-mde, 78px) minmax(var(--req-w-iter, 96px), var(--req-cap-iter, 112px)) var(--req-w-priority, 52px) var(--req-w-actions, 112px) var(--req-spacer, 1fr));
   }
-  .requirements-thead > .req-col--number,
-  .requirements-row > .req-col--number,
-  .requirements-thead > .req-col--component,
-  .requirements-row > .req-col--component,
-  .requirements-thead > .req-col--version,
-  .requirements-row > .req-col--version,
-  .requirements-thead > .req-col--release,
-  .requirements-row > .req-col--release,
-  .requirements-thead > .req-col--primary,
-  .requirements-row > .req-col--primary { display: none; }
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--number,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--number,
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--component,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--component,
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--version,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--version,
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--release,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--release,
+  .requirements-table:not(.requirements-table--preset) .requirements-thead > .req-col--primary,
+  .requirements-table:not(.requirements-table--preset) .requirements-row > .req-col--primary { display: none; }
   .projects-board .requirements-row .lifecycle-quick-btn { min-width: 64px; }
 }
 
@@ -2891,6 +2899,9 @@ body.req-col-dragging * {
   justify-content: center;
   min-width: 32px;
   min-height: 32px;
+  /* 批 2C: 显式归零继承 padding——否则按钮 43px 宽,3 钮+间距=144 撑破
+     actions 112 轨道(min-width:max-content),默认态出现表内横滚 */
+  padding: 0;
   border: none;
   background: none;
   border-radius: var(--b-r-sm);

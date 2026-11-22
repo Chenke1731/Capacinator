@@ -24,14 +24,16 @@
  */
 import { chromium } from 'playwright';
 import { auditEnvironment, authenticate, setupReadOnlyPage } from './lib/ui-profiles.mjs';
-import { REQ_COLUMNS, TIER_HIDDEN, COL_PRESET_HIDDEN, tierOf } from '../client/src/lib/reqBoardColumns.ts';
+import { REQ_COLUMNS, TIER_HIDDEN, COL_PRESET_HIDDEN, presetTierHidden, tierOf } from '../client/src/lib/reqBoardColumns.ts';
 
 const ALL_KEYS = REQ_COLUMNS.map((c) => c.key);
 
+/* 批 2C 语义: 默认档=档位隐藏集(CSS 作用域 :not(--preset));
+   预设=预设集∪紧凑档集(中档不并——预设是列精选,评估@中档要显代码规模) */
 const expectedVisible = (preset, vw) => {
   const tier = tierOf(vw);
   const hidden = new Set(
-    preset === 'default' ? [...TIER_HIDDEN[tier]] : [...COL_PRESET_HIDDEN[preset], ...TIER_HIDDEN[tier]]
+    preset === 'default' ? [...TIER_HIDDEN[tier]] : [...COL_PRESET_HIDDEN[preset], ...presetTierHidden(tier)]
   );
   return ALL_KEYS.filter((k) => !hidden.has(k));
 };

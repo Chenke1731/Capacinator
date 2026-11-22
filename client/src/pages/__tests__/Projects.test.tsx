@@ -315,7 +315,7 @@ describe('Requirements Board (需求台)', () => {
       // 其后 B3a 14 列: 名称|编号|组件|状态|代码规模|人力人月|SE|MDE|
       // 版本规划|交付计划|迭代|优先级|实名投入|操作(标签已并入名称格)
       expect(headers).toEqual([
-        '', 'Name', 'Number', 'Component', 'Lifecycle', 'KLOC', 'Effort(pm)',
+        '', 'Name', 'External No.', 'Component', 'Lifecycle', 'KLOC', 'Effort(pm)',
         'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Primary Dev', 'Actions'
       ]);
     });
@@ -968,8 +968,8 @@ describe('Requirements Board (需求台)', () => {
   describe('Column resize (列宽拖拽)', () => {
     const lsStore = new Map<string, string>();
     beforeEach(() => {
-      // jsdom 默认视口 1024 会走 <1560 紧凑默认;列宽断言统一按宽屏档
-      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1700 }); // 全列档(≥1680)默认值
+      // jsdom 默认视口 1024 会走紧凑默认;列宽断言统一按宽屏档
+      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1900 }); // 全列档(≥1840,批 2C 内容地板门槛)
       // 本环境 localStorage 是哑实现(setItem 后 getItem 仍 undefined),装功能版
       lsStore.clear();
       Object.defineProperty(window, 'localStorage', {
@@ -1013,8 +1013,8 @@ describe('Requirements Board (需求台)', () => {
       const table = screen.getByTestId('requirements-table');
       expect(table.style.getPropertyValue('--req-w-version')).toBe('100px');
       expect(table.style.getPropertyValue('--req-w-priority')).toBe('80px');
-      // 默认宽以 REQ_COLUMNS 为准: name 186(v5 列集,前置选择列让位)
-      expect(table.style.getPropertyValue('--req-w-name')).toBe('186px');
+      // 默认宽以 REQ_COLUMNS 为准: name 236(批 2C 内容地板)
+      expect(table.style.getPropertyValue('--req-w-name')).toBe('236px');
     });
 
     test('dragging the name column just sets its width (direct width, no elastic)', async () => {
@@ -1025,10 +1025,11 @@ describe('Requirements Board (需求台)', () => {
         expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       });
 
-      // 2026-09-23 直宽裁决: 列定义无 elastic/fr 机制,拖=直宽钉死(min/max 钳制)
+      // 2026-09-23 直宽裁决: 拖=直宽钉死(min/max 钳制);批 2C 后名称轨
+      // minmax(w, --req-name-max) ——拖过即上限钉死(旧 --req-f-name fr 机制已废除)
       const table = screen.getByTestId('requirements-table');
       expect(table.style.getPropertyValue('--req-w-name')).toBe('150px');
-      expect(table.style.getPropertyValue('--req-f-name')).toBe('');
+      expect(table.style.getPropertyValue('--req-name-max')).toBe('150px');
     });
 
     test('dragging a column pins its width (no cap mechanism)', async () => {
@@ -1058,9 +1059,9 @@ describe('Requirements Board (需求台)', () => {
 
       fireEvent.dblClick(screen.getByTestId('col-grip-component'));
 
-      // 重置回 REQ_COLUMNS 默认: component def[0]=72（2026-11-15 预算含 gap 修正后）
+      // 重置回 REQ_COLUMNS 默认: component def[0]=96（批 2C 内容地板）
       await waitFor(() => {
-        expect(table.style.getPropertyValue('--req-w-component')).toBe('72px');
+        expect(table.style.getPropertyValue('--req-w-component')).toBe('96px');
       });
       expect(JSON.parse(localStorage.getItem('req-col-widths-v5')!)).toEqual({});
     });
@@ -1705,7 +1706,7 @@ describe('Column presets & row detail (U16)', () => {
   });
 
   const HEADER_LABELS: Record<string, string> = {
-    name: 'Name', number: 'Number', component: 'Component', lifecycle: 'Lifecycle',
+    name: 'Name', number: 'External No.', component: 'Component', lifecycle: 'Lifecycle',
     kloc: 'KLOC', effort: 'Effort(pm)', se: 'SE', mde: 'MDE',
     version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Primary Dev'
   };
@@ -1730,8 +1731,8 @@ describe('Column presets & row detail (U16)', () => {
     // 预设集(1700 全列档∪空集): component/iter/primary 藏
     expect(headText()).not.toContain('Primary Dev');
     expect(headText()).not.toContain('Iteration');
-    // 非预设列仍在(1700 档无联合隐藏)
-    expect(headText()).toContain('Number');
+    // 非预设列仍在(1700 档无联合隐藏;批 2C 后 1700=中档,预设不吃档位隐藏)
+    expect(headText()).toContain('External No.');
     expect(headText()).toContain('Release');
     // 受保护三列 + 评估域列仍在
     expect(headText()).toContain('Name');
@@ -1748,7 +1749,7 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
     setPreset('staffing');
     await waitFor(() => expect(headText()).not.toContain('Version'));
-    expect(headText()).not.toContain('Number');
+    expect(headText()).not.toContain('External No.');
     expect(headText()).not.toContain('Release');
     expect(headText()).not.toContain('Iteration');
     expect(headText()).toContain('Primary Dev'); // 配人域列(1700 档无联合隐藏)

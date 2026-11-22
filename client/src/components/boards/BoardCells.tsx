@@ -35,7 +35,7 @@ function workdaysBetween(start: string, end: string): number {
 
 /** 代码规模: KLOC 就地编辑(2026-09-23 裁决)——写入最新 LOC 评估记录,
  *  人月自动换算;pm 手动覆盖不被重置(覆盖是明确意图) */
-export function KlocCell({ project, kloc, derived, deviated, onSaved }: { project: any; kloc: number | null; derived?: boolean; deviated?: boolean; onSaved: () => void }) {
+export function KlocCell({ project, kloc, derived, deviated, childTotal, onSaved }: { project: any; kloc: number | null; derived?: boolean; deviated?: boolean; childTotal?: number | null; onSaved: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -75,9 +75,19 @@ export function KlocCell({ project, kloc, derived, deviated, onSaved }: { projec
       />
     );
   }
+  /* 批 2E: 偏差/派生时 title 直接给"父级 vs 子项合计"数值对比——
+     悬停是快捷面,键盘可达的完整解释在行详情侧栏的父子估值块 */
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const title = [
+    deviated && childTotal != null && kloc != null
+      ? t('projects:scale.deviationCompare', { own: kloc, child: childTotal, diff: round2(kloc - childTotal) })
+      : childTotal != null ? t('projects:scale.childTotal', { child: childTotal }) : null,
+    derived ? t('projects:scale.derivedHint') : null,
+    !deviated && !derived ? t('projects:scale.tooltip') : null
+  ].filter(Boolean).join(' · ');
   return (
-    <button type="button" className={`req-kloc req-editable ${deviated ? 'req-kloc--deviated' : ''}`}
-            title={deviated ? t('projects:scale.deviationHint') : derived ? t('projects:scale.derivedHint') : t('projects:scale.tooltip')}
+    <button type="button" className={`req-kloc req-editable req-col--kloc ${deviated ? 'req-kloc--deviated' : ''}`}
+            title={title}
             onClick={(e) => { e.stopPropagation(); setDraft(kloc != null ? String(kloc) : ''); setEditing(true); }}>
       {kloc != null ? <span className="req-kloc-num">{derived ? 'Σ' : ''}{kloc}K{deviated ? '!' : ''}</span> : <span className="text-muted">—</span>}
     </button>
@@ -86,7 +96,7 @@ export function KlocCell({ project, kloc, derived, deviated, onSaved }: { projec
 
 /** 人力: 开发人月。自动换算给默认,手动编辑覆盖(存 estimated_pm);
  *  pm_overridden=true 显示编辑值,否则显示换算值 */
-export function EffortCell({ project, pm, overridden, derived, deviated, onSaved }: { project: any; pm: number | null; overridden?: boolean; derived?: boolean; deviated?: boolean; onSaved: () => void }) {
+export function EffortCell({ project, pm, overridden, derived, deviated, childTotal, onSaved }: { project: any; pm: number | null; overridden?: boolean; derived?: boolean; deviated?: boolean; childTotal?: number | null; onSaved: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -126,9 +136,18 @@ export function EffortCell({ project, pm, overridden, derived, deviated, onSaved
       />
     );
   }
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const title = [
+    deviated && childTotal != null && pm != null
+      ? t('projects:effort.deviationCompare', { own: pm, child: childTotal, diff: round2(pm - childTotal) })
+      : childTotal != null ? t('projects:effort.childTotal', { child: childTotal }) : null,
+    derived ? t('projects:effort.derivedHint') : null,
+    overridden ? t('projects:effort.overriddenHint') : null,
+    !deviated && !derived && !overridden ? t('projects:effort.tooltip') : null
+  ].filter(Boolean).join(' · ');
   return (
-    <button type="button" className={`req-effort req-editable ${overridden ? 'req-effort--overridden' : ''} ${deviated ? 'req-effort--deviated' : ''}`}
-            title={deviated ? t('projects:effort.deviationHint') : derived ? t('projects:effort.derivedHint') : (overridden ? t('projects:effort.overriddenHint') : t('projects:effort.tooltip'))}
+    <button type="button" className={`req-effort req-editable req-col--effort ${overridden ? 'req-effort--overridden' : ''} ${deviated ? 'req-effort--deviated' : ''}`}
+            title={title}
             onClick={(e) => { e.stopPropagation(); setDraft(pm != null ? String(pm) : ''); setEditing(true); }}>
       {pm != null ? <span className="req-effort-num">{derived ? 'Σ' : ''}{pm}{deviated ? '!' : ''}</span> : <span className="text-muted">—</span>}
     </button>
@@ -323,7 +342,7 @@ export function RoleCell({
 
   return (
     <span ref={pop.anchorRef} onClick={(e) => e.stopPropagation()}>
-      <button type="button" className={`req-role req-role--${roleName} req-editable`}
+      <button type="button" className={`req-role req-role--${roleName} req-col--${roleName} req-editable`}
               title={person ? `${label} · ${person.person_name}` : t('projects:roleCell.pickHint', { role: label })}
               onClick={() => { setPmDraft(pm != null ? String(pm) : ''); setQ(''); pop.toggle(); }}>
         {person ? (
@@ -583,7 +602,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
         {primary ? (
           <>
             <Avatar name={primary.person_name} />
-            <span className="req-primary-person">{primary.person_name}</span>
+            <span className="req-primary-person">{primary.person_name} · {primary.allocation_pct}%</span>
             {primary.start_date && (
               <span className="req-primary-window">
                 {String(primary.start_date).slice(5)}{primary.end_date ? `~${String(primary.end_date).slice(5)}` : '~'}
@@ -643,21 +662,25 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
 /** 交付计划复合格(B3c,设计 §3): 主行=RP(可编辑), 尾行=迭代窗口(派生唯一日期真相)。
     实施日志 D9: 列宽 76-84px 装不下"名+区间",尾行只显区间(mono 11px),
     全名进 title 与弹层;点击尾行=迭代选择弹层(按季度分组/解除挂接/内联新建)。 */
-export function ReleaseCell({ project, onSaved, readOnlyWindow }: {
+export function ReleaseCell({ project, onSaved, srReleases }: {
   project: any;
   onSaved: (field: 'product_version' | 'release_version', value: string | null) => void;
-  /** SR 聚合行: 子行窗口 min~max(派生只读,同 IterationCell 形) */
-  readOnlyWindow?: { start: string; end: string; names: string[] } | null;
+  /** SR 组行(批 2D): own=SR 自身 release_version, children=子行 RP 去重。
+   *  显示 = own ?? 聚合(单值直出/多值"首值 +N"),与 KlocCell own??agg 同构——
+   *  旧实现复用迭代窗口,交付计划/迭代两列同值且 56px 截断(E5)。 */
+  srReleases?: { own: string | null; children: string[] } | null;
 }) {
   const { t } = useTranslation();
-  const fmt = (d: string) => String(d).slice(5);
-  if (readOnlyWindow) {
-    // SR 聚合行: 交付计划列退化为只读窗口(与 SR 迭代列同语言)
+  if (srReleases) {
+    const list = srReleases.children;
+    const display = srReleases.own
+      ?? (list.length === 1 ? list[0] : list.length > 1 ? `${list[0]} +${list.length - 1}` : null);
+    const title = t('projects:release.srHint', { own: srReleases.own ?? '—', list: list.join('、') || '—' });
     return (
       <span className="req-release req-col--release">
-        <span className="req-iter-val" title={readOnlyWindow.names.join(', ')}>
-          {fmt(readOnlyWindow.start)}~{fmt(readOnlyWindow.end)}
-        </span>
+        {display
+          ? <span className="req-iter-val" title={title}>{display}</span>
+          : <span className="text-muted">—</span>}
       </span>
     );
   }
@@ -723,9 +746,12 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
   const it = project.iteration;
 
   return (
-    <span ref={pop.anchorRef} className="req-iter-cell" onClick={(e) => e.stopPropagation()}>
+    <span ref={pop.anchorRef} className="req-iter-cell req-col--iter" onClick={(e) => e.stopPropagation()}>
       {readOnlyWindow ? (
-        <span className="req-iter-val" title={readOnlyWindow.names.join(', ')}>
+        <span className="req-iter-val" title={t('projects:iteration.srHint', {
+          range: `${fmt(readOnlyWindow.start)}~${fmt(readOnlyWindow.end)}`,
+          names: readOnlyWindow.names.join('、') || '—'
+        })}>
           {fmt(readOnlyWindow.start)}~{fmt(readOnlyWindow.end)}
         </span>
       ) : (

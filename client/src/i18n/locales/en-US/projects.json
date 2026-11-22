@@ -253,7 +253,7 @@
     "actualPm": "Actual design PM"
   },
   "lifecycle": {
-    "filterLabel": "Lifecycle",
+    "filterLabel": "Status",
     "state": {
       "pending_rat": "Pending RAT",
       "nok": "NOK",
@@ -338,7 +338,7 @@
       "DESIGN_NOT_BACKFILLED": "design unbackfilled",
       "DELIVERED_NOT_BACKFILLED": "unbackfilled",
       "GENERIC": "warn",
-      "NO_ITERATION_NUMBER": "No №",
+      "NO_ITERATION_NUMBER": "Missing No.",
       "ITER_RHYTHM_MISMATCH": "Rhythm",
       "ITER_OVER_DEADLINE": "Overdue",
       "ITER_ENDED_UNDONE": "Stale iter",
@@ -436,7 +436,7 @@
     "arCount": "{{count}} AR",
     "decompose": "Decompose into AR",
     "decomposeInto": "Will be created as an AR of \"{{name}}\"",
-    "colNumber": "Number",
+    "colNumber": "External No.",
     "filterSubtype": "Subtype",
     "srToggleHint": "Expand/collapse decomposed ARs",
     "emptyFiltered": "No matching items — adjust or clear the filters",
@@ -447,6 +447,16 @@
     "colSe": "SE",
     "colMde": "MDE",
     "colPrimary": "Primary Dev",
+    "colHints": {
+      "number": "External number (SR/AR, for reconciliation); CAP-# is an internal id",
+      "kloc": "Code size (KLOC). Σ=sum of children; !=own estimate differs from child total — see row details",
+      "effort": "Effort in person-months. Σ/! as in KLOC",
+      "se": "SE effort (person-months); Σ=sum of children",
+      "mde": "MDE effort (person-months); Σ=sum of children",
+      "release": "Release plan (RP rhythm); SR rows show own value or child aggregate",
+      "iter": "Iteration window (start~end); SR rows show the child span",
+      "priority": "P1–P5 priority; ·N=rank within the same P group"
+    },
     "arCountNote": "({{count}} AR)",
     "colIteration": "Iteration",
     "selectAll": "Select all filtered rows",
@@ -548,7 +558,12 @@
     "tooltip": "From the latest estimation (KLOC & person-months derived from estimated LOC); edit on the detail page",
     "editPlaceholder": "KLOC",
     "deviationHint": "SR value differs from sum of child ARs (amber = deviation)",
+    "deviationCompare": "Own estimate {{own}}K / child total {{child}}K / diff {{diff}}K",
+    "childTotal": "Child total {{child}}K",
     "derivedHint": "Sum of ARs (clear the input to reset to default)"
+  },
+  "release": {
+    "srHint": "SR release: {{own}}; children: {{list}}"
   },
   "actuals": {
     "title": "Investment ledger (plan vs actual)",
@@ -579,12 +594,14 @@
     "editPlaceholder": "pm",
     "overriddenHint": "Manually edited (overrides auto conversion); changing KLOC will not reset it",
     "deviationHint": "SR value differs from sum of child ARs (amber = deviation)",
+    "deviationCompare": "Own estimate {{own}} pm / child total {{child}} pm / diff {{diff}} pm",
+    "childTotal": "Child total {{child}} pm",
     "derivedHint": "Sum of ARs (clear the input to reset to default)"
   },
   "loadError": "Failed to load projects",
   "colPresets": {
-    "label": "Column preset",
-    "default": "Default columns",
+    "label": "Column layout",
+    "default": "Default",
     "estimate": "Estimate view",
     "staffing": "Staffing view",
     "delivery": "Delivery view"
@@ -596,6 +613,10 @@
     "warnings": "Warnings",
     "children": "Child items ({{count}})",
     "estimateOnly": "estimate",
+    "childEstimateTitle": "Own vs child estimates",
+    "childEstimateKloc": "KLOC: own {{own}} / child total {{child}}{{diff}}",
+    "childEstimatePm": "Person-months: own {{own}} / child total {{child}}{{diff}}",
+    "childEstimateDiff": " (diff {{diff}})",
     "impact": "Scheduling impact",
     "action": "Recommended action",
     "locateField": "Field",
@@ -629,15 +650,15 @@
     "hasConflictHint": "An assignee is over-allocated (server calculation, relative to availability)",
     "overdue": "Schedule overdue",
     "overdueHint": "Planned finish (latest phase end) is before the reference date and the item is not delivered/cancelled",
-    "pendingSchedule": "To schedule",
-    "pendingScheduleHint": "Accepted into backlog, not yet attached to an iteration",
+    "pendingSchedule": "Awaiting iteration",
+    "pendingScheduleHint": "In backlog, not yet attached to an iteration",
     "pendingBackfill": "Delivery backfill",
     "pendingBackfillHint": "Design or LOC estimate not backfilled after delivery",
     "myViews": "My views",
     "save": "Save view",
     "namePlaceholder": "View name",
     "confirmSave": "Save",
-    "delete": "Delete"
+    "delete": "Delete view"
   },
   "roleCell": {
     "pickHint": "Assign {{role}}",
@@ -676,6 +697,7 @@
     "pickTitle": "Pick iteration",
     "pickHint": "Click to attach",
     "unscheduled": "unscheduled",
+    "srHint": "Child iteration span: {{range}} ({{names}})",
     "empty": "No iterations yet — create below",
     "detach": "Detach",
     "createTitle": "New iteration",

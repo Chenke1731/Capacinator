@@ -47,6 +47,22 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
     ? `${row.primary_dev.person_name}${row.primary_dev.end_date ? ` → ${String(row.primary_dev.end_date).slice(0, 10)}` : ''}`
     : '—';
   const tags = (row.tags ?? []).map((tag: any) => tag.name).join('、') || '—';
+  /* 批 2D/2E: 组行只读聚合从既有 childRows 就地算(零状态传递)——
+     release 聚合 + 父子估值对比(键盘可达的解释入口,补齐 title 悬停) */
+  const childReleases = [...new Set((childRows ?? []).map((c: any) => c.release_version).filter(Boolean))];
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const sumBy = (pick: (e: any) => number | null | undefined) => {
+    let sum: number | null = null;
+    for (const c of childRows ?? []) {
+      const v = pick(c.estimation_summary);
+      if (v != null) sum = round2((sum ?? 0) + Number(v));
+    }
+    return sum;
+  };
+  const childKloc = sumBy((e) => e?.kloc);
+  const childPm = sumBy((e) => e?.pm);
+  const diffPart = (own: number | null | undefined, child: number | null) =>
+    own != null && child != null && own !== child ? t('projects:rowDetail.childEstimateDiff', { diff: round2(own - child) }) : '';
   /** U17: 当前行告警的定位字段集合——字段卡高亮即“定位对应字段” */
   const locateFields = new Set(warnings.map((w) => locateFieldOf(w)).filter(Boolean) as string[]);
 
@@ -97,7 +113,7 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
         <Field fieldKey="se" label={t('projects:board.colSe')}>{se}</Field>
         <Field fieldKey="mde" label={t('projects:board.colMde')}>{mde}</Field>
         <Field fieldKey="version" label={t('projects:board.colVersion')}>{row.product_version || '—'}</Field>
-        <Field fieldKey="release" label={t('projects:board.colRelease')}>{row.release_version || '—'}</Field>
+        <Field fieldKey="release" label={t('projects:board.colRelease')}>{row.release_version || (childReleases.length ? childReleases.join('、') : '—')}</Field>
         <Field fieldKey="iter" label={t('projects:board.colIteration')}>
           {iter ? `${iter.name}${iter.start_date ? ` (${iter.start_date} → ${iter.end_date ?? '?'})` : ''}` : '—'}
         </Field>
@@ -105,6 +121,25 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
         <Field fieldKey="primary" label={t('projects:board.colPrimary')}>{primary}</Field>
         <Field fieldKey="tags" label={t('projects:tags.label')}>{tags}</Field>
       </dl>
+      {childRows && childRows.length > 0 && (
+        <div className="row-detail-child-estimate">
+          <div className="row-detail-children-title">{t('projects:rowDetail.childEstimateTitle')}</div>
+          <div className="row-detail-child-estimate-row">
+            {t('projects:rowDetail.childEstimateKloc', {
+              own: row.estimation_summary?.kloc ?? '—',
+              child: childKloc ?? '—',
+              diff: diffPart(row.estimation_summary?.kloc, childKloc)
+            })}
+          </div>
+          <div className="row-detail-child-estimate-row">
+            {t('projects:rowDetail.childEstimatePm', {
+              own: row.estimation_summary?.pm ?? '—',
+              child: childPm ?? '—',
+              diff: diffPart(row.estimation_summary?.pm, childPm)
+            })}
+          </div>
+        </div>
+      )}
       <div ref={warnRef} data-warn-section className="row-detail-warnings">
         <div className="row-detail-warnings-title">{t('projects:rowDetail.warnings')}</div>
         {warnings.length === 0 && <div className="row-detail-warn-empty">{t('projects:rowDetail.noWarnings')}</div>}

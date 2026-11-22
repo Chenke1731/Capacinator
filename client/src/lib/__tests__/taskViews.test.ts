@@ -72,7 +72,7 @@ describe('taskViewPredicate (U15)', () => {
     expect(taskViewPredicate('overdue', baseRow)).toBe(false);
   });
 
-  test('待排期: backlog 态(域词表"待排序")', () => {
+  test('待挂迭代: backlog 态(域词表"待排序";批 3H 改名避免近形混淆)', () => {
     expect(taskViewPredicate('pendingSchedule', { ...baseRow, lifecycle_state: 'backlog' })).toBe(true);
     expect(taskViewPredicate('pendingSchedule', { ...baseRow, lifecycle_state: 'scheduled' })).toBe(false);
   });

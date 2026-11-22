@@ -39,7 +39,7 @@ export function PriorityCell({ project, onSaved, rank }: { project: any; onSaved
   };
 
   return (
-    <span ref={pop.anchorRef} className="req-edit-cell req-edit-cell--pri" onClick={(e) => e.stopPropagation()}>
+    <span ref={pop.anchorRef} className="req-edit-cell req-edit-cell--pri req-col--priority" onClick={(e) => e.stopPropagation()}>
       <button
         type="button"
         data-testid="priority-edit-btn"

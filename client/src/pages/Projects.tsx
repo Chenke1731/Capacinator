@@ -28,9 +28,9 @@ import { useUser } from '../contexts/UserContext';
 import { TASK_VIEW_IDS, countByTaskView, taskViewPredicate, type TaskViewId } from '../lib/taskViews';
 import { categoryOfTypeName } from '../lib/projectCategories';
 import {
-  REQ_COLUMNS, REQ_WIDTHS_STORE, clampWidth,
+  REQ_COLUMNS, REQ_WIDTHS_STORE, clampWidth, sanitizeColWidths,
   COL_PRESET_IDS, COL_PRESET_HIDDEN, COL_PRESET_STORE,
-  TIER_HIDDEN, tierOf,
+  TIER_HIDDEN, tierOf, presetTierHidden,
   type ReqColKey, type ColPresetId
 } from '../lib/reqBoardColumns';
 import type { Project } from '../types';
@@ -179,6 +179,9 @@ interface ProjectTree {
     sePersons: string[];
     mdePersons: string[];
     primaryPersons: string[];
+    /** 子行交付计划(RP)去重升序——批 2D: 父行交付计划列改显发布聚合,
+     *  不再复用迭代窗口(旧实现两列同值,56px 还截断,E5) */
+    releaseVersions: string[];
     states: Array<{ state: string | null; count: number }>;
   } | null;
 }
@@ -193,6 +196,7 @@ function aggregateChildren(children: any[]): ProjectTree['agg'] {
   const sePersons = new Set<string>();
   const mdePersons = new Set<string>();
   const primaryPersons = new Set<string>();
+  const releaseVersions = new Set<string>();
   const stateCount = new Map<string | null, number>();
   for (const c of children) {
     const e = c.estimation_summary;
@@ -208,6 +212,7 @@ function aggregateChildren(children: any[]): ProjectTree['agg'] {
     if (c.se_assignment?.person_name) sePersons.add(c.se_assignment.person_name);
     if (c.mde_assignment?.person_name) mdePersons.add(c.mde_assignment.person_name);
     if (c.primary_dev?.person_name) primaryPersons.add(c.primary_dev.person_name);
+    if (c.release_version) releaseVersions.add(String(c.release_version));
     const key = c.lifecycle_state ?? null;
     stateCount.set(key, (stateCount.get(key) ?? 0) + 1);
   }
@@ -221,9 +226,10 @@ function aggregateChildren(children: any[]): ProjectTree['agg'] {
     sePersons: [...sePersons],
     mdePersons: [...mdePersons],
     primaryPersons: [...primaryPersons],
+    releaseVersions: [...releaseVersions].sort(),
     states: [...stateCount.entries()]
       .map(([state, count]) => ({ state, count }))
-      .sort((a, b) => b.count - a.count)
+      .sort((a, b) => b.count - a.count || String(a.state).localeCompare(String(b.state)))
   };
 }
 
@@ -860,9 +866,11 @@ export function Projects() {
   const batchPending = batchDeleteMutation.isPending || batchUpdateMutation.isPending;
 
   // ── 列宽拖拽状态: localStorage 初始化,容器挂 CSS 变量驱动全部行/断点 ──
+  // 批 2C: v5 键名不变,旧宽度经 sanitizeColWidths 按新 min/max 消毒
+  // (用户拖过的宽度保留,低于新地板的抬到地板;未知键剔除)
   const [colWidths, setColWidths] = useState<Partial<Record<ReqColKey, number>>>(() => {
     try {
-      return JSON.parse(localStorage.getItem(REQ_WIDTHS_STORE) ?? '{}');
+      return sanitizeColWidths(JSON.parse(localStorage.getItem(REQ_WIDTHS_STORE) ?? '{}'));
     } catch {
       return {};
     }
@@ -873,80 +881,69 @@ export function Projects() {
   const tier = tierOf(vw);
   const showAll = tier === 'showAll';
   const compact = tier === 'compact';
-  /** U16 预设隐藏集: 非默认预设=预设集∪档位集(联合口径,窄视口不破预算);
-   *  null=默认档,隐藏由 CSS 类选择器(.req-col--{key})按视口档管。
-   *  2026-11-22 批 1B: 紧凑档 iter 转正 96px、version 让位(旧 iter 0 宽轨=E3)。 */
+  /** U16 预设隐藏集 = 预设集 ∪ 紧凑档集(批 2C: 中档不并——预设是列精选,
+   *  评估@中档必须能显示代码规模,预算 1104+24+11×8=1216≤1298 ✓);
+   *  null=默认档,渲染全列,由 CSS 类隐藏(:not(--preset) 作用域)按视口档管。 */
   const hiddenCols: Set<ReqColKey> | null = useMemo(() => {
     if (colPreset === 'default') return null;
-    return new Set<ReqColKey>([...COL_PRESET_HIDDEN[colPreset], ...TIER_HIDDEN[tier]]);
+    return new Set<ReqColKey>([...COL_PRESET_HIDDEN[colPreset], ...presetTierHidden(tier)]);
   }, [colPreset, tier]);
   const colVisible = (key: ReqColKey) => !hiddenCols?.has(key);
   const colVars = useMemo(() => {
     const vars: Record<string, string> = {};
-    const hidden = TIER_HIDDEN[tier];
-    const visible = REQ_COLUMNS.filter((c) => !hidden.includes(c.key));
-    const visibleForTemplate = hiddenCols ? visible.filter((c) => !hiddenCols.has(c.key)) : null;
-    const nGaps = Math.max(1, visible.length - 1);
-    const rawWidths = visible.map((c) => {
-      const def = showAll ? c.def[0] : compact ? c.def[2] : c.def[1];
-      return colWidths[c.key] ?? def;
-    });
-    const fixedTracks = 28 + rawWidths.reduce((a, b) => a + b, 0);
+    /* 渲染可见集(宽度变量/模板只给它): 预设=预设∪紧凑档; 默认=全列
+       (CSS 隐藏的列 display:none 不占轨;模板轨道数与守卫期望集一致) */
+    const renderHidden: readonly ReqColKey[] = hiddenCols ? [...hiddenCols] : TIER_HIDDEN[tier];
+    const visible = REQ_COLUMNS.filter((c) => !renderHidden.includes(c.key));
+    const tierIdx = showAll ? 0 : compact ? 2 : 1;
+    /* 尾部 spacer 轨常驻 1fr: 名称列封顶 640(旧 1.2fr 无上限,2552 默认涨到
+       788px 而编号/交付仍 56 截断——E4)。gaps=可见列间+spacer 前=visible.length。
+       行左右基轨 24(原 28,批 2C 让位地板:中档 1176+24+12×8=1296≤1298)。 */
+    const nGaps = Math.max(1, visible.length);
+    const rawWidths = visible.map((c) => colWidths[c.key] ?? c.def[tierIdx]);
+    const fixedTracks = 24 + rawWidths.reduce((a, b) => a + b, 0);
 
-    /* 余量分配(2026-09-23 用户裁决"左松右紧"→ 空间节奏再设计):
-       优先均匀摊进列间距(8px 起 24px 封顶)——间距放大必须先于 scale 判定,
-       否则 total 低估实际轨道和(紧凑档 71px 横滚的最终根因) */
+    /* 余量分配(2026-09-23 用户裁决"左松右紧"原样保留): 优先均匀摊进列间距
+       (8 起 24 封顶);def 即地板,默认态不存在低于地板的列,无回补阶段 */
     let gap = 8;
     if (containerW > 0) {
       const fitGap = Math.floor((containerW - fixedTracks) / nGaps);
       gap = Math.max(8, Math.min(24, fitGap));
-      if (gap > 8) vars['--req-gap'] = `${gap}px`;
     }
-
-    // 空间不足(滚动容器时代纵向滚动条吃掉 ~15px + 部分档位轨道逼近预算)
-    // → 整排等比微缩(不动列语义/隐藏裁决)且间距回底档,零横滚优先。
-    const rawTotal = fixedTracks + gap * nGaps;
-    const scale = containerW > 0 && rawTotal > containerW ? (containerW - 2) / rawTotal : 1;
-    if (scale < 1) vars['--req-gap'] = '8px';
-    let total = 28;
+    vars['--req-gap'] = `${gap}px`;
+    let total = 24;
     visible.forEach((c, i) => {
-      const w = Math.round(rawWidths[i] * scale);
-      vars[`--req-w-${c.key}`] = `${w}px`;
-      total += w;
+      vars[`--req-w-${c.key}`] = `${rawWidths[i]}px`;
+      total += rawWidths[i];
     });
-    total += (scale < 1 ? 8 : gap) * nGaps;
+    total += gap * nGaps;
 
-    /* 拖过的列=钉死,按类别退出分配: elastic(名称) fr 归零并启用尾部占位轨
-       承接剩余; cap 列上限锁为拖宽值(minmax(w,w)=定死); 定宽列本就 var 直取 */
+    /* 拖过的列=钉死: 名称轨上限锁为拖宽值(未拖=640 封顶);cap 列同理;
+       拖宽超出容器走 --req-total 横滚(用户裁决权,D5b②)。等比微缩路径
+       废除(批 2C): 默认态档位预算已保证零横滚,触发即 bug */
     for (const c of visible) {
       const w = colWidths[c.key];
       if (w === undefined) continue;
-      if ((c as any).kind === 'elastic') {
-        vars[`--req-f-${c.key}`] = '0fr';
-        vars['--req-spacer'] = '1fr';
-      } else if ((c as any).kind === 'cap') {
-        vars[`--req-cap-${c.key}`] = `${w}px`;
-      }
+      if (c.key === 'name') vars['--req-name-max'] = `${w}px`;
+      else if ((c as any).kind === 'cap') vars[`--req-cap-${c.key}`] = `${w}px`;
     }
 
-    /* U16 预设模板: JS 按可见集生成 grid-template,经 --req-template 覆盖
-       CSS 四处字面量声明(已包 var fallback,默认档不设此变量=CSS 原路径)。
-       轨道语法与字面量同构: name=elastic minmax+fr, iter=cap minmax, 余定宽 */
-    if (visibleForTemplate) {
-      const tierIdx = showAll ? 0 : compact ? 2 : 1;
-      const tracks = visibleForTemplate.map((c) => {
-        const w = colWidths[c.key] ?? (showAll ? c.def[0] : compact ? c.def[2] : c.def[1]);
-        if (c.key === 'name') return `minmax(${w}px, ${colWidths.name !== undefined ? '0fr' : '1.2fr'})`;
+    /* 预设模板: JS 按渲染可见集生成 grid-template 覆盖 CSS 字面量
+       (默认档不设此变量=CSS 原路径);name=minmax(地板,未拖 640/拖过钉死) */
+    if (hiddenCols) {
+      const tracks = visible.map((c) => {
+        const w = colWidths[c.key] ?? c.def[tierIdx];
+        if (c.key === 'name') return `minmax(${w}px, ${colWidths.name !== undefined ? `${colWidths.name}px` : 'var(--req-name-max, 640px)'})`;
         if ((c as any).kind === 'cap') {
-          const cap = (colWidths as any)[c.key] ?? (c as any).cap[tierIdx];
+          const cap = colWidths[c.key] ?? (c as any).cap[tierIdx];
           return `minmax(${w}px, ${cap}px)`;
         }
         return `${w}px`;
       });
-      vars['--req-template'] = `${tracks.join(' ')} var(--req-spacer, 0fr)`;
+      vars['--req-template'] = `${tracks.join(' ')} 1fr`;
     }
 
-    vars['--req-total'] = containerW > 0 ? `${Math.min(total, containerW)}px` : `${total}px`;
+    vars['--req-total'] = `${total}px`;
     return vars as React.CSSProperties;
   }, [colWidths, tier, showAll, compact, containerW, hiddenCols]);
 
@@ -1201,7 +1198,7 @@ export function Projects() {
 
       <div
         ref={tableRef}
-        className={`requirements-table ${selectedIds.size > 0 ? 'requirements-table--bulk' : ''}`}
+        className={`requirements-table ${selectedIds.size > 0 ? 'requirements-table--bulk' : ''} ${colPreset !== 'default' ? 'requirements-table--preset' : ''}`}
         data-testid="requirements-table"
         style={colVars}
         onScroll={(e) => {
@@ -1234,7 +1231,8 @@ export function Projects() {
             ['projects:board.colPrimary', 'primary'],
             ['common:actions', 'actions']
           ] as const).filter(([, colKey]) => colVisible(colKey)).map(([key, colKey]) => (
-            <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ''}`}>
+            <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ''}`}
+                  title={t(`projects:board.colHints.${colKey}`, { defaultValue: t(key) })}>
               {t(key)}
               {colKey !== 'actions' && ( /* 2026-09-23 修: 硬编码 i<10 漏掉后加的列 */
                 <ColumnGrip colKey={colKey} widths={colWidths} setWidths={setColWidths} />
@@ -1260,14 +1258,14 @@ export function Projects() {
               className={`requirements-row ${hitCls} ${warned ? 'requirements-row--warned' : ''} ${project.id === flashId ? 'requirements-row--flash' : ''}`}
               onClick={() => { scrollPosRef.current = tableRef.current?.scrollTop ?? scrollPosRef.current; navigate(`/projects/${project.id}`); }}
             >
-              <span className="req-select" onClick={(e) => e.stopPropagation()}>
+              <span className="req-select req-col--select" onClick={(e) => e.stopPropagation()}>
                 <ReqCheckbox
                   checked={selectedIds.has(project.id)}
                   onToggle={(next) => toggleIds([project.id], next)}
                   label={t('projects:board.selectRow', { name: project.name })}
                 />
               </span>
-              <span className="requirements-name">
+              <span className="requirements-name req-col--name">
                 <span className="requirements-name-text" title={project.name}>{project.name}</span>
                 {(project.lifecycle_warnings ?? []).length > 0 && (
                   <button
@@ -1297,7 +1295,7 @@ export function Projects() {
 
               {colVisible('component') && <ComponentCell project={project} options={componentOptions} onSaved={() => handleCellSaved(project.id)} />}
 
-              <span className="req-cell-center" onClick={(e) => e.stopPropagation()}>
+              <span className="req-cell-center req-col--lifecycle" onClick={(e) => e.stopPropagation()}>
                 <LifecycleCellControls project={project} />
               </span>
 
@@ -1320,7 +1318,7 @@ export function Projects() {
 
               {colVisible('primary') && <PrimaryDevCell primary={project.primary_dev} project={project} onSaved={() => handleCellSaved(project.id)} />}
 
-              <span className="requirements-actions" onClick={(e) => e.stopPropagation()}>
+              <span className="requirements-actions req-col--actions" onClick={(e) => e.stopPropagation()}>
                 <button
                   className="req-icon-btn"
                   data-testid="row-detail-btn"
@@ -1360,14 +1358,14 @@ export function Projects() {
               className={`requirements-row requirements-row--sr ${hitCls} ${warned ? 'requirements-row--warned' : ''} ${project.id === flashId ? 'requirements-row--flash' : ''}`}
               onClick={() => { scrollPosRef.current = tableRef.current?.scrollTop ?? scrollPosRef.current; navigate(`/projects/${project.id}`); }}
             >
-              <span className="req-select" onClick={(e) => e.stopPropagation()}>
+              <span className="req-select req-col--select" onClick={(e) => e.stopPropagation()}>
                 <ReqCheckbox
                   checked={triState(subtreeIds)}
                   onToggle={(next) => toggleIds(subtreeIds, next)}
                   label={t('projects:board.selectTree', { name: project.name, count: subtreeIds.length - 1 })}
                 />
               </span>
-              <span className="requirements-name">
+              <span className="requirements-name req-col--name">
                 <button
                   type="button"
                   className="req-sr-toggle"
@@ -1407,7 +1405,7 @@ export function Projects() {
 
               {colVisible('component') && <ComponentCell project={project} options={componentOptions} onSaved={() => handleCellSaved(project.id)} />}
 
-              <span className="req-cell-center req-state-dist">
+              <span className="req-cell-center req-state-dist req-col--lifecycle">
                 {agg.states.map((s: any) => (
                   <span key={s.state ?? 'none'} className="req-state-dist-item">
                     {s.count}·{s.state ? t(`projects:lifecycle.state.${s.state}`) : '—'}
@@ -1421,21 +1419,23 @@ export function Projects() {
                 kloc={project.estimation_summary?.kloc ?? agg.kloc}
                 derived={project.estimation_summary?.kloc == null && agg.kloc != null}
                 deviated={project.estimation_summary?.kloc != null && agg.kloc != null && project.estimation_summary.kloc !== agg.kloc}
+                childTotal={agg.kloc}
                 onSaved={() => handleCellSaved(project.id)} />}
 
               {colVisible('effort') && <EffortCell project={project}
                 pm={project.estimation_summary?.pm ?? agg.effortPm}
                 derived={project.estimation_summary?.pm == null && agg.effortPm != null}
                 deviated={project.estimation_summary?.pm != null && agg.effortPm != null && project.estimation_summary.pm !== agg.effortPm}
+                childTotal={agg.effortPm}
                 onSaved={() => handleCellSaved(project.id)} />}
 
-              {colVisible('se') && <span className="req-role req-role--agg" title={t('projects:roleCell.srTooltip', { role: 'SE', persons: agg.sePersons.join('、') || '—' })}>
+              {colVisible('se') && <span className="req-role req-role--agg req-col--se" title={t('projects:roleCell.srTooltip', { role: 'SE', persons: agg.sePersons.join('、') || '—' })}>
                 {agg.sePm != null
                   ? <span className="req-role-pm">Σ{agg.sePm}{agg.sePersons.length > 1 ? `·${agg.sePersons.length}人` : ''}</span>
                   : <span className="text-muted">—</span>}
               </span>}
 
-              {colVisible('mde') && <span className="req-role req-role--agg" title={t('projects:roleCell.srTooltip', { role: 'MDE', persons: agg.mdePersons.join('、') || '—' })}>
+              {colVisible('mde') && <span className="req-role req-role--agg req-col--mde" title={t('projects:roleCell.srTooltip', { role: 'MDE', persons: agg.mdePersons.join('、') || '—' })}>
                 {agg.mdePm != null
                   ? <span className="req-role-pm">Σ{agg.mdePm}{agg.mdePersons.length > 1 ? `·${agg.mdePersons.length}人` : ''}</span>
                   : <span className="text-muted">—</span>}
@@ -1446,7 +1446,7 @@ export function Projects() {
                 hint={t('projects:version.productTitle')}
                 onSaved={() => handleCellSaved(project.id)} />}
               {colVisible('release') && <ReleaseCell project={project} onSaved={() => handleCellSaved(project.id)}
-                readOnlyWindow={aggIterWindow(row.children ?? [])} />}
+                srReleases={{ own: project.release_version ?? null, children: agg.releaseVersions }} />}
               {colVisible('iter') && <IterationCell project={project} onSaved={() => handleCellSaved(project.id)}
                 readOnlyWindow={aggIterWindow(row.children ?? [])} />}
 
@@ -1457,7 +1457,7 @@ export function Projects() {
                   : <span className="text-muted">—</span>}
               </span>}
 
-              <span className="requirements-actions" onClick={(e) => e.stopPropagation()}>
+              <span className="requirements-actions req-col--actions" onClick={(e) => e.stopPropagation()}>
                 <button
                   className="req-icon-btn"
                   data-testid="row-detail-btn"
@@ -1492,14 +1492,14 @@ export function Projects() {
                     className={`requirements-row requirements-row--child ${hitIds ? (hitIds.has(child.id) ? 'requirements-row--hit' : 'requirements-row--context') : ''} ${child.id === flashId ? 'requirements-row--flash' : ''}`}
                     onClick={() => { scrollPosRef.current = tableRef.current?.scrollTop ?? scrollPosRef.current; navigate(`/projects/${child.id}`); }}
                   >
-                    <span className="req-select" onClick={(e) => e.stopPropagation()}>
+                    <span className="req-select req-col--select" onClick={(e) => e.stopPropagation()}>
                       <ReqCheckbox
                         checked={selectedIds.has(child.id)}
                         onToggle={(next) => toggleIds([child.id], next)}
                         label={t('projects:board.selectRow', { name: child.name })}
                       />
                     </span>
-                    <span className="requirements-name requirements-name--child">
+                    <span className="requirements-name requirements-name--child req-col--name">
                       <CornerDownRight size={13} className="req-child-arrow" />
                       <span className="requirements-name-text" title={child.name}>{child.name}</span>
                       <TagsCell project={child} allTags={tags} onSaved={() => handleCellSaved(child.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
@@ -1509,7 +1509,7 @@ export function Projects() {
 
                     {colVisible('component') && <ComponentCell project={child} options={componentOptions} onSaved={() => handleCellSaved(child.id)} />}
 
-                    <span className="req-cell-center" onClick={(e) => e.stopPropagation()}>
+                    <span className="req-cell-center req-col--lifecycle" onClick={(e) => e.stopPropagation()}>
                       <LifecycleCellControls project={child} />
                     </span>
 
@@ -1528,7 +1528,7 @@ export function Projects() {
                     {colVisible('priority') && <PriorityCell project={child} onSaved={() => handleCellSaved(child.id)} />}
                     {colVisible('primary') && <PrimaryDevCell primary={child.primary_dev} project={child} onSaved={() => handleCellSaved(child.id)} />}
 
-                    <span className="requirements-actions" onClick={(e) => e.stopPropagation()}>
+                    <span className="requirements-actions req-col--actions" onClick={(e) => e.stopPropagation()}>
                       <button
                         className="req-icon-btn"
                         data-testid="row-detail-btn"

@@ -251,7 +251,7 @@
     "actualPm": "实际设计人月"
   },
   "lifecycle": {
-    "filterLabel": "生命周期",
+    "filterLabel": "状态",
     "state": {
       "pending_rat": "待RAT",
       "nok": "NOK",
@@ -336,7 +336,7 @@
       "DESIGN_NOT_BACKFILLED": "设计未回填",
       "DELIVERED_NOT_BACKFILLED": "未回填",
       "GENERIC": "告警",
-      "NO_ITERATION_NUMBER": "未编号",
+      "NO_ITERATION_NUMBER": "缺外部编号",
       "ITER_RHYTHM_MISMATCH": "节奏不符",
       "ITER_OVER_DEADLINE": "逾期风险",
       "ITER_ENDED_UNDONE": "迭代未清",
@@ -434,7 +434,7 @@
     "arCount": "{{count}} AR",
     "decompose": "分解出 AR",
     "decomposeInto": "将作为「{{name}}」的 AR 分解项创建",
-    "colNumber": "编号",
+    "colNumber": "外部编号",
     "filterSubtype": "子类型",
     "srToggleHint": "展开/收起分解出的 AR",
     "emptyFiltered": "无匹配事项——调整或清除筛选后再试",
@@ -445,6 +445,16 @@
     "colSe": "SE",
     "colMde": "MDE",
     "colPrimary": "实名投入",
+    "colHints": {
+      "number": "外部编号（SR/AR 号，用于外部系统对账）；CAP-序号是内部 ID",
+      "kloc": "代码规模（KLOC）。Σ=子项汇总；!=父级估值与子项合计不一致，点击行详情看对比",
+      "effort": "投入人力，单位=人月。Σ/! 同代码规模列",
+      "se": "SE 角色投入（人月）；Σ=子行汇总",
+      "mde": "MDE 角色投入（人月）；Σ=子行汇总",
+      "release": "发布计划（RP 节奏）；父行显示 SR 自身或子项发布聚合",
+      "iter": "迭代窗口（起~止）；父行为子项窗口汇总",
+      "priority": "P1–P5 优先级；·N=同优先级组内位次"
+    },
     "arCountNote": "({{count}} AR)",
     "colIteration": "迭代",
     "selectAll": "全选当前筛选结果",
@@ -546,7 +556,12 @@
     "tooltip": "口径：最新一次评估（KLOC 与人月由估算 LOC 换算）；评估在详情页做",
     "editPlaceholder": "KLOC",
     "deviationHint": "SR 值与子 AR 之和不一致(琥珀=偏差提醒)",
+    "deviationCompare": "父级估值 {{own}}K / 子项合计 {{child}}K / 差异 {{diff}}K",
+    "childTotal": "子项合计 {{child}}K",
     "derivedHint": "AR 的计算和(删空输入可清除自定义值,恢复默认计算)"
+  },
+  "release": {
+    "srHint": "SR 交付计划：{{own}}；子项发布：{{list}}"
   },
   "actuals": {
     "title": "投入履历（计划 vs 实际）",
@@ -577,12 +592,14 @@
     "editPlaceholder": "人月",
     "overriddenHint": "手动编辑的人月(覆盖自动换算);修改代码规模不会重置它",
     "deviationHint": "SR 值与子 AR 之和不一致(琥珀=偏差提醒)",
+    "deviationCompare": "父级估值 {{own}} 人月 / 子项合计 {{child}} 人月 / 差异 {{diff}} 人月",
+    "childTotal": "子项合计 {{child}} 人月",
     "derivedHint": "AR 的计算和(删空输入可清除自定义值,恢复默认计算)"
   },
   "loadError": "需求加载失败",
   "colPresets": {
-    "label": "列预设",
-    "default": "默认列",
+    "label": "列布局",
+    "default": "默认",
     "estimate": "评估视图",
     "staffing": "配人视图",
     "delivery": "交付视图"
@@ -594,6 +611,10 @@
     "warnings": "告警",
     "children": "子行（{{count}}）",
     "estimateOnly": "估算",
+    "childEstimateTitle": "父子估值对比",
+    "childEstimateKloc": "代码规模：父级 {{own}} / 子项合计 {{child}}{{diff}}",
+    "childEstimatePm": "开发人月：父级 {{own}} / 子项合计 {{child}}{{diff}}",
+    "childEstimateDiff": "（差 {{diff}}）",
     "impact": "排产影响",
     "action": "推荐动作",
     "locateField": "对应字段",
@@ -627,15 +648,15 @@
     "hasConflictHint": "分配人员超载（服务端按可用率统一判档）",
     "overdue": "排期逾期",
     "overdueHint": "计划完成日（最晚阶段结束日）早于参考日且项目未交付/未取消",
-    "pendingSchedule": "待排期",
-    "pendingScheduleHint": "已进待排序池、未挂迭代",
+    "pendingSchedule": "待挂迭代",
+    "pendingScheduleHint": "已进待排序池、尚未挂接迭代（原“待排期”，避免与状态“待排序”近形混淆）",
     "pendingBackfill": "交付待回填",
     "pendingBackfillHint": "交付后设计或 LOC 估算未回填",
     "myViews": "我的视图",
     "save": "保存视图",
     "namePlaceholder": "视图名称",
     "confirmSave": "保存",
-    "delete": "删除"
+    "delete": "删除视图"
   },
   "roleCell": {
     "pickHint": "点击安排 {{role}} 投入",
@@ -674,6 +695,7 @@
     "pickTitle": "选择迭代",
     "pickHint": "点击挂接迭代",
     "unscheduled": "未排迭代",
+    "srHint": "子项迭代汇总：{{range}}（{{names}}）",
     "empty": "暂无迭代——直接在下面新建",
     "detach": "解除挂接",
     "createTitle": "新建迭代",

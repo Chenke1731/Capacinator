@@ -113,7 +113,10 @@ export function enumerateState({root,fonts}) {
     rows.push(row);
     if(!disabled&&contrast===null)issues.push({selector:sel,kind:'unknown-background'});
     if(!disabled&&text&&contrast!==null&&contrast<4.5)issues.push({selector:sel,kind:'text-contrast',ratio:contrast});
-    if(!disabled&&Math.min(r.width,r.height)<24)issues.push({selector:sel,kind:'target-size',value:Math.min(r.width,r.height)});
+    // target-size 下限 24px，带 0.05px 容差：标称 24px 的目标在设备像素
+    // 取整下偶得 23.99997px（T2 2026-11-22 实测值），无容差会让同一元素
+    // 在两次运行间随机红/绿。真实 23px 及以下仍红（容差远小于 1px）。
+    if(!disabled&&Math.min(r.width,r.height)<24-0.05)issues.push({selector:sel,kind:'target-size',value:Math.min(r.width,r.height)});
     if(fonts&&text&&!fonts.includes(row.font))issues.push({selector:sel,kind:'font-token',value:row.font});
     const hitX=r.left+r.width/2, hitY=Math.min(innerHeight-2,r.top+r.height/2);
     // 内部滚动容器裁掉的元素中心不在可见裁剪区内：elementFromPoint 的

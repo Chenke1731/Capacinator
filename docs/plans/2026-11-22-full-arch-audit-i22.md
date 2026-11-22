@@ -53,6 +53,7 @@
 - 位置（2026-11-22 复核修正）：`scenario_project_assignments` 建表时已有 `scenario_id`/`project_id`/`person_id`/`role_id` 单列索引（`001_baseline_schema.ts` 索引区块，430-434 行），原结论“仅 scenario_id 前缀索引”不成立；真实缺口只在复合形状——`PeopleController.ts:250` 按 person_id 计数可走单列索引，`ProjectsController.ts:418-421` 的 `project_id + is_primary + status`、`services/demand/DemandCalculationService.ts:147-157` 的 `scenario_id + status + start/end` 才可能需要复合索引。
 - 修复目标：先对上述两类查询跑 EXPLAIN QUERY PLAN，证明仍全表扫后再补 `spa(project_id, is_primary)` / `spa(scenario_id, status, start_date)`；不成立则不写迁移。down 可逆。
 - 验收：集成测试 EXPLAIN QUERY PLAN 断言目标查询不再全表扫（以实测计划为准，不以原结论为准）。
+- **已完成（2026-11-22，`e9a06d04`）**：开发库真实数据（47 行分配 / 48 项目 / 12 人员）EXPLAIN QUERY PLAN——① `project_id IN + is_primary + status` 走 `..._project_id_index`；② `scenario_id + status + 日期窗` 走 `..._scenario_id_index`；③ `person_id` 计数走 covering `..._person_id_index`。全部 SEARCH、无 SCAN，按裁决不写迁移。改为计划守卫 `tests/integration/__tests__/scenario-assignment-index-plans.test.ts`：断言四个索引存在（含 `spa_primary_unique` 的 `WHERE is_primary = 1`）且三类计划必须是 `SEARCH ... USING INDEX`（表名或别名），`SCAN` 即红；变异自证——DROP `project_id_index` 后计划变为 `SCAN spa USING INDEX spa_primary_unique`，守卫打印该计划失败。验证：集成测试 4/4、typecheck 0、`verify:affected --changed --skip-browser` 绿、pre-commit 全门禁过。
 
 **出口** = 2×P1 消除（①②）+ 字面量键清零与守卫切片上线 + E2E 空数据/死路由显性化 + EXPLAIN 断言绿 + 批末 T1。
 

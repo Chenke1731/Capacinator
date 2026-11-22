@@ -231,6 +231,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/verify-states-many.mjs': [selftest('scripts/verify-states-many.mjs')],
   'scripts/verify-invariants.mjs': [selftest('scripts/verify-invariants.mjs')],
   'scripts/verify-css-isolation.mjs': [selftest('scripts/verify-css-isolation.mjs')],
+  'scripts/verify-cache-keys.mjs': [selftest('scripts/verify-cache-keys.mjs')],
   'scripts/verify-state-completeness.mjs': [selftest('scripts/verify-state-completeness.mjs')],
   'scripts/verify-visual.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-visual-shards.mjs': [selftest('scripts/verify-visual.mjs')],
@@ -276,6 +277,8 @@ export const CHECK_STEPS = {
   arch: { group: 'static', label: 'verify:arch', command: 'node', args: ['scripts/check-architecture.mjs'] },
   'migrations-immutable': { group: 'static', label: 'migration immutability', command: 'node', args: ['scripts/check-migrations-immutable.mjs'] },
   'conditional-assert': { group: 'static', label: 'conditional assertions (E2E specs)', command: 'node', args: ['scripts/check-conditional-assert.mjs'] },
+  'cache-key-literals': { group: 'static', label: 'cache-key literal freeze (only-down baseline)', command: 'node', args: ['scripts/verify-cache-keys.mjs'] },
+  'tooling-registry': { group: 'static', label: 'verification-tooling selftest registry', command: 'node', args: ['scripts/verify-tier.mjs', '--self-test'] },
   'skip-budget': { group: 'static', label: 'skip budget (no static/reasonless skips)', command: 'node', args: ['scripts/check-skip-budget.mjs'] },
   'tooling-syntax': { group: 'static', label: 'tooling syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--parse'], takesFiles: true },
   'sh-syntax': { group: 'static', label: 'shell syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--sh'], takesFiles: true },
@@ -597,6 +600,21 @@ export function classifyChangedFile(file) {
     return out;
   }
 
+  // Its own guard owns the allowed-to-rise direction: this ledger may only go
+  // down, so a change re-runs the literal-key slice (I22 债-3).
+  if (p === 'scripts/lib/cache-key-literals-baseline.json') {
+    out.checks.push('cache-key-literals');
+    out.reasons.push('cache-key literal baseline — may only go down');
+    return out;
+  }
+  // The frozen list decides which tools may skip a selftest; changing it must
+  // re-run the registry self-test (reasons, expiry, registered selftests).
+  if (p === 'scripts/lib/tooling-frozen.json') {
+    out.checks.push('tooling-registry');
+    out.reasons.push('frozen tooling registry — re-run the registry self-test');
+    return out;
+  }
+
   // ── Git hooks ────────────────────────────────────────────────────────────
   if (p.startsWith('.githooks/')) {
     // The hook gates every commit; nothing gates the hook. Syntax is the
@@ -743,6 +761,8 @@ export function selfTest() {
   expectChecks('client-vite.config.ts', 'build:client');
   expectChecks('tests/e2e/.collection-floor.json', 'collection');
   expectChecks('tests/e2e/.conditional-assert-baseline.json', 'conditional-assert');
+  expectChecks('scripts/lib/cache-key-literals-baseline.json', 'cache-key-literals');
+  expectChecks('scripts/lib/tooling-frozen.json', 'tooling-registry');
   expectChecks('tests/e2e/suites/crud/roles.spec.ts', 'conditional-assert', 'skip-budget');
   expectChecks('tests/unit/meta/name-ladder-coupling.test.ts', 'skip-budget');
   expectChecks('tests/integration/api/user-permissions.test.ts', 'skip-budget');
@@ -772,6 +792,9 @@ export function selfTest() {
   }
   if (!classifyChangedFile('scripts/check-brand-new-guard.mjs').unregisteredTooling) {
     throw new Error('self-test failed: tooling with neither a selftest nor a frozen entry must be flagged');
+  }
+  if (toolingSelftestsFor('scripts/verify-cache-keys.mjs').length === 0) {
+    throw new Error('self-test failed: verify-cache-keys must keep a registered selftest for the literal-key slice');
   }
   const frozen = loadFrozenTooling();
   for (const [file, reason] of Object.entries(frozen.files)) {

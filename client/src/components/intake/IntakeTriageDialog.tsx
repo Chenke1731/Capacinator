@@ -62,7 +62,7 @@ export function IntakeTriageDialog({ open, intake, onClose, onConverted }: Intak
   const subTypeGroups: SubTypeGroup[] = Array.isArray(groups) ? groups : [];
 
   const { data: people } = useQuery({
-    queryKey: ['people-active-intake'],
+    queryKey: queryKeys.people.list({ is_active: 'true', limit: 500 }),
     queryFn: async () => {
       const response = await api.people.list({ is_active: 'true', limit: 500 });
       const payload = response.data as any;

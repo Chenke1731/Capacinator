@@ -1,0 +1,32 @@
+{
+  "note": "I22 债-3：queryKey/invalidate 字面量键冻结存量。只降不升；修复后跑 node scripts/verify-cache-keys.mjs --update-baseline 下调。",
+  "updated": "2026-11-22",
+  "total": 27,
+  "entries": {
+    "client/src/components/PeopleGitHubAssociations.tsx :: people": 1,
+    "client/src/components/actuals/ActualInvestmentsPanel.tsx :: actual-investments|«arg»": 2,
+    "client/src/components/boards/BulkActionBar.tsx :: iterations|list": 1,
+    "client/src/components/intake/IntakeTriageDialog.tsx :: project-sub-types": 1,
+    "client/src/components/modals/AssignmentModalNew.tsx :: people": 1,
+    "client/src/components/modals/AssignmentModalNew.tsx :: phases": 1,
+    "client/src/components/modals/AssignmentModalNew.tsx :: project-phases|«arg»": 1,
+    "client/src/components/modals/AssignmentModalNew.tsx :: projects": 1,
+    "client/src/components/modals/AssignmentModalNew.tsx :: roles": 1,
+    "client/src/components/modals/PersonModal.tsx :: people": 1,
+    "client/src/components/modals/PersonModal.tsx :: roles": 1,
+    "client/src/components/modals/ProjectModal.tsx :: people": 1,
+    "client/src/components/modals/ProjectModal.tsx :: phases": 1,
+    "client/src/components/modals/ProjectModal.tsx :: project-types": 1,
+    "client/src/components/staffing/StaffingSection.tsx :: people-utilization": 2,
+    "client/src/pages/AffairsBoard.tsx :: affairs-board|«arg»": 1,
+    "client/src/pages/PersonDetails.tsx :: people-utilization": 1,
+    "client/src/pages/PersonNew.tsx :: people": 1,
+    "client/src/pages/PersonNew.tsx :: roles": 1,
+    "client/src/pages/ProjectNew.tsx :: project-sub-types": 1,
+    "client/src/pages/ReportsTabContent.tsx :: reporting|by-component": 1,
+    "client/src/pages/RoleDetails.tsx :: phases": 1,
+    "client/src/pages/RoleDetails.tsx :: project-types": 1,
+    "client/src/pages/RoleDetails.tsx :: resourceTemplates|«arg»": 1,
+    "client/src/pages/TicketsBoard.tsx :: tickets-board|«arg»": 1
+  }
+}

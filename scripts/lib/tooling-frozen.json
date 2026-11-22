@@ -118,7 +118,6 @@
     "scripts/verify-audit-config.js": "gate / analysis script without a selftest",
     "scripts/verify-boards.mjs": "gate / analysis script without a selftest",
     "scripts/verify-bulk-colors.mjs": "gate / analysis script without a selftest",
-    "scripts/verify-cache-keys.mjs": "gate / analysis script without a selftest",
     "scripts/verify-chart-colors.mjs": "gate / analysis script without a selftest",
     "scripts/verify-dashboard.mjs": "gate / analysis script without a selftest",
     "scripts/verify-doctor.mjs": "gate / analysis script without a selftest",

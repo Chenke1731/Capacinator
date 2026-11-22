@@ -425,7 +425,7 @@ export function Iterations() {
 
   // U23 锚点：/iterations?projectId=<id> —— 四态可见反馈（已挂/不可挂/父行/未找到）
   const anchorQuery = useQuery({
-    queryKey: ['project', anchorProjectId],
+    queryKey: queryKeys.projects.detail(anchorProjectId!),
     queryFn: async () => {
       const resp = (await api.projects.get(anchorProjectId!)).data as any;
       return resp?.data ?? resp;

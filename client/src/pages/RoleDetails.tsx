@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Edit2 } from 'lucide-react';
 import { api } from '../lib/api-client';
+import { queryKeys } from '../lib/queryKeys';
 import type { Role, ProjectPhase } from '../types';
 
 interface ResourceTemplate {
@@ -24,7 +25,7 @@ export default function RoleDetails() {
 
   // Fetch role details
   const { data: role, isLoading: roleLoading, error: roleError } = useQuery({
-    queryKey: ['role', id],
+    queryKey: queryKeys.roles.detail(id ?? ''),
     queryFn: async () => {
       if (!id) throw new Error('Role ID is required');
       const response = await api.roles.get(id);
@@ -81,7 +82,9 @@ export default function RoleDetails() {
       return api.roles.update(id, { [field]: value });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['role', id] });
+      // I22 债-3: roles.all 同时覆盖 detail 与列表，避免返回列表后
+      // 5min staleTime 内仍显示旧字段。
+      queryClient.invalidateQueries({ queryKey: queryKeys.roles.all });
     }
   });
 

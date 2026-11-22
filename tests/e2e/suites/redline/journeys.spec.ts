@@ -288,6 +288,7 @@ test('concurrency: parallel assignment requests succeed', async ({ apiContext })
 // 16. Dashboard stats are non-zero (self-sufficient data)
 // ─────────────────────────────────────────────────────────────────────────────
 test('dashboard: total people and active projects are non-zero', async ({ authenticatedPage, apiContext }) => {
+  // kill-mutation: break the dashboard metrics API (→ zeros)
   // "Active Projects" counts projects with a phase overlapping the window the
   // BROWSER asks for. Two stacked fixture traps made this test order-dependent:
   // 1) the seed's phase rows start on the SERVER's today, while the E2E browser
@@ -327,7 +328,6 @@ test('dashboard: total people and active projects are non-zero', async ({ authen
   expect(phaseRes.ok(), 'phase fixture').toBe(true);
 
   try {
-    // kill-mutation: break the dashboard metrics API (→ zeros)
     await authenticatedPage.goto('/dashboard');
     await authenticatedPage.waitForSelector('.stats-grid', { timeout: 15000 });
 

@@ -130,6 +130,13 @@
   background: var(--primary);
   border-radius: 0;
 }
+/* 焦点环与激活底线同时出现(键盘聚焦激活页签)时,底线内缩 8px(=圆角半径):
+   只覆盖环的直段,与环底边合成一条线,不再横穿圆角弧线形成双线折角 */
+.unified-tab-list--primary .unified-tab--active:focus-visible::after,
+.unified-tab-list--secondary .unified-tab--active:focus-visible::after {
+  left: 8px;
+  right: 8px;
+}
 
 .unified-tab-list--minimal .unified-tab--active {
   background: var(--primary) !important;
@@ -164,19 +171,15 @@
   z-index: 1;
 }
 
-/* Enhanced focus for keyboard navigation */
-.unified-tab--focused {
-  box-shadow: 
-    inset 0 0 0 2px var(--primary),
-    0 0 0 2px var(--bg-primary);
-  z-index: 1;
-}
+/* 2026-11-22 设计裁决: 环=键盘焦点,底线=激活态,不再让激活页签常驻焦点环
+   (--focused 常驻环 + 激活底线 = 两个激活指示叠加,底线横穿环的圆角弧线,
+   交界处出现双线折角;用户红框)。--focused 类保留为 roving 焦点逻辑标记,
+   视觉焦点统一交给 :focus-visible(键盘箭头会真实 focus() 目标页签)。 */
 
 /* High Contrast Mode Support */
 @media (prefers-contrast: high) {
   .unified-tab:focus,
-  .unified-tab:focus-visible,
-  .unified-tab--focused {
+  .unified-tab:focus-visible {
     outline: 2px solid;
     outline-offset: 2px;
     box-shadow: none;
@@ -217,6 +220,11 @@
   width: 2px;
   background: var(--primary);
   border-radius: 0;
+}
+/* 竖向同: 环在时收拢右边线,避免与圆角弧线交叉 */
+.unified-tab-list--vertical .unified-tab--active:focus-visible::after {
+  top: 8px;
+  bottom: 8px;
 }
 
 /* Tab Content */
@@ -328,8 +336,7 @@
 /* Dark Mode Adjustments */
 @media (prefers-color-scheme: dark) {
   .unified-tab:focus,
-  .unified-tab:focus-visible,
-  .unified-tab--focused {
+  .unified-tab:focus-visible {
     box-shadow: 
       inset 0 0 0 2px var(--primary),
       0 0 0 2px var(--bg-secondary);

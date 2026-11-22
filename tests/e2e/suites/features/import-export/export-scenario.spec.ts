@@ -80,7 +80,9 @@ test.describe('Export Scenario Functionality', () => {
 
   /** Click export, capture the download, return the saved path. */
   async function exportAndSave(): Promise<string> {
-    const downloadPromise = page.waitForEvent('download');
+    // 导出由服务端现场生成 xlsx:并行 lane(workers=5)下 10s 动作超时常在
+    // 下载事件前触发(全套实测、单跑即过)。这里只等下载事件,给 30s 预算。
+    const downloadPromise = page.waitForEvent('download', { timeout: 30000 });
     await exportButton().click();
     const download = await downloadPromise;
     const target = path.join(downloadDir, download.suggestedFilename());

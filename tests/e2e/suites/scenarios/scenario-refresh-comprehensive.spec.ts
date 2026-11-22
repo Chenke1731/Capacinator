@@ -123,21 +123,23 @@ test.describe('Comprehensive Scenario Data Refresh', () => {
       await testHelpers.navigateTo('/projects');
       await authenticatedPage.waitForLoadState('networkidle');
 
-      // Projects are global (scenario-scoped projects were removed)
-      const baselineRows = await authenticatedPage.locator('.requirements-row').count();
-      expect(baselineRows).toBeGreaterThan(0);
+      // Projects are global (scenario-scoped projects were removed): the seeded
+      // project must stay visible after every switch. Don't compare rendered row
+      // counts — the board is virtualized (only viewport rows are in the DOM) and
+      // other specs in the parallel lane create/delete global projects, so totals
+      // drift under load (reproduced 12→11 with workers=5).
+      const criticalRow = authenticatedPage.locator('.requirements-row', { hasText: 'E2E Critical Project' });
+      await expect(criticalRow).toHaveCount(1);
 
       await scenarioUtils.switchToScenario('Test Branch - Comprehensive');
       await authenticatedPage.waitForLoadState('networkidle');
 
-      const branchRows = await authenticatedPage.locator('.requirements-row').count();
-      expect(branchRows).toBe(baselineRows);
+      await expect(criticalRow).toHaveCount(1);
 
       await scenarioUtils.switchToScenario('Test Sandbox - Comprehensive');
       await authenticatedPage.waitForLoadState('networkidle');
 
-      const sandboxRows = await authenticatedPage.locator('.requirements-row').count();
-      expect(sandboxRows).toBe(baselineRows);
+      await expect(criticalRow).toHaveCount(1);
     });
 
     test('should keep project filters usable when scenario changes', async ({ authenticatedPage, testHelpers }) => {

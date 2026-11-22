@@ -56,7 +56,7 @@ See [docs/BUILD_AND_TEST_SETUP.md](docs/BUILD_AND_TEST_SETUP.md) for build syste
 - **验证分级**：`npm run verify:t0`（批内）→ `verify:t1`（批末）→ `verify:t2`（里程碑，先 `--dry-run`）；`verify:map` 拦页面/profile/E2E 映射缺口，`verify:arch` 拦新增循环/跨层依赖。
 - **本地 PR 门禁**：`npm run verify:pr -- --skip-e2e`（lint/typecheck/arch/unit/collection/redline/build+bundle）；全量去掉 `--skip-e2e`。**不使用 GitHub CI**，PR 推送能力保留。
 - **安全**：`npm run security:audit`（gitleaks + OSV baseline + signatures）；永不把新告警直接改 baseline 当修复。
-- **代码健康**：`npm run quality:knip`（report-only）、`npm run mutation`（手动定向，无排期）、`npm run bundle:check`。
+- **代码健康**：`npm run quality:knip`（report-only）、`npm run mutation`（手动定向，无排期）、`npm run bundle:check`、`npm run verify:skips`（静态/无理由跳过零基线；pre-commit 只扫暂存测试文件）。
 - **AGENTS.md 是生成镜像**：改本文件后跑 `npm run agents:sync`；`verify:agents` 拦漂移。
 
 ## UI 生成契约（写任何 UI 前必读）
@@ -390,6 +390,8 @@ T0/T1/T2 只定时机与成本档,不定"该跑什么"。任何改动开工前�
 ### git 与提交纪律
 - **禁对含未提交改动的文件用 `git checkout --`**(审计实录两次自毁 harness 修复,重贴 20 min);诊断前先 `git diff > /tmp/backup.patch`。
 - **提交前本地 dry-run**(targeted jest + typecheck):pre-commit 拦截后再返工一轮 ≈ 10 min,本地先跑 <1 min。
+- **共享计数在并行会话改写期间不更新**:`tests/e2e/.collection-floor.json`、视觉基线、颜色证据这类由多个提交共同维护的计数器,若另一个会话正在改同一批文件,等它落库或改用暂存树/隔离配置验证,并在提交说明留痕。提交前门禁按**暂存树**判(`check-collection.mjs --staged`),不读工作区——别人的在途改动既不能替本次提交背锅,也不能替它放行。
+- **处理跳过用例先证明入口还在**:搜产品源码里的按钮文案/选择器/路由;入口已不存在就直接删除并登记替代,不要修一个不存在的流程(2026-11-22 实录:旧"减少工作负载"入口已迁走,多跑了三轮浏览器才发现)。
 
 ### 普查与方案纪律
 - **计数/扫描结论必须出自 checked-in 工具**(带 selftest):临时 node -e 计数脚本在系列里出过 6 次口径错误(break 漏记、shell 吞反引号 343 假死键等),每次引发一轮评审往返。

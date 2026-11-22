@@ -237,6 +237,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/verify-visual-smoke.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-metric-consistency.mjs': [selftest('scripts/verify-metric-consistency.mjs')],
   'scripts/check-conditional-assert.mjs': [selftest('scripts/check-conditional-assert.mjs')],
+  'scripts/check-skip-budget.mjs': [selftest('scripts/check-skip-budget.mjs')],
   'scripts/verify-tier.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/verify-map.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/ui-state-audit.mjs': [
@@ -274,6 +275,7 @@ export const CHECK_STEPS = {
   arch: { group: 'static', label: 'verify:arch', command: 'node', args: ['scripts/check-architecture.mjs'] },
   'migrations-immutable': { group: 'static', label: 'migration immutability', command: 'node', args: ['scripts/check-migrations-immutable.mjs'] },
   'conditional-assert': { group: 'static', label: 'conditional assertions (E2E specs)', command: 'node', args: ['scripts/check-conditional-assert.mjs'] },
+  'skip-budget': { group: 'static', label: 'skip budget (no static/reasonless skips)', command: 'node', args: ['scripts/check-skip-budget.mjs'] },
   'tooling-syntax': { group: 'static', label: 'tooling syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--parse'], takesFiles: true },
   'sh-syntax': { group: 'static', label: 'shell syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--sh'], takesFiles: true },
   collection: { group: 'test', label: 'E2E collection ledger', command: 'node', args: ['scripts/check-collection.mjs'] },
@@ -483,19 +485,25 @@ export function classifyChangedFile(file) {
     out.serverTests.push(p);
     out.integrationTests.push(p);
     out.eslintFiles.push(p);
+    // Skip budget covers colocated server tests too; production files don't
+    // need the extra scan (the guard is a whole-tree invariant at PR time).
+    if (p.includes('/__tests__/')) out.checks.push('skip-budget');
     return out;
   }
 
   if (p.startsWith('tests/unit/client/')) {
     out.clientTests.push(p);
+    out.checks.push('skip-budget');
     return out;
   }
   if (p.startsWith('tests/unit/server/') || p.startsWith('tests/unit/meta/')) {
     out.serverTests.push(p);
+    out.checks.push('skip-budget');
     return out;
   }
   if (p.startsWith('tests/integration/')) {
     out.integrationTests.push(p);
+    out.checks.push('skip-budget');
     return out;
   }
   if (p.startsWith('tests/e2e/')) {
@@ -524,7 +532,7 @@ export function classifyChangedFile(file) {
     }
     if (p.endsWith('.spec.ts')) {
       out.e2e.push(p);
-      out.checks.push('conditional-assert');
+      out.checks.push('conditional-assert', 'skip-budget');
       return out;
     }
     if (/\.(ts|tsx|js|mjs)$/.test(p)) {
@@ -734,7 +742,9 @@ export function selfTest() {
   expectChecks('client-vite.config.ts', 'build:client');
   expectChecks('tests/e2e/.collection-floor.json', 'collection');
   expectChecks('tests/e2e/.conditional-assert-baseline.json', 'conditional-assert');
-  expectChecks('tests/e2e/suites/crud/roles.spec.ts', 'conditional-assert');
+  expectChecks('tests/e2e/suites/crud/roles.spec.ts', 'conditional-assert', 'skip-budget');
+  expectChecks('tests/unit/meta/name-ladder-coupling.test.ts', 'skip-budget');
+  expectChecks('tests/integration/api/user-permissions.test.ts', 'skip-budget');
   if (classifyChangedFile('README.md').checks.length || classifyChangedFile('LICENSE').checks.length) {
     throw new Error('self-test failed: documents select no check');
   }

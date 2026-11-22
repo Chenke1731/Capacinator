@@ -115,10 +115,13 @@ fi
 # 精确计数必须与 floor 一致——漂移（双向）不允许提交。P2/P3 加了 21 条红线
 # 测试却没人同步 ledger，守卫第一次实战就抓住了自己人。合法变更 =
 # 同一提交里更新 tests/e2e/.collection-floor.json。
+# 2026-11-22：按暂存树计数（--staged），不读工作区——并行会话的在途改写
+# 既不能替本次提交背锅，也不能替它放行。
 STAGED_E2E_CFG=$(git diff --cached --name-only -- 'playwright.config.ts' 'playwright.scenario.config.ts' | head -1)
-if [ -n "$STAGED_SPEC" ] || [ -n "$STAGED_E2E_CFG" ]; then
-  echo "── E2e collection ledger (exact counts, ~40s) ──"
-  node scripts/check-collection.mjs
+STAGED_E2E_FLOOR=$(git diff --cached --name-only -- 'tests/e2e/.collection-floor.json' | head -1)
+if [ -n "$STAGED_SPEC" ] || [ -n "$STAGED_E2E_CFG" ] || [ -n "$STAGED_E2E_FLOOR" ]; then
+  echo "── E2e collection ledger (staged tree, exact counts) ──"
+  node scripts/check-collection.mjs --staged
   if [ $? -ne 0 ]; then
     echo "✗ Collection drift — commit blocked"
     echo "  If the change is intentional, update tests/e2e/.collection-floor.json"
@@ -137,6 +140,18 @@ if [ -n "$STAGED_E2E_SPEC" ]; then
   node scripts/check-conditional-assert.mjs --check
   if [ $? -ne 0 ]; then
     echo "✗ New conditional assertion — commit blocked"
+    exit 1
+  fi
+fi
+
+# 跳过预算（2026-11-22）：整段 describe.skip / it.skip / 无理由 test.skip()
+# 基线为 0；只扫本次暂存的测试文件，不受并行会话在途改动影响。
+STAGED_TESTS=$(echo "$STAGED_TS" | grep -E '(^tests/.*\.(test|spec)\.tsx?$)|(^src/.*/__tests__/.*\.test\.tsx?$)' | grep -v '/archived/' || true)
+if [ -n "$STAGED_TESTS" ]; then
+  echo "── Skip budget (staged test files, baseline 0) ──"
+  node scripts/check-skip-budget.mjs $STAGED_TESTS
+  if [ $? -ne 0 ]; then
+    echo "✗ New static/reasonless skip — commit blocked"
     exit 1
   fi
 fi

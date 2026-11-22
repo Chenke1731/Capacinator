@@ -97,7 +97,8 @@ test.describe('Demand board cell popovers', () => {
     expect([200, 201]).toContain(created.status());
     const projectId = (await created.json()).data.id as string;
     const rowName = authenticatedPage.getByText(name, { exact: true });
-    const cellFor = () => authenticatedPage.locator('.requirements-row').filter({ has: rowName }).locator(CELL);
+    const rowFor = () => authenticatedPage.locator('.requirements-row').filter({ has: rowName });
+    const cellFor = () => rowFor().locator(CELL);
 
     try {
       await authenticatedPage.goto('/projects');
@@ -105,15 +106,78 @@ test.describe('Demand board cell popovers', () => {
       const original = (await cellFor().textContent()) ?? '';
       expect(original.trim()).toMatch(/^P3/);
 
-      // Repeat gesture: open, close, open again — same place both times.
+      // Repeat gesture: open, close, open again — same place both times, and the
+      // row is marked each time.
       const first = (await openCell(authenticatedPage, cellFor())).popoverBox;
+      await expect(rowFor()).toHaveAttribute('data-popover-owner', '');
+      // "Marked" must mean visibly marked: an outline whose colour is
+      // transparent or whose width is zero still reports outline-style: solid.
+      const mark = await rowFor().evaluate((el) => {
+        const parse = (value: string) => {
+          const rgba = value.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
+          if (rgba) return { r: +rgba[1], g: +rgba[2], b: +rgba[3], a: rgba[4] === undefined ? 1 : +rgba[4] };
+          const srgb = value.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\)/i);
+          if (srgb) return { r: +srgb[1] * 255, g: +srgb[2] * 255, b: +srgb[3] * 255, a: srgb[4] === undefined ? 1 : +srgb[4] };
+          return null;
+        };
+        const over = (fg: { r: number; g: number; b: number; a: number }, bg: { r: number; g: number; b: number }) => ({
+          r: fg.r * fg.a + bg.r * (1 - fg.a),
+          g: fg.g * fg.a + bg.g * (1 - fg.a),
+          b: fg.b * fg.a + bg.b * (1 - fg.a),
+        });
+        const lum = (c: { r: number; g: number; b: number }) => {
+          const f = (v: number) => {
+            const x = v / 255;
+            return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+          };
+          return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+        };
+        const ratio = (a: { r: number; g: number; b: number }, b: { r: number; g: number; b: number }) =>
+          (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+        const cs = getComputedStyle(el);
+        const white = { r: 255, g: 255, b: 255 };
+        const page = parse(getComputedStyle(document.body).backgroundColor) ?? { ...white, a: 1 };
+        const paintedPage = over(page, white);
+        const rowBg = parse(cs.backgroundColor) ?? { ...white, a: 1 };
+        const paintedRow = over(rowBg, paintedPage);
+        const outline = parse(cs.outlineColor);
+        const ring = outline ? over(outline, paintedRow) : null;
+        return {
+          width: parseFloat(cs.outlineWidth),
+          alpha: outline?.a ?? 0,
+          contrast: ring ? ratio(ring, paintedRow) : 0,
+        };
+      });
+      expect(mark.width).toBeGreaterThanOrEqual(1);
+      expect(mark.alpha).toBeGreaterThanOrEqual(0.3);
+      expect(mark.contrast).toBeGreaterThanOrEqual(2);
       await authenticatedPage.keyboard.press('Escape');
       await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
+      await expect(rowFor()).not.toHaveAttribute('data-popover-owner');
       const second = (await openCell(authenticatedPage, cellFor())).popoverBox;
       expect(Math.abs(second.y - first.y)).toBeLessThanOrEqual(1);
       expect(Math.abs(second.x - first.x)).toBeLessThanOrEqual(1);
+      await expect(rowFor()).toHaveAttribute('data-popover-owner', '');
+
+      // Handing over to another row moves the mark: exactly one row at a time.
+      await authenticatedPage.keyboard.press('Escape');
+      await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
+      const otherCell = authenticatedPage.locator(CELL).first();
+      const otherRowLabel = (await otherCell.evaluate(
+        (el) => el.closest('.requirements-row')?.textContent?.trim().slice(0, 10) ?? ''
+      )) as string;
+      expect(otherRowLabel).toBeTruthy();
+      expect(otherRowLabel).not.toContain(name.slice(0, 6));
+      await openCell(authenticatedPage, otherCell);
+      const marked = authenticatedPage.locator('[data-popover-owner]');
+      await expect(marked).toHaveCount(1);
+      await expect(marked).toContainText(otherRowLabel);
+      await expect(rowFor()).not.toHaveAttribute('data-popover-owner');
+      await authenticatedPage.keyboard.press('Escape');
+      await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
 
       // End operation: the last option ("P5") saves, and the cell shows it.
+      await openCell(authenticatedPage, cellFor());
       const saved = authenticatedPage.waitForResponse(
         (response) => response.request().method() === 'PUT' && response.url().endsWith(`/api/projects/${projectId}`) && response.ok()
       );

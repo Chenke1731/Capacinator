@@ -2324,6 +2324,20 @@ input[type="checkbox"] {
 .requirements-row:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent)); }
 .requirements-row--warned { box-shadow: inset 3px 0 0 var(--status-warning-border); }
 .requirements-row--warned:hover { background: color-mix(in srgb, var(--status-warning-border) 7.000000000000001%, transparent); }
+/* 打开就地编辑气泡的那一行（2026-11-22，用户选"高亮所属行"）：气泡约 180×209，
+   会压住相邻 5 行的同类单元格——给所属行描一圈内描边，任何位置都能看出"这个列表
+   是哪一行的"。特异性 (0,3,0)：压过 plain / SR / child 各行的 :hover（同为行类
+   +一个类，源序在后）——打开期间这个状态不随指针或行族变化。用 outline（不参
+   与布局），底色很淡，不占 warned 行左侧色条用的 box-shadow。 */
+.requirements-row.requirements-row[data-popover-owner] {
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+  outline: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: -1.5px;
+}
+/* 深色行底与主色更接近：55% 只有约 2:1，提高到 85%（约 3:1）；浅色保持克制。 */
+[data-theme='dark'] .requirements-row.requirements-row[data-popover-owner] {
+  outline-color: color-mix(in srgb, var(--primary) 85%, transparent);
+}
 
 /* ── 列宽拖拽(2026-09-22): 表头右缘手柄, 拖=调, 双击=重置; 列宽变量统一驱动两断点 ── */
 .requirements-table { overflow-x: auto; }

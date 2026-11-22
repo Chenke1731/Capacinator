@@ -119,6 +119,19 @@ export function useCellPopover(
     };
   }, [open, popoverClass]);
 
+  // 打开时给气泡所属的那一行挂标记（2026-11-22）：气泡约 180×209，会压住相邻
+  // 5 行的同类单元格，被压住的行看不出自己正被谁编辑——给所属行描一圈，任何
+  // 位置都能对上"这个列表是哪一行的"。用属性而不是类名：行会因数据刷新重渲染，
+  // React 只维护它自己声明的类名，外部加的类会被整个覆盖，属性不会；这里不写
+  // 依赖数组，每次渲染按当前 open 重新挂一次，覆盖刷新后的行。
+  useEffect(() => {
+    if (!open) return;
+    const row = anchorRef.current?.closest('.requirements-row');
+    if (!row) return;
+    row.setAttribute('data-popover-owner', '');
+    return () => row.removeAttribute('data-popover-owner');
+  });
+
   // 产物时刻自检(2026-10-11 气泡事故沉淀;DEV 常驻,release 构建剔除——同
   // CapaDebug 模式): 贴锚间距/层顶归属/视口越界,违例即红框+console 自曝。
   // 这批缺陷曾以"走查看一眼"漏过交付(P5 被批量条截断/应用钮被盖),守卫只

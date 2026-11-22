@@ -193,4 +193,47 @@ describe('useCellPopover', () => {
 
     expect(result.current.open).toBe(true);
   });
+
+  test('marks the row that owns the open popover, and only while it is open', () => {
+    setViewport();
+    const { result } = renderHook(() => useCellPopover('pri-pop', 180, 260));
+    const row = document.createElement('div');
+    row.className = 'requirements-row';
+    document.body.appendChild(row);
+    const { anchor } = mountAnchor(result, 300);
+    row.appendChild(anchor);
+    expect(row.hasAttribute('data-popover-owner')).toBe(false);
+
+    act(() => result.current.toggle());
+    expect(row.getAttribute('data-popover-owner')).toBe('');
+
+    act(() => result.current.setOpen(false));
+    expect(row.hasAttribute('data-popover-owner')).toBe(false);
+  });
+
+  test('re-marks the row after it re-renders (React rewriting the row does not lose the mark)', () => {
+    setViewport();
+    const { result, rerender } = renderHook(() => useCellPopover('pri-pop', 180, 260));
+    const row = document.createElement('div');
+    row.className = 'requirements-row';
+    document.body.appendChild(row);
+    const { anchor } = mountAnchor(result, 300);
+    row.appendChild(anchor);
+    act(() => result.current.toggle());
+    expect(row.getAttribute('data-popover-owner')).toBe('');
+
+    // A board refresh replaces the row's attributes (React only maintains what it renders).
+    row.removeAttribute('data-popover-owner');
+    rerender();
+
+    expect(row.getAttribute('data-popover-owner')).toBe('');
+  });
+
+  test('a popover whose anchor has no row is harmless', () => {
+    setViewport();
+    const { result } = renderHook(() => useCellPopover('pri-pop', 180, 260));
+    mountAnchor(result, 300);
+    expect(() => act(() => result.current.toggle())).not.toThrow();
+    expect(result.current.open).toBe(true);
+  });
 });

@@ -49,7 +49,13 @@ for (let i = 0; i < argv.length; i += 1) {
 
 function git(args) {
   const result = spawnSync('git', args, { cwd: ROOT, encoding: 'utf8' });
-  return result.status === 0 ? result.stdout.split('\n').map((line) => line.trim()).filter(Boolean) : [];
+  // A git failure (bad --base ref, corrupted index, not a repo) must fail the
+  // run: returning [] here used to be indistinguishable from "no changed
+  // files" and printed "verify:affected passed" with zero checks.
+  if (result.status !== 0) {
+    throw new Error(`git ${args.join(' ')} failed (exit ${result.status}): ${(result.stderr || '').trim()}`);
+  }
+  return result.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
 }
 
 export function changedFiles() {
@@ -192,7 +198,16 @@ if (!files.length) {
   console.log('· no changed files; nothing to verify');
   process.exit(0);
 }
-const parallel = Math.max(1, Math.min(6, Number(value('--parallel') ?? 3)));
+// A non-numeric --parallel used to become NaN: Math.min(6, NaN) → NaN →
+// Array.from({length: NaN}) started ZERO workers → [].every() → "passed" with
+// no check executed (blind review 2026-11-22). Reject anything but a positive
+// integer.
+const parseParallel = (raw) => {
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1) throw new Error(`--parallel must be a positive integer, got: ${raw}`);
+  return Math.min(6, n);
+};
+const parallel = parseParallel(value('--parallel') ?? 3);
 const dryRun = has('--dry-run');
 const plan = buildPlan(files, { visual: has('--visual'), e2e: has('--e2e'), allStates: has('--all-states'), withStates: has('--with-states'), u4: has('--with-u4') });
 
@@ -236,6 +251,13 @@ async function runGroup(title, steps, options = {}) {
     }
   };
   await Promise.all(Array.from({ length: Math.min(limit, steps.length) }, () => worker()));
+  // Completion-set invariant: every planned step must have produced a result.
+  // A worker that died (or a zero-worker pool) used to leave results shorter
+  // than steps while every() over the survivors still said "passed".
+  if (results.length !== steps.length) {
+    console.error(`✗ ${title}: ${results.length}/${steps.length} steps completed — the plan was not fully executed`);
+    return false;
+  }
   return results.every((result) => result.ok);
 }
 

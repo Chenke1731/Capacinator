@@ -17,8 +17,10 @@ export default defineConfig({
   // errored, and whole-suite discovery collapsed to "0 tests".
   testIgnore: ['**/archived/**'],
   
-  /* Fail the build on CI if test.only is committed */
-  forbidOnly: !!process.env.CI,
+  /* Unconditional since 2026-11-22: this project runs no CI, so gating on CI
+     left `.only` free to shrink the whole lane to one test locally while the
+     collection ledger (counted with `--list`, filterOnly:false) still said 278. */
+  forbidOnly: true,
   
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 1,

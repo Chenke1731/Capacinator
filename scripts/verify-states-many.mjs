@@ -74,7 +74,14 @@ const profilesToRun = parseProfiles(value('--profiles'));
 if (!profilesToRun.length) throw new Error('--profiles is required');
 const unknown = profilesToRun.filter((name) => !profiles[name]);
 if (unknown.length) throw new Error(`Unknown profile(s): ${unknown.join(', ')}`);
-const parallel = Math.max(1, Math.min(6, Number(value('--parallel') ?? 3)));
+// Non-numeric --parallel used to become NaN → zero workers → "0/0 passed",
+// exit 0 (blind review 2026-11-22). Positive integers only.
+const parseParallel = (raw) => {
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1) throw new Error(`--parallel must be a positive integer, got: ${raw}`);
+  return Math.min(6, n);
+};
+const parallel = parseParallel(value('--parallel') ?? 3);
 const quick = has('--quick');
 const dryRun = has('--dry-run');
 
@@ -120,6 +127,11 @@ const worker = async () => {
   while (queue.length) report(await runOne(queue.shift()));
 };
 await Promise.all(Array.from({ length: Math.min(parallel, queue.length) }, () => worker()));
+// Completion-set invariant: every planned profile must have produced a result.
+if (results.length !== profilesToRun.length) {
+  console.error(`✗ verify-states-many: ${results.length}/${profilesToRun.length} profiles completed — the plan was not fully executed`);
+  process.exit(1);
+}
 const failed = results.filter((result) => !result.ok);
 const wall = ((Date.now() - startedAll) / 1000).toFixed(1);
 console.log(`\n${failed.length ? 'FAIL' : 'PASS'} verify-states-many: ${results.length - failed.length}/${results.length} passed, wall=${wall}s, parallel=${parallel}`);

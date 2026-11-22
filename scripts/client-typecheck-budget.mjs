@@ -7,17 +7,33 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const BUDGET_FILE = 'tests/visual/client-type-budget.json';
 let budget;
-try { budget = JSON.parse(readFileSync(BUDGET_FILE, 'utf8')).errors; }
-catch { budget = 580; }
+try {
+  const parsed = JSON.parse(readFileSync(BUDGET_FILE, 'utf8')).errors;
+  if (!Number.isInteger(parsed) || parsed < 0) throw new Error('errors must be a non-negative integer');
+  budget = parsed;
+} catch (error) {
+  // The budget IS the gate. A missing/corrupt file used to fall back to 580
+  // — silently raising the ceiling to "no gate" (blind review 2026-11-22).
+  console.error(`FAIL cannot read type budget ${BUDGET_FILE}: ${error.message}`);
+  process.exit(1);
+}
 
 let out = '';
-let count = 0;
+let status = 0;
 try {
   out = execSync('npx tsc --noEmit -p tsconfig.client.json 2>&1', { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
 } catch (e) {
   out = (e.stdout || '') + (e.stderr || '');
+  status = e.status ?? -1; // null when killed by a signal
 }
-count = (out.match(/error TS/g) || []).length;
+const count = (out.match(/error TS/g) || []).length;
+// Tool failure ≠ clean result: tsc crashing, being killed, or a bad tsconfig
+// exits non-zero WITHOUT any "error TS" line. That used to count as 0 errors.
+if (status !== 0 && count === 0) {
+  console.error(`FAIL tsc did not produce diagnostics (exit ${status}) — tool failure is not a clean typecheck`);
+  if (out.trim()) console.error(out.trim().split('\n').slice(-10).map((l) => `  ${l}`).join('\n'));
+  process.exit(1);
+}
 
 // 零容忍: 非测试文件的未定义名
 const mines = out

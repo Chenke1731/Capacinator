@@ -26,8 +26,9 @@ export default defineConfig({
   // cross-file interference appeared up to 5.
   workers: process.env.CI ? 2 : 5,
   
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
+  /* Unconditional since 2026-11-22 (no CI in this project): a local `.only`
+     could shrink the lane to one test while `--list` still counted 145. */
+  forbidOnly: true,
   
   /* Retry on CI only for flaky network issues, not for logic errors */
   retries: process.env.CI ? 1 : 0,

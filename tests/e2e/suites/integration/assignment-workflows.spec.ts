@@ -91,10 +91,11 @@ test.describe('Assignment Integration Workflows', () => {
       const availablePerson = await authenticatedPage.locator('tbody tr').filter({
         has: authenticatedPage.locator('td:nth-child(5)').filter({ hasText: /[0-7]\d%/ })
       }).first();
-      if (await availablePerson.count() === 0) {
-        console.log('No person with availability found');
-        return;
-      }
+      // A no-data seed must report skipped, not passed (debt-8).
+      test.skip(
+        (await availablePerson.count()) === 0,
+        'No person with available capacity in the e2e seed — the cross-page entry cannot be exercised',
+      );
       const personName = await availablePerson.locator('td:first-child').textContent();
       console.log(`Assigning to: ${personName}`);
       // Navigate to person details; Add Assignment now routes to the person
@@ -127,10 +128,10 @@ test.describe('Assignment Integration Workflows', () => {
       const personWithWork = authenticatedPage.locator('tbody tr').filter({
         has: authenticatedPage.locator('td:nth-child(4):not(:has-text("0"))')
       }).first();
-      if (await personWithWork.count() === 0) {
-        console.log('No person with assignments found');
-        return;
-      }
+      test.skip(
+        (await personWithWork.count()) === 0,
+        'No person with assignments in the e2e seed — the utilization total cannot be exercised',
+      );
       await personWithWork.click();
       await authenticatedPage.waitForSelector('text=Workload Insights', { timeout: 10000 });
       await authenticatedPage.getByRole('button', { name: /add assignment/i }).click();
@@ -163,7 +164,7 @@ test.describe('Assignment Integration Workflows', () => {
     });
   });
   test.describe('Phase Timeline Integration', () => {
-    test(`${tags.integration} phase timeline updates affect phase-linked assignments`, async ({ 
+    test(`${tags.integration} phase-linked assignments expose their dates on the person details page`, async ({ 
       authenticatedPage, 
       testHelpers 
     }) => {
@@ -174,10 +175,10 @@ test.describe('Assignment Integration Workflows', () => {
       const personWithAssignments = authenticatedPage.locator('tbody tr').filter({
         has: authenticatedPage.locator('td:nth-child(4):not(:has-text("0"))')
       }).first();
-      if (await personWithAssignments.count() === 0) {
-        console.log('No person with assignments found');
-        return;
-      }
+      test.skip(
+        (await personWithAssignments.count()) === 0,
+        'No person with assignments in the e2e seed — phase-linked rows cannot be exercised',
+      );
       // Action-column densification (7c9e761) removed the per-row View button;
       // rows navigate on click since.
       await personWithAssignments.click();
@@ -189,15 +190,16 @@ test.describe('Assignment Integration Workflows', () => {
         has: authenticatedPage.locator('text=/Phase|Design|Development|Testing/')
       });
       const phaseAssignmentCount = await phaseAssignments.count();
+      test.skip(
+        phaseAssignmentCount === 0,
+        'No phase-linked assignments in the e2e seed — the phase date rendering cannot be exercised',
+      );
       console.log(`Found ${phaseAssignmentCount} phase-linked assignments`);
-      if (phaseAssignmentCount > 0) {
-        // Note the current dates
-        const dateElements = phaseAssignments.first().locator('text=/\\d{1,2}\\/\\d{1,2}\\/\\d{4}/');
-        const initialDates = await dateElements.allTextContents();
-        console.log('Initial phase dates:', initialDates);
-        // In a real test, we would update the phase timeline via API or UI
-        // and verify the assignment dates update accordingly
-      }
+      // Note the current dates
+      const dateElements = phaseAssignments.first().locator('text=/\\d{1,2}\\/\\d{1,2}\\/\\d{4}/');
+      const initialDates = await dateElements.allTextContents();
+      console.log('Initial phase dates:', initialDates);
+      expect(initialDates.length, 'a phase-linked assignment row must show a date').toBeGreaterThan(0);
     });
   });
   test.describe('Overallocation Prevention', () => {
@@ -215,10 +217,10 @@ test.describe('Assignment Integration Workflows', () => {
       const personWithWork = authenticatedPage.locator('tbody tr').filter({
         has: authenticatedPage.locator('td:nth-child(4):not(:has-text("0"))')
       }).first();
-      if (await personWithWork.count() === 0) {
-        console.log('No person with assignments found');
-        return;
-      }
+      test.skip(
+        (await personWithWork.count()) === 0,
+        'No person with assignments in the e2e seed — overallocation cannot be exercised',
+      );
       await personWithWork.click();
       await authenticatedPage.waitForSelector('text=Workload Insights', { timeout: 10000 });
       await authenticatedPage.getByRole('button', { name: /add assignment/i }).click();
@@ -318,14 +320,19 @@ test.describe('Assignment Integration Workflows', () => {
 
       const peopleBody = await (await apiContext.get('/api/people')).json();
       const person = (peopleBody.data || []).find((p: any) => p.name === personName);
-      if (!person) {
-        console.log('Person not found via API');
-        return;
-      }
+      test.skip(
+        !person,
+        `Person "${personName}" from the first people row is not in the API response — nothing to compare`,
+      );
       const assignmentsBody = await (await apiContext.get('/api/assignments')).json();
       const apiAssignments = (assignmentsBody.data || []).filter(
-        (a: any) => a.person_id === person.id
+        (a: any) => a.person_id === person!.id
       );
+      // 0 vs 0 would pass without observing anything: require real data first.
+      expect(
+        apiAssignments.length,
+        `the first people row ("${personName}") must have assignments for a consistency check`,
+      ).toBeGreaterThan(0);
 
       // Navigate to person details
       await personRow.click();

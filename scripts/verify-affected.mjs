@@ -173,6 +173,13 @@ function selftest() {
     ['unwired tooling change fails instead of silently passing', unwired.status === 1 && unwired.output.includes('no check was selected')],
     ['shared e2e fixture change warns about e2e specs not run', fixture.status === 0 && fixture.output.includes('e2e spec(s) mapped but NOT run')],
     ['scenario-utils change announces its scenario consumers', scenarioUtils.status === 0 && scenarioUtils.output.includes('8 e2e spec(s) mapped but NOT run')],
+    // Conditional-assertion baseline (2026-11-22): an E2E spec change must
+    // select the guard; a page-only change must not pay for it.
+    ['e2e spec change selects the conditional-assertion baseline', (() => {
+      const spec = dryPlan('tests/e2e/suites/crud/roles.spec.ts');
+      return spec.status === 0 && spec.output.includes('check-conditional-assert.mjs');
+    })()],
+    ['page-only change skips the conditional-assertion baseline', !dryPlan('client/src/pages/People.tsx').output.includes('check-conditional-assert.mjs')],
   );
   const fixtureE2e = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', 'tests/e2e/utils/test-data-helpers.ts', '--e2e', '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
   const fixtureE2eOut = `${fixtureE2e.stdout ?? ''}${fixtureE2e.stderr ?? ''}`;
@@ -292,6 +299,17 @@ if (plan.plan.serverTests.length || plan.plan.integrationTests.length || plan.pl
 const lintFiles = plan.plan.eslintFiles.filter((file) => /\.(ts|tsx|mjs|cjs)$/.test(file));
 if (lintFiles.length) {
   staticSteps.push({ label: 'eslint changed', command: 'npx', args: ['eslint', ...lintFiles] });
+}
+// Conditional-assertion baseline (2026-11-22): any E2E spec change re-checks
+// that no assertion became conditional on runtime state — the shape that let
+// settings-permissions.spec.ts pass while every endpoint of its page answered
+// 500 ("if the control exists, assert…", "no content → return").
+if (files.some((file) => /^tests\/e2e\/.*\.spec\.ts$/.test(file) && !file.includes('/archived/'))) {
+  staticSteps.push({
+    label: 'conditional assertions (E2E specs)',
+    command: process.execPath,
+    args: ['scripts/check-conditional-assert.mjs'],
+  });
 }
 
 const testSteps = [];

@@ -69,6 +69,7 @@ const T2_STEPS = [
   ['colors', 'Color inventory (verify:colors)', 'npm', ['run', 'verify:colors']],
   ['states', 'States matrix (all profiles)', 'node', ['scripts/verify-states-many.mjs', '--profiles', Object.keys(profiles).join(','), '--parallel', '3']],
   ['visual', 'Visual matrix (4 shards)', 'npm', ['run', 'verify:visual:shards', '--', '--shards', '4']],
+  ['e2e', 'Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs']],
   ['e2e', 'Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
   ['e2e', 'Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],
 ];
@@ -95,6 +96,7 @@ function tierSelfTest() {
     ['T0/T1 skip a clean tree', nothingToVerify('t0', 0) && nothingToVerify('t1', 0)],
     ['T0/T1 run when files changed', !nothingToVerify('t0', 1) && !nothingToVerify('t1', 2)],
     ['T2 manifest covers every family the rule names', T2_RULE_FAMILIES.every((family) => families.includes(family))],
+    ['T2 re-checks the conditional-assertion baseline before running E2E', T2_STEPS.some(([, , , cmdArgs]) => cmdArgs.includes('scripts/check-conditional-assert.mjs'))],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
@@ -278,6 +280,9 @@ function main() {
   // config ignores suites/scenarios/** and the scenario config is their sole
   // runner, so a single-config call would answer "No tests found".
   if (tier === 't1' && plan.e2e.length) {
+    // Static first: a spec whose assertions became conditional must not be
+    // laundered by a green Playwright run (2026-11-22).
+    if (!run('Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs'])) return 1;
     const specs = existing(plan.e2e);
     for (const lane of groupE2eByLane(specs)) {
       if (!run(`Playwright (mapped specs → ${path.basename(lane.config)})`, 'npx', ['playwright', 'test', ...lane.specs, '--config', lane.config, '--retries=1'])) return 1;

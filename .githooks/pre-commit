@@ -123,6 +123,20 @@ if [ -n "$STAGED_SPEC" ] || [ -n "$STAGED_E2E_CFG" ]; then
   fi
 fi
 
+# 条件断言基线（盲审 2026-11-22）：spec 里不得新增"运行时才决定断不断言"的断言
+# （if (response.ok()) { expect } / 没内容就 return 跳过后面的断言……）。
+# settings-permissions 靠这种写法在一个接口全 500 的页面上绿了 16 个月。
+# --check 只读：下调基线走验证流程，钩子不改工作区。
+STAGED_E2E_SPEC=$(git diff --cached --name-only -- 'tests/e2e/**/*.spec.ts' | head -1)
+if [ -n "$STAGED_E2E_SPEC" ]; then
+  echo "── Conditional assertions (E2E specs, baseline only-down) ──"
+  node scripts/check-conditional-assert.mjs --check
+  if [ $? -ne 0 ]; then
+    echo "✗ New conditional assertion — commit blocked"
+    exit 1
+  fi
+fi
+
 # Layout audit 触发映射（vlmkit 落地，2026-11-14）：静态守卫，<1s。
 # 失败=新增页面/路由未进审计映射，禁止提交（否则 vlmkit 触发会漏页）。
 echo "── Layout audit map ──"

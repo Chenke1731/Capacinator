@@ -358,6 +358,7 @@ npm run dist:linux       # Linux package (.AppImage)
 | IME Enter 守卫（I03g） | `ime-composition × enter-commit`：文本输入 Enter 处理点 × isImeComposing 引用（tests/unit/meta/ime-enter-guard.test.ts 全库扫描+激活白名单；已知四漏检待修：双引号 Enter/守卫名入注释/守卫被忽略/白名单整文件） | 提交时刻（pre-commit，抽取 scripts/check-ime-enter-guard.mjs 单一实现后） |
 | judged 层三节（I03g） | `judged-layer × 规则 ID`：DV-1..8/CP-1..4/IX-1..6 以契约 ID 为锚，评审必填段+接线守卫互引；**守卫限度：守互引完整，守不住"评审被派发"本身** | 评审时刻（必填块）+ 提交时刻（接线守卫 check-ui-contract-wiring.mjs） |
 | useCellPopover DEV 自检 | 浮层贴锚/层顶/越界(几何闭包) | 产物时刻(每次打开) |
+| 条件断言基线（check-conditional-assert.mjs，2026-11-22 盲审 B3） | **断言闭包**：`expect 调用 × 条件祖先`（if 分支/三元/`&&`·`??` 右侧）+ `if 分支含 return/continue/test.skip × 同函数其后仍有 expect`——此前各层只管"选没选中、跑没跑"，不管"跑了但断言被运行时条件跳过"（settings-permissions 在接口全 500 的页面上绿了 16 个月；存量 371 处/39 文件冻结于 tests/e2e/.conditional-assert-baseline.json，只降不升） | 迭代（任何 spec 变更，verify-affected）+ 批末 T1 + 里程碑 T2（排在 Playwright 之前）+ 提交时刻（pre-commit `--check` 只读，不改工作区） |
 | jest 语义测试 | 业务语义 | 提交前 |
 | pre-commit | 类型/迁移不可变/CSS 语法 | 提交时刻 |
 

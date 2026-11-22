@@ -204,6 +204,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/verify-visual-shards.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-visual-smoke.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-metric-consistency.mjs': [selftest('scripts/verify-metric-consistency.mjs')],
+  'scripts/check-conditional-assert.mjs': [selftest('scripts/check-conditional-assert.mjs')],
   'scripts/verify-tier.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/verify-map.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/ui-state-audit.mjs': [

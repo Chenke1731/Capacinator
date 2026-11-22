@@ -106,20 +106,117 @@ export const E2E_LANES = [
   { config: 'playwright.config.ts', match: () => true },
 ];
 
-// Shared E2E fixtures/helpers (tests/e2e/utils|helpers|fixtures) are consumed
-// by these specs. The set is the bulk-fixture regression set verified on
-// 2026-11-22 (one representative per consumer family + both lanes). A helper
-// path itself must never reach Playwright: it answers "No tests found" after
+// E2E helper → consumer registry (2026-11-22 review #2): a fixed
+// representative set cannot cover every helper — scenario-test-utils' real
+// consumers were all missed while unrelated specs ran. Entries pin the ACTUAL
+// consumers per helper (direct-import census, 2026-11-22). A helper path
+// itself must never reach Playwright: it answers "No tests found" after
 // booting the whole E2E world (~40s wasted, then exit 1).
-export const E2E_SUPPORT_CONSUMERS = [
+const SCENARIO_UTILS_CONSUMERS = [
+  `${E2E}/scenarios/basic-operations.spec.ts`,
+  `${E2E}/scenarios/api-scenario-filtering.spec.ts`,
+  `${E2E}/scenarios/scenario-data-refresh.spec.ts`,
+  `${E2E}/scenarios/scenario-refresh-comprehensive.spec.ts`,
+  `${E2E}/scenarios/data-integrity.spec.ts`,
+  `${E2E}/scenarios/edge-cases.spec.ts`,
+  `${E2E}/scenarios/scenario-edge-cases.spec.ts`,
+  `${E2E}/scenarios/scenario-comparison-modal.spec.ts`,
+];
+const BULK_FIXTURE_CONSUMERS = [
+  `${E2E}/api/assignment-contracts.spec.ts`,
+  `${E2E}/api/estimation-backfill.spec.ts`,
+  `${E2E}/crud/assignments.spec.ts`,
+  `${E2E}/crud/people.spec.ts`,
+  `${E2E}/features/dashboard/dashboard-charts.spec.ts`,
+  `${E2E}/features/import-export/complex-import-scenarios.spec.ts`,
+  `${E2E}/features/import-export/export-scenario.spec.ts`,
+  `${E2E}/integration/person-workload.spec.ts`,
+  `${E2E}/integration/transaction-safety.spec.ts`,
+  `${E2E}/performance/load-tests.spec.ts`,
+  `${E2E}/reports/capacity-report-accuracy.spec.ts`,
+  `${E2E}/reports/demand-report-accuracy.spec.ts`,
+  `${E2E}/reports/gaps-analysis-accuracy.spec.ts`,
+  `${E2E}/reports/utilization-assignment-workflow.spec.ts`,
+  `${E2E}/reports/utilization-report-accuracy.spec.ts`,
+  `${E2E}/scenarios/api-scenario-filtering.spec.ts`,
+  `${E2E}/scenarios/basic-operations.spec.ts`,
+  `${E2E}/scenarios/data-integrity.spec.ts`,
+  `${E2E}/scenarios/edge-cases.spec.ts`,
+  `${E2E}/security/api-validation.spec.ts`,
+  `${E2E}/security/authentication.spec.ts`,
+  `${E2E}/security/vulnerability-tests.spec.ts`,
+  `${E2E}/tables/assignment-inline-editing.spec.ts`,
+];
+// Composition-root deps are reached through tests/e2e/fixtures — every spec
+// imports them transitively, so "all consumers" is the whole suite. Run a
+// cross-family smoke set and say so loudly; the touched suites still need
+// manual selection.
+const COMPOSITION_ROOT_SMOKE = [
+  `${E2E}/scenarios/basic-operations.spec.ts`,
+  `${E2E}/crud/people.spec.ts`,
   `${E2E}/crud/assignments.spec.ts`,
   `${E2E}/tables/assignment-inline-editing.spec.ts`,
   `${E2E}/reports/utilization-report-accuracy.spec.ts`,
-  `${E2E}/reports/gaps-analysis-accuracy.spec.ts`,
   `${E2E}/features/dashboard/dashboard-charts.spec.ts`,
-  `${E2E}/features/import-export/export-scenario.spec.ts`,
-  `${E2E}/performance/load-tests.spec.ts`,
+  `${E2E}/integration/person-workload.spec.ts`,
+  `${E2E}/redline/core.spec.ts`,
 ];
+const COMPOSITION_ROOT_NOTE =
+  '⚠ composition-root e2e dependency (imported by EVERY spec via fixtures) — smoke set only; run the touched suites manually';
+
+export const E2E_HELPER_REGISTRY = {
+  'tests/e2e/utils/test-data-helpers.ts': { specs: BULK_FIXTURE_CONSUMERS },
+  'tests/e2e/helpers/scenario-test-utils.ts': { specs: SCENARIO_UTILS_CONSUMERS },
+  'tests/e2e/fixtures/index.ts': { specs: COMPOSITION_ROOT_SMOKE, note: COMPOSITION_ROOT_NOTE },
+  'tests/e2e/utils/test-helpers.ts': { specs: COMPOSITION_ROOT_SMOKE, note: COMPOSITION_ROOT_NOTE },
+  'tests/e2e/helpers/test-data-generator.ts': { specs: COMPOSITION_ROOT_SMOKE, note: COMPOSITION_ROOT_NOTE },
+  'tests/e2e/helpers/e2e-test-data-builder.ts': { specs: COMPOSITION_ROOT_SMOKE, note: COMPOSITION_ROOT_NOTE },
+  'tests/e2e/helpers/unified-test-data-factory.ts': { specs: COMPOSITION_ROOT_SMOKE, note: COMPOSITION_ROOT_NOTE },
+  'tests/e2e/helpers/test-context-manager.ts': { specs: COMPOSITION_ROOT_SMOKE, note: COMPOSITION_ROOT_NOTE },
+};
+
+// Verification tooling → selftest registry (2026-11-22 review #2): ONE map
+// shared by verify-affected and verify-tier. The guard treats every scripts
+// code file as verification tooling: registered → run its selftest(s);
+// unregistered → fail when it is the only change, warn when mixed. ESLint is
+// NOT evidence here — eslint.config.mjs ignores **/*.mjs globally.
+export function isVerificationTooling(file) {
+  return file.startsWith('scripts/') && /\.(mjs|cjs|ts)$/.test(file);
+}
+const selftest = (script, args = ['--selftest']) => ({ script, args });
+export const TOOLING_SELFTESTS = {
+  'scripts/verify-affected.mjs': [selftest('scripts/verify-affected.mjs')],
+  'scripts/verify-states.mjs': [selftest('scripts/verify-states.mjs')],
+  'scripts/verify-states-many.mjs': [selftest('scripts/verify-states-many.mjs')],
+  'scripts/verify-invariants.mjs': [selftest('scripts/verify-invariants.mjs')],
+  'scripts/verify-css-isolation.mjs': [selftest('scripts/verify-css-isolation.mjs')],
+  'scripts/verify-state-completeness.mjs': [selftest('scripts/verify-state-completeness.mjs')],
+  'scripts/verify-visual.mjs': [selftest('scripts/verify-visual.mjs')],
+  'scripts/verify-visual-shards.mjs': [selftest('scripts/verify-visual.mjs')],
+  'scripts/verify-visual-smoke.mjs': [selftest('scripts/verify-visual.mjs')],
+  'scripts/verify-metric-consistency.mjs': [selftest('scripts/verify-metric-consistency.mjs')],
+  'scripts/verify-tier.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
+  'scripts/lib/verify-map.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
+  'scripts/lib/ui-state-audit.mjs': [
+    selftest('scripts/verify-states.mjs'),
+    selftest('scripts/verify-states-many.mjs'),
+  ],
+  'scripts/lib/visual-budget.mjs': [selftest('scripts/verify-visual.mjs')],
+  'scripts/lib/color-debt.mjs': [selftest('scripts/audit-color-debt.mjs')],
+  'scripts/audit-color-debt.mjs': [selftest('scripts/audit-color-debt.mjs')],
+  'scripts/tests/color-debt.test.mjs': [selftest('scripts/audit-color-debt.mjs')],
+  'scripts/tests/visual-budget.test.mjs': [selftest('scripts/verify-visual.mjs')],
+  'scripts/tests/svg-chart-guard.integration.mjs': [
+    selftest('scripts/tests/svg-chart-guard.integration.mjs', []),
+  ],
+  'scripts/lib/probe.mjs': [selftest('scripts/lib/probe.mjs')],
+};
+export function toolingSelftestsFor(file) {
+  if (file.startsWith('scripts/lib/invariants/')) {
+    return [selftest('scripts/verify-invariants.mjs'), selftest('scripts/verify-css-isolation.mjs')];
+  }
+  return TOOLING_SELFTESTS[file] ?? [];
+}
 export function e2eConfigFor(spec) {
   const lane = E2E_LANES.find((candidate) => candidate.match(spec));
   if (!lane) throw new Error(`No E2E lane for ${spec}`);
@@ -286,10 +383,17 @@ export function classifyChangedFile(file) {
     if (/\.(ts|tsx|js|mjs)$/.test(p)) {
       // Shared fixture/helper (utils/, helpers/, fixtures/, config): the file
       // itself is NOT a spec — handing it to Playwright boots the whole E2E
-      // world and then fails with "No tests found". Select its consumers.
-      out.e2e.push(...E2E_SUPPORT_CONSUMERS);
+      // world and then fails with "No tests found". Select its REGISTERED
+      // consumers; unregistered helpers select nothing and say so (the
+      // 2026-11-22 review: a fixed representative set missed real consumers).
+      const entry = E2E_HELPER_REGISTRY[p];
+      if (entry) {
+        out.e2e.push(...entry.specs);
+        out.reasons.push(entry.note ?? `e2e helper → ${entry.specs.length} registered consumer spec(s)`);
+      } else {
+        out.reasons.push('⚠ e2e helper with no registered consumers — select specs manually');
+      }
       out.eslintFiles.push(p);
-      out.reasons.push('shared e2e fixture → consumer specs');
       return out;
     }
     out.reasons.push('e2e non-code asset');
@@ -321,9 +425,12 @@ export function classifyChangedFile(file) {
     p === 'AGENTS.md'
   ) {
     if (p.startsWith('scripts/') && /\.(mjs|cjs|ts)$/.test(p)) {
-      // Tooling code lints even when it maps to no gate — a scripts-only
-      // change used to plan zero checks and still print "passed".
-      out.eslintFiles.push(p);
+      // Verification tooling: selection is driven by TOOLING_SELFTESTS in
+      // verify-affected/verify-tier. Deliberately NOT pushed to eslintFiles —
+      // eslint.config.mjs ignores **/*.mjs, so an "eslint PASS" here was an
+      // ignored-file warning, i.e. zero real checking.
+      const wired = toolingSelftestsFor(p).length > 0;
+      out.reasons.push(wired ? 'verify tooling → registered selftest(s)' : '⚠ verify tooling WITHOUT registered selftest');
     }
     out.reasons.push('meta/tooling file');
     return out;
@@ -410,19 +517,49 @@ export function selfTest() {
   if (lanes.length !== 2 || lanes.reduce((total, lane) => total + lane.specs.length, 0) !== 3) {
     throw new Error('self-test failed: lane grouping must cover every spec exactly once');
   }
-  // Shared e2e fixtures select their consumers, never themselves; specs still
-  // select themselves (a helper path handed to Playwright boots the E2E world
-  // and then fails "No tests found").
+  // Shared e2e fixtures select their REGISTERED consumers, never themselves;
+  // specs still select themselves (a helper path handed to Playwright boots
+  // the E2E world and then fails "No tests found"). The registry must pin the
+  // ACTUAL consumers per family — the fixed-set version missed all of
+  // scenario-test-utils' real consumers (2026-11-22 review #2).
   const fixtureHelper = classifyChangedFile('tests/e2e/utils/test-data-helpers.ts');
   if (fixtureHelper.e2e.some((spec) => spec.includes('test-data-helpers'))) {
     throw new Error('self-test failed: a shared fixture path must not reach the e2e bucket');
   }
-  if (!fixtureHelper.e2e.some((spec) => spec.includes('utilization-report-accuracy')) ||
-      !fixtureHelper.e2e.some((spec) => spec.includes('assignment-inline-editing'))) {
-    throw new Error('self-test failed: shared fixtures must select consumer specs');
+  if (fixtureHelper.e2e.length !== 23 || !fixtureHelper.e2e.some((spec) => spec.includes('crud/assignments'))
+      || !fixtureHelper.e2e.some((spec) => spec.includes('security/authentication'))) {
+    throw new Error('self-test failed: test-data-helpers must select its full 23-spec consumer census');
   }
-  if (E2E_SUPPORT_CONSUMERS.some((spec) => { try { e2eConfigFor(spec); return false; } catch { return true; } })) {
-    throw new Error('self-test failed: every E2E_SUPPORT_CONSUMER must resolve to a lane');
+  const scenarioUtils = classifyChangedFile('tests/e2e/helpers/scenario-test-utils.ts');
+  if (!scenarioUtils.e2e.some((spec) => spec.includes('scenarios/basic-operations.spec.ts'))
+      || !scenarioUtils.e2e.every((spec) => spec.startsWith('tests/e2e/suites/scenarios/'))) {
+    throw new Error('self-test failed: scenario-test-utils must select exactly its scenario-suite consumers');
+  }
+  const compositionRoot = classifyChangedFile('tests/e2e/fixtures/index.ts');
+  if (!compositionRoot.e2e.some((spec) => spec.includes('redline/core.spec.ts'))
+      || !compositionRoot.reasons.some((reason) => reason.includes('EVERY spec'))) {
+    throw new Error('self-test failed: composition-root helpers need the smoke set plus the explicit warning');
+  }
+  const unregisteredHelper = classifyChangedFile('tests/e2e/helpers/mock-git-server.ts');
+  if (unregisteredHelper.e2e.length || !unregisteredHelper.reasons.some((reason) => reason.includes('no registered consumers'))) {
+    throw new Error('self-test failed: unregistered helpers must select nothing and warn');
+  }
+  const registeredSpecs = new Set([...Object.values(E2E_HELPER_REGISTRY).flatMap((entry) => entry.specs)]);
+  for (const spec of registeredSpecs) {
+    try { e2eConfigFor(spec); } catch { throw new Error(`self-test failed: registered consumer ${spec} resolves to no lane`); }
+  }
+  // Tooling selftest registry: color-debt must be wired (the review's repro —
+  // it used to pass with zero real checks), and the guard predicate covers
+  // every scripts code file, not just verify-*/ui-* names.
+  const colorDebt = toolingSelftestsFor('scripts/lib/color-debt.mjs');
+  if (colorDebt.length !== 1 || !colorDebt[0].script.includes('audit-color-debt')) {
+    throw new Error('self-test failed: lib/color-debt.mjs must be wired to audit-color-debt --selftest');
+  }
+  if (!isVerificationTooling('scripts/lib/color-debt.mjs') || !isVerificationTooling('scripts/check-collection.mjs')) {
+    throw new Error('self-test failed: every scripts code file counts as verification tooling');
+  }
+  if (toolingSelftestsFor('scripts/lib/ui-profiles.mjs').length !== 0) {
+    throw new Error('self-test failed: ui-profiles has no selftest and must stay unwired (explicit)');
   }
   const plainSpec = classifyChangedFile('tests/e2e/suites/crud/people.spec.ts');
   if (!plainSpec.e2e.includes('tests/e2e/suites/crud/people.spec.ts')) {

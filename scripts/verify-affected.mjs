@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { classifyFiles, u4PagesFor, e2eConfigFor, groupE2eByLane } from './lib/verify-map.mjs';
+import { classifyFiles, u4PagesFor, e2eConfigFor, groupE2eByLane, toolingSelftestsFor, isVerificationTooling } from './lib/verify-map.mjs';
 import { profiles } from './lib/ui-profiles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -143,25 +143,30 @@ function selftest() {
     ['multi-lane E2E runs in the serial group', dry.status === 0 && serialSection.includes('playwright.config.ts') && serialSection.includes('playwright.scenario.config.ts')],
     ['multi-lane E2E stays out of the parallel browser group', !parallelSection.includes('E2E mapped specs')],
   );
-  // Tooling-coverage guard (2026-11-22 review): a verify-tool change must
-  // select its selftests, unwired tooling must fail instead of silently
-  // passing, and a shared e2e fixture must select consumers — never itself.
-  // Mutations: drop the ui-state-audit wiring → check 1 fails; drop the
-  // effectiveChecks guard → the ui-profiles check fails; revert the
-  // tests/e2e classifier split → the fixture check fails.
+  // Tooling-coverage guard (2026-11-22 review #2): a verify-tool change must
+  // select its registered selftests (shared TOOLING_SELFTESTS registry),
+  // unregistered tooling must fail instead of silently passing, and a shared
+  // e2e fixture must select consumers — never itself. Mutations: drop a
+  // registry entry → its check fails; drop the effectiveChecks guard → the
+  // ui-profiles check fails; revert the tests/e2e classifier split → the
+  // fixture check fails.
   const dryPlan = (argv) => {
     const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', argv, '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
     return { status: result.status, output: `${result.stdout ?? ''}${result.stderr ?? ''}` };
   };
   const audit = dryPlan('scripts/lib/ui-state-audit.mjs');
   const visual = dryPlan('scripts/verify-visual.mjs');
+  const colorDebt = dryPlan('scripts/lib/color-debt.mjs');
   const unwired = dryPlan('scripts/lib/ui-profiles.mjs');
   const fixture = dryPlan('tests/e2e/utils/test-data-helpers.ts');
+  const scenarioUtils = dryPlan('tests/e2e/helpers/scenario-test-utils.ts');
   checks.push(
-    ['ui-state-audit change selects both states-pipeline selftests', audit.status === 0 && audit.output.includes('selftest verify-states (projects pipeline)') && audit.output.includes('selftest verify-states-many (profile pipeline)')],
-    ['verify-visual change selects its selftest', visual.status === 0 && visual.output.includes('selftest verify-visual')],
+    ['ui-state-audit change selects both states-pipeline selftests', audit.status === 0 && audit.output.includes('selftest verify-states.mjs') && audit.output.includes('selftest verify-states-many.mjs')],
+    ['verify-visual change selects its selftest', visual.status === 0 && visual.output.includes('selftest verify-visual.mjs')],
+    ['color-debt change selects audit-color-debt selftest', colorDebt.status === 0 && colorDebt.output.includes('selftest audit-color-debt.mjs')],
     ['unwired tooling change fails instead of silently passing', unwired.status === 1 && unwired.output.includes('no check was selected')],
     ['shared e2e fixture change warns about e2e specs not run', fixture.status === 0 && fixture.output.includes('e2e spec(s) mapped but NOT run')],
+    ['scenario-utils change announces its scenario consumers', scenarioUtils.status === 0 && scenarioUtils.output.includes('8 e2e spec(s) mapped but NOT run')],
   );
   const fixtureE2e = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--files', 'tests/e2e/utils/test-data-helpers.ts', '--e2e', '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
   const fixtureE2eOut = `${fixtureE2e.stdout ?? ''}${fixtureE2e.stderr ?? ''}`;
@@ -240,26 +245,19 @@ const addSelftest = (label, script, args = ['--selftest']) => {
     staticSteps.push({ label, command: process.execPath, args: [script, ...args] });
   }
 };
-if (files.includes('scripts/verify-affected.mjs')) addSelftest('selftest verify-affected', 'scripts/verify-affected.mjs');
-if (files.includes('scripts/verify-states-many.mjs')) addSelftest('selftest verify-states-many', 'scripts/verify-states-many.mjs');
-if (files.some((file) => file === 'scripts/verify-invariants.mjs' || file.startsWith('scripts/lib/invariants/'))) {
-  addSelftest('selftest verify-invariants', 'scripts/verify-invariants.mjs');
-  addSelftest('selftest verify-css-isolation', 'scripts/verify-css-isolation.mjs');
+// Verification tooling: ONE shared registry (TOOLING_SELFTESTS in
+// scripts/lib/verify-map.mjs) drives both entry points — verify-tier consumes
+// the same map, so wiring lives in exactly one place. Unregistered scripts
+// code fails the guard below instead of silently passing.
+for (const file of files) {
+  for (const wiring of toolingSelftestsFor(file)) {
+    addSelftest(
+      `selftest ${path.basename(wiring.script)}${wiring.args.length ? ` ${wiring.args.join(' ')}` : ''}`,
+      wiring.script,
+      wiring.args
+    );
+  }
 }
-if (files.includes('scripts/verify-css-isolation.mjs')) addSelftest('selftest verify-css-isolation', 'scripts/verify-css-isolation.mjs');
-if (files.includes('scripts/verify-state-completeness.mjs')) addSelftest('selftest verify-state-completeness', 'scripts/verify-state-completeness.mjs');
-if (files.some((file) => file === 'scripts/lib/verify-map.mjs' || file === 'scripts/verify-tier.mjs')) {
-  addSelftest('selftest verify-tier/map', 'scripts/verify-tier.mjs', ['--self-test']);
-}
-// Both states pipelines consume lib/ui-state-audit.mjs; verify-visual carries
-// its own selftest. Without this wiring a tooling-only change planned ZERO
-// checks and still printed "verify:affected passed" (repro: --files
-// scripts/lib/ui-state-audit.mjs).
-if (files.includes('scripts/lib/ui-state-audit.mjs')) {
-  addSelftest('selftest verify-states (projects pipeline)', 'scripts/verify-states.mjs');
-  addSelftest('selftest verify-states-many (profile pipeline)', 'scripts/verify-states-many.mjs');
-}
-if (files.includes('scripts/verify-visual.mjs')) addSelftest('selftest verify-visual', 'scripts/verify-visual.mjs');
 if (files.some((file) => file.endsWith('.css'))) {
   staticSteps.push({ label: 'lint:ui', command: 'npm', args: ['run', 'lint:ui'] });
 }
@@ -342,40 +340,30 @@ if (!has('--skip-browser') && plan.e2eSpecs.length) {
 }
 
 console.log(`changed files (${files.length}); client=${plan.plan.clientTests.length} server=${plan.plan.serverTests.length} profiles=${plan.statesProfiles.length} u4=${plan.u4Pages.length}${plan.plan.wide ? ' wide' : ''}`);
+for (const reason of plan.plan.reasons) {
+  if (reason.startsWith('⚠')) console.log(reason);
+}
 if (!has('--e2e') && plan.plan.e2e.length) {
   console.log(`· ${plan.plan.e2e.length} e2e spec(s) mapped but NOT run — pass --e2e to include them`);
 }
 
-// Verification-tooling guard (review 2026-11-22): a tooling-only change used
-// to plan zero checks and still print "verify:affected passed". Wire every
-// verify/ui lib+script to a selftest above; what has none must fail loudly so
-// the human picks the checks instead of trusting a silent pass.
-const VERIFY_INFRA = /^scripts\/(verify-[\w-]+\.(mjs|ts)|lib\/(ui-[\w-]+\.(mjs|ts)|verify-[\w-]+\.(mjs|ts)|invariants\/.*))$/;
-const SELFTEST_WIRED = (file) =>
-  file === 'scripts/verify-affected.mjs' ||
-  file === 'scripts/verify-states-many.mjs' ||
-  file === 'scripts/verify-invariants.mjs' ||
-  file === 'scripts/verify-css-isolation.mjs' ||
-  file === 'scripts/verify-state-completeness.mjs' ||
-  file === 'scripts/verify-tier.mjs' ||
-  file === 'scripts/lib/verify-map.mjs' ||
-  file === 'scripts/lib/ui-state-audit.mjs' ||
-  file === 'scripts/verify-visual.mjs' ||
-  file.startsWith('scripts/lib/invariants/');
-const infraFiles = files.filter((file) => VERIFY_INFRA.test(file));
-const unwiredInfra = infraFiles.filter((file) => !SELFTEST_WIRED(file));
-// Lint alone is not verification of tooling behavior — exclude it when asking
-// "did this change select any real check?".
+// Verification-tooling guard (review 2026-11-22 #2): EVERY scripts code file
+// counts as tooling — the old name-prefix regex let e.g. lib/color-debt.mjs
+// pass with zero real checks (eslint ignores **/*.mjs, so "eslint PASS" was an
+// ignored-file warning). Registered → selftests ran above; unregistered →
+// fail when no other check was selected, warn otherwise.
+const toolingFiles = files.filter((file) => isVerificationTooling(file));
+const unwiredTooling = toolingFiles.filter((file) => toolingSelftestsFor(file).length === 0);
 const effectiveChecks =
   staticSteps.filter((step) => step.label !== 'eslint changed').length +
   testSteps.length + browserSteps.length + serialBrowserSteps.length;
-if (infraFiles.length && effectiveChecks === 0) {
-  console.error(`✗ verification tooling changed but no check was selected: ${infraFiles.join(', ')}`);
-  console.error('  wire a selftest in scripts/verify-affected.mjs (see the addSelftest block) or run the checks manually.');
+if (toolingFiles.length && effectiveChecks === 0) {
+  console.error(`✗ verification tooling changed but no check was selected: ${toolingFiles.join(', ')}`);
+  console.error('  register a selftest in TOOLING_SELFTESTS (scripts/lib/verify-map.mjs) or verify the change manually.');
   process.exit(1);
 }
-if (unwiredInfra.length) {
-  console.log(`⚠ changed verify tooling has no selftest wiring (run its checks manually): ${unwiredInfra.join(', ')}`);
+if (unwiredTooling.length) {
+  console.log(`⚠ changed verify tooling has no registered selftest (verify manually): ${unwiredTooling.join(', ')}`);
 }
 
 if (!(await runGroup('Static / type / lint', staticSteps))) process.exit(1);

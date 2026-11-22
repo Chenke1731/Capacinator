@@ -29,6 +29,10 @@ const PAGE = PROFILE.path;
 const SELFTEST = process.argv.includes('--selftest');
 const DEBUG = process.argv.includes('--debug');
 const QUICK = process.argv.includes('--quick'); // 迭代用: 单主题/跳滚动位/族上限 25(交付必全量)
+// 触发器族上限: 只兜运行时间;全量超出即红(discovery 里报),不静默丢弃。
+// 需求看板首屏 2026-11-22 实测 75 族(1600/zh),100 留约三成余量。
+const TRIGGER_CAP = 100;
+const TRIGGER_CAP_QUICK = 25;
 if(INJECT&&cli.includes('--record-existing'))throw new Error('--inject-test-violation must not record exceptions');
 if(INJECT&&PROFILE.name==='projects')throw new Error('--inject-test-violation is implemented for the profile pipeline; projects uses the discovery pipeline');
 if(PROFILE.name!=='projects'){
@@ -498,7 +502,17 @@ async function listTriggers(page) {
 async function discovery(page, theme) {
   // 触发器=按"类名族"采代表(无清单、结构完备): DOM 序截断会饿死靠后的元素
   // (批量条按钮曾因此从不被发现——应用钮 1.10 校准例漏跑);每族至少点一个代表。
-  const triggerList = (await listTriggers(page)).slice(0, QUICK ? 25 : 70);
+  // 上限只用来兜住运行时间,超出必须说出来: 2026-11-22 实测需求看板首屏
+  // 75 族 > 旧上限 70,5 个弹层从未被测而运行照常报 PASS。
+  const triggers = await listTriggers(page);
+  const cap = QUICK ? TRIGGER_CAP_QUICK : TRIGGER_CAP;
+  const triggerList = triggers.slice(0, cap);
+  if (QUICK) {
+    console.log(`  · quick: 触发器族 ${triggerList.length}/${triggers.length}(迭代抽样,交付须跑全量)`);
+  } else {
+    check(`发现清单未截断 (触发器族 ${triggers.length} ≤ 上限 ${cap})`, triggers.length <= cap,
+      triggers.length > cap ? `${triggers.length - cap} 个族超出上限、从未被点击——提高 TRIGGER_CAP 或拆分扫描` : '');
+  }
   let anchorFails = 0, layerIssues = 0;
   const anchorFailFams = [];
   for (const t of triggerList) {
@@ -648,6 +662,14 @@ if (SELFTEST) {
     const blind = await p.evaluate(ROW_HEIGHTS_FN, '.this-scope-does-not-exist');
     check('selftest[等高] 空范围不算比较过', blind.comparedRows === 0 && blind.rowIssues.length === 0,
       blind.comparedRows === 0 && blind.rowIssues.length === 0 ? '' : '空范围不应报告比较过任何行');
+  }
+
+  // 发现清单(2026-11-22 盲审 E): 触发器族曾静默截断在 70(实测 75)。
+  // 这里钉住"本页族数在上限内"——超限时 discovery 报红,自检同样报红。
+  {
+    const fams = await listTriggers(p);
+    check(`selftest[发现] 触发器族在上限内 (${fams.length} ≤ ${TRIGGER_CAP})`, fams.length > 0 && fams.length <= TRIGGER_CAP,
+      fams.length === 0 ? '未发现任何触发器族' : fams.length > TRIGGER_CAP ? `${fams.length - TRIGGER_CAP} 个族永远点不到——提高 TRIGGER_CAP` : '');
   }
 
   // 幻影白维度(2026-10-11 裁决事故): 深色下行元素背板必须解析为深色元素——

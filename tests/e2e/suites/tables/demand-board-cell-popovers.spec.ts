@@ -1,0 +1,191 @@
+/**
+ * Demand board · in-place cell popovers anchor to their cell.
+ *
+ * Until 2026-11-22 no E2E test ever opened one of these popovers (nothing in
+ * tests/e2e referenced their test ids or classes), and the only other coverage —
+ * the states sweep's trigger discovery — silently stopped at 70 trigger
+ * families, which left every popover in the lower rows unaudited. There the
+ * shared primitive clamped the popover up to keep it inside the viewport and
+ * it landed on top of the cell that opened it (1366×768: priority popover from
+ * row 6 of 10; 1600×900: the last row).
+ *
+ * What a user must be able to rely on, asserted on the real board:
+ * - the popover sits 6px from its cell — below when it fits, above when the
+ *   row is too low — and never covers the cell (you keep seeing what you edit);
+ * - closing and reopening the same cell positions it the same way;
+ * - choosing the last option saves and the cell shows the new value.
+ */
+import { test, expect, tags } from '../../fixtures';
+import type { Locator, Page } from '@playwright/test';
+
+const CELL = '[data-testid="priority-edit-btn"]';
+const POPOVER = '[data-testid="priority-popover"]';
+
+type Box = { x: number; y: number; width: number; height: number };
+
+async function openCell(page: Page, cell: Locator) {
+  await cell.scrollIntoViewIfNeeded();
+  const cellBox = await cell.boundingBox();
+  await cell.click();
+  const popover = page.locator(POPOVER);
+  await expect(popover).toBeVisible();
+  // The primitive's own DEV self-check runs two frames after opening.
+  await page.waitForTimeout(150);
+  await expect(popover).not.toHaveClass(/lc-popover--selfcheck-fail/);
+  const popoverBox = await popover.boundingBox();
+  if (!cellBox || !popoverBox) throw new Error('cell or popover has no box');
+  return { cellBox, popoverBox };
+}
+
+/** Signed distance from the popover to the cell on each side; positive = clear of the cell. */
+function geometry({ cellBox, popoverBox }: { cellBox: Box; popoverBox: Box }) {
+  return {
+    below: Math.round(popoverBox.y - (cellBox.y + cellBox.height)),
+    above: Math.round(cellBox.y - (popoverBox.y + popoverBox.height)),
+    overlaps: popoverBox.y < cellBox.y + cellBox.height && popoverBox.y + popoverBox.height > cellBox.y,
+  };
+}
+
+test.describe('Demand board cell popovers', () => {
+  test(`${tags.ui} a popover that fits opens 6px below its cell`, async ({ authenticatedPage }) => {
+    // Tall enough that the first row has room below for the priority popover.
+    await authenticatedPage.setViewportSize({ width: 1280, height: 1000 });
+    await authenticatedPage.goto('/projects');
+    const cell = authenticatedPage.locator(CELL).first();
+    await expect(cell).toBeVisible({ timeout: 30000 });
+
+    const g = geometry(await openCell(authenticatedPage, cell));
+
+    expect(g.overlaps).toBe(false);
+    expect(Math.abs(g.below - 6)).toBeLessThanOrEqual(1);
+  });
+
+  test(`${tags.ui} a popover in a low row opens 6px above its cell and never covers it`, async ({ authenticatedPage }) => {
+    // A short window: the first row already lacks the 260px the popover wants.
+    const viewport = { width: 1280, height: 560 };
+    await authenticatedPage.setViewportSize(viewport);
+    await authenticatedPage.goto('/projects');
+    const cell = authenticatedPage.locator(CELL).first();
+    await expect(cell).toBeVisible({ timeout: 30000 });
+
+    const { cellBox, popoverBox } = await openCell(authenticatedPage, cell);
+    const g = geometry({ cellBox, popoverBox });
+
+    expect(g.overlaps).toBe(false);
+    expect(Math.abs(g.above - 6)).toBeLessThanOrEqual(1);
+    expect(popoverBox.y).toBeGreaterThanOrEqual(0);
+    expect(popoverBox.y + popoverBox.height).toBeLessThanOrEqual(viewport.height);
+  });
+
+  test(`${tags.ui} reopening positions the popover the same way and the last option saves`, async ({ authenticatedPage, apiContext }) => {
+    // A project of this test's own: the seed rows stay untouched, and the row
+    // is found by its unique name (changing the priority re-sorts the board).
+    const template = await (await apiContext.get('/api/projects?limit=1')).json();
+    const sample = Array.isArray(template.data) ? template.data[0] : null;
+    expect(sample).toBeTruthy();
+    const name = `Popover Probe ${Date.now()}`;
+    const created = await apiContext.post('/api/projects', {
+      data: {
+        name,
+        project_type_id: sample.project_type_id,
+        project_sub_type_id: sample.project_sub_type_id,
+        location_id: sample.location_id,
+        priority: 3,
+        description: 'created by demand-board-cell-popovers.spec.ts',
+      },
+    });
+    expect([200, 201]).toContain(created.status());
+    const projectId = (await created.json()).data.id as string;
+    const rowName = authenticatedPage.getByText(name, { exact: true });
+    const cellFor = () => authenticatedPage.locator('.requirements-row').filter({ has: rowName }).locator(CELL);
+
+    try {
+      await authenticatedPage.goto('/projects');
+      await expect(rowName).toBeVisible({ timeout: 30000 });
+      const original = (await cellFor().textContent()) ?? '';
+      expect(original.trim()).toMatch(/^P3/);
+
+      // Repeat gesture: open, close, open again — same place both times.
+      const first = (await openCell(authenticatedPage, cellFor())).popoverBox;
+      await authenticatedPage.keyboard.press('Escape');
+      await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
+      const second = (await openCell(authenticatedPage, cellFor())).popoverBox;
+      expect(Math.abs(second.y - first.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(second.x - first.x)).toBeLessThanOrEqual(1);
+
+      // End operation: the last option ("P5") saves, and the cell shows it.
+      const saved = authenticatedPage.waitForResponse(
+        (response) => response.request().method() === 'PUT' && response.url().endsWith(`/api/projects/${projectId}`) && response.ok()
+      );
+      await authenticatedPage.locator(`${POPOVER} .cell-pop-item`).last().click();
+      await saved;
+      await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
+      await expect(cellFor()).toHaveText(/^P5/);
+    } finally {
+      await apiContext.delete(`/api/projects/${projectId}`);
+    }
+  });
+
+  test(`${tags.ui} scrolling the board closes the open popover, and the keyboard cannot stack two`, async ({ authenticatedPage, apiContext }) => {
+    // The E2E seed has three rows: the board cannot scroll. Add rows of this
+    // test's own so it can, and remove them afterwards.
+    const template = await (await apiContext.get('/api/projects?limit=1')).json();
+    const sample = Array.isArray(template.data) ? template.data[0] : null;
+    expect(sample).toBeTruthy();
+    const createdIds: string[] = [];
+    try {
+      for (let index = 0; index < 8; index += 1) {
+        const response = await apiContext.post('/api/projects', {
+          data: {
+            name: `Popover Scroll ${Date.now()} ${index}`,
+            project_type_id: sample.project_type_id,
+            project_sub_type_id: sample.project_sub_type_id,
+            location_id: sample.location_id,
+            priority: 3,
+            description: 'created by demand-board-cell-popovers.spec.ts',
+          },
+        });
+        expect([200, 201]).toContain(response.status());
+        createdIds.push((await response.json()).data.id as string);
+      }
+
+      // Short window: with eleven rows the board has to scroll.
+      await authenticatedPage.setViewportSize({ width: 1280, height: 420 });
+      await authenticatedPage.goto('/projects');
+      const cells = authenticatedPage.locator(CELL);
+      await expect(cells.first()).toBeVisible({ timeout: 30000 });
+
+      // The board scrolls under an open popover. The popover is positioned
+      // once, when it opens; left open it would float over other rows while
+      // its options still edit the row that opened it.
+      const scroller = authenticatedPage.locator('[data-testid="requirements-table"]');
+      const cell = cells.nth(Math.min(2, (await cells.count()) - 1));
+      const { cellBox } = await openCell(authenticatedPage, cell);
+      // Wheel over the board, on its left edge — away from the popover, which
+      // opens next to the priority column on the right.
+      const scrollerBox = (await scroller.boundingBox())!;
+      await authenticatedPage.mouse.move(scrollerBox.x + 12, scrollerBox.y + scrollerBox.height / 2);
+      await authenticatedPage.mouse.wheel(0, 150);
+      // Preconditions, so a board that cannot scroll fails here and not below.
+      await expect
+        .poll(async () => Math.abs((await cell.boundingBox())!.y - cellBox.y), { timeout: 5000 })
+        .toBeGreaterThan(1);
+      await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
+
+      // Keyboard: Enter on one cell, then Enter on another — a click with no
+      // mousedown. Exactly one popover may be open.
+      await cells.nth(1).focus();
+      await authenticatedPage.keyboard.press('Enter');
+      await expect(authenticatedPage.locator(POPOVER)).toBeVisible();
+      await cells.nth(2).focus();
+      await authenticatedPage.keyboard.press('Enter');
+      await expect(authenticatedPage.locator('.lc-popover')).toHaveCount(1);
+      await authenticatedPage.keyboard.press('Escape');
+      await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
+    } finally {
+      for (const id of createdIds) {
+        await apiContext.delete(`/api/projects/${id}`);
+      }
+    }
+  });
+});

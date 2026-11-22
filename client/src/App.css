@@ -1999,10 +1999,15 @@ input[type="checkbox"] {
 }
 
 /* ── 单行工具栏(静区) ── */
+/* 2026-11-22 批 1B: 允许换行+右侧动作组不收缩+按钮 nowrap——1366 下旧布局把
+   右侧按钮压到 55×72/64×72,中文按字换行成竖排(契约 D2 视口矩阵实测)。
+   同排控件统一 40px 命中档(搜索/下拉/幽灵/主按钮,契约:同排等高)。 */
 .projects-toolbar {
   display: flex;
   align-items: center;
   gap: 10px;
+  row-gap: 8px;
+  flex-wrap: wrap;
   min-height: 40px;
   margin-bottom: 12px;
 }
@@ -2015,7 +2020,7 @@ input[type="checkbox"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 10px;
   border: 1px solid var(--border-color);
   border-radius: var(--b-r-sm);
@@ -2030,11 +2035,11 @@ input[type="checkbox"] {
   color: var(--text-primary);
   font-size: var(--b-fs-body);
   width: 100%;
-  min-height: 30px;
+  min-height: 38px;
   border-radius: var(--b-r-sm);
 }
 .board-select {
-  min-height: 32px;
+  min-height: 40px;
   min-width: 84px; /* P15: 宽度档统一,短选项(版本/子类型)不再窄一截 */
   padding: 0 8px;
   font-size: var(--b-fs-body);
@@ -2065,7 +2070,7 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 .projects-board .board-reset:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent)); color: var(--text-primary); }
-.board-toolbar-right { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; }
+.board-toolbar-right { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; flex: 0 0 auto; }
 
 /* ── U15 任务视图行(2026-10-17,IP-06d): 六个事实锚定的队列入口 + 个人视图 ──
    chips 全变量配色双主题;1366 视口 flex-wrap 兜底,不与 40px 工具栏挤一行 */
@@ -2226,7 +2231,12 @@ input[type="checkbox"] {
   border: none;
   border-radius: var(--b-r-sm);
   cursor: pointer;
+  white-space: nowrap;
+  flex: none;
 }
+/* 批 1B: 工具栏行同排等高 40px(搜索/下拉/幽灵/主按钮);个人视图行的 ghost
+   维持 32(该行是 26px chip 体系,升 40 会制造新的同行不等高) */
+.projects-toolbar .board-ghost-btn { min-height: 40px; }
 .projects-board .board-ghost-btn:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent)); color: var(--text-primary); }
 .projects-board .board-primary-btn {
   display: inline-flex;
@@ -2241,6 +2251,8 @@ input[type="checkbox"] {
   border: none;
   border-radius: var(--b-r-sm);
   cursor: pointer;
+  white-space: nowrap;
+  flex: none;
 }
 .projects-board .board-primary-btn:hover { filter: brightness(0.92); }
 
@@ -2776,39 +2788,40 @@ body.req-col-dragging * {
   color: var(--text-primary);
 }
 
-/* 1366 以下隐藏负责人与规模列(排博弈用大屏,窄屏保组件/人力/版本) */
-/* 三档列预算(2026-09-22 名称截断审计后重算):
-   ≥1680 全 13 列(B3a: 名称|编号|组件|状态|代码规模|人力|SE|MDE|版本规划|交付计划|优先级|实名投入|操作); 1560–1679 藏组件; <1560 再藏 编号/交付计划/实名投入。
+/* 1366 以下隐藏负责人与规模列(排博弈用大屏,窄屏保组件/人力/迭代) */
+/* 三档列预算(2026-11-22 批 1B 重算):
+   ≥1680 全列; 1560–1679 藏组件; <1560 藏 编号/组件/版本/交付计划/实名投入(iter 转正 96px)。
+   紧凑预算: 26+186+130+64+64+88+88+96+44+112+28+9×8=998≤1066@1366——不留 0 宽轨(旧 iter 0 宽表头竖排压优先级,E3)。
    铁律: 每档默认(未拖拽)在对应容器内零横向滚动。 */
 /* cap 字面量为首帧兜底,运行时由内容自适应上限覆盖(2026-09-23) */
+/* 档位隐藏只允许按 .req-col--{key} 类选择器,头/行同一类名成对(2026-11-22 批 1A,E1):
+   非默认预设会缩短表头 DOM,nth-child 随之命中错列(staffing@1600 曾把"代码规模"
+   表头藏掉→后续表头整体左移一格)。lint:ui 规则 13 拦截 thead 的 nth-child 隐藏。 */
 /* 中档(1560–1679): 12 列藏组件(B3a 设计 §1: 编号占预算,组件让位有筛选兜底) */
 @media (min-width: 1560px) and (max-width: 1679px) {
   .requirements-thead,
   .requirements-row {
     grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.1fr)) var(--req-w-number, 80px) var(--req-w-lifecycle, 200px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) var(--req-w-version, 64px) var(--req-w-release, 78px) minmax(var(--req-w-iter, 78px), var(--req-cap-iter, 88px)) var(--req-w-priority, 44px) var(--req-w-primary, 80px) var(--req-w-actions, 144px) var(--req-spacer, 0fr));
   }
-  /* 前置选择列(2026-10-11)后表头索引整体 +1: 组件 3→4 */
-  .requirements-thead > span:nth-child(4),
-  .requirements-row > .req-edit-cell--component { display: none; }
+  .requirements-thead > .req-col--component,
+  .requirements-row > .req-col--component { display: none; }
   .projects-board .requirements-row .lifecycle-quick-btn { min-width: 64px; }
 }
 @media (max-width: 1559px) {
   .requirements-thead,
   .requirements-row {
-    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.1fr)) var(--req-w-lifecycle, 196px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) var(--req-w-version, 62px) minmax(var(--req-w-iter, 78px), var(--req-cap-iter, 88px)) var(--req-w-priority, 44px) var(--req-w-actions, 144px) var(--req-spacer, 0fr));
+    grid-template-columns: var(--req-template, var(--req-w-select, 26px) minmax(var(--req-w-name, 186px), var(--req-f-name, 1.1fr)) var(--req-w-lifecycle, 130px) var(--req-w-kloc, 64px) var(--req-w-effort, 64px) var(--req-w-se, 88px) var(--req-w-mde, 88px) minmax(var(--req-w-iter, 96px), var(--req-cap-iter, 96px)) var(--req-w-priority, 44px) var(--req-w-actions, 112px) var(--req-spacer, 0fr));
   }
-  /* 前置选择列(2026-10-11)后表头索引整体 +1: 编号 2→3 / 组件 3→4 / 交付 10→11 / 实名 12→14。
-     顺带修存量错位: 旧 nth-child(12) 实际命中的是优先级表头(priority 在 12 位),
-     使"实名投入"标签长期坐在优先级列上方——primary 正确位置是 14。 */
-  .requirements-thead > span:nth-child(3),
-  .requirements-row > .req-edit-cell--number,
-  .requirements-thead > span:nth-child(4),
-  .requirements-row > .req-edit-cell--component,
-  .requirements-thead > span:nth-child(11),
-  .requirements-row > .req-release,
-  .requirements-thead > span:nth-child(14),
-  .requirements-row > .req-primary-wrap,
-  .requirements-row > .req-primary { display: none; }
+  .requirements-thead > .req-col--number,
+  .requirements-row > .req-col--number,
+  .requirements-thead > .req-col--component,
+  .requirements-row > .req-col--component,
+  .requirements-thead > .req-col--version,
+  .requirements-row > .req-col--version,
+  .requirements-thead > .req-col--release,
+  .requirements-row > .req-col--release,
+  .requirements-thead > .req-col--primary,
+  .requirements-row > .req-col--primary { display: none; }
   .projects-board .requirements-row .lifecycle-quick-btn { min-width: 64px; }
 }
 

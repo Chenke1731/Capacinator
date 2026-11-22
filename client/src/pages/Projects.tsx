@@ -27,6 +27,12 @@ import { useIntakeCapture } from '../contexts/IntakeCaptureContext';
 import { useUser } from '../contexts/UserContext';
 import { TASK_VIEW_IDS, countByTaskView, taskViewPredicate, type TaskViewId } from '../lib/taskViews';
 import { categoryOfTypeName } from '../lib/projectCategories';
+import {
+  REQ_COLUMNS, REQ_WIDTHS_STORE, clampWidth,
+  COL_PRESET_IDS, COL_PRESET_HIDDEN, COL_PRESET_STORE,
+  TIER_HIDDEN, tierOf,
+  type ReqColKey, type ColPresetId
+} from '../lib/reqBoardColumns';
 import type { Project } from '../types';
 import './Projects.css';
 
@@ -75,7 +81,7 @@ function NumberPart({ project, onSaved }: { project: any; onSaved: () => void })
     );
   }
   return (
-    <span className="req-edit-cell req-edit-cell--number" onClick={(e) => e.stopPropagation()}>
+    <span className="req-edit-cell req-edit-cell--number req-col--number" onClick={(e) => e.stopPropagation()}>
       <button type="button" className="req-number-part req-editable"
               title={value ? `${value} · ${t('projects:number.hint')}` : t('projects:number.hint')}
               onClick={() => { setDraft(value); setEditing(true); }}>
@@ -89,58 +95,15 @@ function NumberPart({ project, onSaved }: { project: any; onSaved: () => void })
 /** 版本筛选"未排"哨兵: 筛出 product_version/release_version 为空的事项 */
 const VERSION_NONE = '__none__';
 
-/** 列宽拖拽: 表头右缘手柄,拖=调宽窄(钳制 min/max),双击=重置该列;localStorage 持久化。
-    列宽走 CSS 变量(--req-w-*),thead/row/两断点模板统一引用,一处设置处处生效;
-    总量(--req-total)做行 min-width 兜底——拖宽不挤压他列,超出容器横向滚动。 */
-const REQ_COLUMNS = [
-  /* B3a 列集(设计 §1): 选择|名称|编号|组件|状态|代码规模|人力|SE|MDE|版本规划|交付计划|迭代|优先级|实名投入|操作
-     选择列(2026-10-11 批量操作): 前置 26px,预算由名称列让位(210→186)净零。
-     预算(2026-11-15 修正: 旧口径漏算 8px×nGaps 与 +28 基轨,致中档等比缩 0.926/名称 186→172,U16;
-     同日复审:编号列 56 会让 CAP-xx 短码换行(视觉走查),恢复 80 并从别档位腾挪):
-     全列 1234+28+14×8=1374≤1378@1680; 中档(藏组件) 1162+28+13×8=1294≤1298@1600;
-     紧凑(藏 组件/编号/交付/实名) 956+28+10×8=1064≤1064@1366。
-     方法: defs+28+8×nGaps≤容器-2; 富余走 gap 放宽(8→24,左松右紧),不足回 8+等比微缩 */
-  { key: 'select', def: [26, 26, 26], min: 26, max: 26 },
-  { key: 'name', def: [186, 186, 186], min: 120, max: 640 },
-  { key: 'number', def: [80, 80, 0], min: 56, max: 200 },
-  { key: 'component', def: [72, 84, 0], min: 72, max: 240 },
-  { key: 'lifecycle', def: [170, 170, 196], min: 170, max: 420 },
-  { key: 'kloc', def: [64, 64, 64], min: 56, max: 120 },
-  { key: 'effort', def: [56, 64, 64], min: 52, max: 120 },
-  { key: 'se', def: [82, 78, 88], min: 72, max: 160 },
-  { key: 'mde', def: [82, 78, 88], min: 72, max: 160 },
-  { key: 'version', def: [56, 56, 56], min: 56, max: 200 },
-  { key: 'release', def: [56, 56, 62], min: 48, max: 200 },
-  { key: 'iter', def: [60, 60, 0], min: 60, max: 200, kind: 'cap', cap: [90, 88, 0] }, /* 迭代窗口(2026-09-23 拆列) */
-  { key: 'priority', def: [44, 44, 44], min: 40, max: 120 },
-  { key: 'primary', def: [56, 56, 0], min: 56, max: 200 },
-  /* 3 钮实际 40px 命中档(3×40px)+2 间距(2×8px)=136px；112px 会让整组外凸
-     23px（夜审 container-protrusion）。给 144px 留 8px 余量；CSS 四处字面量兜底同步。 */
-  { key: 'actions', def: [144, 144, 144], min: 64, max: 200 }
-] as const;
-type ReqColKey = (typeof REQ_COLUMNS)[number]['key'];
-/* v5: 列集变更(前置选择列)必须 bump 版本,旧宽度按旧列预算调优,残留会挤压名称列 */
-const REQ_WIDTHS_STORE = 'req-col-widths-v5';
-
-/** U16 列预设(2026-10-18,IP-06d): 评估/配人/交付三预设聚焦当前任务域。
- *  非默认预设=JS 渲染驱动隐藏(∪当前档位隐藏集,窄视口不破预算),默认档
- *  维持 CSS 媒体查询路径零回归;选择/名称/状态/操作四列任何预设不藏
- *  (受保护集)。隐藏字段由 RowDetailDrawer 侧栏完整承接,不靠 title。 */
-const COL_PRESET_IDS = ['default', 'estimate', 'staffing', 'delivery'] as const;
-type ColPresetId = (typeof COL_PRESET_IDS)[number];
-const COL_PRESET_HIDDEN: Record<Exclude<ColPresetId, 'default'>, readonly ReqColKey[]> = {
-  estimate: ['component', 'iter', 'primary'],
-  staffing: ['number', 'component', 'version', 'release', 'iter'],
-  delivery: ['number', 'component', 'kloc', 'effort', 'se', 'mde']
-};
-const COL_PRESET_STORE = 'req-col-preset-v1';
+/* 列模型(REQ_COLUMNS/档位隐藏集/列预设)已提取至 ../lib/reqBoardColumns——
+   表头↔数据列对齐守卫(scripts/verify-req-board-alignment.mjs)与页面同源取期望集,
+   改列集/档位只动那一处。表头/行侧隐藏一律走 .req-col--{key} 类选择器,
+   禁 nth-child(预设缩短表头 DOM 后位置选择器命中错列,E1 事故;lint:ui 规则 13 拦截)。 */
 /** U20 返回上下文键: { scrollTop, selected[] } — sessionStorage(会话内有效) */
 const REQ_BOARD_CTX = 'req-board-ctx-v1';
 /** 批量端点单次上限(与服务端 ProjectsController batch-* 校验同步;
  *  超限走本地报错而非服务端 400——用户看到的必须是本地化文案) */
 const BATCH_LIMIT = 2000;
-const clampWidth = (col: (typeof REQ_COLUMNS)[number], w: number) =>
-  Math.round(Math.min(col.max, Math.max(col.min, w)));
 
 function ColumnGrip({ colKey, widths, setWidths }: {
   colKey: ReqColKey;
@@ -904,27 +867,23 @@ export function Projects() {
       return {};
     }
   });
-  /* 三档与 App.css 断点一致: ≥1680 全列 / [1560,1680) 藏规模 / <1560 藏规模+负责人 */
+  /* 三档阈值/档位隐藏集唯一真相在 lib/reqBoardColumns(tierOf/TIER_HIDDEN),
+     与 App.css @media 断点同源;对齐守卫从同一模块取期望集,勿在此复制 */
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1600;
-  /* 2026-09-22 P16 实测修正: 1600 视口真实内容宽 ~1300(左侧导航 ~300px),
-     全列 1438 只能横滚——全列档维持 ≥1680;中档(1560–1679)藏 规模+负责人
-     (编号列加入的预算由负责人让位),紧凑档再藏编号 */
-  const showAll = vw >= 1680;
-  const compact = vw < 1560;
+  const tier = tierOf(vw);
+  const showAll = tier === 'showAll';
+  const compact = tier === 'compact';
   /** U16 预设隐藏集: 非默认预设=预设集∪档位集(联合口径,窄视口不破预算);
-   *  null=默认档,隐藏完全由 CSS 媒体查询管(JS 不参与,零回归)。iter 在
-   *  紧凑档今日即 0 宽(def[2]=0),联合集里显式列入等价处理 */
+   *  null=默认档,隐藏由 CSS 类选择器(.req-col--{key})按视口档管。
+   *  2026-11-22 批 1B: 紧凑档 iter 转正 96px、version 让位(旧 iter 0 宽轨=E3)。 */
   const hiddenCols: Set<ReqColKey> | null = useMemo(() => {
     if (colPreset === 'default') return null;
-    const tierHidden: ReqColKey[] = compact
-      ? ['number', 'component', 'release', 'primary', 'iter']
-      : showAll ? [] : ['component'];
-    return new Set<ReqColKey>([...COL_PRESET_HIDDEN[colPreset], ...tierHidden]);
-  }, [colPreset, compact, showAll]);
+    return new Set<ReqColKey>([...COL_PRESET_HIDDEN[colPreset], ...TIER_HIDDEN[tier]]);
+  }, [colPreset, tier]);
   const colVisible = (key: ReqColKey) => !hiddenCols?.has(key);
   const colVars = useMemo(() => {
     const vars: Record<string, string> = {};
-    const hidden = compact ? ['component', 'number', 'release', 'primary'] : showAll ? [] : ['component'];
+    const hidden = TIER_HIDDEN[tier];
     const visible = REQ_COLUMNS.filter((c) => !hidden.includes(c.key));
     const visibleForTemplate = hiddenCols ? visible.filter((c) => !hiddenCols.has(c.key)) : null;
     const nGaps = Math.max(1, visible.length - 1);
@@ -989,7 +948,7 @@ export function Projects() {
 
     vars['--req-total'] = containerW > 0 ? `${Math.min(total, containerW)}px` : `${total}px`;
     return vars as React.CSSProperties;
-  }, [colWidths, showAll, compact, containerW, hiddenCols]);
+  }, [colWidths, tier, showAll, compact, containerW, hiddenCols]);
 
   /** 批量操作成功反馈(2026-10-11): 与失败 toast 同形态。
    *  失败面由 useMutationFailureToaster 承担(2026-10-16 lint 清):
@@ -1130,7 +1089,7 @@ export function Projects() {
             {t('projects:tags.manageButton')}
           </button>
           {/* I01 快速录入：与顶栏/Alt+N 同一捕捉 Dialog（板内按钮被板级 reset，须带 hit-24） */}
-          <button className="board-ghost-btn hit-24" onClick={openCapture} data-testid="board-capture-btn">
+          <button className="board-ghost-btn" onClick={openCapture} data-testid="board-capture-btn">
             <Plus size={14} />
             {t('intake:capture.boardButton')}
           </button>
@@ -1251,7 +1210,7 @@ export function Projects() {
         }}
       >
         <div className="requirements-thead">
-          <span className="req-select req-select--head">
+          <span className="req-select req-select--head req-col--select" data-col="select">
             <ReqCheckbox
               checked={viewRowIds.length > 0 ? triState(viewRowIds) : false}
               onToggle={(next) => toggleIds(viewRowIds, next)}
@@ -1275,7 +1234,7 @@ export function Projects() {
             ['projects:board.colPrimary', 'primary'],
             ['common:actions', 'actions']
           ] as const).filter(([, colKey]) => colVisible(colKey)).map(([key, colKey]) => (
-            <span key={colKey} className={['lifecycle', 'priority', 'actions'].includes(colKey) ? 'col-c' : ''}>
+            <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ''}`}>
               {t(key)}
               {colKey !== 'actions' && ( /* 2026-09-23 修: 硬编码 i<10 漏掉后加的列 */
                 <ColumnGrip colKey={colKey} widths={colWidths} setWidths={setColWidths} />
@@ -1492,7 +1451,7 @@ export function Projects() {
                 readOnlyWindow={aggIterWindow(row.children ?? [])} />}
 
               {colVisible('priority') && <PriorityCell project={project} rank={priorityRanks.get(project.id)} onSaved={() => handleCellSaved(project.id)} />}
-              {colVisible('primary') && <span className="req-primary req-primary--agg" title={agg.primaryPersons.join('、') || undefined}>
+              {colVisible('primary') && <span className="req-primary req-primary--agg req-col--primary" title={agg.primaryPersons.join('、') || undefined}>
                 {agg.primaryPersons.length > 0
                   ? <span className="req-primary-person">{agg.primaryPersons.length}人</span>
                   : <span className="text-muted">—</span>}

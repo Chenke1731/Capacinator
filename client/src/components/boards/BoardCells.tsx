@@ -176,7 +176,7 @@ export function VersionPart({ project, field, placeholder, hint, onSaved }: {
     );
   }
   return (
-    <span className={`req-edit-cell req-edit-cell--${field === 'release_version' ? 'release' : 'version'}`} onClick={(e) => e.stopPropagation()}>
+    <span className={`req-edit-cell req-edit-cell--${field === 'release_version' ? 'release' : 'version'} req-col--${field === 'release_version' ? 'release' : 'version'}`} onClick={(e) => e.stopPropagation()}>
       <button type="button" className="projects-version-part projects-version-part--single"
               title={hint}
               onClick={() => { setDraft(value); setEditing(true); }}>
@@ -576,7 +576,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
   };
 
   return (
-    <span ref={pop.anchorRef} className="req-primary-wrap" onClick={(e) => e.stopPropagation()}>
+    <span ref={pop.anchorRef} className="req-primary-wrap req-col--primary" onClick={(e) => e.stopPropagation()}>
       <button type="button" className="req-primary req-editable"
               title={primary ? t('projects:primaryDev.editHint') : t('projects:primaryDev.hint')}
               onClick={() => { setQ(''); pop.toggle(); }}>
@@ -654,7 +654,7 @@ export function ReleaseCell({ project, onSaved, readOnlyWindow }: {
   if (readOnlyWindow) {
     // SR 聚合行: 交付计划列退化为只读窗口(与 SR 迭代列同语言)
     return (
-      <span className="req-release">
+      <span className="req-release req-col--release">
         <span className="req-iter-val" title={readOnlyWindow.names.join(', ')}>
           {fmt(readOnlyWindow.start)}~{fmt(readOnlyWindow.end)}
         </span>
@@ -662,7 +662,7 @@ export function ReleaseCell({ project, onSaved, readOnlyWindow }: {
     );
   }
   return (
-    <span className="req-release">
+    <span className="req-release req-col--release">
       <VersionPart project={project} field="release_version"
         placeholder={t('projects:version.releasePlaceholder')} hint={t('projects:version.releaseTitle')}
         onSaved={onSaved} />

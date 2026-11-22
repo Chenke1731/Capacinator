@@ -318,6 +318,35 @@ export function countWindowConfirm(source) {
   }
 }
 
+// ── 规则 13: 需求台表头禁 nth-child 定位隐藏（2026-11-22 批 1A，E1 预设表头错位事故）──
+// 事故：媒体查询按 nth-child 隐藏表头列；非默认列预设（estimate/staffing/delivery）
+// 由 JS 可见集渲染表头，DOM 变短后位置索引命中错列——staffing@1600 曾把"代码规模"
+// 表头藏掉，后续表头整体左移一格压错数据列（人力(人月)压在 99K! 上）。
+// 契约：档位/预设隐藏必须走 .req-col--{key} 类选择器（头/行同一类名成对，
+// client/src/lib/reqBoardColumns.ts 是列模型唯一真相）；
+// 渲染时兜底 = scripts/verify-req-board-alignment.mjs（4 预设 × 1366/1600 + 2552 + 批量态）。
+export function matchTheadPositionalSelector(source) {
+  const stripped = String(source).replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+  const hits = [];
+  for (const m of stripped.matchAll(/([^{}]+)\{/g)) {
+    const sel = m[1];
+    if (sel.includes('.requirements-thead') && /:nth-(?:child|of-type)\(/.test(sel)) {
+      hits.push({ selector: sel.replace(/\s+/g, ' ').trim().slice(-120), index: m.index });
+    }
+  }
+  return hits;
+}
+{
+  for (const rel of [...new Set(['client/src/App.css', ...listCss('client/src/styles', true), ...listCss('client/src/pages', true), ...listCss('client/src/components', true)])]) {
+    let text;
+    try { text = readFileSync(resolve(root, rel), 'utf8'); } catch { continue; }
+    for (const hit of matchTheadPositionalSelector(text)) {
+      const line = text.slice(0, hit.index).split('\n').length;
+      violations.push(`${rel}:${line} 「${hit.selector}」 需求台表头 nth-child 定位隐藏（规则 13，E1 事故）→ 预设会缩短表头 DOM，位置选择器命中错列；改 .req-col--{key} 类选择器（头/行成对，列模型在 lib/reqBoardColumns.ts）`);
+    }
+  }
+}
+
 // ── 规则 4: 未作用域 .btn* 的 hover 位移（2026-11-10 收件箱录入按钮事故）──
 // 事故链: ProjectRoadmap.css 裸定义 `.btn-primary:hover{transform:translateY(-1px)}`
 // → 随 /projects 路由全量加载 → 泄漏到收件箱的录入按钮 → 悬停上移越过 tab 栏
@@ -738,6 +767,22 @@ if (process.env.SELF_TEST === '1') {
     process.exit(1);
   }
   console.log('SELF-TEST PASS: 主色 hsl 检测器(8 例)+淡染豁免(3 例)——生产函数直调');
+
+  // 规则 13 自证: 事故原样（含逗号列表里的 nth-child 表头项）必红；
+  // 行侧 nth-child / 类选择器 / 注释里的反模式不误报
+  const theadCases = [
+    ['.requirements-thead > span:nth-child(4),\n  .requirements-row > .req-edit-cell--component { display: none; }', true],
+    ['.requirements-thead > span:nth-of-type(11) { display: none; }', true],
+    ['/* .requirements-thead > span:nth-child(4) { display:none } */\n.ok {}', false],
+    ['.requirements-thead > .req-col--component { display: none; }', false],
+    ['.requirements-row > span:nth-child(3) { display: none; }', false],
+  ];
+  const theadFails = theadCases.filter(([src, expect]) => (matchTheadPositionalSelector(src).length > 0) !== expect);
+  if (theadFails.length) {
+    console.error(`SELF-TEST FAIL: 表头 nth-child 定位隐藏检测器失灵 ${JSON.stringify(theadFails.map(([s]) => s.slice(0, 60)))}`);
+    process.exit(1);
+  }
+  console.log('SELF-TEST PASS: 表头 nth-child 定位隐藏检测器(5 例)——生产函数直调');
   process.exit(violations.length ? 1 : 0);
 }
 

@@ -430,7 +430,7 @@ export function ComponentCell({
     : options;
 
   return (
-    <span ref={pop.anchorRef} className="req-edit-cell req-edit-cell--component" onClick={(e) => e.stopPropagation()}>
+    <span ref={pop.anchorRef} className="req-edit-cell req-edit-cell--component req-col--component" onClick={(e) => e.stopPropagation()}>
       <button
         type="button"
         data-testid="component-edit-btn"

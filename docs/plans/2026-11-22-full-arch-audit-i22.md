@@ -66,11 +66,16 @@
 - 债-4 any 基线：top3 文件起步（前端 Projects.tsx 42/BoardCells 27/PersonDetails 22；后端 ProjectsController 74）建只降不升计数基线，为组件/控制器拆分提供安全网。
 - 债-14 Context value 未 memo：`ScenarioContext.tsx:74`、`UserContext.tsx:136-144`、`WorkingScenarioContext.tsx`；useMemo/useCallback 止住 18 消费文件全树重渲染（极廉价，可提前进 I22a 尾巴）。**已完成（2026-11-22，`ed21c030`）**：三个 provider 的 value 与回调加 memo，空场景数组提为模块常量；新增 `ContextValueStability.test.tsx` 5 例（3 条无关重渲染零渲染断言在旧代码上 3/3 红，2 条更新传播），客户端全量 101 suites / 1778 tests 绿。
 
-## 5. I22c 清障：死码删除（约半天；2026-11-22 复核后需重估范围）
+## 5. I22c 清障：死码删除（按复核后范围）
 
-- ExcelImporter V1（`src/server/services/import/ExcelImporter.ts`，1193 行）：**复核修正——并非零生产引用**。`ImportController.ts:4/271/500/687` 直接 import 并在三个分支 `new ExcelImporter()`；`ImportController.test.ts` 与 `tests/unit/server/services/import/importSameName.test.ts` 也直接使用。删除/归档前必须先判定 V1 导入端点是否仍可达，或把这些分支迁到 V2 并同步测试。
-- DI 脚手架：`ControllerFactory.ts` 的 `createControllers` 无外部调用点，可删；但 `ServiceContainer` 是 28 个控制器的可选构造参数类型（`import { ServiceContainer }` 28 处，均无外部 `new ServiceContainer`）。删除它需要同步改 28 处签名，D-2 的实际范围应按此拆分为“删工厂”与“去容器参数”两步。
-- 出口 = grep 零生产引用（按修正后口径）+ typecheck/test 绿 + pre-commit 全门禁过。
+- **已完成（2026-11-23，`0ae52b84`）**：
+  - `ControllerFactory.ts` 零外部调用（唯一引用是 ServiceContainer 内一个类型别名）→ 删除。
+  - `ServiceContainer.ts` 从未实例化（`initialize`/`getInstance` 无调用点），仅作为 28 个控制器的可选构造参数类型 → 删除，`BaseController` 去 DI 管道（`ControllerDependencies`/`container` 字段/第二构造参数），28 个控制器保留原 `enableAudit`/`enableLogging` 标志、直接用全局 db；净删 468 行。
+  - **ExcelImporter V1 保留并留证**：`/import/validate` 的 `validateFile` 不带 `useV2`，恒走 V1；`/import/excel` 与 `/import/analyze` 由请求体 `useV2` 切换（默认 true，但 false 仍可达）；`scripts/import-excel.js` 也用 V1。删除会改变旧调用方的导入语义，不属死码。
+  - 验证：tsc 0、`verify:arch` 0、lint 0 error、全量 server **187 suites / 3330 tests** 绿、`ServiceContainer`/`ControllerFactory` 全库代码引用为零。
+
+原范围（领单前复核修正）：ExcelImporter V1 并非零生产引用——ImportController.ts:4/271/500/687 仍直接实例化，删前先判 V1 端点可达性或迁 V2；DI 的 ControllerFactory 零外部调用可删，但 ServiceContainer 是 28 个控制器的构造参数类型，删除需同步改签名。出口 = 按修正后口径 grep 零引用 + typecheck/test 绿 + pre-commit 全门禁过。
+
 
 ## 6. 登记不排期（触碰时消化）
 

@@ -227,30 +227,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     }
   });
 
-  // Filter project types to only show project sub-types (not main project types)
+  // 2026-11-23：原先只列"有父级的子类型"（parent_id !== null，2025-07 写入）。现有数据模型里
+  // 需求直接挂在顶级类型上（开发库全部需求的 project_type_id 都指向顶级类型，子类型是另一个
+  // 字段），这个过滤让"项目类型"这个必填项一个选项都没有——需求页"新增需求"因此走不通。
+  // 改为列出全部类型。
   const filteredProjectTypes = useMemo(() => {
     if (!projectTypes || !Array.isArray(projectTypes)) return [];
-    return projectTypes.filter((type: ProjectType) => type.parent_id !== null);
+    return projectTypes as ProjectType[];
   }, [projectTypes]);
 
-  // Filter potential owners based on location
+  // 2026-11-23：原先按"角色名包含 manager / owner / lead"筛可负责人——角色名是中文时一个人
+  // 都筛不出来，下拉为空。负责人是可选项，改为列出全部人员。
   const filteredOwners = useMemo(() => {
     if (!people || !Array.isArray(people)) return [];
-
-    return people.filter((person: PersonWithRoles) => {
-      if (formData.location_id) {
-        return person.location_id === formData.location_id ||
-               person.roles?.some((role) => role.role_name?.toLowerCase().includes('manager')) ||
-               person.roles?.some((role) => role.role_name?.toLowerCase().includes('owner'));
-      }
-
-      return person.roles?.some((role) =>
-        role.role_name?.toLowerCase().includes('manager') ||
-        role.role_name?.toLowerCase().includes('owner') ||
-        role.role_name?.toLowerCase().includes('lead')
-      );
-    });
-  }, [people, formData.location_id]);
+    return people as PersonWithRoles[];
+  }, [people]);
 
   // Custom close handler that also resets form
   const onCloseWithReset = () => {
@@ -340,7 +331,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <SelectContent>
                   {filteredOwners?.map((person) => (
                     <SelectItem key={person.id} value={person.id}>
-                      {person.name} ({(person as any).title || t('projects:noTitle')})
+                      {/* 2026-11-23：人员列表不返回 title，原先人人都显示"(无职位)"，改用主角色名
+                          （列表接口的字段是 primary_role_name） */}
+                      {person.name} ({(person as any).title || (person as any).primary_role_name || person.roles?.[0]?.role_name || t('projects:noTitle')})
                     </SelectItem>
                   ))}
                 </SelectContent>

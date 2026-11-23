@@ -113,7 +113,9 @@ test.describe('Modal Background Consistency Tests', () => {
     });
 
     test('Create Project Modal - should have solid background', async ({ authenticatedPage }) => {
-      await authenticatedPage.click('button:has-text("New Project"), button:has-text("Create Project")');
+      // 2026-11-23：需求台的入口按钮文案已统一为"新增需求"（en "New requirement"，I21c），
+      // 原先按 "New Project" / "Create Project" 找按钮会等满 30s。改用入口的稳定类名。
+      await authenticatedPage.locator('.board-primary-btn').first().click();
       await checkModalBackground(authenticatedPage, '[role="dialog"]');
       
       // Close modal

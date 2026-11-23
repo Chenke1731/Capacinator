@@ -518,4 +518,42 @@ describe('ProjectModal', () => {
       });
     });
   });
+
+  // 2026-11-23：两个下拉曾经过滤成空——类型只留"有父级的子类型"（现有数据模型里需求直接挂在
+  // 顶级类型上），负责人只留"角色名含 manager / owner / lead"（角色名是中文时无人命中）。
+  // 需求页"新增需求"的必填项因此选不了。
+  describe('dropdown options', () => {
+    const openWithKeyboard = (trigger: HTMLElement) => {
+      trigger.focus();
+      fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+    };
+
+    it('offers top-level project types, not only sub-types', async () => {
+      (api.projectTypes.list as jest.Mock).mockResolvedValue({
+        data: [
+          { id: 'top-1', name: 'Demand Delivery', parent_id: null },
+          { id: 'type-1', name: 'Web Development', parent_id: 'top-1' }
+        ]
+      });
+      renderComponent();
+      const trigger = await screen.findByRole('combobox', { name: /project type/i });
+      openWithKeyboard(trigger);
+      expect(await screen.findByRole('option', { name: 'Demand Delivery' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: 'Web Development' })).toBeInTheDocument();
+    });
+
+    it('offers every person as owner regardless of role name', async () => {
+      (api.people.list as jest.Mock).mockResolvedValue({
+        data: [
+          { id: 'p-manager', name: 'John Doe', title: 'Manager', location_id: 'loc-1', roles: [{ role_name: 'Project Manager' }] },
+          { id: 'p-dev', name: 'Wang Dev', title: 'Developer', location_id: 'loc-2', roles: [{ role_name: 'Developer' }] }
+        ]
+      });
+      renderComponent();
+      const trigger = await screen.findByRole('combobox', { name: /project owner/i });
+      openWithKeyboard(trigger);
+      expect(await screen.findByRole('option', { name: /Wang Dev/ })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: /John Doe/ })).toBeInTheDocument();
+    });
+  });
 });

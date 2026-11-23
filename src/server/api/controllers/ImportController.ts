@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { ExcelImporter } from '../../services/import/ExcelImporter.js';
 import { ExcelImporterV2 } from '../../services/import/ExcelImporterV2.js';
 import { logger } from '../../services/logging/config.js';
@@ -107,8 +106,8 @@ interface ImportHistoryRecord {
  * Usage: npm run import:excel -- --file=data.xlsx [options]
  */
 export class ImportController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   private upload = multer({

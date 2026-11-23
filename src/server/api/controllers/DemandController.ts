@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { DemandCalculationService } from '../../services/demand/DemandCalculationService.js';
 import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 import type { DemandSummaryFilters } from '../../services/demand/types.js';
@@ -8,8 +7,8 @@ import type { DemandSummaryFilters } from '../../services/demand/types.js';
 export class DemandController extends BaseController {
   private _demandService?: DemandCalculationService;
 
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   // Lazy initialization to allow db mocking in tests

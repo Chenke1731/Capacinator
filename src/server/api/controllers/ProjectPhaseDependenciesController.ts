@@ -1,14 +1,9 @@
 import type { Request, Response } from 'express';
 import { db as globalDb } from '../../database/index.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { logger } from '../../services/logging/config.js';
 
 export class ProjectPhaseDependenciesController {
-  private db: any;
-
-  constructor(container?: ServiceContainer) {
-    this.db = container ? container.getDb() : globalDb;
-  }
+  private db = globalDb;
 
   async getAll(req: Request, res: Response) {
     try {

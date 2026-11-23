@@ -1,6 +1,5 @@
 import type { Response } from 'express';
 import { BaseController, RequestWithContext } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { ReportDataService } from '../../services/reports/ReportDataService.js';
 import type { DemandReportFilters, ProjectReportFilters, DateRangeFilter } from '../../services/reports/types.js';
 import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
@@ -11,8 +10,8 @@ type RequestWithLogging = RequestWithContext;
 export class ReportingController extends BaseController {
   private _reportDataService?: ReportDataService;
 
-  constructor(container?: ServiceContainer) {
-    super({ enableLogging: true }, { container });
+  constructor() {
+    super({ enableLogging: true });
   }
 
   // Lazy initialization to allow db mocking in tests

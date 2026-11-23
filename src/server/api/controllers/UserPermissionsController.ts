@@ -1,11 +1,10 @@
 import type { Request, Response } from 'express';
 import type { Knex } from 'knex';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 
 export class UserPermissionsController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   // Get all system permissions

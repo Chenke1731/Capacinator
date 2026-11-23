@@ -1,13 +1,12 @@
 import type { Request, Response } from 'express';
 import type { Knex } from 'knex';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 import { personUtilizationRows } from '../../services/calc/personUtilization.js';
 
 export class PeopleController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({ enableAudit: true }, { container });
+  constructor() {
+    super({ enableAudit: true });
   }
   async getAll(req: Request, res: Response) {
     const page = parseInt(req.query.page as string, 10) || 1;

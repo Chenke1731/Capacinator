@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { logger } from '../../services/logging/config.js';
 
 /**
@@ -43,8 +42,8 @@ const testContexts = new Map<string, TestContextRecord>();
  * - Cleaning up orphaned test data
  */
 export class TestContextController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   /**

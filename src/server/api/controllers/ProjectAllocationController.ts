@@ -1,13 +1,12 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { randomUUID } from 'crypto';
 import { matchResourceTemplates } from '../../services/projects/resourceTemplateMatch.js';
 
 
 export class ProjectAllocationController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   // Get all effective allocations for a project (inherited + overridden)

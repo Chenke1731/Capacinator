@@ -1,10 +1,9 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 
 export class SimpleController extends BaseController {
-  constructor(private tableName: string, container?: ServiceContainer) {
-    super({}, { container });
+  constructor(private tableName: string) {
+    super({});
   }
 
   async getAll(req: Request, res: Response) {

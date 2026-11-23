@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { ReportDataService } from '../../services/reports/ReportDataService.js';
 import { ExportFormatterService } from '../../services/export/ExportFormatterService.js';
 import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
@@ -22,8 +21,8 @@ export class ExportController extends BaseController {
   private _reportDataService?: ReportDataService;
   private _exportFormatterService?: ExportFormatterService;
 
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   // Lazy initialization to allow db mocking in tests

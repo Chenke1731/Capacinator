@@ -1,15 +1,10 @@
 import type { Request, Response } from 'express';
 import { db as globalDb } from '../../database/index.js';
 import { emailService } from '../../services/EmailService.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { logger } from '../../services/logging/config.js';
 
 export class NotificationsController {
-  private db: any;
-
-  constructor(container?: ServiceContainer) {
-    this.db = container ? container.getDb() : globalDb;
-  }
+  private db = globalDb;
 
   // Send immediate notification
   async sendNotification(req: Request, res: Response): Promise<void> {

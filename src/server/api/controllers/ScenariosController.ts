@@ -1,7 +1,6 @@
 import type { Request, Response } from 'express';
 import type { Knex } from 'knex';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { randomUUID } from 'crypto';
 import { evaluateWindowCapacity } from '../../services/calc/capacitySegments.js';
 import { computeAssignmentDates } from '../../services/calc/assignmentDates.js';
@@ -9,8 +8,8 @@ import { auditModelChanges } from '../../middleware/enhancedAuditMiddleware.js';
 import { isMergeStrategy } from '../../../../shared/types/scenarios.js';
 
 export class ScenariosController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   // Get all scenarios

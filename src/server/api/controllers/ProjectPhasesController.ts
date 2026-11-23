@@ -1,7 +1,6 @@
 import type { Response } from 'express';
 import type { Knex } from 'knex';
 import { BaseController, RequestWithContext } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { auditModelChanges } from '../../middleware/enhancedAuditMiddleware.js';
 import { validateDateRange, formatDateForDB } from '../../utils/dateValidation.js';
 import { AssignmentRecalculationService, type AssignmentDateChange } from '../../services/AssignmentRecalculationService.js';
@@ -10,8 +9,8 @@ import { AssignmentRecalculationService, type AssignmentDateChange } from '../..
 type RequestWithLogging = RequestWithContext;
 
 export class ProjectPhasesController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({ enableLogging: true }, { container });
+  constructor() {
+    super({ enableLogging: true });
   }
   getAll = this.asyncHandler(async (req: RequestWithLogging, res: Response) => {
     const page = parseInt(req.query.page as string, 10) || 1;

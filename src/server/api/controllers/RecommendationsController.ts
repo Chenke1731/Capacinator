@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { db as globalDb } from '../../database/index.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 
 /**
  * 组合级推荐引擎为未完成能力（2026-10-16 缺口④收口）：
@@ -12,11 +11,7 @@ import { ServiceContainer } from '../../services/ServiceContainer.js';
  * IP-09/自动排程后续包，届时以真实多事推演替换本契约。
  */
 export class RecommendationsController {
-  private db: any;
-
-  constructor(container?: ServiceContainer) {
-    this.db = container ? container.getDb() : globalDb;
-  }
+  private db = globalDb;
 
   async getRecommendations(req: Request, res: Response) {
     void req;

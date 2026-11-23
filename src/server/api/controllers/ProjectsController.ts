@@ -1,6 +1,5 @@
 import type { Response } from 'express';
 import { BaseController, RequestWithContext } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { notificationScheduler } from '../../services/NotificationScheduler.js';
 import { PhaseTemplateValidationService, type PhaseUpdateRequest } from '../../services/PhaseTemplateValidationService.js';
 import { CustomPhaseManagementService, type CustomPhaseData, type PhaseUpdateData } from '../../services/CustomPhaseManagementService.js';
@@ -20,10 +19,9 @@ type RequestWithLogging = RequestWithContext;
 export class ProjectsController extends BaseController {
   /**
    * Create a new ProjectsController
-   * @param container - Optional ServiceContainer for dependency injection
    */
-  constructor(container?: ServiceContainer) {
-    super({ enableLogging: true }, { container });
+  constructor() {
+    super({ enableLogging: true });
   }
   /** projects 客户端可写列(2026-10-13 全库审计 E1 根治: 白名单制——黑名单
    *  漏一个就漏一片)。列集经真实迁移库核对(行键×迁移源交叉);漂移守卫见

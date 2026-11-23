@@ -1,15 +1,10 @@
 import type { Request, Response } from 'express';
 import { db as globalDb } from '../../database/index.js';
 import { auditModelChanges } from '../../middleware/enhancedAuditMiddleware.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { logger } from '../../services/logging/config.js';
 
 export class ProjectSubTypesController {
-  private db: any;
-
-  constructor(container?: ServiceContainer) {
-    this.db = container ? container.getDb() : globalDb;
-  }
+  private db = globalDb;
 
   // Get all project sub-types (optionally filtered by project type)
   async getAll(req: Request, res: Response) {

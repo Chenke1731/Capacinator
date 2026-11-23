@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import type { Knex } from 'knex';
 import { BaseController, RequestWithContext } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { transformDates, transformDatesInArray, COMMON_DATE_FIELDS } from '../../utils/dateTransform.js';
 import { notificationScheduler } from '../../services/NotificationScheduler.js';
 import { BASELINE_SCENARIO_ID, activeAssignmentsInScenario, resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
@@ -202,8 +201,8 @@ interface TimelineSummary {
 }
 
 export class AssignmentsController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({ enableLogging: true }, { container });
+  constructor() {
+    super({ enableLogging: true });
   }
   getAll = this.asyncHandler(async (req: RequestWithLogging, res: Response) => {
     // 上限与既有调用方对齐（Assignments/Reports/ProjectDemandChart 都传 2000，

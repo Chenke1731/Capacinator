@@ -1,6 +1,5 @@
 import type { Response } from 'express';
 import { BaseController, RequestWithContext } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 import { logger } from '../../services/logging/config.js';
 import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 import { roleCapacityGaps } from '../../services/calc/roleGaps.js';
@@ -9,8 +8,8 @@ import { roleCapacityGaps } from '../../services/calc/roleGaps.js';
 type RequestWithLogging = RequestWithContext;
 
 export class RolesController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({ enableLogging: true }, { container });
+  constructor() {
+    super({ enableLogging: true });
   }
   getAll = this.asyncHandler(async (req: RequestWithLogging, res: Response) => {
     const result = await this.executeQuery(async () => {

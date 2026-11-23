@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 
 // ============================================================================
 // Availability Types
@@ -49,8 +48,8 @@ interface CalendarPersonRow {
 }
 
 export class AvailabilityController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({ enableAudit: true }, { container });
+  constructor() {
+    super({ enableAudit: true });
   }
   async getAll(req: Request, res: Response) {
     const page = parseInt(req.query.page as string, 10) || 1;

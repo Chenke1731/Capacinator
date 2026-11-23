@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
-import { ServiceContainer } from '../../services/ServiceContainer.js';
 
 interface SystemSettings {
   defaultWorkHoursPerWeek: number;
@@ -24,8 +23,8 @@ interface ImportSettings {
 }
 
 export class SettingsController extends BaseController {
-  constructor(container?: ServiceContainer) {
-    super({}, { container });
+  constructor() {
+    super({});
   }
 
   // Get system settings

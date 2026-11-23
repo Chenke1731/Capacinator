@@ -884,6 +884,59 @@ describe('Requirements Board (需求台)', () => {
       expect(pdRow.querySelector('.req-primary .req-avatar')).toBeNull();
     });
 
+    test('I23①: role popover distinguishes loading, error and empty', async () => {
+      let rejectPeople: (reason: Error) => void = () => {};
+      (api.people.list as jest.Mock).mockReturnValueOnce(new Promise((_, reject) => { rejectPeople = reject; }));
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Beta')).toBeInTheDocument());
+
+      const row = screen.getByText('Project Beta').closest('.requirements-row') as HTMLElement;
+      fireEvent.click(row.querySelector('.req-role--se')!);
+      await waitFor(() => expect(document.querySelector('.role-pop')?.textContent).toContain('Loading people'));
+      expect(document.querySelector('.role-pop')!.textContent).not.toContain('No match');
+
+      rejectPeople(new Error('boom'));
+      await waitFor(() => expect(document.querySelector('.role-pop')?.textContent).toContain('Failed to load people'));
+      expect(document.querySelector('.role-pop')!.textContent).not.toContain('No match');
+
+      (api.people.list as jest.Mock).mockResolvedValueOnce({ data: { data: [] } });
+      fireEvent.click(screen.getByRole('button', { name: /retry/i }));
+      await waitFor(() => expect(document.querySelector('.role-pop')?.textContent).toContain('No match'));
+    });
+
+    test('I23①: primary popover does not turn loading/failure into "No match"', async () => {
+      let rejectPeople: (reason: Error) => void = () => {};
+      (api.people.list as jest.Mock).mockReturnValueOnce(new Promise((_, reject) => { rejectPeople = reject; }));
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
+
+      const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      fireEvent.click(row.querySelector('.req-primary')!);
+      await waitFor(() => expect(document.querySelector('.primary-pop')?.textContent).toContain('Loading people'));
+      expect(document.querySelector('.primary-pop')!.textContent).not.toContain('No match');
+
+      rejectPeople(new Error('boom'));
+      await waitFor(() => expect(document.querySelector('.primary-pop')?.textContent).toContain('Failed to load people'));
+      expect(document.querySelector('.primary-pop')!.textContent).not.toContain('No match');
+    });
+
+    test('I23②: cell popover trigger exposes aria-expanded', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
+
+      const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      const trigger = row.querySelector('.req-primary') as HTMLElement;
+      expect(trigger.getAttribute('aria-expanded')).toBe('false');
+
+      fireEvent.click(trigger);
+      await waitFor(() => expect(document.querySelector('.primary-pop')).not.toBeNull());
+      expect(trigger.getAttribute('aria-expanded')).toBe('true');
+
+      fireEvent.click(trigger);
+      await waitFor(() => expect(document.querySelector('.primary-pop')).toBeNull());
+      expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    });
+
     test('I21c/F-11: every row keeps at most five tab stops', async () => {
       renderComponent();
       await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());

@@ -697,6 +697,8 @@
     "detach": "Detach",
     "searchPerson": "Search people…",
     "noMatch": "No match",
+    "loadingPeople": "Loading people…",
+    "loadFailed": "Failed to load people",
     "suggest": "Suggested {{pct}}% = {{pm}} pm ÷ {{months}} mo",
     "defaultWindowNote": " (no iteration — default 30-day window; re-derive after attaching one)",
     "assignmentDraft": "Assignment draft",

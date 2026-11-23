@@ -41,7 +41,7 @@ export function PriorityCell({ project, onSaved, rank }: { project: any; onSaved
         className={`req-pri req-pri--${level} req-editable`}
         disabled={busy}
         title={t('projects:prioritySelect.hint')}
-        onClick={pop.toggle}
+        aria-expanded={pop.open} onClick={pop.toggle}
       >
         P{level}
         {rank != null && <span className="req-pri-rank" title={t('projects:board.rankHint')}>·{rank}</span>}
@@ -139,7 +139,7 @@ export function OwnerCell({ project, onSaved }: { project: any; onSaved: () => v
         className={`requirements-owner-btn req-editable ${project.owner_name ? '' : 'is-empty'}`}
         disabled={busy}
         title={t('projects:ownerSelect.hint')}
-        onClick={pop.toggle}
+        aria-expanded={pop.open} onClick={pop.toggle}
       >
         {project.owner_name ? (
           <>
@@ -432,7 +432,7 @@ export function ComponentCell({
         className={`requirements-component-btn req-editable ${value ? '' : 'is-empty'}`}
         disabled={busy}
         title={t('projects:component.hint')}
-        onClick={pop.toggle}
+        aria-expanded={pop.open} onClick={pop.toggle}
       >
         {value || t('projects:component.none')}
       </button>

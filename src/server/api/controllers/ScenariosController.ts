@@ -6,6 +6,7 @@ import { evaluateWindowCapacity } from '../../services/calc/capacitySegments.js'
 import { computeAssignmentDates } from '../../services/calc/assignmentDates.js';
 import { auditModelChanges } from '../../middleware/enhancedAuditMiddleware.js';
 import { isMergeStrategy } from '../../../../shared/types/scenarios.js';
+import { ScenarioForkService } from '../../services/scenarios/ScenarioForkService.js';
 
 export class ScenariosController extends BaseController {
   constructor() {
@@ -898,114 +899,10 @@ export class ScenariosController extends BaseController {
 
   // Private helper methods
   private async branchFromParent(scenarioId: string, parentScenarioId: string) {
-    // 逐条 insert 必须收进单事务(2026-10-13 全库审计): 几百行中途失败会留
-    // 下半个场景(部分分配/部分阶段)。快照读也入事务,保证复制源一致
+    // 事务边界仍在控制器：快照读 + 写入同事务，失败整笔回滚。
+    // I22b 债-2：逐行 insert 已下沉到 ScenarioForkService 的分块批量写。
     await this.db.transaction(async (trx: any) => {
-      // For baseline, copy current assignments
-      if (parentScenarioId === 'baseline-0000-0000-0000-000000000000') {
-        // Copy current project assignments to scenario. History may instead
-        // live as baseline scenario rows (the e2e consolidated seed models all
-        // assignments that way and leaves project_assignments empty) — union
-        // both sources, deduped by identity, so branching from the baseline
-        // never yields an empty world.
-        const baseAssignments = await trx('project_assignments')
-          .select('*');
-        const baselineScenarioRows = await trx('scenario_project_assignments')
-          .where('scenario_id', parentScenarioId)
-          .whereNot('change_type', 'removed');
-
-        const seenKeys = new Set<string>();
-        // baseId: FK into project_assignments — only rows that actually come
-        // from (or reference) that table may carry it; a dangling value
-        // violates the FK (baseline scenario rows have no base counterpart).
-        const copyAssignment = async (assignment: Record<string, any>, baseId: string | null) => {
-          const key = `${assignment.project_id}:${assignment.person_id}:${assignment.role_id}:${assignment.phase_id || 'null'}`;
-          if (seenKeys.has(key)) return;
-          seenKeys.add(key);
-
-          await trx('scenario_project_assignments').insert({
-            id: randomUUID(),
-            scenario_id: scenarioId,
-            project_id: assignment.project_id,
-            person_id: assignment.person_id,
-            role_id: assignment.role_id,
-            phase_id: assignment.phase_id,
-            allocation_percentage: assignment.allocation_percentage,
-            // IP-04a/F02: 分支事实保真——paused 不被默认值激活、主投入不丢、
-            // computed 日期随行复制(旧码遗漏三族字段)
-            status: assignment.status || 'active',
-            is_primary: assignment.is_primary ?? 0,
-            assignment_date_mode: assignment.assignment_date_mode,
-            start_date: assignment.start_date,
-            end_date: assignment.end_date,
-            computed_start_date: assignment.computed_start_date ?? null,
-            computed_end_date: assignment.computed_end_date ?? null,
-            notes: assignment.notes,
-            change_type: 'added',
-            base_assignment_id: baseId,
-            created_at: new Date(),
-            updated_at: new Date()
-          });
-        };
-
-        for (const assignment of baseAssignments) {
-          await copyAssignment(assignment, assignment.id);
-        }
-        for (const assignment of baselineScenarioRows) {
-          await copyAssignment(assignment, assignment.base_assignment_id || null);
-        }
-
-        // Copy current project phases
-        const phases = await trx('project_phases_timeline')
-          .select('*');
-
-        for (const phase of phases) {
-          await trx('scenario_project_phases').insert({
-            id: randomUUID(),
-            scenario_id: scenarioId,
-            project_id: phase.project_id,
-            phase_id: phase.phase_id,
-            start_date: phase.start_date,
-            end_date: phase.end_date,
-            notes: phase.notes,
-            change_type: 'added',
-            base_phase_timeline_id: phase.id,
-            created_at: new Date(),
-            updated_at: new Date()
-          });
-        }
-      } else {
-        // Copy from parent scenario
-        const parentAssignments = await trx('scenario_project_assignments')
-          .where('scenario_id', parentScenarioId);
-
-        for (const assignment of parentAssignments) {
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { id, scenario_id, created_at, updated_at, ...assignmentData } = assignment;
-          await trx('scenario_project_assignments').insert({
-            ...assignmentData,
-            id: randomUUID(),
-            scenario_id: scenarioId,
-            created_at: new Date(),
-            updated_at: new Date()
-          });
-        }
-
-        const parentPhases = await trx('scenario_project_phases')
-          .where('scenario_id', parentScenarioId);
-
-        for (const phase of parentPhases) {
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { id, scenario_id, created_at, updated_at, ...phaseData } = phase;
-          await trx('scenario_project_phases').insert({
-            ...phaseData,
-            id: randomUUID(),
-            scenario_id: scenarioId,
-            created_at: new Date(),
-            updated_at: new Date()
-          });
-        }
-      }
+      await new ScenarioForkService().forkFromParent(trx, scenarioId, parentScenarioId);
     });
   }
 

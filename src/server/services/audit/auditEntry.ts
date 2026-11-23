@@ -36,20 +36,33 @@ export interface AuditLogRow {
   comment: string | null;
 }
 
+function redactValue(value: unknown, sensitive: Set<string>): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => redactValue(item, sensitive));
+  }
+  if (value instanceof Date) {
+    return value;
+  }
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [key, nested] of Object.entries(value as Record<string, unknown>)) {
+      out[key] = sensitive.has(key.toLowerCase()) ? '[REDACTED]' : redactValue(nested, sensitive);
+    }
+    return out;
+  }
+  return value;
+}
+
 export function filterSensitiveFields(
   values: Record<string, any> | undefined,
   sensitiveFields: string[]
 ): Record<string, any> | null {
   if (!values) return null;
 
-  const filtered = { ...values };
-  sensitiveFields.forEach((field) => {
-    if (field in filtered) {
-      filtered[field] = '[REDACTED]';
-    }
-  });
-
-  return filtered;
+  // I19a：旧实现只替换顶层精确键，嵌套 JSON / 大小写变体会把敏感值原样
+  // 写进审计。递归处理对象与数组，键名大小写不敏感。
+  const sensitive = new Set(sensitiveFields.map((field) => field.toLowerCase()));
+  return redactValue(values, sensitive) as Record<string, any>;
 }
 
 export function getChangedFields(

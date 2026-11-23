@@ -281,7 +281,7 @@ export function RoleCell({
   const roleList = asList(rolesResp);
   const role = roleList.find((r: any) => r.name === label);
 
-  const { data: peopleResp } = useQuery({
+  const { data: peopleResp, isLoading: peopleLoading, isError: peopleError, refetch: refetchPeople } = useQuery({
     queryKey: queryKeys.people.list(),
     queryFn: async () => ((await api.people.list({ limit: 500, is_active: 'true' })).data as any)?.data ?? [],
     enabled: pop.open
@@ -377,7 +377,7 @@ export function RoleCell({
 
   return (
     <span ref={pop.anchorRef} onClick={(e) => e.stopPropagation()}>
-      <button type="button" tabIndex={-1} className={`req-role req-role--${roleName} req-col--${roleName} req-editable`}
+      <button type="button" tabIndex={-1} aria-expanded={pop.open} className={`req-role req-role--${roleName} req-col--${roleName} req-editable`}
               title={person ? `${label} · ${person.person_name}` : t('projects:roleCell.pickHint', { role: label })}
               onClick={() => { setPmDraft(pm != null ? String(pm) : ''); setQ(''); pop.toggle(); }}>
         {person ? (
@@ -515,7 +515,18 @@ export function RoleCell({
                     {pe.primary_role_name === label && <span className="role-pop-match">{label}</span>}
                   </button>
                 ))}
-                {candidates.length === 0 && <div className="lc-popover-hint">{t('projects:roleCell.noMatch')}</div>}
+                {peopleLoading ? (
+                  <div className="lc-popover-hint">{t('projects:roleCell.loadingPeople')}</div>
+                ) : peopleError ? (
+                  <div className="role-pop-draft-error" role="alert">
+                    {t('projects:roleCell.loadFailed')}
+                    <button type="button" className="role-pop-detach" onClick={() => { void refetchPeople(); }}>
+                      {t('common:retry')}
+                    </button>
+                  </div>
+                ) : candidates.length === 0 ? (
+                  <div className="lc-popover-hint">{t('projects:roleCell.noMatch')}</div>
+                ) : null}
               </div>
               {window && (
                 <div className="lc-popover-hint">
@@ -561,7 +572,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
   const roleList = asList(rolesResp);
   const devRole = roleList.find((r: any) => r.name === '开发');
 
-  const { data: peopleResp } = useQuery({
+  const { data: peopleResp, isLoading: peopleLoading, isError: peopleError, refetch: refetchPeople } = useQuery({
     queryKey: queryKeys.people.list(),
     queryFn: async () => ((await api.people.list({ limit: 500, is_active: 'true' })).data as any)?.data ?? [],
     enabled: pop.open
@@ -630,7 +641,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
 
   return (
     <span ref={pop.anchorRef} className="req-primary-wrap req-col--primary" onClick={(e) => e.stopPropagation()}>
-      <button type="button" tabIndex={-1} className="req-primary req-editable"
+      <button type="button" tabIndex={-1} aria-expanded={pop.open} className="req-primary req-editable"
               title={primary
                 ? [
                     primary.person_name,
@@ -680,6 +691,18 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
                 <span className="cell-pop-item-meta">{pe.primary_role_name}</span>
               </button>
             ))}
+            {peopleLoading ? (
+              <div className="lc-popover-hint">{t('projects:roleCell.loadingPeople')}</div>
+            ) : peopleError ? (
+              <div className="role-pop-draft-error" role="alert">
+                {t('projects:roleCell.loadFailed')}
+                <button type="button" className="role-pop-detach" onClick={() => { void refetchPeople(); }}>
+                  {t('common:retry')}
+                </button>
+              </div>
+            ) : candidates.length === 0 ? (
+              <div className="lc-popover-hint">{t('projects:roleCell.noMatch')}</div>
+            ) : null}
           </div>
           {iter && (
             <div className="lc-popover-hint">{t('projects:primaryDev.windowHint', { start: defStart.slice(5), end: defEnd.slice(5) })}</div>
@@ -811,7 +834,7 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
           tabIndex={-1}
           className={`req-iter-val req-editable ${it ? '' : 'is-empty'}`}
           title={it ? `${it.name} | ${it.start_date}~${it.end_date}` : t('projects:iteration.pickHint')}
-          onClick={pop.toggle}
+          aria-expanded={pop.open} onClick={pop.toggle}
         >
           {it ? `${fmt(it.start_date)}~${fmt(it.end_date)}` : t('projects:iteration.unscheduled')}
         </button>

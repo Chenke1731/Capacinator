@@ -235,6 +235,9 @@ export const TOOLING_SELFTESTS = {
   'scripts/check-response-envelope.mjs': [selftest('scripts/check-response-envelope.mjs')],
   'scripts/check-any-baseline.mjs': [selftest('scripts/check-any-baseline.mjs')],
   'scripts/check-css-vars.mjs': [selftest('scripts/check-css-vars.mjs')],
+  // 2026-11-24：两个经验库检查器补了自测（规则 7：未闭合的代码围栏），从冻结清单转正
+  'scripts/check-ui-review-experiences.mjs': [selftest('scripts/check-ui-review-experiences.mjs')],
+  'scripts/check-backend-review-experiences.mjs': [selftest('scripts/check-backend-review-experiences.mjs')],
   'scripts/verify-state-completeness.mjs': [selftest('scripts/verify-state-completeness.mjs')],
   'scripts/verify-visual.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-visual-shards.mjs': [selftest('scripts/verify-visual.mjs')],

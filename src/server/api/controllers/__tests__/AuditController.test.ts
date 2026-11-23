@@ -397,17 +397,18 @@ describe('AuditController', () => {
       expect(mockRes.status).toHaveBeenCalledWith(400);
     });
 
-    it('returns 401 when undoneBy is not available', async () => {
+    it('falls back to the system actor when no user is present (local single-user)', async () => {
       mockReq.user = undefined;
       mockAuditService.undoLastChange.mockResolvedValue(true);
 
       await controller.undoLastChange(mockReq, mockRes);
       await flushPromises();
 
-      // With fallback to 'system', this should now work
+      // 本地单人使用：没有登录身份就按 system 记账，不拒绝（D-05 裁决 2026-11-23）
       expect(mockRes.json).toHaveBeenCalledWith(
         expect.objectContaining({
-          success: true
+          success: true,
+          data: expect.objectContaining({ undoneBy: 'system' })
         })
       );
     });

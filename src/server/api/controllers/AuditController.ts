@@ -2,6 +2,19 @@ import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
 import { AuditService } from '../../services/audit/AuditService.js';
 
+/**
+ * 撤销操作的执行者。
+ *
+ * 本地单人使用是既定产品形态（2026-11-23 用户确认），本地接口不强制登录，
+ * 所以没有登录身份时按 `system` 记账——这是实际行为，不是回退漏洞。
+ * 此前每个撤销处理里都有一段 `if (!undoneBy) 401`，但上面的回退让它永远
+ * 不会触发，读代码的人会以为这里真的校验了登录；已删掉。将来若整体引入
+ * 登录校验，应在一个统一的中间件里做，而不是散在三个处理函数里。
+ */
+function resolveUndoActor(req: Request): string {
+  return (req as any).user?.id || 'system';
+}
+
 export class AuditController extends BaseController {
   private auditService: AuditService;
 
@@ -101,17 +114,11 @@ export class AuditController extends BaseController {
     await this.executeQuery(async () => {
       const { tableName, recordId } = req.params;
       const { comment } = req.body;
-      const undoneBy = (req as any).user?.id || 'system';
+      const undoneBy = resolveUndoActor(req);
 
       if (!tableName || !recordId) {
         return res.status(400).json({
           error: 'tableName and recordId are required'
-        });
-      }
-
-      if (!undoneBy) {
-        return res.status(401).json({
-          error: 'User authentication required for undo operations'
         });
       }
 
@@ -145,17 +152,11 @@ export class AuditController extends BaseController {
     await this.executeQuery(async () => {
       const { changedBy, count } = req.params;
       const { comment } = req.body;
-      const undoneBy = (req as any).user?.id || 'system';
+      const undoneBy = resolveUndoActor(req);
 
       if (!changedBy || !count) {
         return res.status(400).json({
           error: 'changedBy and count are required'
-        });
-      }
-
-      if (!undoneBy) {
-        return res.status(401).json({
-          error: 'User authentication required for undo operations'
         });
       }
 
@@ -216,7 +217,7 @@ export class AuditController extends BaseController {
   undoSpecificAuditEntry = async (req: Request, res: Response): Promise<void> => {
     await this.executeQuery(async () => {
       const { auditId } = req.params;
-      const undoneBy = (req as any).user?.id || 'system';
+      const undoneBy = resolveUndoActor(req);
 
       if (!auditId) {
         return res.status(400).json({

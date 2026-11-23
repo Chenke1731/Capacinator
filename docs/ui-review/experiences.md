@@ -396,3 +396,15 @@ guard: enabled — tests/unit/meta/report-trend-contracts.test.ts：① 产能�
 verification: done 2026-11-23 — 变异：还原编造数组 / 写死 N/A 的卡片 / 多编一个非缺口的趋势点 → 各自必红。真实数据手算核对：12 人 × 8 小时 × 22 个工作日 = 2112、× 23 = 2208，与后端时间线逐月一致；页面上"总产能 8352"= 四个月之和。流程用例 capacity-report-accuracy 改为"卡片 = 页面自己收到的时间线之和"
 status: enforced
 note: 编出来的趋势点有个共同形态——横轴是"本月 / 下月 / 三个月后"这种相对标签，纵轴是某个当前快照乘一个好看的小数。看到相对标签先问"这个点对应的数据在哪"：后端常常已经算了（这里是 calculateCapacityTimeline），只是前端没接。修的时候不要停在被告发的那一张图：同一个文件里同一只手的另外两张（需求、缺口）就是修复范围，一次枚举完。另一个连带：快照值的单位（小时 / 天）与页面的日期窗口（月）不一致时，卡片上那个"小时"是误导——把趋势换成真实月度数据后，这个口径差会立刻显形，要一并把单位标出来。
+```
+
+```yaml exp
+id: EXP-033
+source: ledger/2026-11-23-i26-people-candidates（台账 I26，由 7d641bd3 修「新增需求」对话框两个空下拉时发现的同族：「添加人员」的上级下拉只有"无"、/projects/new 的负责人只有"无负责人"；四处下拉都按"角色名含 manager / owner / lead"或 is_supervisor 筛人，而人员列表接口不返回 roles、is_supervisor、can_own_projects，角色名还是中文——2025-07 写入后筛出来一直是空的）
+class: 下拉候选项×按接口不返回的字段筛选
+mechanism_slice: options-list × filter-on-absent-field × silently-empty
+disposition: GUARD
+guard: enabled — tests/unit/meta/people-options-contracts.test.ts 两层：① 全库扫描 client/src，旧筛法谓词零出现（角色名子串匹配、is_supervisor === true、can_own_projects === true、suitable_project_types）；② 四个消费方（ProjectModal / PersonModal / PersonNew / ProjectNew）都必须从 lib/peopleOptions 取候选。推导本身在 client/src/lib/peopleOptions.ts（不筛掉人、只排序），行为由 client/src/lib/__tests__/peopleOptions.test.ts 与 PersonModal.test.tsx 两条钉住。接线：jest:source-contracts（共用推导或任一消费方变更即选）
+verification: done 2026-11-24 — 变异：还原旧筛法 → PersonModal 两条红；加回一句 is_supervisor === true → 全库扫描红；去掉一个消费方的 import → 接线红。实测三处下拉从"只有'无'"变为列出全部在职人员（各 12 人）
+status: enforced
+note: 空下拉不报错、不崩，测试夹具只要给了那个字段就一直是绿的——这四处筛选的夹具都写着 is_supervisor: true / roles: [...]，而真实接口从不返回。查下拉为空，先把接口真实返回的键打印出来，再对照筛选用到的字段；夹具要照真实响应写。修法上把"筛选"换成"排序"：不丢掉任何人，只把更合适的排在前面——"只列某些人"的意图在没有可靠字段时宁可不筛。同根（按过时口径过滤成空）：EXP 里 I25 修复的"项目类型只列子类型"（7d641bd3）。顺带修掉的同处缺陷：筛掉了"已选中的上级本人"，编辑时当前上级不在自己的下拉里

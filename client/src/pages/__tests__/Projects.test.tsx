@@ -411,10 +411,17 @@ describe('Requirements Board (需求台)', () => {
       expect(mde.textContent).toContain('赵设计');
       expect(mde.textContent).toContain('0.8');
 
-      // 未派格弱化显示 —
+      // I21a/F-01: 未派人但有估算 → 值 + 未派标记（不再与"无估算"同符号）
       const betaRow = screen.getByText('Project Beta').closest('.requirements-row') as HTMLElement;
-      expect(betaRow.querySelector('.req-role--se')!.textContent).toContain('—');
-      expect(betaRow.querySelector('.req-role--mde')!.textContent).toContain('—');
+      expect(betaRow.querySelector('.req-role--se')!.textContent).toContain('2');
+      expect(betaRow.querySelector('.req-role--se')!.textContent).toContain('Unassigned');
+      expect(betaRow.querySelector('.req-role--mde')!.textContent).toContain('1');
+      expect(betaRow.querySelector('.req-role--mde')!.textContent).toContain('Unassigned');
+
+      // 无估算仍是 —（Portal Home Rework 没有 design_estimates）
+      const noEstimateRow = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      expect(noEstimateRow.querySelector('.req-role--se')!.textContent).toContain('—');
+      expect(noEstimateRow.querySelector('.req-role--mde')!.textContent).toContain('—');
     });
 
     // U13/U14(2026-10-17,IP-06d 第一批):分配先预览再确认;0 工作量保护
@@ -769,6 +776,46 @@ describe('Requirements Board (需求台)', () => {
       expect(betaRow.querySelector('.req-effort')!.textContent).toBe('—');
     });
 
+    // I21a/F-03: parseFloat 会把 1,5 存成 1、12k 存成 12，abc 静默关面；
+    // 现在非法输入保持编辑面 + 行内错误，不发 mutation。
+    test('numeric cells reject malformed input without writing', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Login Rework')).toBeInTheDocument());
+      const row = screen.getByText('Portal Login Rework').closest('.requirements-row') as HTMLElement;
+      (api.projects.update as jest.Mock).mockClear();
+
+      for (const bad of ['1,5', 'abc', '12k']) {
+        fireEvent.click(row.querySelector('.req-kloc')!);
+        const input = document.querySelector('.req-kloc-input') as HTMLInputElement;
+        fireEvent.change(input, { target: { value: bad } });
+        fireEvent.blur(input);
+        await waitFor(() => expect(document.querySelector('.req-inline-edit-error')).not.toBeNull());
+        expect(document.querySelector('.req-inline-edit-error')!.textContent).toContain('Enter a number');
+        expect(document.querySelector('.req-kloc-input')).not.toBeNull(); // 编辑面保持
+        expect(api.projects.update).not.toHaveBeenCalled();
+        fireEvent.keyDown(input, { key: 'Escape' });
+      }
+
+      // 合法值正常保存
+      fireEvent.click(row.querySelector('.req-kloc')!);
+      const okInput = document.querySelector('.req-kloc-input') as HTMLInputElement;
+      fireEvent.change(okInput, { target: { value: '1.5' } });
+      fireEvent.blur(okInput);
+      await waitFor(() => {
+        expect(api.projects.update).toHaveBeenCalledWith('proj-1a', { estimated_kloc: 1.5 });
+      });
+    });
+
+    test('I21a/§8: primary-dev cell title carries pct and window', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
+      const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      const title = row.querySelector('.req-primary')!.getAttribute('title') || '';
+      expect(title).toContain('100%');
+      expect(title).toContain('2026-11-01');
+      expect(title).toContain('2026-11-30');
+    });
+
     test('component filter narrows rows client-side', async () => {
       renderComponent();
 
@@ -779,6 +826,24 @@ describe('Requirements Board (需求台)', () => {
       fireEvent.change(screen.getByTestId('component-filter'), { target: { value: 'HCCL_驱动组' } });
       expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       expect(screen.queryByText('Project Beta')).not.toBeInTheDocument();
+    });
+
+    test('I21a/F-02: every toolbar select has an accessible name', async () => {
+      const { container } = renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
+
+      const selects = Array.from(container.querySelectorAll('.projects-toolbar select'));
+      expect(selects.length).toBe(6);
+      for (const select of selects) {
+        const name = select.getAttribute('aria-label')?.trim();
+        if (!name) throw new Error(`select without accessible name: ${select.outerHTML}`);
+      }
+      // 任务视图行里的个人视图选择器同样要有名（不在 .projects-toolbar 内）
+      expect(screen.getByTestId('personal-view-select').getAttribute('aria-label')).toBeTruthy();
+
+      // 重置按钮在筛选激活后出现，也必须有名
+      fireEvent.change(screen.getByTestId('component-filter'), { target: { value: 'HCCL_驱动组' } });
+      expect(screen.getByTestId('reset-filters').getAttribute('aria-label')).toBeTruthy();
     });
 
     test('row click does not fire when clicking edit triggers', async () => {
@@ -1143,7 +1208,7 @@ describe('Requirements Board (需求台)', () => {
       await waitFor(() => {
         expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       });
-      expect(screen.getByText(/2 requirements · 2 AR/)).toBeInTheDocument();
+      expect(screen.getByText(/2 requirements \+ 2 AR/)).toBeInTheDocument();
     });
 
     test('filtered-empty differs from no-data and offers one-click clear', async () => {
@@ -1556,6 +1621,12 @@ describe('Task views (U15)', () => {
   });
 
   test('六 chips 计数来自行级事实(一每视图),与树过滤同源', async () => {
+    // I21a/F-10: 风险字段必须完整才能计数——先补齐布尔，计数断言才成立
+    const completeRows = viewRows.map((row) => ({ has_conflict: false, is_overdue: false, ...row }));
+    (api.projects.boardFeed as jest.Mock).mockResolvedValue({
+      data: { data: { data: completeRows, total: completeRows.length } }
+    });
+    (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: completeRows } });
     renderBoard();
     await waitFor(() => expect(screen.getByText('Clean SR')).toBeInTheDocument());
 
@@ -1565,6 +1636,17 @@ describe('Task views (U15)', () => {
     expect(screen.getByTestId('task-view-hasConflict').textContent).toContain('1');
     expect(screen.getByTestId('task-view-pendingSchedule').textContent).toContain('1');
     expect(screen.getByTestId('task-view-pendingBackfill').textContent).toContain('1');
+  });
+
+  test('I21a/F-10: 风险字段缺失时 chip 显"数据不可用"而非 0', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Clean SR')).toBeInTheDocument());
+
+    for (const id of ['hasConflict', 'overdue']) {
+      const count = screen.getByTestId(`task-view-${id}`).querySelector('.task-view-count')!;
+      expect(count.textContent).toBe('—');
+      expect(count.getAttribute('data-unknown')).toBe('true');
+    }
   });
 
   test('点 chip 过滤=树语义(命中 AR 的整树保留为上下文,含未命中兄弟),再点取消恢复', async () => {
@@ -1809,6 +1891,7 @@ describe('Column presets & row detail (U16)', () => {
     // 迭代窗口与实名投入
     expect(drawer.textContent).toContain('26FW43');
     expect(drawer.textContent).toContain('李开发');
+    expect(drawer.textContent).toContain('100%');
     // 键盘: Esc 关闭(监听在 document 上)
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByTestId('row-detail-drawer')).not.toBeInTheDocument());

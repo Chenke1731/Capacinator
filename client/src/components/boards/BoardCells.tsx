@@ -35,6 +35,14 @@ function workdaysBetween(start: string, end: string): number {
   return Math.max(days, 1);
 }
 
+/** I21a/F-03: 数字格严格解析——只接受十进制整数/小数；`1,5`/`12k`/`abc` 返回 null。 */
+export function parseStrictNumber(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!/^\d+(?:\.\d+)?$/.test(trimmed)) return null;
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : null;
+}
+
 /** 代码规模: KLOC 就地编辑(2026-09-23 裁决)——写入最新 LOC 评估记录,
  *  人月自动换算;pm 手动覆盖不被重置(覆盖是明确意图) */
 export function KlocCell({ project, kloc, derived, deviated, childTotal, onSaved }: { project: any; kloc: number | null; derived?: boolean; deviated?: boolean; childTotal?: number | null; onSaved: () => void }) {
@@ -42,6 +50,7 @@ export function KlocCell({ project, kloc, derived, deviated, childTotal, onSaved
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [invalid, setInvalid] = useState(false);
   const mutation = useMutation({
     mutationFn: (v: number | null) => api.projects.update(project.id, { estimated_kloc: v } as any),
     onSuccess: async () => {
@@ -52,29 +61,40 @@ export function KlocCell({ project, kloc, derived, deviated, childTotal, onSaved
   });
   if (editing) {
     return (
-      <input
-        className="inline-edit-input req-kloc-input inline-edit-input--expand"
-        value={draft}
-        autoFocus
-        placeholder={t('projects:scale.editPlaceholder')}
-        onChange={(e) => { setDraft(e.target.value); e.target.size = Math.max(2, e.target.value.length + 1); }}
-        onBlur={() => {
-          const trimmed = draft.trim();
-          if (trimmed === '') {
-            // 删空 = 清除自身值,回退到子行聚合推导(2026-09-29 用户裁决"恢复默认计算")
-            if (kloc != null) mutation.mutate(null);
+      <span className="req-inline-edit">
+        <input
+          className="inline-edit-input req-kloc-input inline-edit-input--expand"
+          value={draft}
+          autoFocus
+          aria-invalid={invalid || undefined}
+          placeholder={t('projects:scale.editPlaceholder')}
+          onChange={(e) => { setDraft(e.target.value); setInvalid(false); e.target.size = Math.max(2, e.target.value.length + 1); }}
+          onBlur={() => {
+            const trimmed = draft.trim();
+            if (trimmed === '') {
+              // 删空 = 清除自身值,回退到子行聚合推导(2026-09-29 用户裁决"恢复默认计算")
+              setInvalid(false);
+              if (kloc != null) mutation.mutate(null);
+              else setEditing(false);
+              return;
+            }
+            const n = parseStrictNumber(trimmed);
+            if (n == null) {
+              // I21a/F-03: 非法输入保持编辑面并显示错误,绝不静默改写
+              setInvalid(true);
+              return;
+            }
+            setInvalid(false);
+            if (n !== kloc) mutation.mutate(n);
             else setEditing(false);
-            return;
-          }
-          const n = parseFloat(trimmed);
-          if (!Number.isNaN(n) && n !== kloc) mutation.mutate(n);
-          else setEditing(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
-          if (e.key === 'Escape') setEditing(false);
-        }}
-      />
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
+            if (e.key === 'Escape') { setInvalid(false); setEditing(false); }
+          }}
+        />
+        {invalid && <span className="req-inline-edit-error" role="alert">{t('projects:board.invalidNumber')}</span>}
+      </span>
     );
   }
   /* 批 2E: 偏差/派生时 title 直接给"父级 vs 子项合计"数值对比——
@@ -103,6 +123,7 @@ export function EffortCell({ project, pm, overridden, derived, deviated, childTo
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [invalid, setInvalid] = useState(false);
   const mutation = useMutation({
     mutationFn: (v: number | null) => api.projects.update(project.id, { estimated_pm: v } as any),
     onSuccess: async () => {
@@ -113,29 +134,40 @@ export function EffortCell({ project, pm, overridden, derived, deviated, childTo
   });
   if (editing) {
     return (
-      <input
-        className="inline-edit-input req-effort-input inline-edit-input--expand"
-        value={draft}
-        autoFocus
-        placeholder={t('projects:effort.editPlaceholder')}
-        onChange={(e) => { setDraft(e.target.value); e.target.size = Math.max(2, e.target.value.length + 1); }}
-        onBlur={() => {
-          const trimmed = draft.trim();
-          if (trimmed === '') {
-            // 删空 = 清除覆盖值,回退到自动换算/子行聚合(2026-09-29"恢复默认计算")
-            if (overridden) mutation.mutate(null);
+      <span className="req-inline-edit">
+        <input
+          className="inline-edit-input req-effort-input inline-edit-input--expand"
+          value={draft}
+          autoFocus
+          aria-invalid={invalid || undefined}
+          placeholder={t('projects:effort.editPlaceholder')}
+          onChange={(e) => { setDraft(e.target.value); setInvalid(false); e.target.size = Math.max(2, e.target.value.length + 1); }}
+          onBlur={() => {
+            const trimmed = draft.trim();
+            if (trimmed === '') {
+              // 删空 = 清除覆盖值,回退到自动换算/子行聚合(2026-09-29"恢复默认计算")
+              setInvalid(false);
+              if (overridden) mutation.mutate(null);
+              else setEditing(false);
+              return;
+            }
+            const n = parseStrictNumber(trimmed);
+            if (n == null) {
+              // I21a/F-03: 非法输入保持编辑面并显示错误,绝不静默改写
+              setInvalid(true);
+              return;
+            }
+            setInvalid(false);
+            if (n !== pm) mutation.mutate(n);
             else setEditing(false);
-            return;
-          }
-          const n = parseFloat(trimmed);
-          if (!Number.isNaN(n) && n !== pm) mutation.mutate(n);
-          else setEditing(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
-          if (e.key === 'Escape') setEditing(false);
-        }}
-      />
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
+            if (e.key === 'Escape') { setInvalid(false); setEditing(false); }
+          }}
+        />
+        {invalid && <span className="req-inline-edit-error" role="alert">{t('projects:board.invalidNumber')}</span>}
+      </span>
     );
   }
   const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -353,6 +385,12 @@ export function RoleCell({
             <Avatar name={person.person_name} />
             <span className="req-role-person">{person.person_name}</span>
             {pm != null && <span className="req-role-pm">{pm}</span>}
+          </>
+        ) : pm != null ? (
+          /* I21a/F-01: 未派人仍显示估算值——"待配人"筛选下 SE/MDE 不能与"无估算"同符号 */
+          <>
+            <span className="req-role-pm">{pm}</span>
+            <span className="req-role-unassigned">{t('projects:roleCell.unassigned')}</span>
           </>
         ) : (
           <span className="text-muted">—</span>
@@ -593,7 +631,16 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
   return (
     <span ref={pop.anchorRef} className="req-primary-wrap req-col--primary" onClick={(e) => e.stopPropagation()}>
       <button type="button" className="req-primary req-editable"
-              title={primary ? t('projects:primaryDev.editHint') : t('projects:primaryDev.hint')}
+              title={primary
+                ? [
+                    primary.person_name,
+                    `${primary.allocation_pct}%`,
+                    primary.start_date
+                      ? `${String(primary.start_date).slice(0, 10)} → ${primary.end_date ? String(primary.end_date).slice(0, 10) : '?'}`
+                      : null,
+                    t('projects:primaryDev.editHint')
+                  ].filter(Boolean).join(' · ')
+                : t('projects:primaryDev.hint')}
               onClick={() => { setQ(''); pop.toggle(); }}>
         {primary ? (
           <>

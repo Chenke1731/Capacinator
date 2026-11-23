@@ -497,6 +497,16 @@ export function Projects() {
     [demandRows, attrMatch]
   );
 
+  /** I21a/F-10: 风险两视图依赖服务端布尔字段——字段缺失时计数不可信，
+   *  必须显"数据不可用"而不是 0（0 会被读成"确认无冲突/无逾期"）。 */
+  const taskViewUnknown = useMemo(() => {
+    const rows = demandRows.filter(attrMatch);
+    return {
+      hasConflict: rows.some((r: any) => r.has_conflict == null),
+      overdue: rows.some((r: any) => r.is_overdue == null)
+    };
+  }, [demandRows, attrMatch]);
+
   /** U19 树筛选谓词(单源): trees 保留逻辑与命中高亮共用同一 match */
   const treeFilterActive = Boolean(
     filters.search || filters.tag_id || filters.component || filters.subtype
@@ -1034,6 +1044,7 @@ export function Projects() {
         <select
           data-testid="lifecycle-filter"
           className="board-select"
+          aria-label={t('projects:lifecycle.filterLabel')}
           value={filters.lifecycle_state}
           onChange={(e) => setFilters((prev) => ({ ...prev, lifecycle_state: e.target.value }))}
         >
@@ -1045,6 +1056,7 @@ export function Projects() {
         <select
           data-testid="tag-filter"
           className="board-select"
+          aria-label={t('projects:tags.filterLabel')}
           value={filters.tag_id}
           onChange={(e) => setFilters((prev) => ({ ...prev, tag_id: e.target.value }))}
         >
@@ -1054,6 +1066,7 @@ export function Projects() {
         <select
           data-testid="component-filter"
           className="board-select"
+          aria-label={t('projects:board.filterComponent')}
           value={filters.component}
           onChange={(e) => setFilters((prev) => ({ ...prev, component: e.target.value }))}
         >
@@ -1063,6 +1076,7 @@ export function Projects() {
         <select
           data-testid="subtype-filter"
           className="board-select"
+          aria-label={t('projects:board.filterSubtype')}
           value={filters.subtype}
           onChange={(e) => setFilters((prev) => ({ ...prev, subtype: e.target.value }))}
         >
@@ -1073,6 +1087,7 @@ export function Projects() {
         <select
           data-testid="product-filter"
           className="board-select"
+          aria-label={t('projects:board.colVersion')}
           value={filters.product_version}
           onChange={(e) => setFilters((prev) => ({ ...prev, product_version: e.target.value }))}
         >
@@ -1083,6 +1098,7 @@ export function Projects() {
         <select
           data-testid="release-filter"
           className="board-select"
+          aria-label={t('projects:board.colRelease')}
           value={filters.release_version}
           onChange={(e) => setFilters((prev) => ({ ...prev, release_version: e.target.value }))}
         >
@@ -1096,6 +1112,7 @@ export function Projects() {
             data-testid="reset-filters"
             className="board-reset"
             title={t('projects:board.resetFilters')}
+            aria-label={t('projects:board.resetFilters')}
             onClick={() => { setSearchInput('');
               setFilters({
               search: '', lifecycle_state: '', tag_id: '', component: '', subtype: '',
@@ -1156,7 +1173,9 @@ export function Projects() {
         >
           {t('projects:taskViews.all')}
         </button>
-        {TASK_VIEW_IDS.map((v) => (
+        {TASK_VIEW_IDS.map((v) => {
+          const unknown = (v === 'hasConflict' || v === 'overdue') && taskViewUnknown[v];
+          return (
           <button
             key={v}
             type="button"
@@ -1169,9 +1188,16 @@ export function Projects() {
             onClick={() => setTaskView((cur) => (cur === v ? '' : v))}
           >
             {t(`projects:taskViews.${v}`)}
-            <span className="task-view-count">{taskCounts[v]}</span>
+            <span
+              className="task-view-count"
+              data-unknown={unknown || undefined}
+              title={unknown ? t('projects:taskViews.unknownCount') : undefined}
+            >
+              {unknown ? '—' : taskCounts[v]}
+            </span>
           </button>
-        ))}
+          );
+        })}
         {warningFilter && (() => {
           const count = demandRows.filter((p: any) => attrMatch(p) && (p.lifecycle_warnings ?? []).includes(warningFilter)).length;
           return (
@@ -1205,6 +1231,7 @@ export function Projects() {
           <select
             data-testid="personal-view-select"
             className="board-select"
+            aria-label={t('projects:taskViews.myViews')}
             value={appliedPersonalView}
             onChange={(e) => restorePersonalView(e.target.value)}
           >

@@ -43,18 +43,39 @@ const CASES = [
     [1366, 1600].map((vw) => ({ preset, vw }))
   ),
   { preset: 'default', vw: 2552 },
-  { preset: 'default', vw: 1600, bulk: true }
+  { preset: 'default', vw: 1600, bulk: true },
+  // I21a/F-09: en 表头比 zh 宽（"Priority"），单独跑两档文本 Range
+  { preset: 'default', vw: 1366, lang: 'en-US' },
+  { preset: 'default', vw: 1600, lang: 'en-US' }
 ];
 
 const collect = () => {
   const thead = document.querySelector('.requirements-thead');
   if (!thead) return { error: 'thead not found' };
-  const headers = [...thead.children].map((el) => ({
-    col: el.dataset.col ?? null,
-    text: el.textContent.trim().slice(0, 12),
-    visible: el.getClientRects().length > 0,
-    w: Math.round(el.getBoundingClientRect().width)
-  }));
+  const headers = [...thead.children].map((el) => {
+    // 表头文本截断必须用文本 Range——表头 scrollWidth 会被绝对定位的
+    // 列宽手柄撑大（EXP-016 假阳性），这里只量直接文本节点。
+    const labelNode = [...el.childNodes].find(
+      (n) => n.nodeType === Node.TEXT_NODE && String(n.textContent ?? '').trim() !== ''
+    );
+    let textW = null;
+    let availW = null;
+    if (labelNode) {
+      const range = document.createRange();
+      range.selectNodeContents(labelNode);
+      textW = range.getBoundingClientRect().width;
+      const cs = getComputedStyle(el);
+      availW = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    }
+    return {
+      col: el.dataset.col ?? null,
+      text: el.textContent.trim().slice(0, 12),
+      visible: el.getClientRects().length > 0,
+      w: Math.round(el.getBoundingClientRect().width),
+      textW,
+      availW
+    };
+  });
   const rows = [...document.querySelectorAll('.requirements-row')].slice(0, 3);
   const rowCounts = rows.map(
     (r) => [...r.children].filter((c) => c.getClientRects().length > 0).length
@@ -76,7 +97,7 @@ try {
     const url = `${auditEnvironment.base}/projects${c.preset !== 'default' ? `?preset=${c.preset}` : ''}`;
     const context = await browser.newContext({ viewport: { width: c.vw, height: 900 } });
     try {
-      const s = await setupReadOnlyPage(context, auth, 'light', { language: 'zh-CN' });
+      const s = await setupReadOnlyPage(context, auth, 'light', { language: c.lang ?? 'zh-CN' });
       await s.page.goto(url, { waitUntil: 'networkidle' });
       await s.page.waitForSelector('.requirements-thead', { timeout: 15000 });
       await s.page.waitForTimeout(600);
@@ -94,6 +115,11 @@ try {
         }
         const zeroW = visible.filter((h) => h.w < 2).map((h) => h.col ?? h.text);
         if (zeroW.length) fails.push(`[${tag}] 0 宽可见表头: ${zeroW.join(',')}`);
+        // I21a/F-09: 文本 Range 超出内容盒 = 表头被截断/压到相邻列
+        const clipped = visible
+          .filter((h) => h.textW != null && h.availW != null && h.textW > h.availW + 1)
+          .map((h) => `${h.col ?? h.text} (${Math.round(h.textW)}>${Math.round(h.availW)})`);
+        if (clipped.length) fails.push(`[${tag}] 表头文本超出列宽: ${clipped.join(', ')}`);
         if (snapshot.rowCount === 0) {
           fails.push(`[${tag}] 无渲染行(行级计数检查跳过,但 fixture 板应有数据)`);
         } else {
@@ -113,9 +139,9 @@ try {
         fails.push(...check(snap, 'bulk'));
       }
       if (s.errors.length) fails.push(`page errors: ${s.errors.slice(0, 3).join(' | ')}`);
-      results.push({ case: `${c.preset}@${c.vw}${c.bulk ? '+bulk' : ''}`, ok: fails.length === 0, fails });
+      results.push({ case: `${c.preset}@${c.vw}${c.lang ? `+${c.lang}` : ''}${c.bulk ? '+bulk' : ''}`, ok: fails.length === 0, fails });
     } catch (e) {
-      results.push({ case: `${c.preset}@${c.vw}${c.bulk ? '+bulk' : ''}`, ok: false, fails: [String(e.message).slice(0, 200)] });
+      results.push({ case: `${c.preset}@${c.vw}${c.lang ? `+${c.lang}` : ''}${c.bulk ? '+bulk' : ''}`, ok: false, fails: [String(e.message).slice(0, 200)] });
     } finally {
       await context.close();
     }

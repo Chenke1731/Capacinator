@@ -1092,7 +1092,7 @@ input[type="checkbox"] {
 .lifecycle-state-badge--pending_rat { background: var(--bg-secondary); color: var(--text-secondary); }
 .lifecycle-state-badge--nok { background: var(--status-warning-soft); color: var(--status-warning-text); }
 .lifecycle-state-badge--backlog { background: var(--bg-secondary); color: var(--text-tertiary); }
-.lifecycle-state-badge--scheduled { background: var(--primary-light); color: var(--primary-text); } /* 深 3.47→5.2; 浅色 2768 行压深 */
+.lifecycle-state-badge--scheduled { background: var(--status-info-soft); color: var(--status-info-text); } /* I21a/F-09: --primary-light 从未定义(computed 透明);改绑已定义信息软底 */
 .lifecycle-state-badge--in_iteration { background: var(--status-success-soft); color: var(--status-success-text); }
 /* 批 3F: delivered 降为终态中性(同 backlog 族)——绿色留给"进行中",
    终态不再与告警/风险抢注意力;teal 文字保留在行详情/图例语义里 */
@@ -1580,6 +1580,12 @@ input[type="checkbox"] {
 /* 人员名保全;时间窗口段允许收缩省略——flex:none 会让内容直溢出按钮盒
    搭到操作列(2026-09-23 接手验收: verify:site 碰撞×2 的真溢出项) */
 .req-primary-person, .req-role-person, .req-role-pm { flex: none; }
+/* I21a/F-01: 未派人但有估算时，值后面跟"未派"标记（不再是 —） */
+.req-role-unassigned {
+  font-size: var(--b-fs-meta);
+  color: var(--text-tertiary);
+  flex: none;
+}
 .req-primary-window {
   flex: 0 1 auto;
   min-width: 0;
@@ -2293,6 +2299,12 @@ input[type="checkbox"] {
   padding-right: 8px;
 }
 .requirements-thead > span.req-select--head { position: relative; }
+/* I21a §9: 优先级列 56px 里 en "Priority"(50px) 被 8px 手柄让位挤掉 2px；
+   该列左右各留 2px 即可（文字本来居中，不影响手柄与视觉线） */
+.requirements-thead > span[data-col="priority"] {
+  padding-left: 2px;
+  padding-right: 2px;
+}
 .requirements-thead {
   display: grid;
     /* 批 2C: 全列档字面量=内容地板(见 lib/reqBoardColumns 注释);名称封顶
@@ -2348,10 +2360,12 @@ input[type="checkbox"] {
 }
 .req-col-grip {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  right: -5px;
-  width: 10px;
+  /* I21a/F-05: 透明命中区 ≥24×24（视觉线仍是 3px，见 ::after） */
+  top: 50%;
+  transform: translateY(-50%);
+  right: -12px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2500,6 +2514,18 @@ body.req-col-dragging * {
    不被截断;并行会话的 auto-width(Nch) 在行内 style,此规则做兜底下限 */
 .inline-edit-input.inline-edit-input--expand {
   min-width: max(100%, 80px);
+}
+/* I21a/F-03: 非法数字保持编辑面 + 行内错误（不静默改写、不关编辑） */
+.req-inline-edit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.req-inline-edit-error {
+  font-size: var(--b-fs-meta);
+  color: var(--status-danger-text);
+  white-space: nowrap;
 }
 /* 值按钮撑满整格 + 热区外延(2026-09-23 方案A): 透明热区向两侧各延伸
    8px 覆盖列间隙大部分(间隙 20px 中吃 16px,剩 4px 缓冲给相邻列);
@@ -3152,7 +3178,7 @@ body.req-col-dragging * {
 [data-theme='light'] .projects-board .lifecycle-state-badge--pending_rat { color: var(--text-tertiary); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--nok { color: var(--status-warning-text); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--backlog { color: var(--text-tertiary); }
-[data-theme='light'] .projects-board .lifecycle-state-badge--scheduled { color: var(--primary-text); }
+[data-theme='light'] .projects-board .lifecycle-state-badge--scheduled { color: var(--status-info-text); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--in_iteration { color: var(--status-success-text); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--delivered { color: var(--text-secondary); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--cancelled { color: var(--status-danger-text); }

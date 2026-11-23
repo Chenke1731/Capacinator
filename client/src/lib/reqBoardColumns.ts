@@ -43,7 +43,7 @@ export const REQ_COLUMNS = [
   { key: 'version', def: [56, 56, 56], min: 56, max: 200 },
   { key: 'release', def: [96, 96, 96], min: 48, max: 200 },
   { key: 'iter', def: [96, 96, 96], min: 60, max: 200, kind: 'cap', cap: [112, 112, 112] }, /* 迭代窗口(拆列 2026-09-23;地板 96=日期 88+呼吸) */
-  { key: 'priority', def: [52, 52, 52], min: 40, max: 120 },
+  { key: 'priority', def: [56, 56, 56], min: 40, max: 120 }, /* I21a/F-09: +4 给 zh"优先级"/en"Priority" 表头文本，档位总宽仍在中档 1298 / 紧凑 1066 预算内 */
   { key: 'primary', def: [96, 96, 0], min: 56, max: 200 },
   { key: 'actions', def: [112, 112, 112], min: 64, max: 200 }
 ] as const;

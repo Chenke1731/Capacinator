@@ -44,7 +44,13 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
     ? `${row.mde_assignment.person_name} · ${row.mde_assignment.allocation_pct}%`
     : (row.design_estimates?.mde != null ? `${t('projects:rowDetail.estimateOnly')} ${row.design_estimates.mde}pm` : '—');
   const primary = row.primary_dev
-    ? `${row.primary_dev.person_name}${row.primary_dev.end_date ? ` → ${String(row.primary_dev.end_date).slice(0, 10)}` : ''}`
+    ? [
+        row.primary_dev.person_name,
+        row.primary_dev.allocation_pct != null ? `${row.primary_dev.allocation_pct}%` : null,
+        row.primary_dev.start_date || row.primary_dev.end_date
+          ? `${row.primary_dev.start_date ? String(row.primary_dev.start_date).slice(0, 10) : '?'} → ${row.primary_dev.end_date ? String(row.primary_dev.end_date).slice(0, 10) : '?'}`
+          : null
+      ].filter(Boolean).join(' · ')
     : '—';
   const tags = (row.tags ?? []).map((tag: any) => tag.name).join('、') || '—';
   /* 批 2D/2E: 组行只读聚合从既有 childRows 就地算(零状态传递)——

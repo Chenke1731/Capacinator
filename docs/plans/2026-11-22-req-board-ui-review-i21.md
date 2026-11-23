@@ -131,6 +131,21 @@
 
 ## 4. I21b 第二批：解释面/一致性（交付完成线）
 
+**完成块（2026-11-23，`79aab4bf`；颜色证据 `7e27181c`）**
+
+| 项 | 结果 | 证据 / 变异 |
+|---|---|---|
+| ① F-04 行级风险信号 | 冲突/逾期在状态格内各给 16px 图标（AlertTriangle / Clock，`role=img` + title/aria-label）；侧栏新增"风险"区（布尔先行，无 who/how much）；名称格不被挤占（旧文本徽章会顶掉 AR 按钮，states 实测硬裁切） | 组件测试（筛选后冲突行有图标；侧栏风险区文本）；states 双主题 103/103 |
+| ② F-08 首字头像 | 密集格改 6px Okabe-Ito 色点；人名不再重复首字，宽度让给 %/人月 | 组件测试（`.req-person-dot` 存在、`.req-avatar` 不在密集格）；CSS 契约（变异 5px 红） |
+| ③ 侧栏同口径 | priority 用表格的 `P{level}·{rank}`；release/iteration/primary 空值词与表格一致；SR 行补子行聚合（SE Σ、MDE Σ、迭代名+窗口、主投入人数） | 组件测试（Alpha 侧栏：表格优先级文本、Σ1.5/Σ0.8、1 primary dev、两个迭代名） |
+| ④ 任务视图说明 | 可见"任务视图（计数可重叠）"标签；风险两项前加分隔线 | 组件测试（标签文本 + `.task-views-sep`） |
+| ⑤ F-06 列宽键盘入口 | 表头 actions 格新增 Radix 菜单（重置列宽 / 自适应列宽）；自适应按渲染行内容宽取值并夹 min/max；触发器 24×24 | 组件测试（打开菜单→重置后 localStorage 清空；Radix 按钮即键盘可达）；实现自适应但未加专项断言 |
+| ⑥ F-07 同排等高 | 个人视图 select/按钮/命名框统一 32；工具栏搜索输入 40 与 select 同高 | 静态 CSS 契约（变异 26/5px 红）；states 同排等高切片 103/103 |
+
+**守卫修复（本批实证）**：states 发现式点击原先缓存 (x,y)；布局变化后"未投入格"的坐标落到批量删除钮，触发 2 次被隔离的 `POST /api/projects/batch-delete`，只读走查红。改为每次点击前按类名族重新定位 + 落点破坏性文案二次校验；修复后 states projects 103/103、零业务写请求，`--selftest` 12/12。**布局类批次必须重跑 states**。
+
+验证：client 103 suites / 1818 tests；board alignment 12/12（含 en-US 文本 Range）；states projects 103/103（双主题、零写）；颜色证据已 refresh。残留：F-04 的"谁超载/超多少"待服务端字段；F-06 自适应无专项断言；states 检查条数随开发库数据/触发器而变（零失败为准）。
+
 ### ① F-04 冲突/逾期行级信号（已裁决最小形态）
 
 - 位置：`taskViews.ts:44-49`（仅筛选谓词）；行类无 conflict/overdue（`Projects.tsx:1295-1400`）；侧栏无风险区。截图橙左边条是 lifecycle 告警非冲突。

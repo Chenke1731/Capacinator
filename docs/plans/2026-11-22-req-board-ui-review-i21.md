@@ -189,6 +189,18 @@
 
 ## 5. I21c 第三批：键盘止血 + 打磨（不阻塞"通过"）
 
+**完成块（2026-11-23，`ce11e56c`；颜色证据 `06c78a05`）**
+
+| 项 | 结果 | 证据 / 变异 |
+|---|---|---|
+| ① F-11 键盘止血 | 每行 Tab 停点 = checkbox + 名称（普通/子行，Enter/Space 开侧栏）或 SR 展开钮 + 3 个行操作 = ≤5；全部格子编辑器（KLOC/人力/版本/角色/主投入/迭代/优先级/标签/组件/编号/AR 新增）、生命周期徽章/推进钮、告警 chip 均 `tabIndex=-1`；指针与气泡行为不变 | 组件测试遍历每行可聚焦元素 ≤5；名称 Enter 打开侧栏；IME 守卫过 |
+| ② F-12 空态动作 | 全局空态内新增"新增需求"按钮，直接开新建弹窗 | 组件测试（空数据 → `.requirements-empty-add` → 弹窗） |
+| ③ F-13 SR 分布单位 | 每个分布项 title = "N 项 · 状态"（en "N item(s) · state"） | 文案键 + 现有 SR 渲染测试 |
+| ④ F-14 名称截断 | 名称本身是键盘入口（Enter/Space 开行详情），不再只有 title | 同 ① 的键盘用例 |
+| ⑤ 打磨 | KLOC/人力列右对齐 + tabular-nums；行内图标按钮补 aria-label；en 主投入列 "Staffing"→"Lead dev"；看板新建按钮文案统一"新增需求" | 静态 CSS 契约（数字对齐）+ 行操作 aria-label 断言 + 表头测试 |
+
+验证：client 103 suites / 1822 tests；states projects 159/159（双主题、零业务写）；board alignment 12/12；IME Enter 守卫通过；颜色证据已 refresh。残留：每行 ≤5 是 DOM tabindex 断言（jsdom 无真实 Tab 序列），浏览器端未加键盘脚本；"项目/需求"术语只在看板内统一（全局 ProjectModal/其他页面仍用"项目"，属产品级改名）；完整网格化 roving 仍另立项。
+
 ### ① F-11 键盘止血（已裁决先止血）
 
 - 位置：`Projects.tsx:1301-1626`（单行 14–16 Tab 停点；34 顶层+11 AR ≈500+，无 grid/roving）。

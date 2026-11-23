@@ -192,6 +192,17 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
+# 接口信封冻结守卫(I22b 债-5): 新端点必须返回 { data } / { success } /
+# { error, message }。全量统一是 176+ 处的大改,存量按文件冻结、只降不升——
+# 新增裸数组/自定义对象/不可证明形状的 res.json 即红。
+echo "── Response envelope freeze ──"
+node scripts/check-response-envelope.mjs
+if [ $? -ne 0 ]; then
+  echo "✗ Response envelope violation — commit blocked"
+  echo "  新端点返回 { data } / { success } / { error, message };迁移存量后跑 --update-baseline 下调"
+  exit 1
+fi
+
 # UI CSS 三层守卫（2026-11-13 I02p）：跨文件重复类基线 + 页面作用域基线。
 # 背景：People.css 死规则 .insights-section... 以更高特异度覆盖 PersonDetails
 # 标题色（浅色主题白字不可见）；这两条静态守卫在提交时拦截新增泄漏。

@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { isImeComposing } from '../lib/ime';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { flattenTrees, type FlatRow } from '../lib/demandTree';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, Edit2, Trash2, Tag, ChevronDown, ChevronRight, Search, X, GitBranch, CornerDownRight, Info, MoreHorizontal } from 'lucide-react';
+import { Plus, Edit2, Trash2, Tag, ChevronDown, ChevronRight, Search, X, GitBranch, CornerDownRight, Info, MoreHorizontal, SlidersHorizontal, AlertTriangle, Clock } from 'lucide-react';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
@@ -48,6 +48,31 @@ import './Projects.css';
  */
 
 /** 优先级/负责人/标签三列由 EditableCells 提供(锚定气泡就地编辑) */
+
+/** I21b/F-04: 冲突/逾期的最小行内信号（布尔先行；原因/超载量在行详情侧栏）。
+ *  放在状态格内：图标 16px，不与名称格的标签/AR 按钮抢宽。 */
+function RiskIcons({ row }: { row: Record<string, any> }) {
+  const { t } = useTranslation();
+  const conflict = row.has_conflict === true;
+  const overdue = row.is_overdue === true;
+  if (!conflict && !overdue) return null;
+  return (
+    <span className="req-risk-icons">
+      {conflict && (
+        <span className="req-risk-icon req-risk-icon--conflict" data-testid="risk-icon-conflict"
+              role="img" aria-label={t('projects:board.riskConflict')} title={t('projects:board.riskConflictHint')}>
+          <AlertTriangle size={12} />
+        </span>
+      )}
+      {overdue && (
+        <span className="req-risk-icon req-risk-icon--overdue" data-testid="risk-icon-overdue"
+              role="img" aria-label={t('projects:board.riskOverdue')} title={t('projects:board.riskOverdueHint')}>
+          <Clock size={12} />
+        </span>
+      )}
+    </span>
+  );
+}
 
 /** 编号列: 每行(顶层/SR/子行)统一就地编辑,自由文本——前缀(SRxxx/ARxxx)
     自述粒度,混排世界粒度是事项属性不是树结构位置(2026-09-22 裁决) */
@@ -890,6 +915,29 @@ export function Projects() {
       return {};
     }
   });
+
+  /* I21b/F-06: 键盘可达的列宽入口（表头 Radix 菜单）——
+     重置=清空持久化；自适应=按当前渲染行的内容宽取每列最大值并夹到 min/max */
+  const resetAllWidths = () => {
+    setColWidths({});
+    localStorage.removeItem(REQ_WIDTHS_STORE);
+  };
+  const autoFitWidths = () => {
+    const table = tableRef.current;
+    if (!table) return;
+    const next: Partial<Record<ReqColKey, number>> = {};
+    for (const col of REQ_COLUMNS) {
+      const cells = table.querySelectorAll<HTMLElement>(`.requirements-row .req-col--${col.key}`);
+      let max = 0;
+      cells.forEach((cell) => {
+        if (!cell.getClientRects().length) return;
+        max = Math.max(max, cell.scrollWidth);
+      });
+      if (max > 0) next[col.key] = clampWidth(col, max + 8);
+    }
+    setColWidths(next);
+    localStorage.setItem(REQ_WIDTHS_STORE, JSON.stringify(next));
+  };
   /* 三档阈值/档位隐藏集唯一真相在 lib/reqBoardColumns(tierOf/TIER_HIDDEN),
      与 App.css @media 断点同源;对齐守卫从同一模块取期望集,勿在此复制 */
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1600;
@@ -1164,6 +1212,7 @@ export function Projects() {
           (树语义:AR 命中保 SR 上下文),再点取消;计数随属性筛选上下文(与表格
           同源,lib/taskViews 单一真相)。右侧个人视图:保存/恢复/删除本页上下文 */}
       <div className="task-views" data-testid="task-views" role="group" aria-label={t('projects:taskViews.groupLabel')}>
+        <span className="task-views-label">{t('projects:taskViews.groupLabelOverlap')}</span>
         <button
           type="button"
           data-testid="task-view-all"
@@ -1176,8 +1225,9 @@ export function Projects() {
         {TASK_VIEW_IDS.map((v) => {
           const unknown = (v === 'hasConflict' || v === 'overdue') && taskViewUnknown[v];
           return (
+          <Fragment key={v}>
+          {v === 'hasConflict' && <span className="task-views-sep" aria-hidden="true" />}
           <button
-            key={v}
             type="button"
             data-testid={`task-view-${v}`}
             /* 批 3F: 风险队列(hasConflict/overdue)非零时上色——"正常信息轻,待处理
@@ -1196,6 +1246,7 @@ export function Projects() {
               {unknown ? '—' : taskCounts[v]}
             </span>
           </button>
+          </Fragment>
           );
         })}
         {warningFilter && (() => {
@@ -1309,6 +1360,24 @@ export function Projects() {
             <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ['kloc', 'effort'].includes(colKey) ? ' col-r' : ''}`}
                   title={t(`projects:board.colHints.${colKey}`, { defaultValue: t(key) })}>
               {t(key)}
+              {colKey === 'actions' && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="req-col-menu-btn"
+                      aria-label={t('projects:board.columnMenu')}
+                      title={t('projects:board.columnMenuHint')}
+                    >
+                      <SlidersHorizontal size={12} />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem onSelect={resetAllWidths}>{t('projects:board.resetWidths')}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={autoFitWidths}>{t('projects:board.autoFitWidths')}</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
               {colKey !== 'actions' && ( /* 2026-09-23 修: 硬编码 i<10 漏掉后加的列 */
                 <ColumnGrip colKey={colKey} widths={colWidths} setWidths={setColWidths} />
               )}
@@ -1372,6 +1441,7 @@ export function Projects() {
 
               <span className="req-cell-center req-col--lifecycle" onClick={(e) => e.stopPropagation()}>
                 <LifecycleCellControls project={project} />
+                <RiskIcons row={project} />
               </span>
 
               {colVisible('kloc') && <KlocCell project={project} kloc={project.estimation_summary?.kloc ?? null} onSaved={() => handleCellSaved(project.id)} />}
@@ -1496,6 +1566,7 @@ export function Projects() {
                     {t('projects:board.srStatesMore', { count: agg.states.length - 2 })}
                   </span>
                 )}
+                <RiskIcons row={project} />
               </span>
 
               {/* SR 规模/人月(2026-09-23 用户裁决"参数都可调"):
@@ -1604,8 +1675,9 @@ export function Projects() {
                     {colVisible('component') && <ComponentCell project={child} options={componentOptions} onSaved={() => handleCellSaved(child.id)} />}
 
                     <span className="req-cell-center req-col--lifecycle" onClick={(e) => e.stopPropagation()}>
-                      <LifecycleCellControls project={child} />
-                    </span>
+                    <LifecycleCellControls project={child} />
+                    <RiskIcons row={child} />
+                  </span>
 
                     {colVisible('kloc') && <KlocCell project={child} kloc={child.estimation_summary?.kloc ?? null} onSaved={() => handleCellSaved(child.id)} />}
                     {colVisible('effort') && <EffortCell project={child} pm={child.estimation_summary?.pm ?? null} overridden={child.estimation_summary?.pm_overridden} onSaved={() => handleCellSaved(child.id)} />}
@@ -1742,6 +1814,9 @@ export function Projects() {
       {detailRow && (
         <RowDetailDrawer
           row={detailRow}
+          priorityLabel={priorityRanks.get(detailRow.id) != null
+            ? `P${Math.min(5, Math.max(1, Number(detailRow.priority) || 5))}·${priorityRanks.get(detailRow.id)}`
+            : `P${Math.min(5, Math.max(1, Number(detailRow.priority) || 5))}`}
           childRows={demandRows.filter((p: any) => p.parent_id === detailRow.id)}
           focusSection={detailFocus}
           onClose={closeDetail}

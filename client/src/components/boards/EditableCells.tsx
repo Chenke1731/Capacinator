@@ -96,6 +96,12 @@ export function Avatar({ name }: { name: string }) {
   );
 }
 
+/** I21b/F-08: 密集格不用首字头像（与姓名首字重复、挤占 %/人月），
+ *  只留 6px Okabe-Ito 色点做人员识别。 */
+export function PersonDot({ name }: { name: string }) {
+  return <span className="req-person-dot" aria-hidden style={{ background: personColor(name) }} />;
+}
+
 export function OwnerCell({ project, onSaved }: { project: any; onSaved: () => void }) {
   const { t } = useTranslation();
   const pop = useCellPopover('owner-pop', 262, 380);

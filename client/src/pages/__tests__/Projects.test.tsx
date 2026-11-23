@@ -846,6 +846,62 @@ describe('Requirements Board (需求台)', () => {
       expect(screen.getByTestId('reset-filters').getAttribute('aria-label')).toBeTruthy();
     });
 
+    test('I21b/F-04: conflict/overdue rows carry visible badges and a drawer risk section', async () => {
+      const rows = mockProjects.map((row) => ({
+        has_conflict: false,
+        is_overdue: false,
+        ...row,
+        ...(row.id === 'proj-1b' ? { has_conflict: true, is_overdue: true } : {})
+      }));
+      (api.projects.boardFeed as jest.Mock).mockResolvedValue({
+        data: { data: { data: rows, total: rows.length } }
+      });
+      (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: rows } });
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
+
+      const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      expect(within(row).getByTestId('risk-icon-conflict')).toBeInTheDocument();
+      expect(within(row).getByTestId('risk-icon-overdue')).toBeInTheDocument();
+
+      fireEvent.click(within(row).getByTestId('row-detail-btn'));
+      const drawer = await screen.findByTestId('row-detail-drawer');
+      expect(within(drawer).getByTestId('drawer-risk')).toBeInTheDocument();
+      expect(drawer.textContent).toContain('Conflict');
+      expect(drawer.textContent).toContain('Overdue');
+    });
+
+    test('I21b/F-08: dense person cells use a color dot, not the initial avatar', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Login Rework')).toBeInTheDocument());
+
+      const seRow = screen.getByText('Portal Login Rework').closest('.requirements-row') as HTMLElement;
+      expect(seRow.querySelector('.req-role--se .req-person-dot')).toBeTruthy();
+      expect(seRow.querySelector('.req-role--se .req-avatar')).toBeNull();
+
+      const pdRow = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      expect(pdRow.querySelector('.req-primary .req-person-dot')).toBeTruthy();
+      expect(pdRow.querySelector('.req-primary .req-avatar')).toBeNull();
+    });
+
+    test('I21b/③: drawer uses the table format and aggregates child rows', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
+
+      const alphaRow = screen.getByText('Project Alpha').closest('.requirements-row') as HTMLElement;
+      const tablePriority = alphaRow.querySelector('.req-pri')?.textContent;
+      expect(tablePriority).toBeTruthy();
+
+      fireEvent.click(within(alphaRow).getByTestId('row-detail-btn'));
+      const drawer = await screen.findByTestId('row-detail-drawer');
+      expect(drawer.textContent).toContain(tablePriority!);
+      expect(drawer.textContent).toContain('Σ 1.5pm');
+      expect(drawer.textContent).toContain('Σ 0.8pm');
+      expect(drawer.textContent).toContain('1 primary dev');
+      expect(drawer.textContent).toContain('Iter 2026-11');
+      expect(drawer.textContent).toContain('Iter 2026-12');
+    });
+
     test('row click does not fire when clicking edit triggers', async () => {
       renderComponent();
 
@@ -1649,6 +1705,15 @@ describe('Task views (U15)', () => {
     }
   });
 
+  test('I21b/④: counts-overlap label is visible and the risk pair is separated', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Clean SR')).toBeInTheDocument());
+
+    const group = screen.getByTestId('task-views');
+    expect(group.textContent).toContain('Task views (counts may overlap)');
+    expect(group.querySelector('.task-views-sep')).toBeTruthy();
+  });
+
   test('点 chip 过滤=树语义(命中 AR 的整树保留为上下文,含未命中兄弟),再点取消恢复', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('Clean SR')).toBeInTheDocument());
@@ -1874,6 +1939,17 @@ describe('Column presets & row detail (U16)', () => {
     setPreset('default');
     await waitFor(() => expect(headText()).toContain('Component'));
     expect(window.localStorage.getItem('req-col-preset-v1')).toBe('"default"');
+  });
+
+  test('I21b/F-06: the header menu resets persisted column widths from the keyboard path', async () => {
+    window.localStorage.setItem('req-col-widths-v5', JSON.stringify({ priority: 90 }));
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
+
+    const user = userEvent.setup();
+    await user.click(screen.getByLabelText('Column widths'));
+    fireEvent.click(await screen.findByText('Reset column widths'));
+    await waitFor(() => expect(window.localStorage.getItem('req-col-widths-v5')).toBeNull());
   });
 
   test('行详情:按钮打开侧栏,隐藏字段(编号/组件/完整告警)可见,Esc 关闭', async () => {

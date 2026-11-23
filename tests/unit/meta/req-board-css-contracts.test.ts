@@ -43,4 +43,17 @@ describe('I21a static CSS contracts', () => {
     const definitions = indexCss.match(new RegExp(`${token}\\s*:`, 'g')) ?? [];
     expect(definitions.length).toBeGreaterThanOrEqual(2);
   });
+
+  test('F-07 personal-view row and toolbar search share one height', () => {
+    const personal = ruleBody(appCss, '.personal-views .board-select,');
+    expect(personal).toContain('min-height: 32px');
+    const search = ruleBody(appCss, '.board-search-input {');
+    expect(search).toMatch(/min-height:\s*40px/);
+  });
+
+  test('F-08 dense person marker is a 6px dot', () => {
+    const dot = ruleBody(appCss, '.req-person-dot {');
+    expect(px(dot, 'width')).toBe(6);
+    expect(px(dot, 'height')).toBe(6);
+  });
 });

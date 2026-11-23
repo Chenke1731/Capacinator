@@ -490,12 +490,37 @@ async function listTriggers(page) {
         const r = e.getBoundingClientRect();
         if (!(r.width && r.top >= 0 && r.bottom <= innerHeight)) return;
         const fam = `${String(e.className).split(' ').sort().join('.')}::${(e.textContent || e.getAttribute('title') || '').trim().slice(0, 6)}`;
-        if (!fams.has(fam)) fams.set(fam, { fam, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), inBar: !!e.closest('.req-bulk-bar') });
+        if (!fams.has(fam)) fams.set(fam, { fam, inBar: !!e.closest('.req-bulk-bar') });
       });
     const list = [...fams.values()];
     list.sort((a, b) => (b.inBar ? 1 : 0) - (a.inBar ? 1 : 0)); // 条内族(上下文门控,价值最高)排前,防截断
     return list; // 截断在 Node 侧做(QUICK 常量不进浏览器字符串——插值曾炸语法)
   });
+}
+
+/** 每次点击前按族名重新定位当前元素——restoreContext/批量条会改变布局，
+ *  缓存坐标曾让"点未投入格"命中批量删除钮（2026-11-23 I21b 实证）。 */
+async function resolveTrigger(page, fam) {
+  return page.evaluate((f) => {
+    const famOf = (e) => `${String(e.className).split(' ').sort().join('.')}::${(e.textContent || e.getAttribute('title') || '').trim().slice(0, 6)}`;
+    const el = [...document.querySelectorAll('.projects-board button, .projects-board [role="button"]')]
+      .find((e) => !e.disabled && famOf(e) === f && e.getBoundingClientRect().width > 0);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (!(r.width && r.top >= 0 && r.bottom <= innerHeight)) return null;
+    return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) };
+  }, fam);
+}
+
+/** 点击前二次确认落点不是破坏性控件（坐标漂移的兜底，不是第一道防线）。 */
+async function hitsDangerousControl(page, { x, y }) {
+  return page.evaluate(([px, py]) => {
+    const e = document.elementFromPoint(px, py)?.closest('button,[role="button"]');
+    if (!e) return false;
+    return /删除|确认|保存|创建|新建|提交|登出|delete|confirm|save|create|submit|signout|trash/i.test(
+      `${e.textContent || ''} ${e.getAttribute('title') || ''} ${e.getAttribute('aria-label') || ''}`
+    );
+  }, [x, y]);
 }
 
 // ── 浮层发现式配对: 点开→测内部元素→贴锚断言→Esc 收 ──
@@ -524,7 +549,10 @@ async function discovery(page, theme) {
         return `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)},${e.getAttribute('data-testid') || ''}`;
       })
     ));
-    await page.mouse.click(t.x, t.y);
+    const target = await resolveTrigger(page, t.fam);
+    if (!target) continue;
+    if (await hitsDangerousControl(page, target)) continue;
+    await page.mouse.click(target.x, target.y);
     await page.waitForTimeout(SETTLE);
     const info = await page.evaluate((pre) => {
       const preSet = new Set(pre);
@@ -542,7 +570,7 @@ async function discovery(page, theme) {
       const why = info.fresh > 0 ? '' : await page.evaluate(([x, y]) => {
         const at = document.elementFromPoint(x, y);
         return `at=${at ? `${at.tagName}.${String(at.className).split(' ')[0]}` : 'null'} pops=${document.querySelectorAll('.lc-popover').length} pe=${getComputedStyle(document.body).pointerEvents}`;
-      }, [t.x, t.y]);
+      }, [target.x, target.y]);
       console.log(`  [discovery] fam=${t.fam} fresh=${info.fresh} pop=${!!info.popRect}${info.freshEls.length ? ' [' + info.freshEls.slice(0, 3).join(',') + ']' : ''}${why ? ' | ' + why : ''}`);
     }
     if (info.popRect && info.fresh > 0) {
@@ -551,7 +579,7 @@ async function discovery(page, theme) {
         if (!e) return null;
         const r = e.getBoundingClientRect();
         return { t: r.top, b: r.bottom };
-      }, [t.x, t.y]);
+      }, [target.x, target.y]);
       if (tr) {
         const gapBelow = Math.round(info.popRect.t - tr.b);
         const gapAbove = Math.round(tr.t - info.popRect.b);
@@ -587,7 +615,7 @@ async function discovery(page, theme) {
     }
     await page.keyboard.press('Escape');
     await page.waitForTimeout(250);
-    if (DEBUG && !(info.popRect && info.fresh > 0)) console.log(`  [discovery] (${t.x},${t.y}) fresh=${info.fresh} pop=${!!info.popRect}`);
+    if (DEBUG && !(info.popRect && info.fresh > 0)) console.log(`  [discovery] (${target.x},${target.y}) fresh=${info.fresh} pop=${!!info.popRect}`);
     // 模态可能不吃 Esc: 先试关闭钮,再不行响亮中止(绝不盲测)
     const stuck = await page.evaluate(() => !!document.querySelector('[role="dialog"]:not([hidden]), .modal-overlay'));
     if (stuck) {
@@ -733,7 +761,10 @@ if (SELFTEST) {
     for (const t of (await listTriggers(p)).slice(0, 80)) {
       tried++;
       await restoreContext(p); // 与发现循环同一复位: 残留的浮层/就地输入框会吞掉后续点击
-      await p.mouse.click(t.x, t.y);
+      const target = await resolveTrigger(p, t.fam);
+      if (!target) continue;
+      if (await hitsDangerousControl(p, target)) continue;
+      await p.mouse.click(target.x, target.y);
       await p.waitForTimeout(SETTLE);
       if (await p.locator('.lc-popover').filter({ visible: true }).count()) {
         opened++;

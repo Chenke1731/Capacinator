@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { PopoverPortal } from '../PopoverPortal';
 import { isImeComposing } from '../../lib/ime';
-import { Avatar } from './EditableCells';
+import { PersonDot } from './EditableCells';
 import { useTranslation } from 'react-i18next';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api-client';
@@ -382,7 +382,7 @@ export function RoleCell({
               onClick={() => { setPmDraft(pm != null ? String(pm) : ''); setQ(''); pop.toggle(); }}>
         {person ? (
           <>
-            <Avatar name={person.person_name} />
+            <PersonDot name={person.person_name} />
             <span className="req-role-person">{person.person_name}</span>
             {pm != null && <span className="req-role-pm">{pm}</span>}
           </>
@@ -644,7 +644,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
               onClick={() => { setQ(''); pop.toggle(); }}>
         {primary ? (
           <>
-            <Avatar name={primary.person_name} />
+            <PersonDot name={primary.person_name} />
             <span className="req-primary-person">{primary.person_name} · {primary.allocation_pct}%</span>
             {primary.start_date && (
               <span className="req-primary-window">

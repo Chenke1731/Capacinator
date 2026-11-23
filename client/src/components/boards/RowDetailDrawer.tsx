@@ -14,13 +14,15 @@ import { locateFieldOf } from '../../lib/warningActions';
  * 原因(既有全文)/排产影响/推荐动作 + 对应字段定位(字段卡高亮) +
  * “只看同类问题”(回调宿主设筛选)。卡片内容是建议,不是生命周期门禁。
  */
-export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilterWarning }: {
+export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilterWarning, priorityLabel }: {
   row: Record<string, any>;
   childRows?: Record<string, any>[];
   /** 'warnings' = 由告警 chip 进入,滚动聚焦告警区 */
   focusSection?: 'warnings' | null;
   onClose: () => void;
   onFilterWarning?: (code: string) => void;
+  /** I21b/③: 与表格同格式的优先级标签（P2·9） */
+  priorityLabel?: string;
 }) {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -37,12 +39,33 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
 
   const warnings: string[] = Array.isArray(row.lifecycle_warnings) ? row.lifecycle_warnings : [];
   const iter = row.iteration;
-  const se = row.se_assignment
-    ? `${row.se_assignment.person_name} · ${row.se_assignment.allocation_pct}%`
-    : (row.design_estimates?.se != null ? `${t('projects:rowDetail.estimateOnly')} ${row.design_estimates.se}pm` : '—');
-  const mde = row.mde_assignment
-    ? `${row.mde_assignment.person_name} · ${row.mde_assignment.allocation_pct}%`
-    : (row.design_estimates?.mde != null ? `${t('projects:rowDetail.estimateOnly')} ${row.design_estimates.mde}pm` : '—');
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  /* I21b/③: 组行聚合从既有 childRows 就地算——侧栏与表格同口径 */
+  const sumDesign = (kind: 'se' | 'mde') => {
+    let sum: number | null = null;
+    for (const c of childRows ?? []) {
+      const v = c.design_estimates?.[kind];
+      if (v != null) sum = round2((sum ?? 0) + Number(v));
+    }
+    return sum;
+  };
+  const childSe = sumDesign('se');
+  const childMde = sumDesign('mde');
+  const se = [
+    row.se_assignment
+      ? `${row.se_assignment.person_name} · ${row.se_assignment.allocation_pct}%`
+      : (row.design_estimates?.se != null ? `${t('projects:rowDetail.estimateOnly')} ${row.design_estimates.se}pm` : null),
+    childSe != null ? `Σ ${childSe}pm` : null
+  ].filter(Boolean).join(' · ') || '—';
+  const mde = [
+    row.mde_assignment
+      ? `${row.mde_assignment.person_name} · ${row.mde_assignment.allocation_pct}%`
+      : (row.design_estimates?.mde != null ? `${t('projects:rowDetail.estimateOnly')} ${row.design_estimates.mde}pm` : null),
+    childMde != null ? `Σ ${childMde}pm` : null
+  ].filter(Boolean).join(' · ') || '—';
+  const childPrimaryCount = new Set(
+    (childRows ?? []).map((c: any) => c.primary_dev?.person_name).filter(Boolean)
+  ).size;
   const primary = row.primary_dev
     ? [
         row.primary_dev.person_name,
@@ -51,12 +74,22 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
           ? `${row.primary_dev.start_date ? String(row.primary_dev.start_date).slice(0, 10) : '?'} → ${row.primary_dev.end_date ? String(row.primary_dev.end_date).slice(0, 10) : '?'}`
           : null
       ].filter(Boolean).join(' · ')
-    : '—';
+    : childPrimaryCount > 0
+      ? t('projects:rowDetail.primaryHeadcount', { count: childPrimaryCount })
+      : t('projects:primaryDev.none');
+  const childIterations = (childRows ?? []).map((c: any) => c.iteration).filter(Boolean);
+  const childIterNames = [...new Set(childIterations.map((i: any) => i.name))];
+  const childIterStart = childIterations.map((i: any) => i.start_date).filter(Boolean).sort()[0];
+  const childIterEnd = childIterations.map((i: any) => i.end_date).filter(Boolean).sort().at(-1);
+  const iterText = iter
+    ? `${iter.name}${iter.start_date ? ` (${iter.start_date} → ${iter.end_date ?? '?'})` : ''}`
+    : childIterNames.length
+      ? `${childIterNames.join('、')}${childIterStart ? ` (${childIterStart} → ${childIterEnd ?? '?'})` : ''}`
+      : t('projects:iteration.unscheduled');
   const tags = (row.tags ?? []).map((tag: any) => tag.name).join('、') || '—';
   /* 批 2D/2E: 组行只读聚合从既有 childRows 就地算(零状态传递)——
      release 聚合 + 父子估值对比(键盘可达的解释入口,补齐 title 悬停) */
   const childReleases = [...new Set((childRows ?? []).map((c: any) => c.release_version).filter(Boolean))];
-  const round2 = (n: number) => Math.round(n * 100) / 100;
   const sumBy = (pick: (e: any) => number | null | undefined) => {
     let sum: number | null = null;
     for (const c of childRows ?? []) {
@@ -119,11 +152,11 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
         <Field fieldKey="se" label={t('projects:board.colSe')}>{se}</Field>
         <Field fieldKey="mde" label={t('projects:board.colMde')}>{mde}</Field>
         <Field fieldKey="version" label={t('projects:board.colVersion')}>{row.product_version || '—'}</Field>
-        <Field fieldKey="release" label={t('projects:board.colRelease')}>{row.release_version || (childReleases.length ? childReleases.join('、') : '—')}</Field>
+        <Field fieldKey="release" label={t('projects:board.colRelease')}>{row.release_version || (childReleases.length ? childReleases.join('、') : t('projects:version.releasePlaceholder'))}</Field>
         <Field fieldKey="iter" label={t('projects:board.colIteration')}>
-          {iter ? `${iter.name}${iter.start_date ? ` (${iter.start_date} → ${iter.end_date ?? '?'})` : ''}` : '—'}
+          {iterText}
         </Field>
-        <Field fieldKey="priority" label={t('projects:board.colPriority')}>{row.priority ?? '—'}</Field>
+        <Field fieldKey="priority" label={t('projects:board.colPriority')}>{priorityLabel ?? '—'}</Field>
         <Field fieldKey="primary" label={t('projects:board.colPrimary')}>{primary}</Field>
         <Field fieldKey="tags" label={t('projects:tags.label')}>{tags}</Field>
       </dl>
@@ -144,6 +177,23 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
               diff: diffPart(row.estimation_summary?.pm, childPm)
             })}
           </div>
+        </div>
+      )}
+      {(row.has_conflict === true || row.is_overdue === true) && (
+        <div className="row-detail-warnings" data-testid="drawer-risk">
+          <div className="row-detail-warnings-title">{t('projects:rowDetail.riskSection')}</div>
+          {row.has_conflict === true && (
+            <div className="row-detail-warn-card">
+              <div className="row-detail-warn-cause">{t('projects:board.riskConflict')}</div>
+              <div className="row-detail-warn-impact">{t('projects:rowDetail.riskConflictHint')}</div>
+            </div>
+          )}
+          {row.is_overdue === true && (
+            <div className="row-detail-warn-card">
+              <div className="row-detail-warn-cause">{t('projects:board.riskOverdue')}</div>
+              <div className="row-detail-warn-impact">{t('projects:rowDetail.riskOverdueHint')}</div>
+            </div>
+          )}
         </div>
       )}
       <div ref={warnRef} data-warn-section className="row-detail-warnings">

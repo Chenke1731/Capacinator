@@ -2043,7 +2043,7 @@ input[type="checkbox"] {
   color: var(--text-primary);
   font-size: var(--b-fs-body);
   width: 100%;
-  min-height: 38px;
+  min-height: 40px;
   border-radius: var(--b-r-sm);
 }
 .board-select {
@@ -2090,6 +2090,9 @@ input[type="checkbox"] {
   padding: 6px 12px;
   border-bottom: 1px solid var(--border-color);
 }
+/* I21b/④: 可见标签说明"计数可重叠"，风险两项用分隔线与待办分开 */
+.task-views-label { font-size: var(--b-fs-meta); color: var(--text-tertiary); margin-right: 2px; }
+.task-views-sep { width: 1px; height: 16px; background: var(--border-color); flex: none; }
 .task-view-chip {
   display: inline-flex;
   align-items: center;
@@ -2137,8 +2140,10 @@ input[type="checkbox"] {
 .task-view-chip--overdue { color: var(--status-warning-text); border-color: var(--status-warning-border, var(--status-warning-text)); }
 .task-view-chip--overdue .task-view-count { color: var(--status-warning-text); background: var(--status-warning-soft); }
 .personal-views { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
-.personal-views .board-select { min-height: 26px; }
-.personal-view-name { min-height: 26px; width: 130px; font-size: var(--b-fs-body); }
+/* I21b/F-07: 个人视图行统一 32（旧 26/32 混排）；工具栏搜索输入与 select 同高 40 */
+.personal-views .board-select,
+.personal-views .board-ghost-btn,
+.personal-view-name { min-height: 32px; }
 
 /* ── U16 行详情侧栏(2026-10-18,IP-06d): 承接列预设/窄视口隐藏字段,只读。
    层序: 内容 < 批量条(900) < 侧栏(930) < 气泡(950) < toast(980)——
@@ -2351,6 +2356,32 @@ input[type="checkbox"] {
   outline-color: color-mix(in srgb, var(--primary) 85%, transparent);
 }
 
+/* I21b/F-06: 表头列宽菜单（键盘可达；Reset/自适应） */
+.requirements-thead > span[data-col="actions"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.req-col-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-tertiary);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.req-col-menu-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.req-col-menu-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
 /* ── 列宽拖拽(2026-09-22): 表头右缘手柄, 拖=调, 双击=重置; 列宽变量统一驱动两断点 ── */
 .requirements-table { overflow-x: auto; }
 .requirements-thead,
@@ -2476,6 +2507,34 @@ body.req-col-dragging * {
 .req-edit-cell { position: relative; display: inline-flex; align-items: center; min-width: 0; }
 /* 格本体不加 hover 底(2026-09-23 收敛): 唯一编辑信号=按钮自己的 hover 淡底,防多层灰块叠加 */
 /* 人员头像(2026-09-23 借鉴 A): 首字圆标,与标签 chip 同语言(12% 淡染+墨向混色) */
+/* I21b/F-08: 密集格的人员色点（6px Okabe-Ito）替代首字头像 */
+.req-person-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+
+/* I21b/F-04: 行内冲突/逾期最小信号（状态格内 16px 图标，布尔先行，原因在侧栏） */
+.projects-board .req-risk-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  flex: none;
+}
+.projects-board .req-risk-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+.projects-board .req-risk-icon--conflict { background: var(--status-danger-soft); color: var(--status-danger-text); }
+.projects-board .req-risk-icon--overdue { background: var(--status-warning-soft); color: var(--status-warning-text); }
+
 .req-avatar {
   flex: none;
   width: 18px; height: 18px;

@@ -154,6 +154,31 @@ export function buildCapacityTrend(
   };
 }
 
+/**
+ * I27（2026-11-24）：缺口趋势只用真实数据——后端按月给出"需求 − 产能"（需求是按当月重叠
+ * 天数分摊后的工时，产能是 calculateCapacityTimeline 的月度产能）。旧实现拿当前总缺口乘
+ * 0.8 / 0.5 编出"下月 / 三个月后"两个点，标题还写着"(预测)"。
+ * 这里只做形状转换：横轴月份按当前语言格式化，三个量原样保留，让"缺口 = 需求 − 产能"
+ * 在图上（三条线）和提示框里都看得见。没有时间数据 → 空趋势，不补点。
+ */
+export function buildGapTrend(
+  timeline:
+    | Array<{ period?: string; demand_hours?: number; capacity_hours?: number; gap_hours?: number }>
+    | undefined
+    | null,
+  formatMonth: (m: string) => string
+): GapTrendPoint[] {
+  return (timeline || [])
+    .map((entry) => {
+      const demand = Number(entry.demand_hours);
+      const capacity = Number(entry.capacity_hours);
+      const gap = Number(entry.gap_hours);
+      return { key: entry.period || '', demand, capacity, gap: Number.isFinite(gap) ? gap : demand - capacity };
+    })
+    .filter((point) => point.key && Number.isFinite(point.demand) && Number.isFinite(point.capacity))
+    .map((point) => ({ period: formatMonth(point.key), demand: point.demand, capacity: point.capacity, gap: point.gap }));
+}
+
 // DemandReportData interface reserved for future demand report feature
 
 interface GapsByRole {
@@ -165,8 +190,11 @@ interface GapsByRole {
   isShortage: boolean;
 }
 
-interface GapTrendData {
+interface GapTrendPoint {
   period: string;
+  demand: number;
+  capacity: number;
+  /** > 0：需求超过产能（缺口）；< 0：产能富余 */
   gap: number;
 }
 
@@ -458,12 +486,8 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
           .filter((gap: GapsByRole) => gap.gap !== 0)
           .sort((a: GapsByRole, b: GapsByRole) => b.gap - a.gap);
 
-        // Calculate trend over time
-        const gapTrend: GapTrendData[] = [
-          { period: t('reports:period.current'), gap: data.summary?.totalGapHours || 0 },
-          { period: t('reports:period.nextMonth'), gap: Math.round((data.summary?.totalGapHours || 0) * 0.8) },
-          { period: t('reports:period.inThreeMonths'), gap: Math.round((data.summary?.totalGapHours || 0) * 0.5) }
-        ];
+        // I27：缺口趋势取后端的真实按月时间线（需求 − 产能，见 buildGapTrend）
+        const gapTrend = buildGapTrend(data.timeline, formatMonthYear);
 
         // Calculate total gap hours and other metrics
         const totalGapFte = ((data.capacityGaps || []) as unknown as CapacityGapApiItem[]).reduce((sum: number, g: CapacityGapApiItem) => sum + Math.max(0, -g.capacity_gap_fte || 0), 0);

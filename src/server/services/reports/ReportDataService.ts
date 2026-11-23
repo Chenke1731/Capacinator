@@ -27,6 +27,8 @@ import type {
   UnmetDemandProject,
   ProjectHealthRow,
   DemandDataRow,
+  DemandTimelineEntry,
+  GapTimelineEntry,
 } from './types.js';
 
 /**
@@ -380,7 +382,7 @@ export class ReportDataService {
   /**
    * Get gaps analysis with capacity vs demand comparison
    */
-  async getGapsAnalysis(scenarioId?: string): Promise<GapsAnalysisData> {
+  async getGapsAnalysis(scenarioId?: string, dates: DateRangeFilter = {}): Promise<GapsAnalysisData> {
     // I01v/D15：场景切片（缺省 baseline）
     const sid = scenarioId || BASELINE_SCENARIO_ID;
 
@@ -441,11 +443,32 @@ export class ReportDataService {
       return sum + Math.max(0, -demandVsCapacity) * 8 * 5;
     }, 0);
 
+    // I27（2026-11-24）：按月总缺口 = 当月需求（分摊口径，generateDemandTimeline）− 当月产能
+    // （calculateCapacityTimeline），两条都是真实计算；gap_hours > 0 表示需求超过产能。
+    // 没给日期窗口时，产能取需求时间线覆盖的那几个月（与需求同一窗口）。
+    const demandTimeline = await this.generateDemandTimeline({ ...dates, scenarioId: sid });
+    const firstPeriod = demandTimeline[0]?.month;
+    const lastPeriod = demandTimeline[demandTimeline.length - 1]?.month;
+    const capacityStart = dates.startDate ?? (firstPeriod ? `${firstPeriod}-01` : undefined);
+    const capacityEnd = dates.endDate
+      ?? (lastPeriod ? toISODateLocal(new Date(Number(lastPeriod.slice(0, 4)), Number(lastPeriod.slice(5)), 0)) : undefined);
+    const capacityTimeline = await this.calculateCapacityTimeline(capacityStart, capacityEnd);
+
+    const periods = [...new Set([...demandTimeline.map((entry) => entry.month), ...capacityTimeline.map((entry) => entry.period)])].sort();
+    const demandByPeriod = new Map(demandTimeline.map((entry) => [entry.month, entry.total_hours]));
+    const capacityByPeriod = new Map(capacityTimeline.map((entry) => [entry.period, entry.capacity ?? 0]));
+    const timeline: GapTimelineEntry[] = periods.map((period) => {
+      const demand_hours = demandByPeriod.get(period) ?? 0;
+      const capacity_hours = capacityByPeriod.get(period) ?? 0;
+      return { period, demand_hours, capacity_hours, gap_hours: demand_hours - capacity_hours };
+    });
+
     return {
       capacityGaps,
       projectHealth,
       criticalRoleGaps,
       criticalProjectGaps,
+      timeline,
       summary: {
         totalGapHours: Math.round(totalGapHours * 100) / 100,
         projectsWithGaps: criticalProjectGaps.length,
@@ -971,63 +994,76 @@ export class ReportDataService {
     }));
   }
 
-  private async generateDemandTimeline(filters: DemandReportFilters) {
-    const { startDate, endDate, scenarioId, includeAllScenarios } = filters;
-    const timeline = [];
+  /**
+   * 需求月度时间线：每条需求按"与当月的重叠天数"分摊后的工时。
+   *
+   * I27（2026-11-24）改口径。旧实现把与当月有重叠的需求的整段 demand_hours 全额计入当月——
+   * 一条跨三个月的 300 小时需求在三个月里各记 300 小时。开发库实测（2026-10 ~ 2027-01）：
+   * 旧口径 3131 / 5566 / 4842 / 103，分摊后 1316 / 2498 / 1971 / 103（同月产能约 2000~2200），
+   * 前三个月被放大 2.2~2.5 倍，趋势图看上去像"需求远超产能"，实际只有 11 月略超。
+   *
+   * 分摊与视图里 demand_hours 同式：allocation% × 天数 × 5/7 × 8，天数取
+   * [max(start, 月初, 窗口起点), min(end, 下月初, 窗口终点次日))。各月之和等于这些需求落在
+   * 窗口内的总工时（视图的 julianday 差同样不含 +1，这里保持一致）。没有起止日期的需求行
+   * 进不了任何月份（视图里它们的 demand_hours 也是空）。没给窗口时取数据自己的跨度。
+   * 断言：tests/integration/api/report-monthly-timeline.test.ts。
+   */
+  private async generateDemandTimeline(filters: DemandReportFilters): Promise<DemandTimelineEntry[]> {
+    const { scenarioId, includeAllScenarios } = filters;
+    const scenarioType = await this.getScenarioType(scenarioId);
 
-    if (startDate && endDate) {
-      const start = new Date(startDate + 'T00:00:00');
-      const end = new Date(endDate + 'T00:00:00');
+    let startISO = filters.startDate;
+    let endISO = filters.endDate;
+    if (!startISO || !endISO) {
+      let boundsQuery = this.db('project_demands_view')
+        .min('start_date as earliest')
+        .max('end_date as latest')
+        .whereNotNull('start_date')
+        .whereNotNull('end_date');
+      boundsQuery = this.applyScenarioFilter(boundsQuery, scenarioId, includeAllScenarios, scenarioType);
+      const bounds = await boundsQuery.first();
+      if (!bounds?.earliest || !bounds?.latest) return [];
+      startISO = String(bounds.earliest);
+      endISO = String(bounds.latest);
+    }
 
-      const startYear = start.getFullYear();
-      const startMonth = start.getMonth();
-      const endYear = end.getFullYear();
-      const endMonth = end.getMonth();
-      const monthsDiff = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+    const start = new Date(startISO + 'T00:00:00');
+    const end = new Date(endISO + 'T00:00:00');
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || start > end) return [];
 
-      const months = [];
-      for (let i = 0; i < monthsDiff; i++) {
-        const currentYear = startYear + Math.floor((startMonth + i) / 12);
-        const currentMonth = (startMonth + i) % 12;
-        months.push({
-          monthKey: `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`,
-          // 本地零点构造（R05 教训：toISOString 会把本地零点倒退一天——
-          // 2027-01-01 在 +08:00 变 2026-12-31，月桶边界错位）
-          monthStart: toISODateLocal(new Date(currentYear, currentMonth, 1)),
-          monthEnd: toISODateLocal(new Date(currentYear, currentMonth + 1, 0)),
-        });
-      }
+    const monthsDiff = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()) + 1;
+    // 窗口终点按"含当天"理解：终点次日的零点是分摊的上界
+    const windowEndExclusive = toISODateLocal(new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1));
+    const timeline: DemandTimelineEntry[] = [];
 
-      for (const month of months) {
-        let monthQuery = this.db('project_demands_view')
-          .sum('demand_hours as total_hours')
-          .where('start_date', '<=', month.monthEnd)
-          .andWhere('end_date', '>=', month.monthStart);
+    for (let i = 0; i < monthsDiff; i += 1) {
+      const currentYear = start.getFullYear() + Math.floor((start.getMonth() + i) / 12);
+      const currentMonth = (start.getMonth() + i) % 12;
+      // 本地零点构造（R05 教训：toISOString 会把本地零点倒退一天——月桶边界错位）
+      const monthStart = toISODateLocal(new Date(currentYear, currentMonth, 1));
+      const nextMonthStart = toISODateLocal(new Date(currentYear, currentMonth + 1, 1));
+      const lowerCap = startISO && startISO > monthStart ? startISO : monthStart;
+      const upperCap = windowEndExclusive < nextMonthStart ? windowEndExclusive : nextMonthStart;
 
-        const scenarioType = await this.getScenarioType(scenarioId);
-    monthQuery = this.applyScenarioFilter(monthQuery, scenarioId, includeAllScenarios, scenarioType);
+      let monthQuery = this.db('project_demands_view').select(
+        this.db.raw(
+          'COALESCE(SUM(allocation_percentage / 100.0 * MAX(0, julianday(CASE WHEN end_date < ? THEN end_date ELSE ? END) - julianday(CASE WHEN start_date > ? THEN start_date ELSE ? END)) * (5.0 / 7.0) * 8.0), 0) as total_hours',
+          [upperCap, upperCap, lowerCap, lowerCap]
+        )
+      )
+        .whereNotNull('start_date')
+        .whereNotNull('end_date')
+        .where('start_date', '<', upperCap)
+        .andWhere('end_date', '>=', lowerCap);
+      monthQuery = this.applyScenarioFilter(monthQuery, scenarioId, includeAllScenarios, scenarioType);
 
-        const monthData = await monthQuery.first();
-        timeline.push({
-          month: month.monthKey,
-          total_hours: Math.round((monthData?.total_hours as number) || 0),
-        });
-      }
-    } else {
-      let timelineQuery = this.db('project_demands_view')
-        .select(this.db.raw("strftime('%Y-%m', start_date) as month"))
-        .sum('demand_hours as total_hours')
-        .groupBy(this.db.raw("strftime('%Y-%m', start_date)"))
-        .orderBy('month');
-
-      const scenarioType = await this.getScenarioType(scenarioId);
-    timelineQuery = this.applyScenarioFilter(timelineQuery, scenarioId, includeAllScenarios, scenarioType);
-
-      const timelineData = await timelineQuery;
-      timeline.push(...timelineData.map((month: Record<string, unknown>) => ({
-        month: month.month as string,
-        total_hours: Math.round((month.total_hours as number) || 0),
-      })));
+      // .select(raw) 链在根 tsconfig 与生产 tsconfig 下 first() 推导出的行类型不同（后者落在
+      // 查询构造器上）——显式标注行类型，两套配置都通过；运行时不变。
+      const monthData = (await monthQuery.first()) as unknown as { total_hours?: number | string | null } | undefined;
+      timeline.push({
+        month: `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`,
+        total_hours: Math.round(Number(monthData?.total_hours) || 0),
+      });
     }
 
     return timeline;

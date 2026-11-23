@@ -236,24 +236,40 @@ test.describe('Gaps Analysis Report Accuracy', () => {
       await testHelpers.verifyNoErrors();
     }
   });
-  test(`${tags.reports} should show gap timeline projection`, async ({ 
-    authenticatedPage 
+  test(`${tags.reports} should show the monthly gap trend built from the timeline the page received`, async ({
+    authenticatedPage,
   }) => {
-    // Look for timeline/projection chart
-    const projectionChart = authenticatedPage.locator('.chart-container:has-text("Projection"), .chart-container:has-text("Gap Over Time")');
-    if (await projectionChart.isVisible()) {
-      // Should show how gaps change over time
-      const lineElements = projectionChart.locator('.recharts-line, path[d]');
-      const areaElements = projectionChart.locator('.recharts-area');
-      const hasProjectionData = 
-        await lineElements.count() > 0 || 
-        await areaElements.count() > 0;
-      expect(hasProjectionData).toBeTruthy();
-      // With our test assignments spanning time, should have multiple data points
-      if (await lineElements.count() > 0) {
-        const dataPoints = projectionChart.locator('.recharts-dot, circle');
-        expect(await dataPoints.count()).toBeGreaterThan(1);
-      }
+    // 2026-11-24（I27）：这张图原先按 ×0.8 / ×0.5 编两个点、标题写"(Projected)"；旧用例找的是
+    // "Projection / Gap Over Time" 两个并不存在的标题，找不到就一条断言都不做。
+    const refreshed = authenticatedPage.waitForResponse(
+      (res) => res.url().includes('/api/reporting/gaps') && res.request().method() === 'GET'
+    );
+    await authenticatedPage.getByRole('button', { name: 'Refresh' }).click();
+    const body = await (await refreshed).json();
+    const timeline = body.data.timeline as Array<{
+      period: string;
+      demand_hours: number;
+      capacity_hours: number;
+      gap_hours: number;
+    }>;
+    expect(timeline.length).toBeGreaterThan(0);
+    for (const entry of timeline) {
+      expect(entry.gap_hours).toBe(entry.demand_hours - entry.capacity_hours);
+    }
+
+    const trendChart = authenticatedPage.locator('.chart-container:has-text("Monthly Gap Trend")');
+    await expect(trendChart).toBeVisible({ timeout: 20000 });
+    // 三条线（需求 / 产能 / 缺口），每条线的点数等于时间线的月数；零线区分"缺口"与"富余"。
+    // Recharts 3 把点画在独立的 .recharts-line-dots 层里（不在 .recharts-line 之下）。
+    await expect(trendChart.locator('.recharts-line')).toHaveCount(3, { timeout: 15000 });
+    const dotLayers = trendChart.locator('.recharts-line-dots');
+    await expect(dotLayers).toHaveCount(3);
+    for (const layer of await dotLayers.all()) {
+      await expect(layer.locator('.recharts-dot')).toHaveCount(timeline.length);
+    }
+    await expect(trendChart.locator('.recharts-reference-line')).toHaveCount(1);
+    for (const name of ['Demand', 'Capacity', 'Gap']) {
+      await expect(trendChart.locator('.recharts-legend-item-text', { hasText: name })).toBeVisible();
     }
   });
   test(`${tags.reports} should provide gap resolution options`, async ({ 

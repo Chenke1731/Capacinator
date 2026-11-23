@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { UserPlus, ExternalLink, Users, Briefcase, ClipboardList, AlertTriangle } from 'lucide-react';
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine, ResponsiveContainer } from 'recharts';
 import { ReportSummaryCard, ReportEmptyState, ReportStatusBadge } from './index';
 import { getChartColor, CHART_AXIS_CONFIG } from './chartConfig';
 
@@ -19,8 +19,11 @@ interface RoleGap {
   gap: number;
 }
 
+/** I27：按月的真实数据——需求（分摊口径）、产能、缺口（= 需求 − 产能，> 0 为缺口）。 */
 interface GapTrendData {
   period: string;
+  demand: number;
+  capacity: number;
   gap: number;
 }
 
@@ -140,15 +143,29 @@ export const GapsReport: React.FC<GapsReportProps> = ({
 
         <div className="chart-container">
           <h3>{t('reports:gaps.charts.trend')}</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={data.gapTrend || []}>
+          {/* I27：三条真实月度线（需求 / 产能 / 缺口），零线之上 = 需求超过产能。
+              此前是拿当前总缺口乘 0.8 / 0.5 编的两个点；没有时间数据时明确不可生成。 */}
+          {(!data.gapTrend || data.gapTrend.length === 0) ? (
+            <div className="requirements-empty" role="note">{t('reports:gaps.charts.noTrend')}</div>
+          ) : (
+          <ResponsiveContainer width="100%" height={320}>
+            <LineChart data={data.gapTrend} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
-              <XAxis dataKey="period" />
-              <YAxis />
+              <XAxis dataKey="period" {...CHART_AXIS_CONFIG.standard} />
+              <YAxis {...CHART_AXIS_CONFIG.standard} />
               <Tooltip content={<CustomTooltip />} />
-              <Line type="monotone" dataKey="gap" name={t('reports:series.gap')} stroke={getChartColor('gaps', 2)} strokeWidth={2} />
+              <Legend />
+              <ReferenceLine y={0} stroke="var(--text-tertiary)" strokeDasharray="4 4" />
+              <Line type="monotone" dataKey="demand" name={t('reports:gaps.series.demand')} stroke={getChartColor('gaps', 3)} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
+              <Line type="monotone" dataKey="capacity" name={t('reports:gaps.series.capacity')} stroke={getChartColor('gaps', 2)} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
+              <Line type="monotone" dataKey="gap" name={t('reports:gaps.series.gap')} stroke={getChartColor('gaps', 0)} strokeWidth={2} strokeOpacity={0.5} dot={{ r: 3 }} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
+          )}
+          {/* 图注可见：看图的人要能自己判断"缺口线在零线以下"是什么意思 */}
+          {data.gapTrend && data.gapTrend.length > 0 && (
+            <p className="chart-subtitle">{t('reports:gaps.charts.trendHint')}</p>
+          )}
         </div>
       </div>
 

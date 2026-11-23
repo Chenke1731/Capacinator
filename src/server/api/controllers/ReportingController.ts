@@ -239,7 +239,11 @@ export class ReportingController extends BaseController {
 
     const result = await this.executeQuery(
       // I01v/D15：缺口分析按选定场景切片（缺省 baseline）
-      async () => this.reportDataService.getGapsAnalysis(resolveScenarioId(req.headers['x-scenario-id'])),
+      // I27：带上日期窗口——按月的"需求 − 产能"时间线要与页面所选区间一致
+      async () => this.reportDataService.getGapsAnalysis(resolveScenarioId(req.headers['x-scenario-id']), {
+        startDate: req.query.startDate as string | undefined,
+        endDate: req.query.endDate as string | undefined,
+      }),
       res,
       'Failed to fetch gaps analysis'
     );

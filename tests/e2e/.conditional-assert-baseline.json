@@ -1,6 +1,6 @@
 {
   "note": "E2E 用例里的条件断言存量（guarded / early-exit），只降不升；新增即红",
-  "updated": "2026-11-22T14:43:34.177Z",
+  "updated": "2026-11-23T16:36:38.745Z",
   "files": {
     "tests/e2e/suites/api/assignment-contracts.spec.ts": 5,
     "tests/e2e/suites/crud/assignments.spec.ts": 2,
@@ -18,7 +18,7 @@
     "tests/e2e/suites/reports/capacity-report-data-structure.spec.ts": 26,
     "tests/e2e/suites/reports/demand-report-accuracy.spec.ts": 30,
     "tests/e2e/suites/reports/demand-report-charts.spec.ts": 11,
-    "tests/e2e/suites/reports/gaps-analysis-accuracy.spec.ts": 27,
+    "tests/e2e/suites/reports/gaps-analysis-accuracy.spec.ts": 25,
     "tests/e2e/suites/reports/utilization-assignment-workflow.spec.ts": 16,
     "tests/e2e/suites/reports/utilization-report-accuracy.spec.ts": 28,
     "tests/e2e/suites/scenarios/api-scenario-filtering.spec.ts": 1,
@@ -40,5 +40,5 @@
     "tests/e2e/suites/tables/people-availability.spec.ts": 18,
     "tests/e2e/suites/ui/modal-background-tests.spec.ts": 6
   },
-  "total": 304
+  "total": 302
 }

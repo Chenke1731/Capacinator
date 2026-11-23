@@ -106,6 +106,14 @@
   font-weight: 600;
 }
 
+/* 图注（I27，2026-11-24）：图下面的读法。颜色用本主题体系里两套主题都定义过的
+   --text-muted，不用全局 .chart-subtitle 的 muted-foreground（同名令牌在 html 与
+   body 上取值不同，见 docs/plans/2026-11-23-semantic-color-utilities-i24.md）。 */
+.reports-tab-content .chart-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+}
+
 /* Empty States */
 :where(.reports-tab-content) .report-empty-state {
   background: var(--bg-secondary);

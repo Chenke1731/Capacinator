@@ -43,19 +43,35 @@ describe('capacity tab wiring (I25)', () => {
     }
   });
 
-  // 同族第三处：同一个文件里"需求趋势"（U10 已修）、"产能趋势"（I25 已修）、"缺口趋势"（I27，待裁决）
-  // 都曾按固定比例从某个快照值编出时间点。这里对整个组件做棘轮：任何 `{ period: … }` 点都不得是
-  // "某个值 × 常数"；唯一允许的存量是缺口页签那两条（I27 关闭后此上限随之下调）。
-  test('no report trend point is a snapshot times a constant factor (ratchet)', () => {
-    const fabricated = source.split('\n').filter((line) => /^\s*\{\s*period:[^*\n]*\*\s*\d*\.\d+\s*\)/.test(line));
-    const pending = fabricated.filter((line) => /\bgap:/.test(line));
-    const others = fabricated.filter((line) => !/\bgap:/.test(line));
-    if (others.length) {
-      throw new Error(`trend points derived from a snapshot by a constant factor:\n${others.map((l) => l.trim()).join('\n')}`);
+  // 同族三处都已修：同一个文件里"需求趋势"（U10）、"产能趋势"（I25）、"缺口趋势"（I27）都曾按
+  // 固定比例从某个快照值编出时间点。这里对整个组件做全称断言：任何 `{ period: … }` 点都不得是
+  // "某个值 × 常数"——I27 关闭后不再有任何允许的存量。
+  test('no report trend point is a snapshot times a constant factor', () => {
+    // 不锚定行首：编造的点可能写在数组字面量里独占一行，也可能内联在 concat([...]) 之类的地方
+    const fabricated = source.match(/\{\s*period:[^{}]*?\*\s*\d*\.\d+\s*\)/g) ?? [];
+    if (fabricated.length) {
+      throw new Error(`trend points derived from a snapshot by a constant factor:\n${fabricated.map((l) => l.trim()).join('\n')}`);
     }
-    // I27：缺口趋势(预测)的 ×0.8 / ×0.5 两条——只降不升
-    if (pending.length > 2) {
-      throw new Error(`more fabricated gap-trend points than the I27 baseline (expected at most 2, got ${pending.length})`);
+  });
+
+  test('the gap trend is built from the backend monthly timeline and is no longer labelled a projection', () => {
+    if (!/buildGapTrend\(\s*data\.timeline/.test(source)) {
+      throw new Error('the gaps queryFn must build the trend from data.timeline (monthly demand − capacity)');
+    }
+    if (/gapTrend\s*=\s*\[/.test(source)) {
+      throw new Error('gapTrend is a literal array again — it must come from data.timeline');
+    }
+    const report = readFileSync(join(process.cwd(), 'client/src/components/reports/GapsReport.tsx'), 'utf8');
+    if (!/data=\{data\.gapTrend/.test(report)) {
+      throw new Error('GapsReport must render data.gapTrend');
+    }
+    for (const [rel, word] of [
+      ['client/src/i18n/locales/en-US/reports.json', /Gap Trend \(Projected\)/],
+      ['client/src/i18n/locales/zh-CN/reports.json', /缺口趋势\(预测\)/],
+    ] as Array<[string, RegExp]>) {
+      if (word.test(readFileSync(join(process.cwd(), rel), 'utf8'))) {
+        throw new Error(`${rel} still calls the gap trend a projection`);
+      }
     }
   });
 });

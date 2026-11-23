@@ -375,6 +375,13 @@ export interface GapsReportResponse {
   projectHealth: ProjectHealthItem[];
   criticalRoleGaps: CapacityGapItem[];
   criticalProjectGaps: CriticalProjectGap[];
+  /** I27：按月的 需求 − 产能（需求为按当月重叠天数分摊后的工时）；gap_hours > 0 表示缺口 */
+  timeline?: Array<{
+    period: string;
+    demand_hours: number;
+    capacity_hours: number;
+    gap_hours: number;
+  }>;
   summary: {
     totalGapHours: number;
     projectsWithGaps: number;

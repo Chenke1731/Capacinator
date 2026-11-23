@@ -239,7 +239,16 @@ export interface ProjectTypeDemandSummary {
 
 export interface DemandTimelineEntry {
   month: string;
+  /** 当月需求工时：每条需求按与当月的重叠天数分摊（I27，2026-11-24） */
   total_hours: number;
+}
+
+/** 按月总缺口（I27）：需求 − 产能，两条都是真实计算；gap_hours > 0 表示需求超过产能。 */
+export interface GapTimelineEntry {
+  period: string;
+  demand_hours: number;
+  capacity_hours: number;
+  gap_hours: number;
 }
 
 // ============================================================================
@@ -251,6 +260,7 @@ export interface GapsAnalysisData {
   projectHealth: ProjectHealthRow[];
   criticalRoleGaps: ExtendedCapacityGap[];
   criticalProjectGaps: UnmetDemandProject[];
+  timeline: GapTimelineEntry[];
   summary: {
     totalGapHours: number;
     projectsWithGaps: number;

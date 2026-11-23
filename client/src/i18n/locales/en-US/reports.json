@@ -175,7 +175,14 @@
     "charts": {
       "byProject": "Gaps by Project",
       "byRole": "Gaps by Role",
-      "trend": "Gap Trend (Projected)"
+      "trend": "Monthly Gap Trend",
+      "trendHint": "Gap = demand − capacity per month, in hours, summed over all roles. Above the zero line means demand exceeds capacity.",
+      "noTrend": "No timeline data — trend cannot be generated"
+    },
+    "series": {
+      "demand": "Demand",
+      "capacity": "Capacity",
+      "gap": "Gap"
     },
     "actionable": {
       "projects": "Actionable Projects",

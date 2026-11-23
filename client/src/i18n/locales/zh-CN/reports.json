@@ -175,7 +175,14 @@
     "charts": {
       "byProject": "项目缺口",
       "byRole": "角色缺口",
-      "trend": "缺口趋势(预测)"
+      "trend": "月度缺口趋势",
+      "trendHint": "缺口 = 当月需求 − 当月产能（所有角色合计，单位小时）。零线以上表示需求超过产能。",
+      "noTrend": "无时间数据——无法生成趋势"
+    },
+    "series": {
+      "demand": "需求",
+      "capacity": "产能",
+      "gap": "缺口"
     },
     "actionable": {
       "projects": "可采取行动的项目",

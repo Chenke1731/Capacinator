@@ -3,27 +3,29 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import "./button.css"
 
+// 2026-11-23（I24 第三批）：外观（底色 / 文字色 / 描边 / 内边距 / 圆角 / 字号）由
+// button.css 的 .ui-btn--* 用项目令牌显式重置——<button> 上的同类工具类会被 index.css
+// 未分层的 button{} 压掉，原先的 bg-blue-600 / text-white / border-2 一条都没生效。
+// 这里只保留布局、过渡与焦点环；variant / size 同时落到类名与 data 属性。
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden",
+  "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden",
   {
     variants: {
       variant: {
-        default: "bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700",
-        destructive:
-          "bg-red-600 text-white hover:bg-red-700 hover:shadow-md active:bg-red-800 focus-visible:ring-red-500 dark:bg-red-500 dark:hover:bg-red-600 dark:active:bg-red-700",
-        outline:
-          "border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500",
-        secondary:
-          "bg-slate-200 text-slate-900 hover:bg-slate-300 hover:shadow-sm active:bg-slate-400 focus-visible:ring-slate-500 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 dark:active:bg-slate-800",
-        ghost: "hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 focus-visible:ring-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:active:bg-slate-700",
-        link: "text-blue-700 underline-offset-4 hover:underline hover:text-blue-800 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300",
+        default: "ui-btn--default focus-visible:ring-primary",
+        destructive: "ui-btn--destructive focus-visible:ring-destructive",
+        outline: "ui-btn--outline",
+        secondary: "ui-btn--secondary",
+        ghost: "ui-btn--ghost",
+        link: "ui-btn--link",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        default: "h-10",
+        sm: "ui-btn--sm h-9",
+        lg: "ui-btn--lg h-11",
+        icon: "ui-btn--icon h-10 w-10",
       },
     },
     defaultVariants: {
@@ -40,11 +42,13 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant = "default", size = "default", asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
+        data-variant={variant}
+        data-size={size}
         ref={ref}
         {...props}
       />

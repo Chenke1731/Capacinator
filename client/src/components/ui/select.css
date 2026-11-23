@@ -1,0 +1,50 @@
+/* ui/select.css —— Radix Select 触发钮的显式重置（2026-11-23，I24 第三批）
+ *
+ * 背景：SelectTrigger 是 <button>，它类名里的 border-input / bg-background / px-3 py-2 /
+ * text-sm / rounded-md 被 index.css 未分层的 button{} 压掉——全站 62 处触发钮渲染成
+ * "灰底、无边框、16px 字"的按钮模样，和同一行里白底描边的输入框对不上（dialog.css 的
+ * .dialog-field 只覆盖了少数弹窗）。
+ *
+ * 这里把触发钮重置成与原生输入框一致（index.css 的 input{} 同一套令牌）：白底、1px
+ * --input-border、圆角 6px、内边距 0 12px、14px、40px 高；占位文字用弱化色。
+ * 选择器 .ui-select-trigger.ui-select-trigger（0,2,0）高于 button:hover（0,1,1）；
+ * 焦点态用 (0,3,0) 关掉全局 outline，改用与 input:focus 相同的描边 + 3px 光晕。
+ * 断言：tests/unit/meta/ui-primitives-css-contracts.test.ts。 */
+
+.ui-select-trigger.ui-select-trigger {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.ui-select-trigger.ui-select-trigger[data-placeholder] {
+  color: var(--text-muted);
+}
+
+.ui-select-trigger.ui-select-trigger:hover {
+  border-color: var(--border-color-hover);
+  background-color: var(--input-bg);
+}
+
+.ui-select-trigger.ui-select-trigger:focus-visible,
+.ui-select-trigger.ui-select-trigger[data-state="open"] {
+  outline: none;
+  border-color: var(--input-focus-border);
+  background-color: var(--input-bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-text) 8%, transparent);
+}
+
+.ui-select-trigger.ui-select-trigger:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}

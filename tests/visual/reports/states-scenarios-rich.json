@@ -516,7 +516,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "staticGaps": [],
@@ -1038,7 +1038,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -1559,7 +1559,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -2080,7 +2080,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -2601,7 +2601,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -3122,7 +3122,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -3643,7 +3643,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -4164,7 +4164,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -4685,7 +4685,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -5206,7 +5206,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -5727,7 +5727,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -6248,7 +6248,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -6769,7 +6769,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -7290,7 +7290,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -7811,7 +7811,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -7871,16 +7871,16 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
-          "family": "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1|closed",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
           "text": "分支 - 从父场景复制",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            255,
+            255,
+            255
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
           "width": 398,
@@ -7895,49 +7895,49 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            255,
+            255,
+            255
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 605.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 835.8125,
+          "left": 839,
           "clipLeft": null,
           "offsetLeft": null
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--default focus-visible:ring-primary h-10|",
           "text": "创建场景",
-          "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            79,
+            70,
+            229
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": true,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 605.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 907.40625,
+          "left": 909,
           "clipLeft": null,
           "offsetLeft": null
         },
@@ -7967,7 +7967,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 417,
+      "domNodes": 419,
       "signature": "8|50|389689517",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -8608,7 +8608,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 403,
+      "domNodes": 405,
       "signature": "42|186|1682457537",
       "scope": ".scenarios-page",
       "axe": [],
@@ -8668,49 +8668,49 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            255,
+            255,
+            255
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 561.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 835.8125,
+          "left": 839,
           "clipLeft": null,
           "offsetLeft": null
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--default focus-visible:ring-primary h-10|",
           "text": "保存更改",
-          "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            79,
+            70,
+            229
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": false,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 561.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 907.40625,
+          "left": 909,
           "clipLeft": null,
           "offsetLeft": null
         },
@@ -8740,7 +8740,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 408,
+      "domNodes": 410,
       "signature": "7|31|3736636660",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -8776,51 +8776,51 @@
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--default focus-visible:ring-primary h-10|",
           "text": "开始比较",
-          "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            79,
+            70,
+            229
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": true,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 502.296875,
           "clipTop": 260.703125,
           "offsetTop": 241.59375,
-          "left": 754.203125,
+          "left": 755,
           "clipLeft": 352,
-          "offsetLeft": 402.203125
+          "offsetLeft": 403
         },
         {
           "selector": "div:nth-of-type(4) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            255,
+            255,
+            255
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 574.296875,
           "clipTop": 260.703125,
           "offsetTop": 313.59375,
-          "left": 1159.40625,
+          "left": 1161,
           "clipLeft": 352,
-          "offsetLeft": 807.40625
+          "offsetLeft": 809
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -8848,7 +8848,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 424,
+      "domNodes": 426,
       "signature": "10|62|99032912",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -8956,51 +8956,51 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            255,
+            255,
+            255
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 789.28125,
           "clipTop": 67.5,
           "offsetTop": 721.78125,
-          "left": 947.8125,
+          "left": 951,
           "clipLeft": 464,
-          "offsetLeft": 483.8125
+          "offsetLeft": 487
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-red-600 text-white hover:bg-red-700 hover:shadow-md active:bg-red-800 focus-visible:ring-red-500 dark:bg-red-500 dark:hover:bg-red-600 dark:active:bg-red-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--destructive focus-visible:ring-destructive h-10|",
           "text": "合并场景",
-          "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(249, 250, 251)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(185, 28, 28)",
           "effectiveBackground": [
-            249,
-            250,
-            251
+            185,
+            28,
+            28
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 6.4700447145121895,
           "textual": true,
           "disabled": true,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 789.28125,
           "clipTop": 67.5,
           "offsetTop": 721.78125,
-          "left": 1019.40625,
+          "left": 1021,
           "clipLeft": 464,
-          "offsetLeft": 555.40625
+          "offsetLeft": 557
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -9028,7 +9028,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 455,
+      "domNodes": 457,
       "signature": "21|201|4253775604",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -9549,7 +9549,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "staticGaps": [],
@@ -10071,7 +10071,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -10592,7 +10592,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -11113,7 +11113,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -11634,7 +11634,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -12155,7 +12155,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -12676,7 +12676,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -13197,7 +13197,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -13718,7 +13718,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -14239,7 +14239,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -14760,7 +14760,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -15281,7 +15281,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -15802,7 +15802,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -16323,7 +16323,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -16844,7 +16844,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 381,
+      "domNodes": 383,
       "signature": "34|168|1748459756",
       "scope": ".scenarios-page",
       "axe": [],
@@ -16904,7 +16904,7 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
-          "family": "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1|closed",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
           "text": "分支 - 从父场景复制",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
@@ -16928,49 +16928,49 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 605.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 835.8125,
+          "left": 839,
           "clipLeft": null,
           "offsetLeft": null
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--default focus-visible:ring-primary h-10|",
           "text": "创建场景",
-          "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            79,
+            70,
+            229
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": true,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 605.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 907.40625,
+          "left": 909,
           "clipLeft": null,
           "offsetLeft": null
         },
@@ -17000,7 +17000,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 417,
+      "domNodes": 419,
       "signature": "8|50|389689517",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -17641,7 +17641,7 @@
           "kind": "occlusion"
         }
       ],
-      "domNodes": 403,
+      "domNodes": 405,
       "signature": "42|186|1682457537",
       "scope": ".scenarios-page",
       "axe": [],
@@ -17701,49 +17701,49 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 561.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 835.8125,
+          "left": 839,
           "clipLeft": null,
           "offsetLeft": null
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--default focus-visible:ring-primary h-10|",
           "text": "保存更改",
-          "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            79,
+            70,
+            229
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": false,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 561.796875,
           "clipTop": null,
           "offsetTop": null,
-          "left": 907.40625,
+          "left": 909,
           "clipLeft": null,
           "offsetLeft": null
         },
@@ -17773,7 +17773,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 408,
+      "domNodes": 410,
       "signature": "7|31|3736636660",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -17809,51 +17809,51 @@
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md active:bg-blue-800 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 dark:active:bg-blue-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--default focus-visible:ring-primary h-10|",
           "text": "开始比较",
-          "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            79,
+            70,
+            229
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 6.287528596095884,
           "textual": true,
           "disabled": true,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 502.296875,
           "clipTop": 260.703125,
           "offsetTop": 241.59375,
-          "left": 754.203125,
+          "left": 755,
           "clipLeft": 352,
-          "offsetLeft": 402.203125
+          "offsetLeft": 403
         },
         {
           "selector": "div:nth-of-type(4) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 574.296875,
           "clipTop": 260.703125,
           "offsetTop": 313.59375,
-          "left": 1159.40625,
+          "left": 1161,
           "clipLeft": 352,
-          "offsetLeft": 807.40625
+          "offsetLeft": 809
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -17881,7 +17881,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 424,
+      "domNodes": 426,
       "signature": "10|62|99032912",
       "scope": "[role=\"dialog\"]",
       "axe": [],
@@ -17989,51 +17989,51 @@
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden border-2 border-slate-300 bg-transparent hover:bg-slate-100 hover:text-slate-900 hover:border-slate-400 focus-visible:ring-slate-500 dark:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:hover:border-slate-500 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--outline h-10|",
           "text": "取消",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 63.59375,
+          "width": 62,
           "height": 40,
           "font": 14,
           "top": 789.28125,
           "clipTop": 67.5,
           "offsetTop": 721.78125,
-          "left": 947.8125,
+          "left": 951,
           "clipLeft": 464,
-          "offsetLeft": 483.8125
+          "offsetLeft": 487
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2)",
-          "family": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden bg-red-600 text-white hover:bg-red-700 hover:shadow-md active:bg-red-800 focus-visible:ring-red-500 dark:bg-red-500 dark:hover:bg-red-600 dark:active:bg-red-700 h-10 px-4 py-2|",
+          "family": "ui-btn inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[40px] relative overflow-hidden ui-btn--destructive focus-visible:ring-destructive h-10|",
           "text": "合并场景",
-          "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(185, 28, 28)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            185,
+            28,
+            28
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 6.4700447145121895,
           "textual": true,
           "disabled": true,
-          "width": 91.59375,
+          "width": 90,
           "height": 40,
           "font": 14,
           "top": 789.28125,
           "clipTop": 67.5,
           "offsetTop": 721.78125,
-          "left": 1019.40625,
+          "left": 1021,
           "clipLeft": 464,
-          "offsetLeft": 555.40625
+          "offsetLeft": 557
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -18061,7 +18061,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 455,
+      "domNodes": 457,
       "signature": "21|201|4253775604",
       "scope": "[role=\"dialog\"]",
       "axe": [],

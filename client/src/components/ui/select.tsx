@@ -3,6 +3,7 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import "./select.css"
 
 const Select = SelectPrimitive.Root
 
@@ -10,6 +11,10 @@ const SelectGroup = SelectPrimitive.Group
 
 const SelectValue = SelectPrimitive.Value
 
+// 2026-11-23（I24 第三批）：触发钮是 <button>，类名里管外观的工具类（border-input /
+// bg-background / px-3 py-2 / text-sm / rounded-md）被 index.css 未分层的 button{} 压掉，
+// 全站渲染成"灰底无边框的按钮"。外观改由 select.css 的 .ui-select-trigger 用项目令牌显式
+// 重置成与原生输入框一致；这里只留布局类。
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
@@ -17,7 +22,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+      "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1",
       className
     )}
     {...props}

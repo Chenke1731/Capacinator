@@ -1,0 +1,121 @@
+/* ui/button.css —— 共享按钮原语的显式重置（2026-11-23，I24 第三批）
+ *
+ * 背景：index.css 的 button{} / button:hover{} 与 design-system.css 的 button{min-height}
+ * 是未分层的元素规则，天然压过 utilities 层（同 dialog.css 头注释）。本组件的
+ * bg-blue-600 / text-white / border-2 / hover:* 自迁入起一条都没生效——主按钮、危险按钮、
+ * 描边按钮全被渲染成同一种灰底深字，对话框里"取消"和"创建项目"的 computed 完全相同。
+ *
+ * 修法遵循 UI 生成契约的"显式重置"：这里只写元素规则拥有的那几个属性（底色 / 文字色 /
+ * 描边 / 内边距 / 圆角 / 字号 / 行高），布局与过渡继续走类名里的工具类。选择器统一用
+ * .ui-btn.ui-btn--x（0,2,0），高于 button:hover（0,1,1）与 button（0,0,1），不用 !important。
+ * 颜色一律取项目令牌；实心底配白字用 solid 令牌（深色主题压深一档，见 index.css）。
+ * 几何对齐页面级 .btn：40px 高、14px/500、内边距 8px 16px、圆角 6px。
+ * 断言：tests/unit/meta/ui-primitives-css-contracts.test.ts（元素规则拥有的属性必须在这里重置）。 */
+
+.ui-btn.ui-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+/* 尺寸：全局最小盒 40px（design-system）；sm 的 36px 被 min-height 抬到 40，与同排按钮等高 */
+.ui-btn.ui-btn--sm {
+  padding: 0.25rem 0.75rem;
+}
+
+.ui-btn.ui-btn--lg {
+  padding: 0.625rem 2rem;
+  font-size: 1rem;
+}
+
+.ui-btn.ui-btn--icon {
+  padding: 0;
+}
+
+/* 主操作 */
+.ui-btn.ui-btn--default,
+.ui-btn.ui-btn--default:hover {
+  background-color: var(--primary-solid);
+  border-color: var(--primary-solid);
+  color: var(--solid-foreground);
+}
+
+.ui-btn.ui-btn--default:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* 危险操作（ConfirmDialog danger 变体等） */
+.ui-btn.ui-btn--destructive,
+.ui-btn.ui-btn--destructive:hover {
+  background-color: var(--status-danger-solid);
+  border-color: var(--status-danger-solid);
+  color: var(--solid-foreground);
+}
+
+.ui-btn.ui-btn--destructive:hover {
+  background-color: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+/* 描边（次操作）：与输入框同底同描边 */
+.ui-btn.ui-btn--outline {
+  background-color: var(--bg-primary);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+.ui-btn.ui-btn--outline:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--primary-text);
+  color: var(--text-primary);
+}
+
+/* 次级 */
+.ui-btn.ui-btn--secondary,
+.ui-btn.ui-btn--secondary:hover {
+  background-color: var(--bg-tertiary);
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+.ui-btn.ui-btn--secondary:hover {
+  background-color: color-mix(in srgb, var(--text-tertiary) 22%, var(--bg-tertiary));
+}
+
+/* 幽灵 */
+.ui-btn.ui-btn--ghost,
+.ui-btn.ui-btn--ghost:hover {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+.ui-btn.ui-btn--ghost:hover {
+  background-color: var(--bg-hover);
+}
+
+/* 链接形态 */
+.ui-btn.ui-btn--link,
+.ui-btn.ui-btn--link:hover {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--primary-text);
+}
+
+.ui-btn.ui-btn--link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 禁用：utilities 的 disabled:opacity-50 之外再钉一层（类选择器不依赖层叠顺序） */
+.ui-btn.ui-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

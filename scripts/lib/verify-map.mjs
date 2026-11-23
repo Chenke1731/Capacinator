@@ -299,6 +299,10 @@ export const CHECK_STEPS = {
   // it, so `--findRelatedTests` selects nothing for a new one (2026-11-22).
   // The integration project is BUILT from the migrations — all of it, ~7s.
   'jest:integration-all': { group: 'test', label: 'Jest server-integration (all; migration changed)', command: 'npx', args: ['jest', '--config', 'jest.config.cjs', '--selectProjects', 'server-integration'] },
+  // Static CSS contract tests read source files with fs — nothing imports them, so
+  // `--findRelatedTests` never selects them when the stylesheet they describe changes.
+  // They are selected by name whenever their inputs change (2026-11-23, I24 follow-ups).
+  'jest:css-contracts': { group: 'test', label: 'Jest static CSS contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts)'] },
   'build:client': { group: 'test', label: 'client production build', command: 'npm', args: ['run', 'build:client'] },
 };
 /**
@@ -323,7 +327,7 @@ const ROOT_FILE_RULES = {
   'jest.config.client.cjs': { checks: ['jest:smoke:client'] },
   'vite.config.ts': { checks: ['build:client'] },
   'client-vite.config.ts': { checks: ['build:client'] },
-  'tailwind.config.js': { checks: ['build:client'] },
+  'tailwind.config.js': { checks: ['build:client', 'jest:css-contracts'] },
   'postcss.config.js': { checks: ['build:client'] },
   'index.html': { checks: ['build:client'] },
   '.dependency-cruiser.cjs': { checks: ['arch'], parse: true },
@@ -414,6 +418,9 @@ export function classifyChangedFile(file) {
   // declaration the browser then drops (undefined name / raw HSL triplet / alias
   // computed on <html>). The guard is static and reads the whole client tree.
   if (/^client\/src\/.*\.(css|ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p) && !/__tests__|__fixtures__/.test(p)) out.checks.push('css-vars');
+  // The static CSS contract tests describe stylesheets and theme configuration; select
+  // them by name when those inputs change (see the 'jest:css-contracts' step).
+  if (/^client\/src\/.*\.css$/.test(p) || /^client\/src\/components\/ui\/(button|select)\.tsx$/.test(p) || p === 'client/src/lib/theme-config.ts') out.checks.push('jest:css-contracts');
   // Its own guard owns the allowed-to-rise direction: this ledger may only go
   // down, so a change re-runs the variable reference scan (I24 follow-up).
   if (p === 'scripts/lib/css-vars-baseline.json') {
@@ -820,6 +827,10 @@ export function selfTest() {
   expectChecks('client/src/pages/AuditLog.css', 'css-vars');
   expectChecks('client/src/components/ui/checkbox.css', 'css-vars');
   expectChecks('client/src/styles/design-system.css', 'css-vars');
+  expectChecks('client/src/components/ui/button.css', 'css-vars', 'jest:css-contracts');
+  expectChecks('client/src/components/ui/button.tsx', 'jest:css-contracts');
+  expectChecks('client/src/index.css', 'jest:css-contracts');
+  expectChecks('client/src/components/ui/select.tsx', 'jest:css-contracts');
   expectChecks('client/src/pages/PersonDetails.tsx', 'any-baseline');
   expectChecks('src/server/api/controllers/PeopleController.ts', 'response-envelope');
   expectChecks('scripts/lib/tooling-frozen.json', 'tooling-registry');

@@ -392,10 +392,10 @@ source: ledger/2026-11-23-i25-capacity-trend（台账 I25；2026-11-22 评审挖
 class: 趋势图按固定比例从快照编点
 mechanism_slice: chart-series × derived-from-snapshot-by-constant-factor × backend-time-series-unused
 disposition: GUARD
-guard: enabled — tests/unit/meta/report-trend-contracts.test.ts：① 产能页签把 data.timeline 交给 buildCapacityTrend、源码里不再有字面趋势数组、峰值卡片不写死；② 全组件棘轮：任何 `{ period: … }` 点不得是"某个值 × 常数"，唯一允许的存量是缺口页签两条（I27 关闭后下调）。纯函数行为在 client/src/pages/__tests__/CapacityTrend.test.tsx。接线：jest:source-contracts（ReportsTabContent.tsx 变更即选）
-verification: done 2026-11-23 — 变异：还原编造数组 / 写死 N/A 的卡片 / 多编一个非缺口的趋势点 → 各自必红。真实数据手算核对：12 人 × 8 小时 × 22 个工作日 = 2112、× 23 = 2208，与后端时间线逐月一致；页面上"总产能 8352"= 四个月之和。流程用例 capacity-report-accuracy 改为"卡片 = 页面自己收到的时间线之和"
+guard: enabled — tests/unit/meta/report-trend-contracts.test.ts：① 产能页签把 data.timeline 交给 buildCapacityTrend、源码里不再有字面趋势数组、峰值卡片不写死；② 全组件零容忍（2026-11-24 I27 起）：任何 `{ period: … }` 点不得是"某个值 × 常数"，正则不锚定行首；③ 缺口页签把 data.timeline 交给 buildGapTrend、GapsReport 渲染 data.gapTrend、两种语言文案不再把趋势叫"预测"。纯函数行为在 client/src/pages/__tests__/CapacityTrend.test.tsx 与 GapTrend.test.tsx。接线：jest:source-contracts（ReportsTabContent.tsx 变更即选）
+verification: done 2026-11-23 — 变异：还原编造数组 / 写死 N/A 的卡片 / 多编一个非缺口的趋势点 → 各自必红。真实数据手算核对：12 人 × 8 小时 × 22 个工作日 = 2112、× 23 = 2208，与后端时间线逐月一致；页面上"总产能 8352"= 四个月之和。流程用例 capacity-report-accuracy 改为"卡片 = 页面自己收到的时间线之和"。2026-11-24（I27，9e3f0fb3）：锚定行首的旧正则放过了一个内联写出的编造点 → 改为位置无关后变异必红；缺口流程用例改为按页面收到的接口数据断言（每点缺口 = 需求 − 产能、三条线各 N 个点、零线、图例）
 status: enforced
-note: 编出来的趋势点有个共同形态——横轴是"本月 / 下月 / 三个月后"这种相对标签，纵轴是某个当前快照乘一个好看的小数。看到相对标签先问"这个点对应的数据在哪"：后端常常已经算了（这里是 calculateCapacityTimeline），只是前端没接。修的时候不要停在被告发的那一张图：同一个文件里同一只手的另外两张（需求、缺口）就是修复范围，一次枚举完。另一个连带：快照值的单位（小时 / 天）与页面的日期窗口（月）不一致时，卡片上那个"小时"是误导——把趋势换成真实月度数据后，这个口径差会立刻显形，要一并把单位标出来。
+note: 编出来的趋势点有个共同形态——横轴是"本月 / 下月 / 三个月后"这种相对标签，纵轴是某个当前快照乘一个好看的小数。看到相对标签先问"这个点对应的数据在哪"：后端常常已经算了（这里是 calculateCapacityTimeline），只是前端没接。修的时候不要停在被告发的那一张图：同一个文件里同一只手的另外两张（需求、缺口）就是修复范围，一次枚举完。另一个连带：快照值的单位（小时 / 天）与页面的日期窗口（月）不一致时，卡片上那个"小时"是误导——把趋势换成真实月度数据后，这个口径差会立刻显形，要一并把单位标出来。2026-11-24（I27）补一条：真实数据上线不等于同页口径一致——缺口页顶部卡片按角色统计、不看时间，和"当月、所有角色合计"的趋势线会读出相反结论（台账 I28）。换了口径要把同页每个数字的口径对一遍，图注写清"所有角色合计"
 ```
 
 ```yaml exp
@@ -408,4 +408,16 @@ guard: enabled — tests/unit/meta/people-options-contracts.test.ts 两层：①
 verification: done 2026-11-24 — 变异：还原旧筛法 → PersonModal 两条红；加回一句 is_supervisor === true → 全库扫描红；去掉一个消费方的 import → 接线红。实测三处下拉从"只有'无'"变为列出全部在职人员（各 12 人）
 status: enforced
 note: 空下拉不报错、不崩，测试夹具只要给了那个字段就一直是绿的——这四处筛选的夹具都写着 is_supervisor: true / roles: [...]，而真实接口从不返回。查下拉为空，先把接口真实返回的键打印出来，再对照筛选用到的字段；夹具要照真实响应写。修法上把"筛选"换成"排序"：不丢掉任何人，只把更合适的排在前面——"只列某些人"的意图在没有可靠字段时宁可不筛。同根（按过时口径过滤成空）：EXP 里 I25 修复的"项目类型只列子类型"（7d641bd3）。顺带修掉的同处缺陷：筛掉了"已选中的上级本人"，编辑时当前上级不在自己的下拉里
+```
+
+```yaml exp
+id: EXP-034
+source: incident/2026-11-24-i27-blind-green（台账 I27 / I29；缺口趋势换成真实月度数据后，报表五个页面的显示检查与画面对照全部通过——但两套检查回放的是 tests/visual/fixtures/runtime-data.json 里改接口之前录的返回，页面上画的仍是旧图；把录制刷新后又发现对照档只截首屏，新图在首屏以下，从头到尾不在画面里）
+class: 检查回放录制数据×被测返回已变
+mechanism_slice: recorded-fixture-replay × backend-response-change × stale-fixture-blind-pass
+disposition: GUARD
+guard: proposed — ① 报表页加带滚动的对照档（需求趋势 / 缺口趋势各一，用 ui-profiles 的 scrollInto），让首屏以下的关键图表进画面；② 录制数据登记"对应后端文件的最后改动提交"，录制早于它时显示 / 画面对照输出一行提示（不拦门）。两条都登记在台账 I29
+verification: pending — 落地后自证：① 把趋势图容器高度改掉 → 像素对比红；② 用改动前的录制文件跑 → 提示行出现
+status: candidate
+note: 回放录制的检查回答的是"页面在一份固定数据下有没有变样"，不回答"数据对不对"，也不自动覆盖"后端返回变了"这种改动。改了某个接口的返回再去跑这类检查，先把该接口的录制键从真实接口重刷一遍，否则全绿只说明旧数据下页面没变。判断有没有被覆盖，看被改的元素是否真在截图里——首屏以下的元素不在。本批的替代做法：直接对真实接口实拍并量数（三条线各四个点、图注对比度浅色 4.83 / 深色 8.91、两种宽度无横向溢出）
 ```

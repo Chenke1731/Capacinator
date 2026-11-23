@@ -230,3 +230,15 @@ verification: done 2026-11-14 — 映射单测（未批准/畸形/倒置过滤�
 status: enforced
 note: EXP-B11 家族第 4 实例（服务端 3 处已在 B16/B17 修）；本次是客户端近似："今天生效的单一窗口"≠"窗口内 approved 全集"。凡"权威集合"在跨端消费，每端都要有全集取数原语，近似只能在原语内部登记
 ```
+
+```yaml exp
+id: EXP-B20
+source: ledger/2026-11-24-i27-gap-trend（台账 I27，9e3f0fb3；修缺口趋势时拿真实数据对照发现：需求页签"需求趋势"每个月都远高于产能，而人手其实够用。ReportDataService.generateDemandTimeline 对每个月取"与当月有重叠的需求"的 demand_hours 整段求和——一条跨三个月的需求在三个月里各记一次全量。同一份开发库 2026-10 ~ 2027-01：旧 3131 / 5566 / 4842 / 103 小时，分摊后 1316 / 2498 / 1971 / 103）
+class: 按月分桶×跨桶条目整段计入
+mechanism_slice: time-bucket-aggregation × whole-span-value-per-overlapping-bucket × repeated-counting
+disposition: GUARD
+guard: enforced — tests/integration/api/report-monthly-timeline.test.ts：A 各月之和 = 这些需求整段的 demand_hours（±1 小时，守恒）；B 窗口从月中开始时首月只算窗口内的几天；C 缺口时间线每点 gap = 需求 − 产能，产能与容量报表时间线同值。分摊与视图 demand_hours 同式（allocation% × 重叠天数 × 5/7 × 8），天数区间 [max(start, 月初, 窗口起点), min(end, 下月初, 窗口终点次日))。接线：tests/integration（test:server 全量 + verify-affected 的 related server-integration）
+verification: done 2026-11-24 — 三个变异各自必红、互不误伤：① 把重叠天数换回整段天数 → A/B/C 红（10 月 89 → 171）；② 去掉窗口两端钳制 → 仅 B 红；③ 缺口截到不小于 0 → 仅 C 红（−87 → 0）
+status: enforced
+note: 按时间分桶的聚合，先问"一个条目可以跨几个桶、它在每个桶里值多少"。筛选条件是"与桶有重叠"时，SELECT 里必须是条目落在桶内的那一部分，不能是条目的整段值——否则越长的条目被放大得越多，而每个桶单独看都"合理"。核对办法是守恒：各桶之和应等于条目整段之和，差多少就是重复计数多少。同页另一种口径别混进来：角色缺口（calc/roleGaps.ts）没有时间维度、按角色不抵消，是"全部在职分配 vs 当前人数"，同一份数据下两种口径可以给出相反结论（台账 I28）
+```

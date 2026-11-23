@@ -25,15 +25,7 @@ import {
   DialogFooter,
 } from '../ui/dialog';
 import type { ProjectType } from '../../types';
-
-// Local interface for person with roles (from people API)
-interface PersonWithRoles {
-  id: string;
-  name: string;
-  title?: string;
-  location_id?: string;
-  roles?: Array<{ role_name?: string }>;
-}
+import { ownerCandidates, personOptionLabel, type PersonOption } from '../../lib/peopleOptions';
 
 // Project type for editing
 interface EditableProject {
@@ -236,12 +228,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     return projectTypes as ProjectType[];
   }, [projectTypes]);
 
-  // 2026-11-23：原先按"角色名包含 manager / owner / lead"筛可负责人——角色名是中文时一个人
-  // 都筛不出来，下拉为空。负责人是可选项，改为列出全部人员。
-  const filteredOwners = useMemo(() => {
-    if (!people || !Array.isArray(people)) return [];
-    return people as PersonWithRoles[];
-  }, [people]);
+  // 2026-11-23（I26）：原先按"角色名包含 manager / owner / lead"筛可负责人——人员列表接口不返回
+  // roles，角色名也是中文，一个人都筛不出来。负责人是可选项，改用共用推导：全部在职人员。
+  const filteredOwners = useMemo(
+    () => ownerCandidates(people as PersonOption[] | undefined, { keepId: formData.owner_id || null }),
+    [people, formData.owner_id]
+  );
 
   // Custom close handler that also resets form
   const onCloseWithReset = () => {
@@ -331,9 +323,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <SelectContent>
                   {filteredOwners?.map((person) => (
                     <SelectItem key={person.id} value={person.id}>
-                      {/* 2026-11-23：人员列表不返回 title，原先人人都显示"(无职位)"，改用主角色名
-                          （列表接口的字段是 primary_role_name） */}
-                      {person.name} ({(person as any).title || (person as any).primary_role_name || person.roles?.[0]?.role_name || t('projects:noTitle')})
+                      {/* 2026-11-23（I26）：职位文案走共用推导（title → 主角色名 → 占位词） */}
+                      {personOptionLabel(person, t('projects:noTitle'))}
                     </SelectItem>
                   ))}
                 </SelectContent>

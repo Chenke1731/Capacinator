@@ -494,4 +494,42 @@ describe('PersonModal', () => {
       });
     });
   });
+
+  // 2026-11-23（I26）：「上级」下拉曾按人员接口不返回的字段（is_supervisor / roles）筛人，
+  // 真实数据下只有"无"可选；编辑时还会把当前上级本人从选项里挤掉。推导见 lib/peopleOptions.ts。
+  describe('supervisor options (I26)', () => {
+    const openSupervisor = async () => {
+      const trigger = await screen.findByRole('combobox', { name: /supervisor/i });
+      trigger.focus();
+      fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+    };
+
+    it('lists every active person even without is_supervisor or roles', async () => {
+      (api.people.list as jest.Mock).mockResolvedValue({
+        data: [
+          { id: 'p1', name: 'Chen Lead', primary_role_name: 'Delivery Management', location_id: 'loc-1', is_active: true },
+          { id: 'p2', name: 'Wang Dev', primary_role_name: 'Developer', location_id: 'loc-1', is_active: true },
+          { id: 'p3', name: 'Wu Gone', primary_role_name: 'Developer', location_id: 'loc-1', is_active: false }
+        ]
+      });
+      renderComponent();
+      await openSupervisor();
+      expect(await screen.findByRole('option', { name: 'Chen Lead (Delivery Management)' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: 'Wang Dev (Developer)' })).toBeInTheDocument();
+      expect(screen.queryByRole('option', { name: /Wu Gone/ })).not.toBeInTheDocument();
+    });
+
+    it('edit mode: the current supervisor stays selectable and the person being edited is not offered', async () => {
+      (api.people.list as jest.Mock).mockResolvedValue({
+        data: [
+          { id: 'person-1', name: 'John Doe', location_id: 'loc-1', is_active: true },
+          { id: 'person-2', name: 'Jane Smith', location_id: 'loc-2', is_active: true }
+        ]
+      });
+      renderComponent({ editingPerson: mockPerson });
+      await openSupervisor();
+      expect(await screen.findByRole('option', { name: /Jane Smith/ })).toBeInTheDocument();
+      expect(screen.queryByRole('option', { name: /John Doe/ })).not.toBeInTheDocument();
+    });
+  });
 });

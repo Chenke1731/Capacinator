@@ -7,6 +7,7 @@ import { ArrowLeft, Save, X } from 'lucide-react';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
 import { queryKeys } from '../lib/queryKeys';
+import { supervisorCandidates, type PersonOption } from '../lib/peopleOptions';
 import { validateName } from '../lib/validation';
 import type { Person } from '../types';
 import './PersonDetails.css'; // Reuse existing styles
@@ -146,25 +147,15 @@ export function PersonNew() {
     }
   };
 
-  // Filtered data based on selections
-  const filteredSupervisors = useMemo(() => {
-    if (!people) return [];
-    
-    // Filter supervisors based on selected location
-    return people.filter((person: any) => {
-      // Don't allow a person to be their own supervisor
-      if (person.id === formData.supervisor_id) return false;
-      
-      // If location is selected, prefer supervisors from same location
-      if (formData.location_id) {
-        return person.location_id === formData.location_id || 
-               person.is_supervisor === true; // Keep all supervisors but prefer same location
-      }
-      
-      return person.is_supervisor === true || 
-             person.roles?.some((role: any) => role.role_name?.toLowerCase().includes('manager'));
-    });
-  }, [people, formData.location_id, formData.supervisor_id]);
+  // 2026-11-23（I26）：人员列表接口不返回 is_supervisor / roles，原先的筛法让"上级"下拉里只有"无"。
+  // 改用共用推导：全部在职人员，被引用为上级的与同地点的排前面（见 lib/peopleOptions.ts）。
+  const filteredSupervisors = useMemo(
+    () => supervisorCandidates(people as PersonOption[] | undefined, {
+      keepId: formData.supervisor_id || null,
+      locationId: formData.location_id || null,
+    }),
+    [people, formData.supervisor_id, formData.location_id]
+  );
 
   const filteredRoles = useMemo(() => {
     if (!roles) return [];

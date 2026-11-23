@@ -30,16 +30,7 @@ import { Alert, AlertDescription } from '../ui/alert';
 import { AlertCircle } from 'lucide-react';
 import { Spinner } from '../ui/spinner';
 import type { Role } from '../../types';
-
-// Person with roles for supervisor filtering
-interface PersonWithRoles {
-  id: string;
-  name: string;
-  title?: string;
-  location_id?: string;
-  is_supervisor?: boolean;
-  roles?: Array<{ role_name?: string }>;
-}
+import { personOptionLabel, supervisorCandidates, type PersonOption } from '../../lib/peopleOptions';
 
 // Person type for editing
 interface EditablePerson {
@@ -208,22 +199,17 @@ export const PersonModal: React.FC<PersonModalProps> = ({
     }
   });
 
-  // Filtered data based on selections
-  const filteredSupervisors = useMemo(() => {
-    if (!people || !Array.isArray(people)) return [];
-
-    return people.filter((person: PersonWithRoles) => {
-      if (person.id === formData.supervisor_id) return false;
-
-      if (formData.location_id) {
-        return person.location_id === formData.location_id ||
-               person.is_supervisor === true;
-      }
-
-      return person.is_supervisor === true ||
-             person.roles?.some((role) => role.role_name?.toLowerCase().includes('manager'));
-    });
-  }, [people, formData.location_id, formData.supervisor_id]);
+  // 2026-11-23（I26）：人员列表接口不返回 is_supervisor / roles，原先的筛法让"上级"下拉里永远只有"无"。
+  // 改用共用推导：全部在职人员（去掉正在编辑的人自己——自己不能当自己的上级），
+  // 被引用为上级的与同地点的排前面。推导见 lib/peopleOptions.ts。
+  const filteredSupervisors = useMemo(
+    () => supervisorCandidates(people as PersonOption[] | undefined, {
+      excludeId: editingPerson?.id ?? null,
+      keepId: formData.supervisor_id || null,
+      locationId: formData.location_id || null,
+    }),
+    [people, editingPerson?.id, formData.supervisor_id, formData.location_id]
+  );
 
   const filteredRoles = useMemo(() => {
     if (!roles) return [];
@@ -357,7 +343,7 @@ export const PersonModal: React.FC<PersonModalProps> = ({
                   <SelectItem value="none">{t('common:none')}</SelectItem>
                   {filteredSupervisors?.map((person) => (
                     <SelectItem key={person.id} value={person.id}>
-                      {person.name} ({person.title || t('people:select.noTitle')})
+                      {personOptionLabel(person, t('people:select.noTitle'))}
                     </SelectItem>
                   ))}
                 </SelectContent>

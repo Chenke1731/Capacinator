@@ -7,6 +7,7 @@ import { ArrowLeft, Save, X } from 'lucide-react';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
 import { queryKeys } from '../lib/queryKeys';
+import { ownerCandidates, type PersonOption } from '../lib/peopleOptions';
 import './PersonDetails.css'; // Reuse existing styles
 
 interface ProjectFormData {
@@ -174,45 +175,15 @@ export function ProjectNew() {
     return projectTypes;
   }, [projectTypes, formData.location_id]);
 
-  const filteredOwners = useMemo(() => {
-    if (!people) return [];
-    
-    let filtered = people;
-    
-    // Filter owners based on selected location (prefer same location)
-    if (formData.location_id) {
-      const sameLocationOwners = people.filter((person: any) => 
-        person.location_id === formData.location_id
-      );
-      
-      // If we have people in the same location, prefer them
-      if (sameLocationOwners.length > 0) {
-        filtered = sameLocationOwners;
-      }
-    }
-    
-    // Further filter by project type expertise if project type is selected
-    if (formData.project_type_id) {
-      filtered = filtered.filter((person: any) => {
-        // Check if person has roles suitable for this project type
-        return person.roles?.some((role: any) => 
-          role.suitable_project_types?.includes(formData.project_type_id) ||
-          role.role_name?.toLowerCase().includes('manager') ||
-          role.role_name?.toLowerCase().includes('lead')
-        ) || !person.roles; // Include people with no specific role restrictions
-      });
-    }
-    
-    // Only show people who can be project owners (managers, leads, seniors)
-    return filtered.filter((person: any) => 
-      person.can_own_projects === true ||
-      person.roles?.some((role: any) => 
-        role.role_name?.toLowerCase().includes('manager') ||
-        role.role_name?.toLowerCase().includes('lead') ||
-        role.role_name?.toLowerCase().includes('senior')
-      )
-    );
-  }, [people, formData.location_id, formData.project_type_id]);
+  // 2026-11-23（I26）：人员列表接口不返回 roles / can_own_projects，原先的筛法让"负责人"下拉里
+  // 只有"无负责人"。改用共用推导：全部在职人员，同地点的排前面（见 lib/peopleOptions.ts）。
+  const filteredOwners = useMemo(
+    () => ownerCandidates(people as PersonOption[] | undefined, {
+      keepId: formData.owner_id || null,
+      locationId: formData.location_id || null,
+    }),
+    [people, formData.location_id, formData.owner_id]
+  );
 
   return (
     <div className="page-container person-details">

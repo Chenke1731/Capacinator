@@ -62,8 +62,8 @@
 
 - 债-2 场景分叉逐行插入（P1）：`ScenariosController.ts:952-1010` 五个循环逐行 `await trx(...).insert(...)`，SQLite 单写锁下持锁随行数线性增长。修复 = 逐表批量 insert 下沉服务（先例：`AssignmentRecalculationService.ts:80-81` 分组合并注释）。守卫 = 分叉集成测试记 query 计数，断言 insert 语句数 ≤ 分组常数；变异自证 = 还原逐行必红。**已完成（2026-11-23，`a86adde6`）**：写入下沉 `ScenarioForkService`，按表分块 50 行/语句；集成守卫在真实迁移库统计 INSERT（250 条分配 = 5 条语句，逐行 = 250），变异改 1 行/块必红；场景相关 15 suites/341 tests + 全量 server 189/3332 绿。
 - 债-6 巨型文件族：后端 ProjectsController 1949 行/79 处直查 db（另 Assignments 1699、Scenarios、ResourceTemplates；F2 领域逻辑下沉服务，calc 原语层先例）；前端 26 个 >500 行组件（PersonWorkload 3434/Scenarios 1856/Projects 1758，先 Projects.tsx 列/选择/视图三块本地态下沉）。均随功能批渐进迁移。
-- 债-5 信封冻结守卫：controllers 新增 `res.json(<裸/自定义形状>)` 即红，存量 ~149 位冻结清单；客户端 apiPayload 消费计数只降不升。
-- 债-4 any 基线：top3 文件起步（前端 Projects.tsx 42/BoardCells 27/PersonDetails 22；后端 ProjectsController 74）建只降不升计数基线，为组件/控制器拆分提供安全网。
+- 债-5 信封冻结守卫：controllers 新增 `res.json(<裸/自定义形状>)` 即红，存量 ~149 位冻结清单；客户端 apiPayload 消费计数只降不升。**已完成（2026-11-23，`aab5e589`）**：`scripts/check-response-envelope.mjs` 按 AST 分类 res.json 实参——信封对象字面量放行，数组/自定义对象定违例，变量/调用等不可证明形状计为未验证；存量冻结 86 处/15 控制器，只降不升，已进提交门禁与 tier map；18 例自检，探针控制器 `res.json([])`/`res.json({items})` 必红。
+- 债-4 any 基线：top3 文件起步（前端 Projects.tsx 42/BoardCells 27/PersonDetails 22；后端 ProjectsController 74）建只降不升计数基线，为组件/控制器拆分提供安全网。**已完成（2026-11-23，`4d0948e5`）**：`scripts/check-any-baseline.mjs` 冻结四个文件的 AST AnyKeyword 数（Projects.tsx 50 / BoardCells 30 / PersonDetails 23 / ProjectsController 97，合计 200），只降不升；8 例自检，探针 `: any` 必红；已进提交门禁与 tier map。
 - 债-14 Context value 未 memo：`ScenarioContext.tsx:74`、`UserContext.tsx:136-144`、`WorkingScenarioContext.tsx`；useMemo/useCallback 止住 18 消费文件全树重渲染（极廉价，可提前进 I22a 尾巴）。**已完成（2026-11-22，`ed21c030`）**：三个 provider 的 value 与回调加 memo，空场景数组提为模块常量；新增 `ContextValueStability.test.tsx` 5 例（3 条无关重渲染零渲染断言在旧代码上 3/3 红，2 条更新传播），客户端全量 101 suites / 1778 tests 绿。
 
 ## 5. I22c 清障：死码删除（按复核后范围）

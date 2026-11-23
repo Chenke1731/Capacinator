@@ -41,4 +41,50 @@ describe('audit entry redaction (I19a)', () => {
     expect(JSON.stringify(parsed)).not.toContain('deep');
     expect(JSON.stringify(parsed)).not.toContain('in-array');
   });
+
+  test('redacts key-name variants but leaves common lookalikes readable', () => {
+    const row = buildAuditLogRow({
+      tableName: 'people',
+      recordId: 'person-1',
+      action: 'UPDATE',
+      newValues: {
+        api_key: 'k1',
+        access_token: 'k2',
+        client_secret: 'k3',
+        refreshToken: 'k4',
+        passwordHash: 'k5',
+        secretValue: 'k6',
+        Password: 'k7',
+        public_key: 'k8',
+        // 非敏感近形：不应被误脱
+        keyName: 'sort',
+        keyboard: 'kb',
+        tokenizer: 'tk',
+        tokenCount: 3
+      }
+    }, ['password', 'token', 'secret', 'key', 'hash']);
+
+    const parsed = JSON.parse(row.new_values!);
+    for (const key of ['api_key', 'access_token', 'client_secret', 'refreshToken', 'passwordHash', 'secretValue', 'Password', 'public_key']) {
+      if (parsed[key] !== '[REDACTED]') throw new Error(`${key} was not redacted: ${JSON.stringify(parsed[key])}`);
+    }
+    expect(parsed.keyName).toBe('sort');
+    expect(parsed.keyboard).toBe('kb');
+    expect(parsed.tokenizer).toBe('tk');
+    expect(parsed.tokenCount).toBe(3);
+  });
+
+  test('a multi-word configured field stays exact and does not redact its words', () => {
+    const row = buildAuditLogRow({
+      tableName: 'bank',
+      recordId: 'acc-1',
+      action: 'CREATE',
+      newValues: { bank_account: 'secret-account', account_number: 'ACC-001', amount: 10 }
+    }, ['bank_account']);
+
+    const parsed = JSON.parse(row.new_values!);
+    expect(parsed.bank_account).toBe('[REDACTED]');
+    expect(parsed.account_number).toBe('ACC-001');
+    expect(parsed.amount).toBe(10);
+  });
 });

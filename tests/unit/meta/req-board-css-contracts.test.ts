@@ -56,4 +56,10 @@ describe('I21a static CSS contracts', () => {
     expect(px(dot, 'width')).toBe(6);
     expect(px(dot, 'height')).toBe(6);
   });
+
+  test('I21c numeric cells right-align with tabular numerals', () => {
+    const block = appCss.match(/\/\* I21c 打磨[\s\S]*?\.projects-board \.req-pri \{[\s\S]*?\}/)?.[0] ?? '';
+    expect(block).toContain('justify-content: flex-end');
+    expect(block).toContain('font-variant-numeric: tabular-nums');
+  });
 });

@@ -316,7 +316,7 @@ describe('Requirements Board (需求台)', () => {
       // 版本规划|交付计划|迭代|优先级|实名投入|操作(标签已并入名称格)
       expect(headers).toEqual([
         '', 'Name', 'External No.', 'Component', 'Lifecycle', 'KLOC', 'Effort (PM)',
-        'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Staffing', 'Actions'
+        'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Lead dev', 'Actions'
       ]);
     });
 
@@ -882,6 +882,58 @@ describe('Requirements Board (需求台)', () => {
       const pdRow = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
       expect(pdRow.querySelector('.req-primary .req-person-dot')).toBeTruthy();
       expect(pdRow.querySelector('.req-primary .req-avatar')).toBeNull();
+    });
+
+    test('I21c/F-11: every row keeps at most five tab stops', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
+
+      const rows = Array.from(document.querySelectorAll('.requirements-row'));
+      expect(rows.length).toBeGreaterThan(0);
+      for (const row of rows) {
+        const tabbable = Array.from(row.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href], [tabindex]'))
+          .filter((el) => {
+            if ((el as HTMLButtonElement).disabled) return false;
+            const ti = el.getAttribute('tabindex');
+            return ti == null || Number(ti) >= 0;
+          });
+        if (tabbable.length > 5) {
+          throw new Error(`${row.className}: ${tabbable.map((el) => `${el.tagName}.${el.className}[${el.getAttribute('tabindex')}]`).join(' | ')}`);
+        }
+      }
+    });
+
+    test('I21c/F-11: the row name opens the drawer from the keyboard', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
+
+      const name = screen.getByText('Project Beta').closest('.requirements-name-text') as HTMLElement;
+      expect(name.getAttribute('tabindex')).toBe('0');
+      fireEvent.keyDown(name, { key: 'Enter' });
+      expect(await screen.findByTestId('row-detail-drawer')).toBeInTheDocument();
+    });
+
+    test('I21c/F-12: the empty board offers an inline create action', async () => {
+      (api.projects.boardFeed as jest.Mock).mockResolvedValue({ data: { data: { data: [], total: 0 } } });
+      (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+      renderComponent();
+
+      await waitFor(() => expect(document.querySelector('.requirements-empty-add')).not.toBeNull());
+      const inline = document.querySelector('.requirements-empty-add') as HTMLElement;
+      fireEvent.click(inline);
+      expect(await screen.findByTestId('project-modal')).toBeInTheDocument();
+    });
+
+    test('I21c: row icon actions carry accessible names', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
+
+      const row = screen.getByText('Project Alpha').closest('.requirements-row') as HTMLElement;
+      const actions = Array.from(row.querySelectorAll('.requirements-actions button'));
+      expect(actions.length).toBe(3);
+      for (const btn of actions) {
+        expect(btn.getAttribute('aria-label')?.trim()).toBeTruthy();
+      }
     });
 
     test('I21b/③: drawer uses the table format and aggregates child rows', async () => {
@@ -1863,7 +1915,7 @@ describe('Column presets & row detail (U16)', () => {
   const HEADER_LABELS: Record<string, string> = {
     name: 'Name', number: 'External No.', component: 'Component', lifecycle: 'Lifecycle',
     kloc: 'KLOC', effort: 'Effort (PM)', se: 'SE', mde: 'MDE',
-    version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Staffing'
+    version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Lead dev'
   };
   const setPreset = (v: string) =>
     fireEvent.change(screen.getByTestId('col-preset-select'), { target: { value: v } });
@@ -1884,7 +1936,7 @@ describe('Column presets & row detail (U16)', () => {
     setPreset('estimate');
     await waitFor(() => expect(headText()).not.toContain('Component'));
     // 预设集(1700 全列档∪空集): component/iter/primary 藏
-    expect(headText()).not.toContain('Staffing');
+    expect(headText()).not.toContain('Lead dev');
     expect(headText()).not.toContain('Iteration');
     // 非预设列仍在(1700 档无联合隐藏;批 2C 后 1700=中档,预设不吃档位隐藏)
     expect(headText()).toContain('External No.');
@@ -1907,7 +1959,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(headText()).not.toContain('External No.');
     expect(headText()).not.toContain('Release');
     expect(headText()).not.toContain('Iteration');
-    expect(headText()).toContain('Staffing'); // 配人域列(1700 档无联合隐藏)
+    expect(headText()).toContain('Lead dev'); // 配人域列(1700 档无联合隐藏)
     expect(headText()).toContain('SE');
     expect(headText()).toContain('MDE');
     expect(headText()).toContain('Name');

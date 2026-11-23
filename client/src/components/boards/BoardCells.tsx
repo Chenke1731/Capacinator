@@ -108,7 +108,7 @@ export function KlocCell({ project, kloc, derived, deviated, childTotal, onSaved
     !deviated && !derived ? t('projects:scale.tooltip') : null
   ].filter(Boolean).join(' · ');
   return (
-    <button type="button" className={`req-kloc req-editable req-col--kloc ${deviated ? 'req-kloc--deviated' : ''}`}
+    <button type="button" tabIndex={-1} className={`req-kloc req-editable req-col--kloc ${deviated ? 'req-kloc--deviated' : ''}`}
             title={title}
             onClick={(e) => { e.stopPropagation(); setDraft(kloc != null ? String(kloc) : ''); setEditing(true); }}>
       {kloc != null ? <span className="req-kloc-num">{derived ? 'Σ' : ''}{kloc}K{deviated ? '!' : ''}</span> : <span className="text-muted">—</span>}
@@ -180,7 +180,7 @@ export function EffortCell({ project, pm, overridden, derived, deviated, childTo
     !deviated && !derived && !overridden ? t('projects:effort.tooltip') : null
   ].filter(Boolean).join(' · ');
   return (
-    <button type="button" className={`req-effort req-editable req-col--effort ${overridden ? 'req-effort--overridden' : ''} ${deviated ? 'req-effort--deviated' : ''}`}
+    <button type="button" tabIndex={-1} className={`req-effort req-editable req-col--effort ${overridden ? 'req-effort--overridden' : ''} ${deviated ? 'req-effort--deviated' : ''}`}
             title={title}
             onClick={(e) => { e.stopPropagation(); setDraft(pm != null ? String(pm) : ''); setEditing(true); }}>
       {pm != null ? <span className="req-effort-num">{derived ? 'Σ' : ''}{pm}{deviated ? '!' : ''}</span> : <span className="text-muted">—</span>}
@@ -230,7 +230,7 @@ export function VersionPart({ project, field, placeholder, hint, onSaved }: {
   }
   return (
     <span className={`req-edit-cell req-edit-cell--${field === 'release_version' ? 'release' : 'version'} req-col--${field === 'release_version' ? 'release' : 'version'}`} onClick={(e) => e.stopPropagation()}>
-      <button type="button" className="projects-version-part projects-version-part--single"
+      <button type="button" tabIndex={-1} className="projects-version-part projects-version-part--single"
               title={hint}
               onClick={() => { setDraft(value); setEditing(true); }}>
         {value || <span className="text-muted">{placeholder}</span>}
@@ -377,7 +377,7 @@ export function RoleCell({
 
   return (
     <span ref={pop.anchorRef} onClick={(e) => e.stopPropagation()}>
-      <button type="button" className={`req-role req-role--${roleName} req-col--${roleName} req-editable`}
+      <button type="button" tabIndex={-1} className={`req-role req-role--${roleName} req-col--${roleName} req-editable`}
               title={person ? `${label} · ${person.person_name}` : t('projects:roleCell.pickHint', { role: label })}
               onClick={() => { setPmDraft(pm != null ? String(pm) : ''); setQ(''); pop.toggle(); }}>
         {person ? (
@@ -630,7 +630,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
 
   return (
     <span ref={pop.anchorRef} className="req-primary-wrap req-col--primary" onClick={(e) => e.stopPropagation()}>
-      <button type="button" className="req-primary req-editable"
+      <button type="button" tabIndex={-1} className="req-primary req-editable"
               title={primary
                 ? [
                     primary.person_name,
@@ -808,6 +808,7 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
       ) : (
         <button
           type="button"
+          tabIndex={-1}
           className={`req-iter-val req-editable ${it ? '' : 'is-empty'}`}
           title={it ? `${it.name} | ${it.start_date}~${it.end_date}` : t('projects:iteration.pickHint')}
           onClick={pop.toggle}

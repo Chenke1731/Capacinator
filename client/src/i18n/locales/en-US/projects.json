@@ -430,6 +430,8 @@
     "empty": "No requirements",
     "resetFilters": "Clear filters",
     "invalidNumber": "Enter a number (e.g. 1.5)",
+    "addRequirement": "New requirement",
+    "srStateDistTitle": "{{count}} item(s) · {{state}}",
     "riskConflict": "Conflict",
     "riskConflictHint": "This row has an allocation conflict (server-computed from availability)",
     "riskOverdue": "Overdue",
@@ -455,7 +457,7 @@
     "colEffort": "Effort (PM)",
     "colSe": "SE",
     "colMde": "MDE",
-    "colPrimary": "Staffing",
+    "colPrimary": "Lead dev",
     "colHints": {
       "number": "External number (SR/AR, for reconciliation); CAP-# is an internal id",
       "kloc": "Code size (KLOC). Σ=sum of children; !=own estimate differs from child total — see row details",

@@ -2356,6 +2356,29 @@ input[type="checkbox"] {
   outline-color: color-mix(in srgb, var(--primary) 85%, transparent);
 }
 
+/* I21c 打磨: 数字列右对齐 + 等宽数字（表头 .col-r 已右读，行格跟随） */
+.projects-board .req-kloc,
+.projects-board .req-effort {
+  justify-content: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.projects-board .req-kloc-num,
+.projects-board .req-effort-num,
+.projects-board .req-role-pm,
+.projects-board .req-primary-person,
+.projects-board .req-pri {
+  font-variant-numeric: tabular-nums;
+}
+/* I21c/F-11: 名称是每行唯一的键盘入口（Enter/Space 打开行详情） */
+.projects-board .requirements-name-text[tabindex="0"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+  border-radius: 3px;
+}
+
+.requirements-empty-add { margin-top: 8px; }
+
 /* I21b/F-06: 表头列宽菜单（键盘可达；Reset/自适应） */
 .requirements-thead > span[data-col="actions"] {
   display: flex;

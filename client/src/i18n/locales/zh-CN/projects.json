@@ -428,6 +428,8 @@
     "empty": "暂无需求事项",
     "resetFilters": "清除筛选",
     "invalidNumber": "请输入数字（例如 1.5）",
+    "addRequirement": "新增需求",
+    "srStateDistTitle": "{{count}} 项 · {{state}}",
     "riskConflict": "冲突",
     "riskConflictHint": "该行有人员分配冲突（服务端按可用率判定）",
     "riskOverdue": "逾期",

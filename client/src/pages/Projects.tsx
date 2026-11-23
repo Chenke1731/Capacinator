@@ -108,7 +108,7 @@ function NumberPart({ project, onSaved }: { project: any; onSaved: () => void })
   }
   return (
     <span className="req-edit-cell req-edit-cell--number req-col--number" onClick={(e) => e.stopPropagation()}>
-      <button type="button" className="req-number-part req-editable"
+      <button type="button" tabIndex={-1} className="req-number-part req-editable"
               title={value ? `${value} · ${t('projects:number.hint')}` : t('projects:number.hint')}
               onClick={() => { setDraft(value); setEditing(true); }}>
         {/* 空外部号时弱化显示 #序号: 列表截图永远携带可指代标识(# 自区分于 SR/AR 号) */}
@@ -1203,7 +1203,7 @@ export function Projects() {
           </DropdownMenu>
           <button className="board-primary-btn" onClick={addProjectModal.open}>
             <Plus size={15} />
-            {t('projects:addNewProject')}
+            {t('projects:board.addRequirement')}
           </button>
         </div>
       </div>
@@ -1410,10 +1410,18 @@ export function Projects() {
                 />
               </span>
               <span className="requirements-name req-col--name">
-                <span className="requirements-name-text" title={project.name}>{project.name}</span>
+                <span className="requirements-name-text" title={project.name} tabIndex={0} role="button"
+                      onKeyDown={(e) => {
+                        if ((e.key === 'Enter' && !isImeComposing(e)) || e.key === ' ') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDetailRow(project);
+                        }
+                      }}>{project.name}</span>
                 {(project.lifecycle_warnings ?? []).length > 0 && (
                   <button
                     type="button"
+                    tabIndex={-1}
                     className="lifecycle-warn-chip"
                     title={(project.lifecycle_warnings ?? [])
                       .map((w: string) => t(`projects:lifecycle.warnings.${w}`))
@@ -1429,7 +1437,8 @@ export function Projects() {
                   </button>
                 )}
                 <TagsCell project={project} allTags={tags} onSaved={() => handleCellSaved(project.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
-                <button type="button" className="req-ar-add" title={t('projects:board.decompose')}
+                <button type="button" tabIndex={-1} className="req-ar-add" title={t('projects:board.decompose')}
+                        aria-label={t('projects:board.decompose')}
                         onClick={(e) => { e.stopPropagation(); setDecomposeParent(project); }}>
                   <GitBranch size={12} />
                 </button>
@@ -1468,6 +1477,7 @@ export function Projects() {
                   className="req-icon-btn"
                   data-testid="row-detail-btn"
                   title={t('projects:rowDetail.open')}
+                  aria-label={t('projects:rowDetail.open')}
                   onClick={(e) => { e.stopPropagation(); setDetailRow(project); }}
                 >
                   <Info size={14} />
@@ -1475,6 +1485,7 @@ export function Projects() {
                 <button
                   className="req-icon-btn"
                   title={t('common:edit')}
+                  aria-label={t('common:edit')}
                   onClick={() => handleEditProject(project)}
                 >
                   <Edit2 size={14} />
@@ -1482,6 +1493,7 @@ export function Projects() {
                 <button
                   className={`req-icon-btn ${confirmingDelete === project.id ? 'req-icon-btn--confirm' : ''}`}
                   title={confirmingDelete === project.id ? t('common:confirm') : t('common:delete')}
+                  aria-label={confirmingDelete === project.id ? t('common:confirm') : t('common:delete')}
                   onClick={() => twoClickDelete(project)}
                 >
                   {confirmingDelete === project.id ? t('common:confirm') : <Trash2 size={14} />}
@@ -1515,6 +1527,7 @@ export function Projects() {
                   type="button"
                   className="req-sr-toggle"
                   title={t('projects:board.srToggleHint')}
+                  aria-label={t('projects:board.srToggleHint')}
                   aria-expanded={!srCollapsed}
                   onClick={(e) => { e.stopPropagation(); toggleSR(project.id); }}
                 >
@@ -1525,6 +1538,7 @@ export function Projects() {
                 {(project.lifecycle_warnings ?? []).length > 0 && (
                   <button
                     type="button"
+                    tabIndex={-1}
                     className="lifecycle-warn-chip"
                     title={(project.lifecycle_warnings ?? [])
                       .map((w: string) => t(`projects:lifecycle.warnings.${w}`))
@@ -1540,7 +1554,8 @@ export function Projects() {
                   </button>
                 )}
                 <TagsCell project={project} allTags={tags} onSaved={() => handleCellSaved(project.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
-                <button type="button" className="req-ar-add" title={t('projects:board.decompose')}
+                <button type="button" tabIndex={-1} className="req-ar-add" title={t('projects:board.decompose')}
+                        aria-label={t('projects:board.decompose')}
                         onClick={(e) => { e.stopPropagation(); setDecomposeParent(project); }}>
                   <GitBranch size={12} />
                 </button>
@@ -1554,7 +1569,11 @@ export function Projects() {
                 {/* 批 3G: 组状态封顶 top2+"另 N 态"——flex-wrap 多态时撑破 43px
                    固定虚拟行高(Projects.tsx:643/1647),且长串难扫读;title 全量 */}
                 {agg.states.slice(0, 2).map((s: any) => (
-                  <span key={s.state ?? 'none'} className="req-state-dist-item">
+                  <span key={s.state ?? 'none'} className="req-state-dist-item"
+                        title={t('projects:board.srStateDistTitle', {
+                          count: s.count,
+                          state: s.state ? t(`projects:lifecycle.state.${s.state}`) : '—'
+                        })}>
                     {s.count}·{s.state ? t(`projects:lifecycle.state.${s.state}`) : '—'}
                   </span>
                 ))}
@@ -1618,6 +1637,7 @@ export function Projects() {
                   className="req-icon-btn"
                   data-testid="row-detail-btn"
                   title={t('projects:rowDetail.open')}
+                  aria-label={t('projects:rowDetail.open')}
                   onClick={(e) => { e.stopPropagation(); setDetailRow(project); }}
                 >
                   <Info size={14} />
@@ -1625,6 +1645,7 @@ export function Projects() {
                 <button
                   className="req-icon-btn"
                   title={t('common:edit')}
+                  aria-label={t('common:edit')}
                   onClick={() => handleEditProject(project)}
                 >
                   <Edit2 size={14} />
@@ -1632,6 +1653,7 @@ export function Projects() {
                 <button
                   className={`req-icon-btn ${confirmingDelete === project.id ? 'req-icon-btn--confirm' : ''}`}
                   title={confirmingDelete === project.id ? t('common:confirm') : t('common:delete')}
+                  aria-label={confirmingDelete === project.id ? t('common:confirm') : t('common:delete')}
                   onClick={() => twoClickDelete(project)}
                 >
                   {confirmingDelete === project.id ? t('common:confirm') : <Trash2 size={14} />}
@@ -1666,7 +1688,14 @@ export function Projects() {
                     </span>
                     <span className="requirements-name requirements-name--child req-col--name">
                       <CornerDownRight size={13} className="req-child-arrow" />
-                      <span className="requirements-name-text" title={child.name}>{childDisplayName(child, parent)}</span>
+                      <span className="requirements-name-text" title={child.name} tabIndex={0} role="button"
+                            onKeyDown={(e) => {
+                              if ((e.key === 'Enter' && !isImeComposing(e)) || e.key === ' ') {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setDetailRow(child);
+                              }
+                            }}>{childDisplayName(child, parent)}</span>
                       <TagsCell project={child} allTags={tags} onSaved={() => handleCellSaved(child.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
                     </span>
 
@@ -1699,6 +1728,7 @@ export function Projects() {
                         className="req-icon-btn"
                         data-testid="row-detail-btn"
                         title={t('projects:rowDetail.open')}
+                  aria-label={t('projects:rowDetail.open')}
                         onClick={(e) => { e.stopPropagation(); setDetailRow(child); }}
                       >
                         <Info size={14} />
@@ -1706,6 +1736,7 @@ export function Projects() {
                       <button
                         className="req-icon-btn"
                         title={t('common:edit')}
+                  aria-label={t('common:edit')}
                         onClick={() => handleEditProject(child)}
                       >
                         <Edit2 size={14} />
@@ -1713,6 +1744,7 @@ export function Projects() {
                       <button
                         className={`req-icon-btn ${confirmingDelete === child.id ? 'req-icon-btn--confirm' : ''}`}
                         title={confirmingDelete === child.id ? t('common:confirm') : t('common:delete')}
+                  aria-label={confirmingDelete === child.id ? t('common:confirm') : t('common:delete')}
                         onClick={() => twoClickDelete(child)}
                       >
                         {confirmingDelete === child.id ? t('common:confirm') : <Trash2 size={14} />}
@@ -1747,6 +1779,12 @@ export function Projects() {
             {anyFilterActive
               ? t('projects:board.emptyFiltered')
               : t('projects:board.empty')}
+            {!anyFilterActive && (
+              <button type="button" className="board-primary-btn requirements-empty-add" onClick={addProjectModal.open}>
+                <Plus size={15} />
+                {t('projects:board.addRequirement')}
+              </button>
+            )}
             {anyFilterActive && (
               <button
                 type="button"

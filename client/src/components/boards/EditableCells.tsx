@@ -36,6 +36,7 @@ export function PriorityCell({ project, onSaved, rank }: { project: any; onSaved
     <span ref={pop.anchorRef} className="req-edit-cell req-edit-cell--pri req-col--priority" onClick={(e) => e.stopPropagation()}>
       <button
         type="button"
+        tabIndex={-1}
         data-testid="priority-edit-btn"
         className={`req-pri req-pri--${level} req-editable`}
         disabled={busy}
@@ -289,6 +290,7 @@ export function TagsCell({
           <button
             key={tag.id}
             type="button"
+            tabIndex={-1}
             className={`req-tag req-tag--filter ${String(activeTagId) === String(tag.id) ? 'req-tag--filtering' : ''}`}
             title={t('projects:tagSelect.filterHint')}
             /* 批 3F: 标签只留色点,文字中性——彩色文字与琥珀告警/红字 P1 抢注意力
@@ -304,6 +306,7 @@ export function TagsCell({
         {tags.length > 2 && (
           <button
             type="button"
+            tabIndex={-1}
             className="req-tag req-tag--more"
             title={tags.slice(2).map((tg: any) => tg.name).join('、')}
             onClick={(e) => { e.stopPropagation(); pop.toggle(); }}
@@ -315,8 +318,10 @@ export function TagsCell({
       {tags.length === 0 && (
         <button
           type="button"
+          tabIndex={-1}
           className="req-tag req-tag--add"
           title={t('projects:tagSelect.addTitle')}
+          aria-label={t('projects:tagSelect.addTitle')}
           onClick={(e) => { e.stopPropagation(); pop.toggle(); }}
         >
           +
@@ -324,11 +329,12 @@ export function TagsCell({
       )}
       <button
         type="button"
+        tabIndex={-1}
         data-testid="tags-edit-btn"
         className="req-pencil req-pencil--act"
         title={t('projects:tagSelect.hint')}
-        onClick={(e) => { e.stopPropagation(); pop.toggle(); }}
         aria-label={t('projects:tagSelect.hint')}
+        onClick={(e) => { e.stopPropagation(); pop.toggle(); }}
       >
         <Pencil size={10} aria-hidden />
       </button>
@@ -421,6 +427,7 @@ export function ComponentCell({
     <span ref={pop.anchorRef} className="req-edit-cell req-edit-cell--component req-col--component" onClick={(e) => e.stopPropagation()}>
       <button
         type="button"
+        tabIndex={-1}
         data-testid="component-edit-btn"
         className={`requirements-component-btn req-editable ${value ? '' : 'is-empty'}`}
         disabled={busy}

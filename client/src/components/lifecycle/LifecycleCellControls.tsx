@@ -158,6 +158,7 @@ export function LifecycleCellControls({ project }: { project: any }) {
         <span className={`lifecycle-capsule lifecycle-capsule--${state}`}>
           <button
             type="button"
+            tabIndex={-1}
             className={`lifecycle-state-badge lifecycle-state-badge--${state} lifecycle-badge-btn`}
             onClick={() => (mode ? closePopover() : openPopover('actions'))}
             title={
@@ -171,6 +172,7 @@ export function LifecycleCellControls({ project }: { project: any }) {
           {primary && (
             <button
               type="button"
+              tabIndex={-1}
               className="lifecycle-advance-btn"
               disabled={transition.isPending}
               title={

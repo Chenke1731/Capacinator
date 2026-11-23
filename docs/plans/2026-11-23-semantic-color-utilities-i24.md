@@ -106,4 +106,37 @@ Tailwind v4 是 CSS 优先配置：入口 `@import "tailwindcss"` 不加载 `tai
 未动（已向用户说明）：
 - 弹层进出场动画类同样从未生成（提示条 / 对话框 / 下拉直接出现与消失）。加动画是可见的行为变化，等用户表态。
 - KPICard.tsx（无人引用）的状态类、StatCard 紫 / 粉变体（无人引用）——死代码，进基线。
-- `<button>` / `<input>` / `<a>` 上的工具类被未分层元素规则压掉（见上文残余）。
+- `<input>` / `<a>` 上的工具类被未分层元素规则压掉（输入框只差 6px 与 8px 圆角，不动；`<button>` 见第三批）。
+
+## 第三批（台账残余：`<button>` 上的样式被全局元素规则压掉；用户："继续领取台账"）
+
+范围（实测：22 个页面 + 浮层，把带工具类的按钮 / 链接 / 输入框原位克隆成 `<div>` 对比计算样式，自证：无工具类的按钮不产生记录、带 `px-3` 的按钮必报内边距）：
+
+- 共享按钮 `ui/button.tsx`（22 个文件、43 处：主按钮 15 / 描边 27 / 危险 1）：`bg-blue-600` / `text-white` / `border-2` / `hover:*` 全被 index.css 未分层的 `button{}` 压掉——对话框里"取消"与"创建项目"的计算样式完全相同（灰底、深字、透明描边）。
+- `SelectTrigger`（62 处）：`border-input` / `bg-background` / `px-3 py-2` / `text-sm` / `rounded-md` 同样被压掉，渲染成灰底、无边框、16px 字的按钮，和同一行白底描边的输入框对不上。
+- 其余命中都是假阳性（克隆成 div 后宽度 / 焦点态天然不同）。
+
+修法（UI 生成契约的"自定义控件先查全局元素规则并显式重置"，各收敛到一处）：
+
+- 新增 `ui/button.css`：`.ui-btn.ui-btn--{variant}` 用项目令牌写底色 / 文字色 / 描边 / 内边距 / 圆角 / 字号；选择器 (0,2,0) 高于 `button:hover` (0,1,1)，不用 !important。几何对齐页面级 `.btn`：40px、14px/500、内边距 8px 16px、圆角 6px；实心底配白字用 solid 令牌。`button.tsx` 只留布局 / 过渡 / 焦点环工具类，variant / size 同时落到 `data-variant` / `data-size`。
+- 新增 `ui/select.css`：`.ui-select-trigger` 重置成与原生输入框一致（`--input-bg` / `--input-border` / 6px / 内边距 0 12px / 14px / 40px；占位用弱化色；焦点态同 `input:focus`）。
+- 修后实测（双主题）：对话框"创建项目"与页面主按钮逐项一致（#4f46e5 / 白字 / 14px 500 / 8px 16px / 6px / 40px）；"取消"白底描边；下拉触发钮与同行输入框同底同描边。既有 `.dialog-*` 按钮类带 !important，不受影响。
+
+守卫 `tests/unit/meta/ui-primitives-css-contracts.test.ts`：① 元素规则 `button{}` 的属性集合 ⊆ 原语基础规则重置的属性集合（cursor / transition 等沿用全局默认的除外）；② 每个 variant 有 `.ui-btn.ui-btn--x` 规则且写了底色 / 文字色 / 描边色；③ 组件确实挂了类、引了样式，样式未分层、无 !important。变异：组件不挂 `ui-btn` → 红；主按钮规则去掉底色 → 红；给全局 `button{}` 加 `letter-spacing` → 两个原语同时红。接线：新增 `jest:css-contracts`（client/src 下任一 .css、`ui/button.tsx`、`ui/select.tsx`、`theme-config.ts`、`tailwind.config.js` 变更即选），顺带把读源文件的两份既有契约（需求台、语义色）接上——它们此前 `--findRelatedTests` 选不中。
+
+### 同批顺带修：「新增需求」对话框两个下拉为空（功能缺陷）
+
+- 现象：需求页"新增需求"（工具栏与空态两个入口）打开的对话框里，必填的"项目类型"与"项目负责人"下拉都是空的——实测展开后 0 个选项，面板只有 10px 高。从这个入口建不了需求。
+- 原因：两个过滤沿用 2025-07 的旧口径。类型只留 `parent_id !== null` 的子类型，而现有数据模型里需求直接挂在顶级类型上（开发库 48 条需求的 `project_type_id` 全部指向 4 个顶级类型，子类型是另一个字段）；负责人按"角色名含 manager / owner / lead"筛，而人员列表接口不返回 `roles`（只有 `primary_role_name`），角色名也是中文。
+- 修：类型列全部；负责人列全部人员，文案用主角色名（原先人人都显示"(无职位)"）。
+- 守卫：`ProjectModal.test.tsx` 两条（键盘展开 Radix Select 断言选项）；还原旧过滤 → 两条必红。
+- 顺带：`tests/e2e/suites/ui/modal-background-tests.spec.ts` 的"Create Project Modal"用例还按旧文案 "New Project" 找入口（I21c 已把文案统一成 "New requirement"），自 I21c 起一直红；改用入口的稳定类名 `.board-primary-btn`，15/15 过。
+
+验证（实测）：状态矩阵 40/40（446s，3 并行）；视觉冒烟 20/20 + 全量 794/800——6 个像素差都在 `scenarios-rich` 的 create / merge-confirm 状态（按钮有了主次与危险色），逐张看过后重录该档基线，复跑 20/20；`verify-affected --changed` 全过（211s，含 U1/U3、U2 strict 与新接入的静态契约）；流程用例：redline core + modal-background 共 36 条，先 21 过 1 红（上面那条陈旧选择器），修后 15/15。
+
+### 新发现（已登记台账，未动）
+
+- **I25 容量报表**：趋势图"下月 / 三个月后"两点按 +2% / +5% 假设硬算（`ReportsTabContent.tsx:282-285`）；"峰值月份"汇总卡写死 N/A（`:857`）。需求报表那条已改成只用真实时间线（U10），容量这条没有。需裁决：容量趋势该展示什么。
+- **I26 按"角色名含 manager / owner / lead"或 `is_supervisor` 筛人的同族**：`ProjectNew.tsx:200-211`、`PersonNew.tsx:165`、`PersonModal.tsx:224`（人员表单的"上级"下拉）。人员列表接口不返回 `roles` / `is_supervisor`，这些过滤在当前数据下同样筛不出人（静态判断，领取时实测）。
+- 需求页"新增需求"对话框在 1600×900 下高 810px，底部按钮在可视区之外，要在对话框内滚动才看得到（空态入口同样）。
+- 直接写 `<button>` 并靠颜色工具类上色的 18 个文件（同步 / GitHub 相关面板为主）不在本批：它们不在主页面的已渲染状态里，留待触及时改用共享 `<Button>`。

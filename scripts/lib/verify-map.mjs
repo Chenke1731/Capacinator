@@ -233,6 +233,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/verify-css-isolation.mjs': [selftest('scripts/verify-css-isolation.mjs')],
   'scripts/verify-cache-keys.mjs': [selftest('scripts/verify-cache-keys.mjs')],
   'scripts/check-response-envelope.mjs': [selftest('scripts/check-response-envelope.mjs')],
+  'scripts/check-any-baseline.mjs': [selftest('scripts/check-any-baseline.mjs')],
   'scripts/verify-state-completeness.mjs': [selftest('scripts/verify-state-completeness.mjs')],
   'scripts/verify-visual.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-visual-shards.mjs': [selftest('scripts/verify-visual.mjs')],
@@ -280,6 +281,7 @@ export const CHECK_STEPS = {
   'conditional-assert': { group: 'static', label: 'conditional assertions (E2E specs)', command: 'node', args: ['scripts/check-conditional-assert.mjs'] },
   'cache-key-literals': { group: 'static', label: 'cache-key literal freeze (only-down baseline)', command: 'node', args: ['scripts/verify-cache-keys.mjs'] },
   'response-envelope': { group: 'static', label: 'response envelope freeze (only-down baseline)', command: 'node', args: ['scripts/check-response-envelope.mjs'] },
+  'any-baseline': { group: 'static', label: 'any baseline for the four largest files (only-down)', command: 'node', args: ['scripts/check-any-baseline.mjs'] },
   'tooling-registry': { group: 'static', label: 'verification-tooling selftest registry', command: 'node', args: ['scripts/verify-tier.mjs', '--self-test'] },
   'skip-budget': { group: 'static', label: 'skip budget (no static/reasonless skips)', command: 'node', args: ['scripts/check-skip-budget.mjs'] },
   'tooling-syntax': { group: 'static', label: 'tooling syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--parse'], takesFiles: true },
@@ -389,10 +391,27 @@ const base = () => ({
 const uniq = (items) => [...new Set(items)];
 
 /** Classify one changed path. Throws for a genuinely unknown top-level path. */
+/** Files whose `any` count is frozen by scripts/check-any-baseline.mjs (I22b 债-4). */
+const ANY_TRACKED = new Set([
+  'client/src/pages/Projects.tsx',
+  'client/src/components/boards/BoardCells.tsx',
+  'client/src/pages/PersonDetails.tsx',
+  'src/server/api/controllers/ProjectsController.ts',
+]);
 export function classifyChangedFile(file) {
   const p = file.replace(/\\/g, '/');
   const out = base();
   out.reasons.push(p);
+
+  // File-level invariant: touching a tracked file re-runs the any count while
+  // its normal classification continues below; the ledger itself selects only
+  // the guard.
+  if (ANY_TRACKED.has(p)) out.checks.push('any-baseline');
+  if (p === 'scripts/lib/any-baseline.json') {
+    out.checks.push('any-baseline');
+    out.reasons.push('any baseline ledger — may only go down');
+    return out;
+  }
 
   if (p === 'package.json' || p === 'package-lock.json' || p === 'pnpm-lock.yaml') {
     out.full = true;
@@ -773,6 +792,8 @@ export function selfTest() {
   expectChecks('tests/e2e/.conditional-assert-baseline.json', 'conditional-assert');
   expectChecks('scripts/lib/cache-key-literals-baseline.json', 'cache-key-literals');
   expectChecks('scripts/lib/response-envelope-baseline.json', 'response-envelope');
+  expectChecks('scripts/lib/any-baseline.json', 'any-baseline');
+  expectChecks('client/src/pages/PersonDetails.tsx', 'any-baseline');
   expectChecks('src/server/api/controllers/PeopleController.ts', 'response-envelope');
   expectChecks('scripts/lib/tooling-frozen.json', 'tooling-registry');
   expectChecks('tests/e2e/suites/crud/roles.spec.ts', 'conditional-assert', 'skip-budget');

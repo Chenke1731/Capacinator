@@ -47,6 +47,23 @@
 
 ## 3. I21a 第一批：正确性/可达性修复（阻塞）
 
+**完成块（2026-11-23，`051d1beb`；颜色证据 `aa41034d`）**
+
+| 项 | 结果 | 证据 / 变异 |
+|---|---|---|
+| ① F-03 数字静默改写 | 严格解析（只收十进制整数/小数）；`1,5`/`12k`/`abc` 保持编辑面 + `role=alert` 行内错误、不发 mutation；`1.5` 正常保存 | 组件测试；变异=恢复 parseFloat → 红（实测 F-01/F-03 各 1 条红） |
+| ② F-01 未派人估算 | 有估算未派 → 值 + "未派"标记；无估算仍 "—" | 组件测试；变异=退回仅 person 分支 → 红 |
+| ③ F-02 筛选可访问名 | 六个筛选 + 个人视图 select + 重置按钮全部 aria-label | DOM 全量断言（七个 select 逐个非空） |
+| ④ F-09 已排序胶囊 | `--primary-light` 全库未定义（computed 透明）→ 改绑已定义的 `--status-info-soft`/`--status-info-text`（双主题） | 静态 CSS 契约（变异=改回 `--primary-light` → 红）+ states projects 155/155 |
+| ⑤ F-10 未知计数 | `has_conflict`/`is_overdue` 任一缺失 → chip 显 "—" + `data-unknown` + title"数据不可用"；字段齐全才显计数 | 组件测试（缺字段断言 "—"，补齐后计数为 1） |
+| ⑥ F-05 手柄命中 | 透明命中区 24×24（`right:-12px`、`top:50%` 居中），视觉线仍 3px | 静态 CSS 契约（变异=10px → 红）；浏览器对齐脚本覆盖布局 |
+| ⑦ 计数文案 | zh"共 35 项需求 + 11 个 AR" / en"35 requirements + 11 AR"（"含"删除） | 组件测试字符串断言 |
+| ⑧ 实名投入承接 | 格子 title = `姓名 · pct% · 起→止 · 编辑提示`；侧栏 = `姓名 · pct% · 起→止`（1366 隐藏列时侧栏是唯一路径） | 组件测试（title 含 100%/起止；侧栏含 100%） |
+| ⑨ 优先级表头 | 52→56px，该列左右各 2px（en "Priority" 文本 50px：56-8=48 截断；改后 56-4=52 通过） | alignment 新增文本 Range 切片（不用 scrollWidth）+ en-US 1366/1600 两例；修前 `50>48` 红 → 修后 12/12 绿 |
+| ⑩ 守卫接线 | 组件测试（F-01/F-03/F-02/F-10）、静态 CSS 契约（F-05/F-09，各自变异红）、表头文本 Range（红→绿） | client 103 suites/1813 tests；verify:affected（含 i18n parity）；lint:ui；tsc；pre-commit |
+
+残留：F-05 未新增 states 的 pointerdown-only 枚举切片，以"静态 CSS 契约 + 浏览器 alignment"替代（已在台账留痕）；深色/en 的视觉全量未跑（states projects 双主题已过，en 只核了表头宽度）。
+
 范围与逐项卡（位置 / 现象 / 修复目标 / 验收）：
 
 ### ① F-03 数字行内编辑静默改写（P1）

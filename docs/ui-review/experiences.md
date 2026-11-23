@@ -385,3 +385,14 @@ verification: done 2026-11-23 — 自测注入 R1×2 / R2×4 / R3×2 必红、�
 status: enforced
 note: 两个容易误判的求值点。① 同一个变量名在 <html> 和 <body> 上可以是两种值：lib/theme-config.ts 用内联样式把 --primary 等写在 <html> 上（HSL 三段数值），index.css 的 [data-theme] 块到 <body> 才重新定义成十六进制——所以只挂在 :root 的别名 `--a: var(--primary)` 求出来的是一串数值，而写在 `:root, [data-theme]` 块里的别名没事。② 浏览器对这种声明不报错、不回退到低优先级规则，而是让该属性变成初始值：更高特异度规则里一句无效的 box-shadow，会把全局 input:focus 的光晕也一起吃掉。查这类问题用"把每个被引用的变量在页面上求值"的探针（静态扫描看不出 <html>/<body> 两层），别从"某个组件不好看"入手。同根：EXP-029、EXP-030
 ```
+
+```yaml exp
+id: EXP-032
+source: ledger/2026-11-23-i25-capacity-trend（台账 I25；2026-11-22 评审挖出未排期，用户"再领取一个"时领取。容量页签"产能趋势"三点里有两点是组件里按 +2% / +5% 编的，"峰值月份"写死 N/A；同文件的"需求趋势"在 U10 修过同类（×0.95 / ×0.90 假衰减），"缺口趋势(预测)"至今仍按 ×0.8 / ×0.5 编点）
+class: 趋势图按固定比例从快照编点
+mechanism_slice: chart-series × derived-from-snapshot-by-constant-factor × backend-time-series-unused
+disposition: GUARD
+guard: enabled — tests/unit/meta/report-trend-contracts.test.ts：① 产能页签把 data.timeline 交给 buildCapacityTrend、源码里不再有字面趋势数组、峰值卡片不写死；② 全组件棘轮：任何 `{ period: … }` 点不得是"某个值 × 常数"，唯一允许的存量是缺口页签两条（I27 关闭后下调）。纯函数行为在 client/src/pages/__tests__/CapacityTrend.test.tsx。接线：jest:source-contracts（ReportsTabContent.tsx 变更即选）
+verification: done 2026-11-23 — 变异：还原编造数组 / 写死 N/A 的卡片 / 多编一个非缺口的趋势点 → 各自必红。真实数据手算核对：12 人 × 8 小时 × 22 个工作日 = 2112、× 23 = 2208，与后端时间线逐月一致；页面上"总产能 8352"= 四个月之和。流程用例 capacity-report-accuracy 改为"卡片 = 页面自己收到的时间线之和"
+status: enforced
+note: 编出来的趋势点有个共同形态——横轴是"本月 / 下月 / 三个月后"这种相对标签，纵轴是某个当前快照乘一个好看的小数。看到相对标签先问"这个点对应的数据在哪"：后端常常已经算了（这里是 calculateCapacityTimeline），只是前端没接。修的时候不要停在被告发的那一张图：同一个文件里同一只手的另外两张（需求、缺口）就是修复范围，一次枚举完。另一个连带：快照值的单位（小时 / 天）与页面的日期窗口（月）不一致时，卡片上那个"小时"是误导——把趋势换成真实月度数据后，这个口径差会立刻显形，要一并把单位标出来。

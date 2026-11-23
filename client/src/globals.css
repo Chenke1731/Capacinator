@@ -12,6 +12,38 @@
    of the OS media query, so the in-app theme toggle actually drives it */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* 语义色名 → 项目色板（2026-11-23）。Tailwind v4 是 CSS 优先配置，不读
+   tailwind.config.js 里的 theme.extend.colors（2025-07 迁移 shadcn 时遗留），
+   bg-background / text-muted-foreground / bg-popover 这类语义工具类因此从未生成：
+   只靠它们上色的元素全是透明的（保存提示条是露出的一例）。这里接到 index.css
+   的 [data-theme] 令牌块，而不是再抄一份色值。
+   - 必须 inline：值写进每条工具类、按使用处解析。--primary / --danger 这两个名字
+     在 <html> 上是 theme-config 写的内联 HSL 三元组，到 <body> 才是十六进制；
+     非 inline 的 @theme 会在 :root 上求值一次再继承下去。
+   - 一名一色：作"文字"用的主色/危险色在深色主题下与作"线条/底色"不同（见
+     index.css 的 .text-primary / .text-destructive / .text-secondary）。 */
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--card-bg);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-primary);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--solid-foreground);
+  --color-secondary: var(--bg-tertiary);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-tertiary);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-tertiary);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--solid-foreground);
+  --color-border: var(--border-color);
+  --color-input: var(--input-border);
+  --color-ring: var(--primary);
+}
+
 @layer base {
   /* Light theme - matching existing color scheme */
   :root {

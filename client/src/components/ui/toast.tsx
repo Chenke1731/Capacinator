@@ -29,8 +29,13 @@ const toastVariants = cva(
       variant: {
         default: "border bg-background text-foreground",
         destructive:
-          "destructive group border-destructive bg-destructive text-destructive-foreground",
-        success: "border-green-200 bg-green-50 text-green-900 dark:border-green-800 dark:bg-green-900/20 dark:text-green-100",
+          // 2026-11-23：实底走 --status-danger-solid（深色主题压深一档，白字 6.5:1）；
+          // bg-destructive 是鲜色，深色下白字只有 3.76:1。
+          "destructive group border-destructive bg-[var(--status-danger-solid)] text-destructive-foreground",
+        // 2026-11-23：成功外观的深色底由 green-900/20 改为不透明的 green-950——提示条
+        // 浮在表格上，20% 透明度会让下面的按钮和数字透上来，与"默认外观透明"同类。
+        success:
+          "border-green-200 bg-green-50 text-green-900 dark:border-green-800 dark:bg-green-950 dark:text-green-100",
       },
     },
     defaultVariants: {

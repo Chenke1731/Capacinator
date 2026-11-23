@@ -1768,6 +1768,25 @@ input:focus, select:focus, textarea:focus {
   --shadow-lg: 0px 8px 16px -4px rgba(0, 0, 0, 0.45), 0px 0px 1px 0px rgba(0, 0, 0, 0.4);
 }
 
+/* 语义"文字色"三类——全站唯一定义（2026-11-23；此前 .text-primary 在 Import.css、
+   .text-secondary 在 Assignments.css，随页面样式是否加载而变，且前者取的是正文色）。
+   Tailwind 的 --color-* 一名一色，表达不了"作文字"与"作实心底"在深色主题下取值不同
+   （--primary-text / --status-danger-text 对 --primary / --danger，见上方令牌注释）；
+   文字用途在这里以未分层规则接管，压过 utilities 层生成的同名规则。
+   放 index.css（早于 App.css 与各页面样式）：后加载的同特异度页面规则仍然获胜，
+   不会抢走状态色。页面 CSS 禁止再定义这三个类（同 .text-muted 的收敛约定）。
+   注意：变体形式（hover:text-destructive、[&>svg]:text-destructive）不走这里，
+   取的是 globals.css @theme 里的线条色。 */
+.text-primary {
+  color: var(--primary-text);
+}
+.text-secondary {
+  color: var(--text-secondary);
+}
+.text-destructive {
+  color: var(--status-danger-text);
+}
+
 /* Dependency types keep their separate data meaning; their labels have a theme
    surface so a line crossing bright phase data cannot erase its annotation. */
 [data-theme] {

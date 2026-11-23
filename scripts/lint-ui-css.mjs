@@ -53,7 +53,7 @@ for (const rel of files) {
 
 // ── 规则 2: 页面/组件 CSS 禁止"裸定义"全局工具类 ──────────────────
 const GLOBAL_UTIL_CLASSES = [
-  'text-muted', 'text-primary', 'text-secondary', 'text-success',
+  'text-muted', 'text-primary', 'text-secondary', 'text-destructive', 'text-success',
   'text-warning', 'text-danger', 'text-info', 'btn',
   // 2026-11-10 扩充（收件箱录入按钮 hover 越界事故）: 共享组件修饰类同样是
   // 全局定义权——页面里裸定义会随路由加载泄漏到同路由所有按钮。
@@ -63,12 +63,11 @@ const GLOBAL_UTIL_CLASSES = [
 // 增量拦截: 存量违例登记在册只拦新增,清单格式 "文件 :: 类名"(同文件同类多规则合并一条)。
 // 2026-11-20 清噪：21 条已收敛条目删除（AuditLog/Import/Locations/People/
 // PhaseTemplateDesigner/ProjectsTable/Assignments/Scenarios 的 .btn*/text-* 裸
-// 定义已在历次作用域化中清零，pre-commit 每轮刷"可降基线"提示）；仅存 2 条
-// 仍活跃的存量。原 2026-09-22/2026-11-10 快照注释随之失效。
-const UTIL_ALLOWLIST = [
-  'client/src/pages/Assignments.css :: .text-secondary',
-  'client/src/pages/Import.css :: .text-primary',
-];
+// 定义已在历次作用域化中清零，pre-commit 每轮刷"可降基线"提示）。
+// 2026-11-23 清零：最后两条（Assignments.css .text-secondary、Import.css
+// .text-primary）随"语义文字色全站唯一定义"整删——三个类的定义权收归 index.css
+// （tests/unit/meta/semantic-color-contracts.test.ts 钉住）。此后清单只降不升，保持为空。
+const UTIL_ALLOWLIST = [];
 
 function listCss(relDir, recursive) {
   const abs = resolve(root, relDir);

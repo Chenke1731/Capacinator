@@ -282,6 +282,7 @@ export const CHECK_STEPS = {
   'cache-key-literals': { group: 'static', label: 'cache-key literal freeze (only-down baseline)', command: 'node', args: ['scripts/verify-cache-keys.mjs'] },
   'response-envelope': { group: 'static', label: 'response envelope freeze (only-down baseline)', command: 'node', args: ['scripts/check-response-envelope.mjs'] },
   'any-baseline': { group: 'static', label: 'any baseline for the four largest files (only-down)', command: 'node', args: ['scripts/check-any-baseline.mjs'] },
+  'page-css-scope': { group: 'static', label: 'page CSS scope ledger (unscoped selectors frozen per page file)', command: 'node', args: ['scripts/check-page-css-scope.mjs'] },
   'tooling-registry': { group: 'static', label: 'verification-tooling selftest registry', command: 'node', args: ['scripts/verify-tier.mjs', '--self-test'] },
   'skip-budget': { group: 'static', label: 'skip budget (no static/reasonless skips)', command: 'node', args: ['scripts/check-skip-budget.mjs'] },
   'tooling-syntax': { group: 'static', label: 'tooling syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--parse'], takesFiles: true },
@@ -636,6 +637,14 @@ export function classifyChangedFile(file) {
     out.reasons.push('response-envelope baseline — may only go down');
     return out;
   }
+  // Page-scope ledger: frozen unscoped selectors per page CSS file. The guard
+  // owns the may-only-shrink direction, so a change re-runs it. (2026-11-23:
+  // this ledger was unmapped — removing a stale entry could not be verified.)
+  if (p === 'scripts/lib/page-css-scope-baseline.json') {
+    out.checks.push('page-css-scope');
+    out.reasons.push('page CSS scope baseline — re-run the scope guard');
+    return out;
+  }
   // The frozen list decides which tools may skip a selftest; changing it must
   // re-run the registry self-test (reasons, expiry, registered selftests).
   if (p === 'scripts/lib/tooling-frozen.json') {
@@ -793,6 +802,7 @@ export function selfTest() {
   expectChecks('scripts/lib/cache-key-literals-baseline.json', 'cache-key-literals');
   expectChecks('scripts/lib/response-envelope-baseline.json', 'response-envelope');
   expectChecks('scripts/lib/any-baseline.json', 'any-baseline');
+  expectChecks('scripts/lib/page-css-scope-baseline.json', 'page-css-scope');
   expectChecks('client/src/pages/PersonDetails.tsx', 'any-baseline');
   expectChecks('src/server/api/controllers/PeopleController.ts', 'response-envelope');
   expectChecks('scripts/lib/tooling-frozen.json', 'tooling-registry');

@@ -256,3 +256,6 @@
   }
 }
 [data-theme='dark'] .audit-action--delete, .dark .audit-action--delete { color: var(--status-danger-text); }
+/* 2026-11-23：统计卡片有了实心底（语义色生效后 bg-card 取抬升面），"创建"徽标的
+   --success 绿字在它上面从 5.52:1 掉到 axe 判不足 4.5；与 delete 同样改用文字专用令牌。 */
+[data-theme='dark'] .audit-action--create, .dark .audit-action--create { color: var(--status-success-text); }

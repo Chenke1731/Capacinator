@@ -886,15 +886,8 @@
   line-height: 1.5;
 }
 
-/* Text Color Utilities */
-
-.text-primary {
-  color: var(--text-primary);
-}
-
-.text-accent {
-  color: var(--primary);
-}
+/* Text Color Utilities：.text-primary / .text-accent 已整删（2026-11-23）——全站唯一定义
+   在 index.css；此处旧版只随本页加载才生效，且 .text-primary 取的是正文色。 */
 
 /* Design System Spacing Scale */
 .space-y-1 > * + * { margin-top: 0.25rem; }

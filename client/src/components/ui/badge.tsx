@@ -8,12 +8,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
+        // 2026-11-23：默认/危险两个实底改走项目的"实心底 + 白字"令牌，与下方
+        // success/warning 同一写法。bg-primary / bg-destructive 是鲜色（线条、淡底、
+        // 焦点环共用），深色主题下配白字对比度不足（4.46 / 3.76），axe 会报。
         default:
-          "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
+          "border-transparent bg-[var(--primary-solid)] text-[var(--solid-foreground)] hover:bg-[color-mix(in_srgb,var(--primary-solid)_90%,var(--solid-shade))]",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
-          "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+          "border-transparent bg-[var(--status-danger-solid)] text-[var(--solid-foreground)] hover:bg-[color-mix(in_srgb,var(--status-danger-solid)_90%,var(--solid-shade))]",
         outline: "text-foreground",
         success:
           "border-transparent bg-[var(--status-success-solid)] text-[var(--solid-foreground)] hover:bg-[color-mix(in_srgb,var(--status-success-solid)_90%,var(--solid-shade))]",

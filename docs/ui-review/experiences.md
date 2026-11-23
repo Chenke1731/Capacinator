@@ -361,3 +361,15 @@ verification: done 2026-11-22 — 变异自证三处：outline-color: transparen
 status: enforced
 note: "样式声明存在"和"屏幕上看得见"是两件事：outline-style 与 width/color 独立，transparent 或 0 宽仍报 solid。状态高亮的断言要落到 computed 值（宽度/alpha/与背景的合成对比度），只查类名或"是否声明过"等于没测。同族思路见 EXP-025/EXP-026 的"探针必须自证看到了东西"。盲评原编号 U-3 / EXP-NEW
 ```
+
+```yaml exp
+id: EXP-030
+source: user/2026-11-23-toast-transparent（用户截图：保存后右下角提示框透明；追查发现 bg-background / text-muted-foreground 等语义工具类全站 504 处 / 97 文件，自 2025-07 起一条规则都没生成，各层视觉守卫全绿 16 个月）
+class: 工具类被使用×样式产物里没有对应规则
+mechanism_slice: source-utility-usage × generated-rule-absence × unlayered-css-masking
+disposition: GUARD
+guard: enabled — tests/unit/meta/semantic-color-contracts.test.ts 三层：编译层（用项目自己的 postcss 配置真编译 globals.css，源码里出现过的每个语义类产物里必须有规则，且 .bg-background 必须内联令牌值）/ 映射层（@theme inline 的每个 --color-* 指向浅、深两个令牌块都定义过的令牌）/ 归属层（.text-primary / .text-secondary / .text-destructive 全站只在 index.css 定义一次）
+verification: done 2026-11-23 — 变异自证四例各自必红：映射块整体失效 → 编译层 "no generated rule for …"；改成非 inline 的 @theme → 抽查红；--card-bg 改指未定义令牌 → 映射层红而编译层仍绿；Import.css 再定义 .text-primary → 归属层红。修复前后计算样式对照（2558 + 138 个带语义类元素，238 处变化逐类审阅）；状态检查 9 档全过；视觉矩阵：语义类生效后新暴露 1 处 axe 对比度（Badge 危险实底深色白字 3.76:1），已改走项目的实心底令牌
+status: enforced
+note: "类名写对了"和"样式生效了"是两件事。Tailwind v4 是 CSS 优先配置，不读 tailwind.config.js——迁移后配置文件还在、类名也在，但产物里没有规则。没被发现，是因为项目自己的未分层样式压过 utilities 层、兜住了约 91% 的元素，只靠工具类上色的地方（提示条、下拉菜单底色）才露出；各层守卫量的是"看得见的元素合不合规"，不量"用到的类有没有生成"。查这类问题从"产物里有没有这条规则"入手，不从报缺陷的那个组件入手；修复范围按"同一批没生成的类"枚举。生效之后要再过一遍对比度：原来透明的实底一旦有了颜色，上面的白字才第一次被真正量到。同根教训见 EXP-029（声明存在 ≠ 屏幕上看得见）
+```

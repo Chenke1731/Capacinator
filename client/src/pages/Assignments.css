@@ -327,9 +327,7 @@
   line-height: 1.4;
 }
 
-.text-secondary {
-  color: var(--text-secondary);
-}
+/* .text-secondary 已整删（2026-11-23）：全站唯一定义在 index.css，取值相同。 */
 
 .text-sm {
   font-size: 0.875rem;

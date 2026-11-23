@@ -1527,6 +1527,10 @@ input:focus, select:focus, textarea:focus {
   --primary-solid: var(--primary); /* 实心底别名(浅色原值已 6.29:1) */
   --primary-hover: #4338ca;
   --primary-dark: #3730a3;
+  /* 2026-11-23 补定义（"写了但被浏览器丢弃"同族排查）：--primary-light 与
+     --text-disabled 被多处引用却从未定义，引用它们的声明一直整句失效。
+     断言：scripts/check-css-vars.mjs（未定义即红）。 */
+  --primary-light: var(--badge-primary-bg); /* 主色淡底（生命周期气泡当前行等） */
   /* 文字版主色: --primary 是实心按钮底色(白字依赖), 作前景时用此令牌保证 AA */
   --primary-text: #4f46e5;
   /* 标签墨色: 动态彩色 chip 的文字向主题墨色收敛, 保证任意色都过 4.5:1 */
@@ -1560,6 +1564,7 @@ input:focus, select:focus, textarea:focus {
   --text-secondary: #374151;    /* Contrast ratio: 12.6:1 on white */
   --text-tertiary: #4b5563;     /* Contrast ratio: 8.6:1 on white */
   --text-muted: #6b7280;        /* Contrast ratio: 4.5:1 on white */
+  --text-disabled: var(--text-muted); /* 禁用态文字（沿用弱化文字色；禁用态另有 opacity，不要求对比度） */
   
   /* Border Colors */
   --border-color: #e5e7eb;
@@ -1666,6 +1671,7 @@ input:focus, select:focus, textarea:focus {
   --primary-solid: #4f46e5;
   --primary-hover: #5b5beb;
   --primary-dark: #4f46e5;
+  --primary-light: var(--badge-primary-bg); /* 主色淡底，与浅色块同名补定义 */
   --primary-text: #a5b4fc;
   --tag-ink: #f9fafb;
   /* 同名令牌暗色值(2026-10-13 全库审计): 卡片在暗色下取抬升面而非页面底;
@@ -1698,6 +1704,7 @@ input:focus, select:focus, textarea:focus {
   --text-secondary: #e5e7eb;    /* Contrast ratio: 15.3:1 on #111827 */
   --text-tertiary: #d1d5db;     /* Contrast ratio: 11.9:1 on #111827 */
   --text-muted: #b3b8c1;        /* Contrast ratio: 7.2:1 on #111827 - WCAG AAA */
+  --text-disabled: var(--text-muted); /* 禁用态文字 */
   
   /* Border Colors - Subtle borders for dark theme */
   --border-color: #374151;

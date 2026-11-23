@@ -121,11 +121,11 @@
           "foreground": "rgb(17, 24, 39)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            248.9764705882353,
+            248.9764705882353,
+            249.98039215686276
           ],
-          "contrast": 17.73971700407407,
+          "contrast": 16.856638824839763,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -265,11 +265,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -289,11 +289,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -313,11 +313,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -337,11 +337,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -374,11 +374,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            36.576470588235296,
+            45.08235294117647,
+            60.58431372549019
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 13.218703866598453,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -398,11 +398,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -422,11 +422,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,
@@ -446,11 +446,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 201,

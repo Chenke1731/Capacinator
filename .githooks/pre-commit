@@ -212,6 +212,17 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
+# 样式变量引用守卫(I24 同族排查, 2026-11-23): 引用了从未定义的变量、把 HSL 三段数值
+# 当颜色直接用、只挂在 :root 的别名指向 <html> 上的三元组名字——三种写法都会让那句
+# 样式被浏览器整句丢弃且没有任何报错(全站键盘焦点环曾因此失效)。
+echo "── Style variable references ──"
+node scripts/check-css-vars.mjs
+if [ $? -ne 0 ]; then
+  echo "✗ css vars violation — commit blocked"
+  echo "  新引用必须有定义(--x: / setProperty);三元组名字须套 hsl() 或改用 index.css 的十六进制令牌"
+  exit 1
+fi
+
 # UI CSS 三层守卫（2026-11-13 I02p）：跨文件重复类基线 + 页面作用域基线。
 # 背景：People.css 死规则 .insights-section... 以更高特异度覆盖 PersonDetails
 # 标题色（浅色主题白字不可见）；这两条静态守卫在提交时拦截新增泄漏。

@@ -1,5 +1,6 @@
 /* I01 快速捕捉弹层 —— 仅本组件布局细节；颜色一律内联走应用令牌
-   (白盒事故硬化:不引入任何依赖 PortalThemeProvider 复制链的颜色类) */
+   (白盒事故硬化:不引入任何依赖 PortalThemeProvider 复制链的颜色类)
+   2026-11-23：小字号的 --b-fs-caption 从未定义（一直靠 12px 兜底值），改用 --text-xs。 */
 
 .qc-mode-btn {
   display: inline-flex;
@@ -12,7 +13,7 @@
   padding: 0 10px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  font-size: var(--b-fs-caption, 12px);
+  font-size: var(--text-xs);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
@@ -44,7 +45,7 @@
 
 .qc-preview-chip {
   flex-shrink: 0;
-  font-size: var(--b-fs-caption, 12px);
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
 
@@ -65,7 +66,7 @@
   padding: 0 4px;
   border: none;
   background: transparent;
-  font-size: var(--b-fs-caption, 12px);
+  font-size: var(--text-xs);
   cursor: pointer;
 }
 
@@ -87,7 +88,7 @@
 }
 
 .qc-parsed-label {
-  font-size: var(--b-fs-caption, 12px);
+  font-size: var(--text-xs);
 }
 
 .qc-chip {
@@ -100,7 +101,7 @@
   border-radius: 999px;
   background: var(--bg-secondary);
   color: var(--text-primary);
-  font-size: var(--b-fs-caption, 12px);
+  font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   line-height: 1.6;
   white-space: nowrap;

@@ -67,7 +67,7 @@
 }
 
 .enhanced-table tbody tr:nth-child(even) {
-  background: rgba(var(--bg-secondary-rgb), 0.5);
+  background: color-mix(in srgb, var(--bg-secondary) 50%, transparent); /* 2026-11-23：原 --bg-secondary-rgb 从未定义 */
 }
 
 .enhanced-table tbody tr:nth-child(even):hover {
@@ -117,7 +117,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(var(--primary-rgb), 0.1) 50%,
+    color-mix(in srgb, var(--primary) 10%, transparent) 50%, /* 2026-11-23：原 --primary-rgb 从未定义 */
     transparent 100%
   );
   animation: table-loading 1.5s ease-in-out infinite;

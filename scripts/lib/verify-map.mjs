@@ -234,6 +234,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/verify-cache-keys.mjs': [selftest('scripts/verify-cache-keys.mjs')],
   'scripts/check-response-envelope.mjs': [selftest('scripts/check-response-envelope.mjs')],
   'scripts/check-any-baseline.mjs': [selftest('scripts/check-any-baseline.mjs')],
+  'scripts/check-css-vars.mjs': [selftest('scripts/check-css-vars.mjs')],
   'scripts/verify-state-completeness.mjs': [selftest('scripts/verify-state-completeness.mjs')],
   'scripts/verify-visual.mjs': [selftest('scripts/verify-visual.mjs')],
   'scripts/verify-visual-shards.mjs': [selftest('scripts/verify-visual.mjs')],
@@ -283,6 +284,7 @@ export const CHECK_STEPS = {
   'response-envelope': { group: 'static', label: 'response envelope freeze (only-down baseline)', command: 'node', args: ['scripts/check-response-envelope.mjs'] },
   'any-baseline': { group: 'static', label: 'any baseline for the four largest files (only-down)', command: 'node', args: ['scripts/check-any-baseline.mjs'] },
   'page-css-scope': { group: 'static', label: 'page CSS scope ledger (unscoped selectors frozen per page file)', command: 'node', args: ['scripts/check-page-css-scope.mjs'] },
+  'css-vars': { group: 'static', label: 'style variable references (undefined / raw HSL triplet / root alias)', command: 'node', args: ['scripts/check-css-vars.mjs'] },
   'tooling-registry': { group: 'static', label: 'verification-tooling selftest registry', command: 'node', args: ['scripts/verify-tier.mjs', '--self-test'] },
   'skip-budget': { group: 'static', label: 'skip budget (no static/reasonless skips)', command: 'node', args: ['scripts/check-skip-budget.mjs'] },
   'tooling-syntax': { group: 'static', label: 'tooling syntax', command: 'node', args: ['scripts/check-script-syntax.mjs', '--parse'], takesFiles: true },
@@ -408,6 +410,17 @@ export function classifyChangedFile(file) {
   // its normal classification continues below; the ledger itself selects only
   // the guard.
   if (ANY_TRACKED.has(p)) out.checks.push('any-baseline');
+  // Style variable references: any client source file can add a `var(--x)` whose
+  // declaration the browser then drops (undefined name / raw HSL triplet / alias
+  // computed on <html>). The guard is static and reads the whole client tree.
+  if (/^client\/src\/.*\.(css|ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p) && !/__tests__|__fixtures__/.test(p)) out.checks.push('css-vars');
+  // Its own guard owns the allowed-to-rise direction: this ledger may only go
+  // down, so a change re-runs the variable reference scan (I24 follow-up).
+  if (p === 'scripts/lib/css-vars-baseline.json') {
+    out.checks.push('css-vars');
+    out.reasons.push('css vars baseline — may only go down');
+    return out;
+  }
   if (p === 'scripts/lib/any-baseline.json') {
     out.checks.push('any-baseline');
     out.reasons.push('any baseline ledger — may only go down');
@@ -803,6 +816,10 @@ export function selfTest() {
   expectChecks('scripts/lib/response-envelope-baseline.json', 'response-envelope');
   expectChecks('scripts/lib/any-baseline.json', 'any-baseline');
   expectChecks('scripts/lib/page-css-scope-baseline.json', 'page-css-scope');
+  expectChecks('scripts/lib/css-vars-baseline.json', 'css-vars');
+  expectChecks('client/src/pages/AuditLog.css', 'css-vars');
+  expectChecks('client/src/components/ui/checkbox.css', 'css-vars');
+  expectChecks('client/src/styles/design-system.css', 'css-vars');
   expectChecks('client/src/pages/PersonDetails.tsx', 'any-baseline');
   expectChecks('src/server/api/controllers/PeopleController.ts', 'response-envelope');
   expectChecks('scripts/lib/tooling-frozen.json', 'tooling-registry');

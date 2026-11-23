@@ -502,7 +502,7 @@
 }
 
 .form-textarea.error {
-  border-color: var(--danger-color);
+  border-color: var(--status-danger-border); /* 2026-11-23：原 --danger-color 从未定义，报错描边一直没变红 */
 }
 
 /* checkbox-label 唯一所有者（批 A 表单原语收敛，2026-11-11）：生效值吸收

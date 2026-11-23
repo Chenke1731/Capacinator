@@ -130,7 +130,7 @@
 }
 
 .error {
-  color: var(--color-error);
+  color: var(--status-danger-text); /* 2026-11-23：原 --color-error 从未定义，报错文字一直不是红的 */
 }
 
 /* Button styles */
@@ -155,15 +155,18 @@
   background: var(--bg-secondary);
 }
 
+/* 2026-11-23：下面两处的 --color-primary / --color-primary-dark 在页面上要么不是颜色、
+   要么从未定义（样式工具把 --color-primary 挂在 <html> 上，那里它只是 HSL 数值），
+   主按钮的蓝底、蓝边和悬停色一直没生效，看上去和次级按钮一样。 */
 :where(.locations-page) .btn-primary {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: var(--primary-solid);
+  border-color: var(--primary-solid);
   color: var(--solid-foreground);
 }
 
 :where(.locations-page) .btn-primary:hover {
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 :where(.locations-page) .btn-ghost {

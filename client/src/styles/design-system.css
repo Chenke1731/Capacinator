@@ -74,7 +74,11 @@
   
   /* Focus States */
   --focus-ring-width: 3px;
-  --focus-ring-color: var(--primary);
+  /* 2026-11-23：这里只挂在 :root 上，别名会在 <html> 上求值——而 <html> 上的 --primary
+     是 lib/theme-config.ts 写进内联样式的 HSL 三元组（"242 84% 61%"），不是颜色，
+     整条 *:focus-visible 焦点环因此从未画出来。--primary-text 由 index.css 直接定义在
+     <html> 上（十六进制），两主题都可解析；断言：scripts/check-css-vars.mjs 规则 3。 */
+  --focus-ring-color: var(--primary-text);
   --focus-ring-offset: 2px;
 }
 

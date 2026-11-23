@@ -373,3 +373,15 @@ verification: done 2026-11-23 — 变异自证四例各自必红：映射块整�
 status: enforced
 note: "类名写对了"和"样式生效了"是两件事。Tailwind v4 是 CSS 优先配置，不读 tailwind.config.js——迁移后配置文件还在、类名也在，但产物里没有规则。没被发现，是因为项目自己的未分层样式压过 utilities 层、兜住了约 91% 的元素，只靠工具类上色的地方（提示条、下拉菜单底色）才露出；各层守卫量的是"看得见的元素合不合规"，不量"用到的类有没有生成"。查这类问题从"产物里有没有这条规则"入手，不从报缺陷的那个组件入手；修复范围按"同一批没生成的类"枚举。生效之后要再过一遍对比度：原来透明的实底一旦有了颜色，上面的白字才第一次被真正量到。同根教训见 EXP-029（声明存在 ≠ 屏幕上看得见）
 ```
+
+```yaml exp
+id: EXP-031
+source: user/2026-11-23-same-family-sweep（用户问"还有没有同类问题"；对"写了但没生效"这个机制做全站排查：样式表里引用的变量在页面上解析不出颜色，那句声明被浏览器整句丢弃且没有任何报错）
+class: 样式声明引用了无效变量×浏览器静默丢弃
+mechanism_slice: var()-reference × undefined-or-non-color-value × silent-declaration-drop
+disposition: GUARD
+guard: enabled — scripts/check-css-vars.mjs 三条规则：R1 引用了从未定义的变量；R2 颜色属性里直接引用"在 <body> 上不是颜色"的变量（globals.css / theme-config.ts 把名字定义成 "H S% L%" 三段数值，要套 hsl() 才是颜色；经 @theme inline 生成的 --color-* 别名只挂在 <html> 上求值，同属此类）；R3 只挂在 :root 的别名指向 <html> 上的三元组名字（别名在 <html> 上求值后继承下去）。R1 有只降不升基线（scripts/lib/css-vars-baseline.json），R2/R3 无基线。接线：pre-commit、verify-affected（client/src 任意源文件变更即选）、TOOLING_SELFTESTS
+verification: done 2026-11-23 — 自测注入 R1×2 / R2×4 / R3×2 必红、干净样本 8 组必绿；真实文件上还原三处原缺陷（焦点环别名 → R3 + 两处消费方 R2；审计"更新"徽标 var(--info) → R2；报错描边 var(--danger-color) → R1）各自必红。运行时复验：全站键盘 Tab 走查三个页面，"既无轮廓也无阴影"的焦点元素从 4 个降到 0；状态矩阵 40/40
+status: enforced
+note: 两个容易误判的求值点。① 同一个变量名在 <html> 和 <body> 上可以是两种值：lib/theme-config.ts 用内联样式把 --primary 等写在 <html> 上（HSL 三段数值），index.css 的 [data-theme] 块到 <body> 才重新定义成十六进制——所以只挂在 :root 的别名 `--a: var(--primary)` 求出来的是一串数值，而写在 `:root, [data-theme]` 块里的别名没事。② 浏览器对这种声明不报错、不回退到低优先级规则，而是让该属性变成初始值：更高特异度规则里一句无效的 box-shadow，会把全局 input:focus 的光晕也一起吃掉。查这类问题用"把每个被引用的变量在页面上求值"的探针（静态扫描看不出 <html>/<body> 两层），别从"某个组件不好看"入手。同根：EXP-029、EXP-030
+```

@@ -636,7 +636,7 @@ export function ProjectDemandChart({ projectId, projectName }: ProjectDemandChar
           <div className="view-toggle" style={{
             display: 'flex',
             gap: '4px',
-            border: '1px solid var(--border-primary)',
+            border: '1px solid var(--border-color)', /* 2026-11-23：原 --border-primary 从未定义，这圈描边一直没画出来 */
             borderRadius: '6px',
             padding: '2px',
             backgroundColor: 'hsl(var(--card))'

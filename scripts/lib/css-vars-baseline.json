@@ -1,0 +1,10 @@
+{
+  "note": "I24 同族排查：引用了但从未定义的样式变量，按\"变量名@文件\"冻结。只降不升；新引用必须有定义（--x: 或 setProperty），否则该声明被浏览器整句丢弃。修复后跑 node scripts/check-css-vars.mjs --update-baseline 下调。",
+  "updated": "2026-11-23",
+  "total": 3,
+  "entries": [
+    "--badge-info-bg@client/src/components/ui/StatCard.css",
+    "--badge-secondary-bg@client/src/components/ui/StatCard.css",
+    "--req-spacer@client/src/App.css"
+  ]
+}

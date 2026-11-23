@@ -262,12 +262,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -286,12 +286,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -310,12 +310,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -611,12 +611,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -635,12 +635,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -659,12 +659,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -959,12 +959,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -983,12 +983,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -1007,12 +1007,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -1307,12 +1307,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -1331,12 +1331,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -1355,12 +1355,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -1655,12 +1655,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -1679,12 +1679,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -1703,12 +1703,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -2003,12 +2003,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -2027,12 +2027,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -2051,12 +2051,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -2351,12 +2351,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -2375,12 +2375,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -2399,12 +2399,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -2699,12 +2699,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -2723,12 +2723,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -2747,12 +2747,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -2987,13 +2987,13 @@
           "family": "flex flex-col space-y-1.5 p-6 cursor-pointer select-none transition-colors hover:bg-muted/50|",
           "text": "项目信息",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "oklab(0.96695 -0.000229478 -0.00284159 / 0.5)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            248.9764705882353,
+            248.9764705882353,
+            249.98039215686276
           ],
-          "contrast": 17.73971700407407,
+          "contrast": 16.856638824839763,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -3047,12 +3047,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -3071,12 +3071,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -3095,12 +3095,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -3395,12 +3395,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -3419,12 +3419,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -3443,12 +3443,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -3743,12 +3743,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -3767,12 +3767,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -3791,12 +3791,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -4091,12 +4091,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -4115,12 +4115,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -4139,12 +4139,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -4439,12 +4439,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -4463,12 +4463,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -4487,12 +4487,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -4787,12 +4787,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -4811,12 +4811,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -4835,12 +4835,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -5135,12 +5135,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -5159,12 +5159,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -5183,12 +5183,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -5483,12 +5483,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -5507,12 +5507,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -5531,12 +5531,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -5605,11 +5605,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -5773,11 +5773,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -5797,11 +5797,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -5831,12 +5831,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -5855,12 +5855,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -5879,12 +5879,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -5930,11 +5930,11 @@
           "foreground": "rgb(99, 102, 241)",
           "background": "rgba(255, 255, 255, 0.05)",
           "effectiveBackground": [
-            29.133333333333333,
-            35.77647058823529,
-            50.01176470588235
+            42.41960784313726,
+            51.909803921568624,
+            65.19607843137254
           ],
-          "contrast": 3.4866388107549677,
+          "contrast": 2.8208632330392156,
           "textual": false,
           "disabled": false,
           "width": 44,
@@ -5954,11 +5954,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -6122,11 +6122,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -6146,11 +6146,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -6180,12 +6180,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -6204,12 +6204,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -6228,12 +6228,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -6302,11 +6302,11 @@
           "foreground": "rgb(229, 231, 235)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 14.328284912339392,
+          "contrast": 11.856254063195582,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -6470,11 +6470,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -6494,11 +6494,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -6528,12 +6528,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -6552,12 +6552,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -6576,12 +6576,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -6650,11 +6650,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -6818,11 +6818,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -6842,11 +6842,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -6876,12 +6876,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -6900,12 +6900,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -6924,12 +6924,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -6998,11 +6998,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -7166,11 +7166,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -7190,11 +7190,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -7224,12 +7224,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -7248,12 +7248,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -7272,12 +7272,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -7346,11 +7346,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -7514,11 +7514,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -7538,11 +7538,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -7572,12 +7572,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -7596,12 +7596,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -7620,12 +7620,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -7694,11 +7694,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -7862,11 +7862,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -7886,11 +7886,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -7920,12 +7920,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -7944,12 +7944,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -7968,12 +7968,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -8042,11 +8042,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -8210,11 +8210,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -8234,11 +8234,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -8268,12 +8268,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -8292,12 +8292,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -8316,12 +8316,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -8390,11 +8390,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -8556,13 +8556,13 @@
           "family": "flex flex-col space-y-1.5 p-6 cursor-pointer select-none transition-colors hover:bg-muted/50|",
           "text": "项目信息",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgba(0, 0, 0, 0)",
+          "background": "oklab(0.372923 -0.00544113 -0.0301221 / 0.5)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            43.549019607843135,
+            53.549019607843135,
+            68.55294117647058
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 11.75676494621011,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -8582,11 +8582,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -8616,12 +8616,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -8640,12 +8640,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -8664,12 +8664,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -8738,11 +8738,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -8906,11 +8906,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -8930,11 +8930,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -8964,12 +8964,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -8988,12 +8988,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -9012,12 +9012,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -9086,11 +9086,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -9254,11 +9254,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -9278,11 +9278,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -9312,12 +9312,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1336.953125,
+          "offsetTop": 763.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -9336,12 +9336,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1388.96875,
+          "offsetTop": 763.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -9360,12 +9360,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 802.625,
+          "top": 803.625,
           "clipTop": 40,
-          "offsetTop": 762.625,
-          "left": 1440.984375,
+          "offsetTop": 763.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -9434,11 +9434,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -9602,11 +9602,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -9626,11 +9626,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -9660,12 +9660,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -9684,12 +9684,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -9708,12 +9708,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -9782,11 +9782,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -9950,11 +9950,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -9974,11 +9974,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -10008,12 +10008,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -10032,12 +10032,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -10056,12 +10056,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -10130,11 +10130,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -10298,11 +10298,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -10322,11 +10322,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -10356,12 +10356,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -10380,12 +10380,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -10404,12 +10404,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -10478,11 +10478,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -10646,11 +10646,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -10670,11 +10670,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -10704,12 +10704,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -10728,12 +10728,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -10752,12 +10752,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
@@ -10826,11 +10826,11 @@
           "foreground": "rgb(209, 213, 219)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 12.039064392610866,
+          "contrast": 9.961988262743224,
           "textual": true,
           "disabled": false,
           "width": 47.140625,
@@ -10994,11 +10994,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -11018,11 +11018,11 @@
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 1230,
@@ -11052,12 +11052,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1336.953125,
+          "offsetTop": 728.625,
+          "left": 1335.953125,
           "clipLeft": 250,
-          "offsetLeft": 1086.953125
+          "offsetLeft": 1085.953125
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -11076,12 +11076,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1388.96875,
+          "offsetTop": 728.625,
+          "left": 1387.96875,
           "clipLeft": 250,
-          "offsetLeft": 1138.96875
+          "offsetLeft": 1137.96875
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
@@ -11100,12 +11100,12 @@
           "width": 48.015625,
           "height": 40,
           "font": 12,
-          "top": 767.625,
+          "top": 768.625,
           "clipTop": 40,
-          "offsetTop": 727.625,
-          "left": 1440.984375,
+          "offsetTop": 728.625,
+          "left": 1439.984375,
           "clipLeft": 250,
-          "offsetLeft": 1190.984375
+          "offsetLeft": 1189.984375
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",

@@ -70,3 +70,40 @@ Tailwind v4 是 CSS 优先配置：入口 `@import "tailwindcss"` 不加载 `tai
 - 深色主题下 `bg-destructive` 鲜色实底 + 白字 3.76:1（`--danger` #ef4444）、`bg-primary` 4.46:1——带白字的实底必须用 `--status-danger-solid` / `--primary-solid`（Badge 与提示条已改；`<button>` 上同类写法因被元素规则压掉而暂未显形）。
 - `tailwind.config.js` 与 `lib/theme-config.ts` 仍是无人读取 / 重复的旧定义。
 - 表头与说明文字变浅灰属于可见变化：若更偏好原来的深色表头，改 `--color-muted-foreground` 一行即可回去（代价是弱化文字的层级消失）。
+
+## 同族排查（第二批；用户："还有没有同类问题？"）
+
+机制定义：**样式写了，但运行时不产生效果**。四种扫描，均带自证（注入一个必然无效的名字 / 类名必被报，已知有效的必不报）：
+
+| 扫描 | 结果 |
+|---|---|
+| ① 静态：引用的每个变量在源码里有没有定义 | 16 个名字从未定义（`--primary-light`、`--primary-rgb`、`--text-disabled`、`--info-bg`、`--color-error`…；其中 `--b-fs-caption` 带 12px 兜底值） |
+| ② 运行时：22 个页面 + 浮层里每个元素的每个类名，有没有任何规则引用 | 颜色类工具类 0 个无规则；另有提示条 / 对话框的进出场动画类（`data-[state=open]:animate-in` 等）无规则 |
+| ③ 静态：源码里的颜色类工具类，"生成了规则"或"项目样式表定义了类"至少占一头 | 只剩 KPICard.tsx（无人引用）里的 `bg-success` 等状态类；`text-tertiary` 等 4 条是 `var(--text-tertiary)` 的误报 |
+| ④ 运行时真值：把被引用的变量在页面上求值 | 19 个名字在 `<body>` 上解析不出可用值——其中 `--focus-ring-color`、`--info`、`--secondary` 是"有定义但不是颜色"（HSL 三段数值，没套 `hsl()`） |
+
+修复（提交见台账行）：
+
+| 修法 | 位置 |
+|---|---|
+| 补定义 `--primary-light: var(--badge-primary-bg)`（双主题） | 生命周期气泡当前行（App.css）、阶段模板"添加阶段"悬停、导出卡片顶条、需求报表场景条 |
+| 补定义 `--text-disabled: var(--text-muted)`（双主题） | 禁用页签文字、审计页禁用按钮 |
+| `--focus-ring-color: var(--primary)` → `var(--primary-text)`（design-system.css `:root`） | 全站键盘焦点环 |
+| `rgba(var(--primary-rgb), a)` → `color-mix(in srgb, var(--primary) a%, transparent)` ×6；斑马纹同理 | 导入页选择框 / 复选框聚焦光晕、帮助卡渐变、分配页行内编辑光晕、enhanced-table（无使用方） |
+| 审计页：`--info-bg` / `--info` → `--status-info-soft` / `--status-info-text`；`--text-on-primary` → `--solid-foreground`；`--secondary` / `--text-on-secondary` / `--secondary-hover` → `--bg-secondary` / `--text-primary` / `--bg-tertiary`；主按钮底色用 `--primary-solid` | AuditLog.css |
+| 地点页：`--color-error` → `--status-danger-text`；`--color-primary` / `--color-primary-dark` → `--primary-solid` / `--primary-hover` | Locations.css |
+| `--danger-color` → `--status-danger-border`；`--gray-100` → `--bg-tertiary`；`--border-primary` → `--border-color` | App.css、Assignments.css、ProjectDemandChart.tsx |
+| `var(--b-fs-caption, 12px)` → `var(--text-xs)`（原本有兜底值，无可见变化） | IntakeInbox.css、QuickCaptureDialog.css |
+
+两个容易踩的求值点（详见 EXP-031）：
+- 同名变量在 `<html>` 与 `<body>` 上可以是两种值。`lib/theme-config.ts` 用内联样式把 `--primary` 等写在 `<html>` 上（HSL 三段数值），index.css 的 `[data-theme]` 块到 `<body>` 才重新定义成十六进制。所以只挂在 `:root` 的别名 `--a: var(--primary)` 求出来的是一串数值；写在 `:root, [data-theme]` 块里的别名没事。`@theme inline` 生成的 `--color-*` 也只挂在 `<html>` 上。
+- 这种声明浏览器不报错，也不回退到低优先级规则，而是让该属性变成初始值：更高特异度规则里一句无效的 `box-shadow`，会把全局 `input:focus` 的光晕一起吃掉。
+
+守卫：`scripts/check-css-vars.mjs`（EXP-031）。R1 未定义 / R2 颜色属性里直接引用在 `<body>` 上不是颜色的变量 / R3 只挂在 `:root` 的别名指向 `<html>` 上的三元组名字。R1 有只降不升基线（`scripts/lib/css-vars-baseline.json`，3 条：StatCard 无使用方的紫 / 粉变体 ×2、需求台 `--req-spacer` 带 1fr 兜底的占位）；R2 / R3 无基线。接线：pre-commit、verify-affected（client/src 任意源文件变更即选）、工具自测登记。变异自证：自测注入 R1×2 / R2×4 / R3×2 必红、干净样本 8 组必绿；真实文件上还原三处原缺陷各自必红（焦点环别名 → R3 + 两处消费方 R2）。
+
+验证（实测）：键盘 Tab 走查人员 / 审计 / 地点三页 × 双主题，"既无轮廓也无阴影"的焦点元素从 4 个降到 0；状态矩阵 40/40（447s，3 并行）；视觉冒烟 20/20 + 矩阵 800/800（116s + 242s）；`verify-affected --changed` 全过（88s，含 U1/U3 与 U2 strict）；`verify:colors` 证据刷新后 PASS（65s + 20s）。截图（双主题）：审计页"更新"徽标变蓝、地点页"添加地点"变主色按钮、生命周期气泡当前行有淡紫底、人员姓名链接的键盘焦点环。
+
+未动（已向用户说明）：
+- 弹层进出场动画类同样从未生成（提示条 / 对话框 / 下拉直接出现与消失）。加动画是可见的行为变化，等用户表态。
+- KPICard.tsx（无人引用）的状态类、StatCard 紫 / 粉变体（无人引用）——死代码，进基线。
+- `<button>` / `<input>` / `<a>` 上的工具类被未分层元素规则压掉（见上文残余）。

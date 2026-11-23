@@ -76,9 +76,12 @@
   color: var(--success);
 }
 
+/* 2026-11-23："更新"徽标原写 var(--info-bg) / var(--info)：前者从未定义，后者在页面上
+   只是一段 HSL 数值而不是颜色，两句一直被丢弃——徽标既没有蓝底也不是蓝字。
+   改用与 create / delete 同一套"淡底 + 文字"令牌。 */
 .audit-action--update {
-  background-color: var(--info-bg);
-  color: var(--info);
+  background-color: var(--status-info-soft);
+  color: var(--status-info-text);
 }
 
 .audit-action--delete {
@@ -97,8 +100,8 @@
   padding: 0.5rem 12px;
   border: 1px solid transparent;
   border-radius: 4px;
-  background: var(--primary);
-  color: var(--text-on-primary);
+  background: var(--primary-solid); /* 2026-11-23：实心底配白字，深色主题压深一档 */
+  color: var(--solid-foreground); /* 2026-11-23：原 --text-on-primary 从未定义，文字色一直落回正文色 */
   text-decoration: none;
   cursor: pointer;
   font-size: 0.875rem;
@@ -129,12 +132,12 @@
 }
 
 :where(.audit-log-page) .btn--secondary {
-  background: var(--secondary);
-  color: var(--text-on-secondary);
+  background: var(--bg-secondary); /* 2026-11-23：原 --secondary 在页面上不是颜色，底色一直没生效 */
+  color: var(--text-primary); /* 2026-11-23：原 --text-on-secondary 从未定义 */
 }
 
 :where(.audit-log-page) .btn--secondary:hover {
-  background: var(--secondary-hover);
+  background: var(--bg-tertiary); /* 2026-11-23：原 --secondary-hover 从未定义 */
 }
 
 :where(.audit-log-page) .btn--danger {

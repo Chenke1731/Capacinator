@@ -443,7 +443,7 @@
 
 /* Inline editing styles */
 .data-table td:hover .inline-edit-trigger {
-  background-color: var(--gray-100);
+  background-color: var(--bg-tertiary); /* 2026-11-23：原 --gray-100 从未定义 */
 }
 
 .data-table .inline-edit-trigger {
@@ -493,7 +493,8 @@
 
 .assignments-page .inline-edit-input:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2);
+  /* 2026-11-23：原 rgba(var(--primary-rgb), 0.2)，--primary-rgb 从未定义，这句一直被丢弃 */
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
 .assignments-page .inline-edit-input:disabled {

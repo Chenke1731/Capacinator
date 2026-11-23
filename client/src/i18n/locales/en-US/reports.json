@@ -82,9 +82,9 @@
     "headers": {
       "dailyHours": "Daily Hours",
       "availability": "Availability",
-      "totalCapacityHrs": "Total Capacity (hrs)",
-      "utilizedHrs": "Utilized (hrs)",
-      "availableHrs": "Available (hrs)"
+      "totalCapacityHrs": "Total Capacity",
+      "utilizedHrs": "Utilized",
+      "availableHrs": "Available"
     },
     "summary": {
       "totalCapacity": "Total Capacity",
@@ -97,13 +97,14 @@
       "addPeople": "Add people"
     },
     "charts": {
-      "byPerson": "Capacity by Person",
-      "byRole": "Capacity by Role",
-      "trend": "Capacity Trend Over Time"
+      "byPerson": "Daily Hours by Person",
+      "byRole": "Daily Capacity by Role",
+      "trend": "Capacity Trend Over Time",
+      "noTrend": "No timeline data — trend cannot be generated"
     },
     "tables": {
       "peopleOverview": "People Capacity Overview",
-      "roleAnalysis": "Role Capacity Analysis"
+      "roleAnalysis": "Role Capacity Analysis (hrs/day)"
     }
   },
   "utilization": {

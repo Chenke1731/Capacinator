@@ -82,9 +82,9 @@
     "headers": {
       "dailyHours": "每日工时",
       "availability": "可用性",
-      "totalCapacityHrs": "总产能(小时)",
-      "utilizedHrs": "已利用(小时)",
-      "availableHrs": "可用(小时)"
+      "totalCapacityHrs": "总产能",
+      "utilizedHrs": "已利用",
+      "availableHrs": "可用"
     },
     "summary": {
       "totalCapacity": "总产能",
@@ -97,13 +97,14 @@
       "addPeople": "添加人员"
     },
     "charts": {
-      "byPerson": "人员产能",
-      "byRole": "角色产能",
-      "trend": "产能趋势"
+      "byPerson": "人员日工时",
+      "byRole": "角色日产能",
+      "trend": "产能趋势",
+      "noTrend": "无时间数据——无法生成趋势"
     },
     "tables": {
       "peopleOverview": "人员产能总览",
-      "roleAnalysis": "角色产能分析"
+      "roleAnalysis": "角色产能分析(小时/天)"
     }
   },
   "utilization": {

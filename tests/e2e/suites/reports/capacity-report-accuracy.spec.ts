@@ -10,8 +10,9 @@
  * The tab is built from ONE response (GET /api/reporting/capacity):
  *   4 summary cards · 3 charts · "People Capacity Overview" · "Role Capacity Analysis"
  * These tests assert that structure against test-owned data and check that the
- * cards are the sum / row counts of the tables rendered from the same response
- * (read in one DOM pass, so a concurrent refetch cannot split the comparison).
+ * cards summarise the same response (2026-11-23 I25: total capacity = Σ monthly
+ * timeline, peak month = its highest month; people / roles = table rows; read in
+ * one DOM pass, so a concurrent refetch cannot split the comparison).
  */
 import { test, expect, tags } from '../../fixtures';
 import type { Page } from '@playwright/test';
@@ -41,7 +42,8 @@ async function readSummaryAndTables(page: Page) {
         (el) => el.querySelector('h3')?.textContent?.trim() === title
       )?.querySelector<HTMLTableElement>('table.report-table');
     const rows = (tableEl: HTMLTableElement | undefined | null) => (tableEl ? [...tableEl.querySelectorAll('tbody tr')] : []);
-    const roles = rows(table('Role Capacity Analysis'));
+    // 2026-11-23（I25）：表题带上了单位，h3 文本要整串相等才认得出
+    const roles = rows(table('Role Capacity Analysis (hrs/day)'));
     return {
       cardTotal: metricOf('Total Capacity'),
       cardPeople: metricOf('# People with Capacity'),
@@ -56,6 +58,8 @@ async function readSummaryAndTables(page: Page) {
 test.describe('Capacity Report Accuracy', () => {
   let testContext: TestDataContext;
   let testData: any;
+  // 2026-11-23（I25）："总产能"卡片与"产能趋势"图都出自页面的这一次响应里的真实月度产能时间线
+  let capacityResponse: Promise<import('@playwright/test').Response>;
   test.beforeEach(async ({ testDataHelpers, testHelpers, authenticatedPage }) => {
     // Create isolated test context
     testContext = testDataHelpers.createTestContext('capaccuracy');
@@ -68,6 +72,9 @@ test.describe('Capacity Report Accuracy', () => {
     await testHelpers.navigateTo('/reports');
     const capacityTab = authenticatedPage.locator('button:has-text("Capacity Report"), button:has-text("Capacity")').first();
     await expect(capacityTab).toBeVisible({ timeout: 30000 });
+    capacityResponse = authenticatedPage.waitForResponse(
+      (res) => res.url().includes(CAPACITY_API) && res.request().method() === 'GET'
+    );
     await capacityTab.click();
   });
   test.afterEach(async ({ testDataHelpers }) => {
@@ -89,13 +96,14 @@ test.describe('Capacity Report Accuracy', () => {
   });
 
   test(`${tags.reports} should display capacity charts with data`, async ({ authenticatedPage }) => {
-    for (const title of ['Capacity by Person', 'Capacity by Role', 'Capacity Trend Over Time']) {
+    // 2026-11-23（I25）：两个柱状图是"每人/每角色 每天"的小时数，标题带上了单位
+    for (const title of ['Daily Hours by Person', 'Daily Capacity by Role', 'Capacity Trend Over Time']) {
       await expect(chart(authenticatedPage, title)).toBeVisible({ timeout: 20000 });
       await expect(chart(authenticatedPage, title).locator('.recharts-surface')).toBeVisible();
     }
     // Two bar charts have a series each; a rendered frame with no bars means the
     // response never reached the chart (Recharts animates, so poll).
-    for (const title of ['Capacity by Person', 'Capacity by Role']) {
+    for (const title of ['Daily Hours by Person', 'Daily Capacity by Role']) {
       await expect(chart(authenticatedPage, title).locator('.recharts-bar-rectangle')).not.toHaveCount(0, { timeout: 15000 });
     }
   });
@@ -117,7 +125,9 @@ test.describe('Capacity Report Accuracy', () => {
     const roleRows = authenticatedPage.locator(`${ROLE_TABLE} tbody tr`);
     expect(await roleRows.count()).toBeGreaterThan(0);
     expect(await headers(authenticatedPage, ROLE_TABLE, 5)).toEqual([
-      'Role', 'Total Capacity (hrs)', 'Utilized (hrs)', 'Available (hrs)', 'Status',
+      // 2026-11-23（I25）：角色表是"每天"的快照（见 roleGaps.ts：Σ 每日工时 × 可用率）——单位写在表题
+      // "Role Capacity Analysis (hrs/day)" 上，表头保持短（1366 宽度下不换行）
+      'Role', 'Total Capacity', 'Utilized', 'Available', 'Status',
     ]);
     for (const row of await roleRows.all()) {
       const cells = row.locator('td');
@@ -137,10 +147,23 @@ test.describe('Capacity Report Accuracy', () => {
     await expect
       .poll(async () => (await readSummaryAndTables(authenticatedPage)).peopleRows, { timeout: 15000 })
       .toBeGreaterThanOrEqual(testData.people.length);
-    // The cards are summaries of the tables, not independent numbers.
+    // The cards are summaries of the response behind the tab, not independent numbers.
+    // 2026-11-23（I25）："Total Capacity" is the total over the selected dates — the sum of
+    // the real monthly capacity timeline the page received. The role table is a per-day
+    // snapshot (hrs/day), so the window total is never below the table's sum.
     const snapshot = await readSummaryAndTables(authenticatedPage);
     expect(snapshot.roleRows).toBeGreaterThan(0);
-    expect(snapshot.cardTotal).toBe(snapshot.roleCapacitySum);
+    const body = await (await capacityResponse).json();
+    const timeline = body.data.timeline as Array<{ period: string; capacity?: number }>;
+    expect(timeline.length).toBeGreaterThan(0);
+    const timelineSum = timeline.reduce((sum, point) => sum + (Number(point.capacity) || 0), 0);
+    expect(snapshot.cardTotal).toBe(timelineSum);
+    expect(snapshot.cardTotal).toBeGreaterThanOrEqual(snapshot.roleCapacitySum);
+    // 峰值月份 = 时间线里产能最高的那个月（并列取先出现的），不再写死 N/A
+    const peak = timeline.reduce((best, point) => ((Number(point.capacity) || 0) > (Number(best.capacity) || 0) ? point : best), timeline[0]);
+    const [peakYear, peakMonth] = peak.period.split('-').map(Number);
+    const expectedPeak = new Date(peakYear, peakMonth - 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    await expect(card(authenticatedPage, 'Peak Month').locator('.metric')).toHaveText(expectedPeak);
     expect(snapshot.cardRoles).toBe(snapshot.roleRows);
     expect(snapshot.cardPeople).toBe(snapshot.peopleRows);
   });

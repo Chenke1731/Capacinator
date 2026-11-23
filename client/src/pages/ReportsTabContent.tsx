@@ -128,6 +128,32 @@ export function buildDemandTrend(
   return { trendOverTime, peakMonth: peak?.month ?? null };
 }
 
+/**
+ * I25（2026-11-23）：产能趋势只用后端算好的真实月度产能（calculateCapacityTimeline：
+ * 逐人按可用率与已批准的可用性覆盖分段计算，单位小时/月）。旧实现拿"角色日产能合计"乘
+ * 1.02 / 1.05 编出"下月 / 三个月后"两个点——既不是数据，单位（小时/天）也和月度窗口对不上。
+ * 同 U10：真实点有多少显示多少；峰值月份取真实最大月；窗口合计给"总产能"卡片，
+ * 与需求报表"总需求"（同一日期窗口）口径一致、可以直接相比。
+ */
+export function buildCapacityTrend(
+  timeline: Array<{ period?: string; month?: string; capacity?: number }> | undefined | null,
+  formatMonth: (m: string) => string
+): { trendOverTime: Array<{ period: string; capacity: number }>; peakMonth: string | null; windowCapacity: number } {
+  const trendOverTime = (timeline || [])
+    .map((item) => ({ key: item.month || item.period || '', capacity: Number(item.capacity) }))
+    .filter((point) => point.key && Number.isFinite(point.capacity))
+    .map((point) => ({ period: formatMonth(point.key), capacity: point.capacity }));
+  const peak = trendOverTime.reduce<{ period: string; capacity: number } | null>(
+    (p, c) => (c.capacity > (p?.capacity ?? -Infinity) ? c : p),
+    null
+  );
+  return {
+    trendOverTime,
+    peakMonth: peak?.period ?? null,
+    windowCapacity: trendOverTime.reduce((sum, point) => sum + point.capacity, 0)
+  };
+}
+
 // DemandReportData interface reserved for future demand report feature
 
 interface GapsByRole {
@@ -278,21 +304,22 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
           person_name: person.person_name || person.name
         }));
         
-        // Add chart-friendly capacity over time data
-        const capacityOverTime = [
-          { period: t('reports:period.currentMonth'), capacity: totalCapacity },
-          { period: t('reports:period.nextMonth'), capacity: Math.round(totalCapacity * 1.02) },
-          { period: t('reports:period.inThreeMonths'), capacity: Math.round(totalCapacity * 1.05) }
-        ];
-        
+        // I25：趋势与"总产能"都取后端的真实月度产能时间线（见 buildCapacityTrend）
+        const capacityTrend = buildCapacityTrend(data.timeline, formatMonthYear);
+
         return {
           ...data,
-          totalCapacity: totalCapacity,
+          // byRole 的 capacity 是"小时/天"（Σ 每日工时 × 可用率，见 roleGaps.ts），只用于角色图
+          // 与缺口状态；卡片上的"总产能"改用窗口内各月真实产能之和，和需求报表的"总需求"（同一
+          // 窗口）可比——原先卡片写的 96 其实是 12 人 × 8 小时/天，却标着"小时"。
+          dailyCapacity: totalCapacity,
           utilizedCapacity: utilizedCapacity,
+          windowCapacity: capacityTrend.windowCapacity,
+          peakMonth: capacityTrend.peakMonth,
           personUtilization: personUtilization,
           byRole: byRole,
           byLocation: byLocation,
-          capacityOverTime: capacityOverTime
+          capacityOverTime: capacityTrend.trendOverTime
         };
       }
       return data;
@@ -836,7 +863,7 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
         <div className="report-summary">
           <ReportSummaryCard
             title={t('reports:capacity.summary.totalCapacity')}
-            metric={capacityReport.totalCapacity || 0}
+            metric={capacityReport.windowCapacity ?? 0}
             unit={t('reports:units.hours')}
           />
           <ReportSummaryCard
@@ -854,7 +881,7 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
           />
           <ReportSummaryCard
             title={t('reports:summary.peakMonth')}
-            metric={t('common:na')}
+            metric={capacityReport.peakMonth || t('common:na')}
           />
         </div>
 
@@ -899,8 +926,12 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
 
           <div className="chart-container">
             <h3>{t('reports:capacity.charts.trend')}</h3>
+            {/* I25：同 U10——无时间数据明确不可生成，不用编出来的点冒充趋势 */}
+            {(!capacityReport.capacityOverTime || capacityReport.capacityOverTime.length === 0) ? (
+              <div className="requirements-empty" role="note">{t('reports:capacity.charts.noTrend')}</div>
+            ) : (
             <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={capacityReport.capacityOverTime || []}>
+              <LineChart data={capacityReport.capacityOverTime}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
                 <XAxis dataKey="period" />
                 <YAxis />
@@ -908,6 +939,7 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
                 <Line type="monotone" dataKey="capacity" name={t('reports:series.capacity')} stroke={getChartColor('capacity', 2)} strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
+            )}
           </div>
         </div>
 

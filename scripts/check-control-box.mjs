@@ -16,6 +16,8 @@
  *     或含直接文字即 FAIL（面板键盘焦点框画在边缘内侧 2px）。下边缘不查（滚动内容在那里被裁是正常的）。
  *  C5 鼠标不留框：点面板空白处、点图表，获得焦点的元素没有轮廓。
  *  C6 键盘仍有框：从当前页签按 Tab 进面板，面板有轮廓（:focus-visible）。
+ *  另有 150% 字号档（根字号 24px）盯防两处保留 px 高度的紧凑控件（lint:ui 规则 14 的白名单：
+ *  路线图表头日期框 36px、迭代行挂接下拉 24px）——它们到 150% 仍装得下一行字，装不下即 C1 红。
  *
  * 用法：
  *   node scripts/check-control-box.mjs              # 检查（有问题 exit 1）
@@ -37,7 +39,14 @@ const TAB_PAGES = [
   ...['import', 'export'].map((t) => `/import?tab=${t}`),
   ...['system', 'import', 'users', 'github', 'appearance'].map((t) => `/settings?tab=${t}`),
 ];
-const JOBS = [...ROW_PAGES.map((url) => [url, 20]), ...ROW_PAGES.map((url) => [url, 16]), ...TAB_PAGES.map((url) => [url, 20])];
+const JOBS = [
+  ...ROW_PAGES.map((url) => [url, 20]),
+  ...ROW_PAGES.map((url) => [url, 16]),
+  ...TAB_PAGES.map((url) => [url, 20]),
+  // 150% 字号档：[url, 根字号, 准备动作]
+  ['/projects?tab=roadmap', 24],
+  ['/iterations', 24, 'attach-select'],
+];
 /** 自证用注入：每一份对应一条断言的"原缺陷形态"。 */
 const INJECT = {
   // C1 / C2：下拉高度钉回 40px（令牌曾是 px），字号 20px 时装不下一行
@@ -52,6 +61,8 @@ const INJECT = {
   noKbRing: '.unified-tab-content:focus-visible { outline: none !important; }',
   // C2（操作列）：人员页的图标钮退回"只有一个 14px 图标"的高度（2026-11-24 评审附带观察的形态）
   iconShort: '.people-page .btn.quick-action-icon::after { display: none !important; } .people-page .btn.quick-action-icon { font-size: 0.75rem !important; }',
+  // 150% 档：紧凑下拉被压到装不下一行字
+  tinySelect: '.it-attach-select { height: 18px !important; min-height: 18px !important; }',
 };
 
 /** 找一个肯定不是交互元素的点（顶栏左侧的时间显示区），用来进入"鼠标操作"模式。 */
@@ -67,14 +78,14 @@ async function clickNeutral(page) {
 }
 
 /** 一次页面量测：打开 → 等就绪 → 设根字号 → C1–C6。返回违例字符串数组。 */
-async function measure({ browser, auth, url, root, inject = [] }) {
+async function measure({ browser, auth, url, root, inject = [], prep }) {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, locale: 'zh-CN' });
   const s = await setupReadOnlyPage(context, auth, 'light', { language: 'zh-CN' });
   const { page } = s;
   try {
     await page.goto(`${auditEnvironment.base}${url}`, { waitUntil: 'networkidle' });
     // 分配 / 审计日志是整页路由（没有页签面板），只量 C1–C3；其余页面带页签面板
-    await page.waitForSelector('.unified-tab-content, .report-filters select, .filter-bar select, .filter-bar input, .intake-filters input', { timeout: 20000 });
+    await page.waitForSelector('.unified-tab-content, .report-filters select, .filter-bar select, .filter-bar input, .intake-filters input, .it-item-row', { timeout: 20000 });
     await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
     // 就绪：面板内没有"正在加载"字样，且元素数连续两次采样不变（最长 12 秒）。
     // 回放数据缺某页请求时会一直停在加载态——元素数连续 6 次（3 秒）不变也视为到位，C4 不计加载态。
@@ -88,6 +99,14 @@ async function measure({ browser, auth, url, root, inject = [] }) {
       stable = n1 === n2 ? stable + 1 : 0;
       if (stable && (!busy || stable >= 6)) break;
     }
+    // 准备动作：迭代页的挂接下拉只在展开的迭代卡片里，逐个点开卡片头直到它出现
+    if (prep === 'attach-select' && !(await page.$('.it-attach-select'))) {
+      for (const head of await page.$$('.it-card-head')) {
+        await head.click();
+        await page.waitForTimeout(250);
+        if (await page.$('.it-attach-select')) break;
+      }
+    }
     for (const css of inject) await page.addStyleTag({ content: css });
     // 先用鼠标点一下非交互区域：进入"鼠标操作"模式（键盘态由 C6 单独制造）
     const neutral = await clickNeutral(page);
@@ -100,8 +119,10 @@ async function measure({ browser, auth, url, root, inject = [] }) {
       const shown = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
       const TEXT_INPUT = /^(text|search|email|password|number|tel|url|date|time|datetime-local|month|week)$/;
       const ctx = document.createElement('canvas').getContext('2d');
+      let seen = 0;
       for (const c of document.querySelectorAll('select')) {
         if (!shown(c) || c.closest('[hidden], .sr-only') || c.getBoundingClientRect().height < 6) continue;
+        seen++;
         const cs = getComputedStyle(c);
         ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
         const m = ctx.measureText('国');
@@ -111,7 +132,6 @@ async function measure({ browser, auth, url, root, inject = [] }) {
         }
       }
       const lineOf = (cs) => (cs.lineHeight !== 'normal' ? parseFloat(cs.lineHeight) : parseFloat(cs.fontSize) * 1.2);
-      let seen = 0;
       for (const c of document.querySelectorAll('input, textarea, [role="combobox"]')) {
         if (!shown(c) || c.closest('[hidden], .sr-only')) continue;
         const type = (c.type || 'text').toLowerCase();
@@ -270,11 +290,13 @@ try {
     // 人员页有表格操作列（4 颗钮一格）——只放一个页面时，操作列断言里的笔误
     // （Math.min 漏了展开符，相等也判不等）在自证里是绿的（2026-11-24 实录）。
     const cases = [
-      { name: '干净页面（报表 + 人员）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }], mustRed: [], mustGreen: true },
+      { name: '干净页面（报表 + 人员 + 150% 档的迭代页）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }, { url: '/iterations', root: 24, prep: 'attach-select', inject: [] }], mustRed: [], mustGreen: true },
       { name: '下拉高度钉回 40px + 页头贴边 + 面板 :focus 画环', job: reports(20, [INJECT.clip, INJECT.flush, INJECT.ring]), mustRed: ['C1', 'C2', 'C4', 'C5'] },
       { name: '标准字号下筛选行 44px', job: reports(16, [INJECT.regress]), mustRed: ['C3'] },
       { name: '面板键盘焦点框被拿掉', job: reports(20, [INJECT.noKbRing]), mustRed: ['C6'] },
       { name: '操作列图标钮退回 24px', job: { url: '/people', root: 16, inject: [INJECT.iconShort] }, mustRed: ['C2 操作列按钮不等高'] },
+      // 这一条同时证明 150% 档不是空转：挂接下拉若没被准备动作点出来，这里就缺 C1
+      { name: '150% 字号下紧凑下拉被压到 18px', job: { url: '/iterations', root: 24, prep: 'attach-select', inject: [INJECT.tinySelect] }, mustRed: ['C1 下拉装不下文字'] },
     ];
     const flat = cases.flatMap((c) => (c.jobs ?? [c.job]).map((job) => ({ case: c, job })));
     const { results } = await runJobs(browser, auth, flat.map((f) => f.job));
@@ -291,7 +313,7 @@ try {
   } else {
     const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
     const jobs = ONLY ? JOBS.filter(([u]) => ONLY.some((k) => u.includes(k))) : JOBS;
-    const { results, wall } = await runJobs(browser, auth, jobs.map(([url, root]) => ({ url, root })));
+    const { results, wall } = await runJobs(browser, auth, jobs.map(([url, root, prep]) => ({ url, root, prep })));
     results.forEach(({ bad, secs }, i) => {
       const [url, root] = jobs[i];
       console.log(`${bad.length ? 'FAIL' : 'PASS'} ${url}@${root}px (${secs.toFixed(1)}s)${bad.length ? '\n   ' + bad.join('\n   ') : ''}`);

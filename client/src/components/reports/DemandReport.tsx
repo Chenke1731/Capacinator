@@ -126,6 +126,10 @@ export const DemandReport: React.FC<DemandReportProps> = ({
         />
       </div>
 
+      {/* I31：说清卡片与图表怎么算——只算所选日期内的部分，按真实工作日折算（与产能同一口径）；
+          总需求 = 趋势各月之和（此前卡片取的是沾到窗口的每条需求的整段工时，与趋势对不上） */}
+      <p className="chart-subtitle report-inline-note">{t('reports:demand.basisNote')}</p>
+
       {hasNoDemand && (
         <ReportEmptyState
           icon={AlertTriangle}

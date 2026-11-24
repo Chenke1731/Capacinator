@@ -2,8 +2,17 @@ import type { Knex } from 'knex';
 import { BASELINE_SCENARIO_ID } from '../calc/effectiveAssignments.js';
 import { segmentedWorkHours } from '../calc/capacitySegments.js';
 import { fetchApprovedAvailabilityOverrides } from '../calc/availabilityOverrides.js';
-import { fetchDemandRowsInWindow, roleCapacityGaps, resolveGapWindow } from '../calc/roleGaps.js';
-import { HOURS_PER_WORKDAY, defaultPlanningWindow, demandHoursInWindow, workdaysBetween } from '../calc/workCalendar.js';
+import { roleCapacityGaps, resolveGapWindow } from '../calc/roleGaps.js';
+import {
+  demandHoursBy,
+  demandHoursByMonth,
+  demandHoursWithin,
+  fetchDemandRows,
+  hasDemandDates,
+  resolveDemandWindow,
+  type DemandRow,
+} from '../calc/demandHours.js';
+import { demandHoursInWindow, defaultPlanningWindow, HOURS_PER_WORKDAY, workdaysBetween } from '../calc/workCalendar.js';
 import { utilizationTier } from '../calc/utilizationTier.js';
 import { personUtilizationRows } from '../calc/personUtilization.js';
 import { overdueProjects, resolveOverdueReferenceDate } from '../projects/overdueProjects.js';
@@ -25,8 +34,8 @@ import type {
   TransformedUtilizationData,
   UnmetDemandProject,
   ProjectHealthRow,
+  ProjectDemandRow,
   DemandDataRow,
-  DemandTimelineEntry,
   GapTimelineEntry,
   UnscheduledDemandSummary,
 } from './types.js';
@@ -213,7 +222,11 @@ export class ReportDataService {
       demandsQuery = demandsQuery.where('project_demands_view.start_date', '<=', endDate);
     }
 
-    const projectDemands = await demandsQuery.orderBy('project_demands_view.start_date');
+    // I31：明细行里的 demand_hours 不再外发视图的 日历日 × 5/7——按真实工作日重算（整段）
+    const projectDemands = ((await demandsQuery.orderBy('project_demands_view.start_date')) as unknown as DemandRow[]).map((row) => ({
+      ...row,
+      demand_hours: hasDemandDates(row) ? Math.round(demandHoursWithin(row)) : null,
+    })) as unknown as ProjectDemandRow[];
 
     // Transform for frontend chart
     const byRole: RoleCapacityData[] = capacityGaps.map((gap) => ({
@@ -361,36 +374,50 @@ export class ReportDataService {
 
   /**
    * Get demand report with aggregations
+   *（I31，2026-11-24：趋势、总需求、三张分组表、项目数与角色数全部按所选日期范围统计，
+   * 工时走 calc/demandHours.ts 的同一个定义——真实工作日、只算落在范围内的部分。）
    */
   async getDemandReport(filters: DemandReportFilters): Promise<DemandReportData> {
-    const { startDate, endDate, includeAllScenarios } = filters;
     // I01v/D15：缺省回退 baseline 而非全量叠加（EXP-B09）
     const scenarioId = filters.scenarioId || BASELINE_SCENARIO_ID;
+    const slice = {
+      scenarioId,
+      includeAllScenarios: filters.includeAllScenarios,
+      scenarioType: await this.getScenarioType(scenarioId),
+    };
+    const empty: DemandReportData = {
+      demandData: [], byProject: [], by_role: [], by_project_type: [], timeline: [],
+      summary: { total_hours: 0, total_projects: 0, roles_with_demand: 0 },
+    };
 
-    // Build base query with scenario filtering
-    let demandQuery = this.db('project_demands_view').select('*');
-    const scenarioType = await this.getScenarioType(scenarioId);
-    demandQuery = this.applyScenarioFilter(demandQuery, scenarioId, includeAllScenarios, scenarioType);
-    demandQuery = this.applyDateFilter(demandQuery, startDate, endDate);
+    const rows = await fetchDemandRows(this.db, slice);
+    // 只给起点或只给终点时，缺的那一头取这些需求的边界：整份报表覆盖同一段时间
+    const window = resolveDemandWindow(filters, rows);
+    if (!window) return empty;
+    const inWindow = rows
+      .filter(hasDemandDates)
+      .filter((row) => row.start_date <= window.endDate && row.end_date >= window.startDate);
+    if (inWindow.length === 0) return empty;
 
-    const demandData = await demandQuery as DemandDataRow[];
+    // 趋势：逐月分摊、逐月取整。"总需求"= 各月之和——卡片与趋势线逐小时相等
+    // （此前卡片取的是"与窗口有重叠的需求的整段工时"，缺省窗口下 5868 对趋势合计 4668）
+    const timeline = demandHoursByMonth(inWindow, window);
 
-    // Aggregate by project
-    const byProject = await this.aggregateDemandByProject({ ...filters, scenarioId });
+    const nameOf = (key: string, field: 'project_id' | 'role_id' | 'project_type_id', name: 'project_name' | 'role_name' | 'project_type_name') =>
+      inWindow.find((row) => row[field] === key)?.[name] ?? key;
+    const byProject = demandHoursBy(inWindow, window, (row) => row.project_id)
+      .map((entry) => ({ id: entry.key, name: nameOf(entry.key, 'project_id', 'project_name'), demand: entry.hours }));
+    const by_role = demandHoursBy(inWindow, window, (row) => row.role_id)
+      .map((entry) => ({ role_name: nameOf(entry.key, 'role_id', 'role_name'), total_hours: entry.hours }));
+    const by_project_type = demandHoursBy(inWindow, window, (row) => row.project_type_id)
+      .map((entry) => ({ project_type_name: nameOf(entry.key, 'project_type_id', 'project_type_name'), total_hours: entry.hours }));
 
-    // Aggregate by role
-    const by_role = await this.aggregateDemandByRole({ ...filters, scenarioId });
-
-    // Aggregate by project type
-    const by_project_type = await this.aggregateDemandByProjectType({ ...filters, scenarioId });
-
-    // Generate timeline
-    const timeline = await this.generateDemandTimeline({ ...filters, scenarioId });
-
-    // Calculate summary
-    const totalHours = byProject.reduce((sum, project) => sum + project.demand, 0);
-    const projectsWithDemand = await this.countDistinctProjects({ ...filters, scenarioId });
-    const rolesWithDemand = await this.countDistinctRoles({ ...filters, scenarioId });
+    // 明细行：视图里的 demand_hours（日历日 × 5/7）不再外发——整段与所选范围内的工时都按真实工作日算
+    const demandData = inWindow.map((row) => ({
+      ...row,
+      demand_hours: Math.round(demandHoursWithin(row)),
+      window_hours: Math.round(demandHoursWithin(row, window.startDate, window.endDate)),
+    })) as unknown as DemandDataRow[];
 
     return {
       demandData,
@@ -399,9 +426,10 @@ export class ReportDataService {
       by_project_type,
       timeline,
       summary: {
-        total_hours: totalHours,
-        total_projects: projectsWithDemand,
-        roles_with_demand: rolesWithDemand,
+        total_hours: timeline.reduce((sum, entry) => sum + entry.total_hours, 0),
+        // 有需求的项目 / 角色 = 表里与图里列出来的那些（范围内工时大于 0）
+        total_projects: byProject.length,
+        roles_with_demand: by_role.length,
       },
     };
   }
@@ -428,14 +456,15 @@ export class ReportDataService {
     // 还没分配给人的开放池需求（窗口内已排期的折成工时；没填时间的按人数披露）
     const { criticalProjectGaps, unscheduled } = await this.projectGapsInWindow(sid, window);
 
-    // I27（2026-11-24）：按月总缺口 = 当月需求（分摊口径，generateDemandTimeline）− 当月产能
-    // （calculateCapacityTimeline），两条都是真实计算；gap_hours > 0 表示需求超过产能。
-    // I28：时间线与上面的角色数字用同一个解析后的窗口（只给一个日期时整体回默认规划窗口）。
-    const demandTimeline = await this.generateDemandTimeline({ ...window, scenarioId: sid });
+    // I27（2026-11-24）：按月总缺口 = 当月需求 − 当月产能，两条都是真实计算；gap_hours > 0 表示
+    // 需求超过产能。I28：时间线与上面的角色数字用同一个解析后的窗口（只给一个日期时整体回
+    // 默认规划窗口）。I31：需求与角色表、需求页是同一个定义（calc/demandHours.ts）——
+    // 趋势线上每个月的"需求"等于角色表各角色当月需求之和。
+    const demandRows = await fetchDemandRows(this.db, { scenarioId: sid }, window);
+    const demandByPeriod = new Map(demandHoursByMonth(demandRows, window).map((entry) => [entry.month, entry.total_hours]));
     const capacityTimeline = await this.calculateCapacityTimeline(window.startDate, window.endDate);
 
-    const periods = [...new Set([...demandTimeline.map((entry) => entry.month), ...capacityTimeline.map((entry) => entry.period)])].sort();
-    const demandByPeriod = new Map(demandTimeline.map((entry) => [entry.month, entry.total_hours]));
+    const periods = [...new Set([...demandByPeriod.keys(), ...capacityTimeline.map((entry) => entry.period)])].sort();
     const capacityByPeriod = new Map(capacityTimeline.map((entry) => [entry.period, entry.capacity ?? 0]));
     const timeline: GapTimelineEntry[] = periods.map((period) => {
       const demand_hours = demandByPeriod.get(period) ?? 0;
@@ -807,17 +836,11 @@ export class ReportDataService {
       );
 
     // 窗口内各项目的实名分配工时（用来区分 UNDER_COVERED / UNASSIGNED）
-    const demandRows = await fetchDemandRowsInWindow(this.db, scenarioId, window);
+    const demandRows = await fetchDemandRows(this.db, { scenarioId }, window);
     const namedHoursByProject = new Map<string, number>();
     for (const row of demandRows) {
-      if (row.source_type === 'pool' || !row.start_date || !row.end_date) continue;
-      const hours = demandHoursInWindow(
-        row.allocation_percentage,
-        row.start_date,
-        row.end_date,
-        window.startDate,
-        window.endDate
-      );
+      if (row.source_type === 'pool' || !hasDemandDates(row)) continue;
+      const hours = demandHoursWithin(row, window.startDate, window.endDate);
       namedHoursByProject.set(row.project_id, (namedHoursByProject.get(row.project_id) ?? 0) + hours);
     }
 
@@ -900,180 +923,5 @@ export class ReportDataService {
     if (!scenarioId) return undefined;
     const scenario = await this.db('scenarios').where('id', scenarioId).first();
     return scenario?.scenario_type;
-  }
-
-  private applyDateFilter(
-    query: Knex.QueryBuilder,
-    startDate?: string,
-    endDate?: string
-  ): Knex.QueryBuilder {
-    if (startDate && endDate) {
-      return query.where(function (this: Knex.QueryBuilder) {
-        this.where('start_date', '<=', endDate).andWhere('end_date', '>=', startDate);
-      });
-    } else if (startDate) {
-      return query.where('end_date', '>=', startDate);
-    } else if (endDate) {
-      return query.where('start_date', '<=', endDate);
-    }
-    return query;
-  }
-
-  private async aggregateDemandByProject(filters: DemandReportFilters) {
-    const { startDate, endDate, scenarioId, includeAllScenarios } = filters;
-
-    let query = this.db('project_demands_view')
-      .select('project_id', 'project_name')
-      .sum('demand_hours as total_hours')
-      .groupBy('project_id', 'project_name')
-      .orderBy('total_hours', 'desc');
-
-    const scenarioType = await this.getScenarioType(scenarioId);
-    query = this.applyScenarioFilter(query, scenarioId, includeAllScenarios, scenarioType);
-    query = this.applyDateFilter(query, startDate, endDate);
-
-    const results = await query;
-    return results.map((project: Record<string, unknown>) => ({
-      id: project.project_id as string,
-      name: project.project_name as string,
-      demand: (project.total_hours as number) || 0,
-    }));
-  }
-
-  private async aggregateDemandByRole(filters: DemandReportFilters) {
-    const { startDate, endDate, scenarioId, includeAllScenarios } = filters;
-
-    let query = this.db('project_demands_view')
-      .select('role_id', 'role_name')
-      .sum('demand_hours as total_hours')
-      .groupBy('role_id', 'role_name')
-      .orderBy('total_hours', 'desc');
-
-    const scenarioType = await this.getScenarioType(scenarioId);
-    query = this.applyScenarioFilter(query, scenarioId, includeAllScenarios, scenarioType);
-    query = this.applyDateFilter(query, startDate, endDate);
-
-    const results = await query;
-    return results.map((role: Record<string, unknown>) => ({
-      role_name: role.role_name as string,
-      total_hours: (role.total_hours as number) || 0,
-    }));
-  }
-
-  private async aggregateDemandByProjectType(filters: DemandReportFilters) {
-    const { startDate, endDate, scenarioId, includeAllScenarios } = filters;
-
-    let query = this.db('project_demands_view')
-      .select('project_type_id', 'project_type_name')
-      .sum('demand_hours as total_hours')
-      .groupBy('project_type_id', 'project_type_name')
-      .orderBy('total_hours', 'desc');
-
-    const scenarioType = await this.getScenarioType(scenarioId);
-    query = this.applyScenarioFilter(query, scenarioId, includeAllScenarios, scenarioType);
-    query = this.applyDateFilter(query, startDate, endDate);
-
-    const results = await query;
-    return results.map((type: Record<string, unknown>) => ({
-      project_type_name: type.project_type_name as string,
-      total_hours: (type.total_hours as number) || 0,
-    }));
-  }
-
-  /**
-   * 需求月度时间线：每条需求按"与当月的重叠天数"分摊后的工时。
-   *
-   * I27（2026-11-24）改口径。旧实现把与当月有重叠的需求的整段 demand_hours 全额计入当月——
-   * 一条跨三个月的 300 小时需求在三个月里各记 300 小时。开发库实测（2026-10 ~ 2027-01）：
-   * 旧口径 3131 / 5566 / 4842 / 103，分摊后 1316 / 2498 / 1971 / 103（同月产能约 2000~2200），
-   * 前三个月被放大 2.2~2.5 倍，趋势图看上去像"需求远超产能"，实际只有 11 月略超。
-   *
-   * 分摊与视图里 demand_hours 同式：allocation% × 天数 × 5/7 × 8，天数取
-   * [max(start, 月初, 窗口起点), min(end, 下月初, 窗口终点次日))。各月之和等于这些需求落在
-   * 窗口内的总工时（视图的 julianday 差同样不含 +1，这里保持一致）。没有起止日期的需求行
-   * 进不了任何月份（视图里它们的 demand_hours 也是空）。没给窗口时取数据自己的跨度。
-   * 断言：tests/integration/api/report-monthly-timeline.test.ts。
-   */
-  private async generateDemandTimeline(filters: DemandReportFilters): Promise<DemandTimelineEntry[]> {
-    const { scenarioId, includeAllScenarios } = filters;
-    const scenarioType = await this.getScenarioType(scenarioId);
-
-    let startISO = filters.startDate;
-    let endISO = filters.endDate;
-    if (!startISO || !endISO) {
-      let boundsQuery = this.db('project_demands_view')
-        .min('start_date as earliest')
-        .max('end_date as latest')
-        .whereNotNull('start_date')
-        .whereNotNull('end_date');
-      boundsQuery = this.applyScenarioFilter(boundsQuery, scenarioId, includeAllScenarios, scenarioType);
-      const bounds = await boundsQuery.first();
-      if (!bounds?.earliest || !bounds?.latest) return [];
-      startISO = String(bounds.earliest);
-      endISO = String(bounds.latest);
-    }
-
-    const start = new Date(startISO + 'T00:00:00');
-    const end = new Date(endISO + 'T00:00:00');
-    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || start > end) return [];
-
-    const monthsDiff = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()) + 1;
-    // 窗口终点按"含当天"理解：终点次日的零点是分摊的上界
-    const windowEndExclusive = toISODateLocal(new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1));
-    const timeline: DemandTimelineEntry[] = [];
-
-    for (let i = 0; i < monthsDiff; i += 1) {
-      const currentYear = start.getFullYear() + Math.floor((start.getMonth() + i) / 12);
-      const currentMonth = (start.getMonth() + i) % 12;
-      // 本地零点构造（R05 教训：toISOString 会把本地零点倒退一天——月桶边界错位）
-      const monthStart = toISODateLocal(new Date(currentYear, currentMonth, 1));
-      const nextMonthStart = toISODateLocal(new Date(currentYear, currentMonth + 1, 1));
-      const lowerCap = startISO && startISO > monthStart ? startISO : monthStart;
-      const upperCap = windowEndExclusive < nextMonthStart ? windowEndExclusive : nextMonthStart;
-
-      let monthQuery = this.db('project_demands_view').select(
-        this.db.raw(
-          'COALESCE(SUM(allocation_percentage / 100.0 * MAX(0, julianday(CASE WHEN end_date < ? THEN end_date ELSE ? END) - julianday(CASE WHEN start_date > ? THEN start_date ELSE ? END)) * (5.0 / 7.0) * 8.0), 0) as total_hours',
-          [upperCap, upperCap, lowerCap, lowerCap]
-        )
-      )
-        .whereNotNull('start_date')
-        .whereNotNull('end_date')
-        .where('start_date', '<', upperCap)
-        .andWhere('end_date', '>=', lowerCap);
-      monthQuery = this.applyScenarioFilter(monthQuery, scenarioId, includeAllScenarios, scenarioType);
-
-      // .select(raw) 链在根 tsconfig 与生产 tsconfig 下 first() 推导出的行类型不同（后者落在
-      // 查询构造器上）——显式标注行类型，两套配置都通过；运行时不变。
-      const monthData = (await monthQuery.first()) as unknown as { total_hours?: number | string | null } | undefined;
-      timeline.push({
-        month: `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`,
-        total_hours: Math.round(Number(monthData?.total_hours) || 0),
-      });
-    }
-
-    return timeline;
-  }
-
-  private async countDistinctProjects(filters: DemandReportFilters): Promise<number> {
-    const { scenarioId, includeAllScenarios } = filters;
-
-    let query = this.db('project_demands_view').countDistinct('project_id as count');
-    const scenarioType = await this.getScenarioType(scenarioId);
-    query = this.applyScenarioFilter(query, scenarioId, includeAllScenarios, scenarioType);
-
-    const result = await query.first();
-    return (result?.count as number) || 0;
-  }
-
-  private async countDistinctRoles(filters: DemandReportFilters): Promise<number> {
-    const { scenarioId, includeAllScenarios } = filters;
-
-    let query = this.db('project_demands_view').countDistinct('role_id as count');
-    const scenarioType = await this.getScenarioType(scenarioId);
-    query = this.applyScenarioFilter(query, scenarioId, includeAllScenarios, scenarioType);
-
-    const result = await query.first();
-    return (result?.count as number) || 0;
   }
 }

@@ -439,6 +439,8 @@ export function classifyChangedFile(file) {
     || p === 'client/src/hooks/useCriticalAlerts.ts'
     || p === 'client/src/lib/peopleOptions.ts'
     || p === 'src/server/services/calc/roleGaps.ts'
+    || p === 'src/server/services/calc/demandHours.ts'
+    || p === 'src/server/services/reports/ReportDataService.ts'
     || p === 'src/server/api/controllers/ExportController.ts'
     || /^client\/src\/(components\/modals\/(Project|Person)Modal|pages\/(Person|Project)New)\.tsx$/.test(p)) out.checks.push('jest:source-contracts');
   // Its own guard owns the allowed-to-rise direction: this ledger may only go
@@ -855,6 +857,8 @@ export function selfTest() {
   expectChecks('client/src/components/reports/GapsReport.tsx', 'jest:source-contracts');
   expectChecks('client/src/hooks/useCriticalAlerts.ts', 'jest:source-contracts');
   expectChecks('src/server/services/calc/roleGaps.ts', 'jest:source-contracts');
+  expectChecks('src/server/services/calc/demandHours.ts', 'jest:source-contracts');
+  expectChecks('src/server/services/reports/ReportDataService.ts', 'jest:source-contracts');
   expectChecks('src/server/api/controllers/ExportController.ts', 'jest:source-contracts');
   expectChecks('client/src/lib/peopleOptions.ts', 'jest:source-contracts');
   expectChecks('client/src/components/modals/PersonModal.tsx', 'jest:source-contracts');

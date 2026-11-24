@@ -171,50 +171,55 @@ test.describe('Demand Report Accuracy', () => {
       }
     }
   });
-  test(`${tags.reports} should filter demand by date range`, async ({ 
+  test(`${tags.reports} should filter demand by date range`, async ({
     authenticatedPage,
-    testHelpers,
-    testDataHelpers 
+    apiContext
   }) => {
-    const hasContent = await authenticatedPage.locator('.summary-card').count() > 0;
-    if (!hasContent) {
-      return;
-    }
-    // Get initial demand value
-    const demandCard = authenticatedPage.locator('.summary-card:has-text("Total Demand")');
-    const initialDemand = await demandCard.locator('.metric').textContent();
-    const initialValue = parseInt(initialDemand?.match(/\d+/, 10)?.[0] || '0');
-    // Look for date filters
-    const dateFilters = authenticatedPage.locator('input[type="date"]');
-    if (await dateFilters.count() >= 2) {
-      // Set custom date range that includes our test data
-      const today = new Date();
-      const nextMonth = new Date(today);
-      nextMonth.setMonth(nextMonth.getMonth() + 1);
-      // Use test project dates if available
-      const startDate = testData.projects[0]?.startDate || today.toISOString().split('T')[0];
-      const endDate = testData.projects[testData.projects.length - 1]?.endDate || nextMonth.toISOString().split('T')[0];
-      await dateFilters.first().fill(startDate);
-      await dateFilters.last().fill(endDate);
-      // Apply filter
-      const applyButton = authenticatedPage.locator('button:has-text("Apply"), button:has-text("Filter")');
-      if (await applyButton.isVisible()) {
-        await applyButton.click();
-        await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });
-        await authenticatedPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
-        // Verify no errors
-        await testHelpers.verifyNoErrors();
-        // Get updated demand
-        const updatedDemand = await demandCard.locator('.metric').textContent();
-        const updatedValue = parseInt(updatedDemand?.match(/\d+/, 10)?.[0] || '0');
-        // Value should be >= 0 and reasonable for our test data
-        expect(updatedValue).toBeGreaterThanOrEqual(0);
-        // If we have assignments, demand should be > 0
-        if (testData.assignments.length > 0) {
-          expect(updatedValue).toBeGreaterThan(0);
-        }
-      }
-    }
+    // 2026-11-24（I31）：这条用例原先找的是并不存在的 "Apply / Filter" 按钮——找不到就一条断言
+    // 都不做。现在按页面收到的数据核对：总需求 = 趋势各月之和（只算所选日期内的部分），
+    // 换日期范围数字跟着变。
+    const DEMAND_API = '/api/reporting/demand';
+    type DemandSummary = {
+      summary: { total_hours: number; total_projects: number; roles_with_demand: number };
+      timeline: Array<{ month: string; total_hours: number }>;
+      byProject: Array<{ demand: number }>;
+      by_role: Array<{ total_hours: number }>;
+    };
+    const fetchReport = async (query: string): Promise<DemandSummary> => {
+      const response = await apiContext.get(`${DEMAND_API}${query}`);
+      expect(response.status()).toBe(200);
+      return (await response.json()).data;
+    };
+    const cardValue = async () =>
+      Number(((await authenticatedPage.locator('.summary-card:has-text("Total Demand") .metric').textContent()) ?? '').replace(/[^\d.-]/g, ''));
+
+    // 缺省窗口（测试数据的分配都在里面）：卡片 = 趋势各月之和；分组表合计与它一致（逐组取整）
+    const defaults = await fetchReport('');
+    const trendSum = defaults.timeline.reduce((sum, point) => sum + point.total_hours, 0);
+    expect(trendSum).toBeGreaterThan(0);
+    expect(defaults.summary.total_hours).toBe(trendSum);
+    expect(defaults.byProject.length).toBe(defaults.summary.total_projects);
+    expect(defaults.by_role.length).toBe(defaults.summary.roles_with_demand);
+    expect(Math.abs(defaults.byProject.reduce((sum, project) => sum + project.demand, 0) - trendSum))
+      .toBeLessThanOrEqual(defaults.byProject.length);
+    await expect.poll(cardValue, { timeout: 20000 }).toBe(defaults.summary.total_hours);
+    // 页面写明口径（措辞里不重复卡片名 "Total Demand"——按文字找卡片的旧定位会撞上）
+    await expect(authenticatedPage.getByText(/the total shown above is the sum of the trend months/)).toBeVisible();
+
+    // 2000 年 1 月没有任何分配：需求、项目数、角色数都是 0
+    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
+    await expect(dates).toHaveCount(2);
+    await dates.nth(0).fill('2000-01-01');
+    await dates.nth(1).fill('2000-01-31');
+    const refreshed = authenticatedPage.waitForResponse(
+      (res) => res.url().includes(DEMAND_API) && res.url().includes('startDate=2000-01-01') && res.request().method() === 'GET'
+    );
+    await authenticatedPage.getByRole('button', { name: 'Refresh' }).click();
+    expect((await refreshed).status()).toBe(200);
+    const year2000 = await fetchReport('?startDate=2000-01-01&endDate=2000-01-31');
+    expect(year2000.summary).toEqual({ total_hours: 0, total_projects: 0, roles_with_demand: 0 });
+    expect(year2000.summary.total_hours).not.toBe(defaults.summary.total_hours);
+    await expect.poll(cardValue, { timeout: 15000 }).toBe(0);
   });
   test(`${tags.reports} should show demand by role breakdown`, async ({ 
     authenticatedPage,

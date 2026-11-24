@@ -144,3 +144,45 @@ describe('I28：每个调用点都显式写出统计的日期范围', () => {
     if (missing.length) throw new Error(`这些调用没有写出日期范围:\n${missing.join('\n')}`);
   });
 });
+
+/**
+ * I31（2026-11-24）：需求工时只有一个定义。此前需求页与缺口页趋势线读视图里写死的
+ * 日历日 × 5/7，角色缺口按真实工作日算，同一个月差 1%~7%；"总需求"取的还是沾到窗口的
+ * 每条需求的整段工时。数值由 tests/integration/api/report-monthly-timeline.test.ts 钉住，
+ * 这里钉接线。变异自证：让缺口页趋势线改回自己的 SQL → 红；总需求改回整段求和 → 红。
+ */
+describe('I31：需求工时只有一个定义', () => {
+  const service = withoutComments(read('src/server/services/reports/ReportDataService.ts'));
+  const demandHours = withoutComments(read('src/server/services/calc/demandHours.ts'));
+
+  test('需求页与缺口页趋势线都从 demandHoursByMonth 取逐月需求，报表里没有 5/7、不再汇总视图的 demand_hours', () => {
+    const uses = service.match(/demandHoursByMonth\(/g) ?? [];
+    if (uses.length < 2) {
+      throw new Error(`getDemandReport 与 getGapsAnalysis 都必须调用 demandHoursByMonth（现在 ${uses.length} 处）`);
+    }
+    if (/\b5\s*\/\s*7\b/.test(service)) {
+      throw new Error('ReportDataService 里又出现了 日历日 × 5/7');
+    }
+    if (/sum\(\s*['"]demand_hours/.test(service)) {
+      throw new Error('报表又在汇总视图里的 demand_hours（数据库里写死的 日历日 × 5/7）');
+    }
+  });
+
+  test('"总需求"= 趋势各月之和；有需求的项目 / 角色数跟着分组表走', () => {
+    if (!/total_hours:\s*timeline\.reduce\(/.test(service)) {
+      throw new Error('summary.total_hours 必须是 timeline 各月之和');
+    }
+    if (!/total_projects:\s*byProject\.length/.test(service) || !/roles_with_demand:\s*by_role\.length/.test(service)) {
+      throw new Error('项目数 / 角色数必须取分组表的行数（按所选日期范围）');
+    }
+  });
+
+  test('demandHours.ts 按 workCalendar 的真实工作日算', () => {
+    if (!/demandHoursInWindow\(/.test(demandHours)) {
+      throw new Error('demandHours.ts 必须用 workCalendar.demandHoursInWindow');
+    }
+    if (/\b5\s*\/\s*7\b/.test(demandHours)) {
+      throw new Error('demandHours.ts 里出现了 5/7');
+    }
+  });
+});

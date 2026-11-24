@@ -7,10 +7,9 @@
  *
  * 口径（本文件是唯一实现，缺口页 / 产能页 / 仪表盘 / 导出都从这里取数）：
  * - 窗口按自然月切开，首尾两个月只取与窗口相交的部分；
- * - 需求（小时）= 投入比例 × 该月与需求相交的工作日 × 8（workCalendar.demandHoursInWindow，
- *   与产能同一套工作日口径——用日历日 × 5/7 会给满负荷的角色凭空造出 1%~5% 的缺口。
- *   注意：需求月度时间线与"总需求"仍沿用视图的 日历日 × 5/7，同一个月份两边相差
- *   1%~5%，统一口径另见台账）；
+ * - 需求（小时）= 投入比例 × 该月与需求相交的工作日 × 8，与产能同一套工作日口径——
+ *   用日历日 × 5/7 会给满负荷的角色凭空造出缺口。需求行与工时的算法在 demandHours.ts
+ *   （I31，2026-11-24 起需求页的趋势线、总需求、分组表与这里共用同一个定义）；
  * - 产能（小时）= 角色下每个在职人员的分段产能（capacitySegments.segmentedWorkHours，
  *   已批准的可用率覆盖折减，待审批不折减），各角色之和等于容量时间线；
  * - 缺口与富余按"角色 × 月"分别取，不抵消：11 月缺、12 月闲，两个数都报；
@@ -35,13 +34,18 @@
  * 里各有一套不看时间的同类计算，运行时已无读取方；它们与本原语长期不一致，删除需另开迁移。
  */
 import type { Knex } from 'knex';
-import { BASELINE_SCENARIO_ID } from './effectiveAssignments.js';
 import { fetchApprovedAvailabilityOverrides } from './availabilityOverrides.js';
 import { segmentedWorkHours } from './capacitySegments.js';
 import {
+  applyDemandScenarioSlice,
+  demandHoursWithin,
+  fetchDemandRows,
+  hasDemandDates,
+  type DemandRow,
+} from './demandHours.js';
+import {
   HOURS_PER_WORKDAY,
   defaultPlanningWindow,
-  demandHoursInWindow,
   monthRanges,
   workdaysBetween,
 } from './workCalendar.js';
@@ -79,15 +83,6 @@ export interface RoleGapRow {
   status: 'GAP' | 'TIGHT' | 'OK';
 }
 
-interface DemandRow {
-  role_id: string;
-  project_id: string;
-  allocation_percentage: number;
-  start_date: string | null;
-  end_date: string | null;
-  source_type: string | null;
-}
-
 /** 累加产生的浮点噪声（1e-14 量级）不是缺口 */
 const EPSILON_HOURS = 1e-6;
 const round = (value: number, digits = 2) => Math.round(value * 10 ** digits) / 10 ** digits;
@@ -100,43 +95,12 @@ export function resolveGapWindow(window: GapWindow = {}): { startDate: string; e
   return defaultPlanningWindow();
 }
 
-/** 需求视图的场景切片谓词：(选定场景的行) OR (开放池需求) */
-function applyScenarioSlice(query: Knex.QueryBuilder, scenarioId: string): Knex.QueryBuilder {
-  const isBaseline = scenarioId === BASELINE_SCENARIO_ID;
-  return query.where((slice) => {
-    slice
-      .where((own) => {
-        if (isBaseline) {
-          own.whereNull('scenario_id').orWhere('scenario_id', scenarioId);
-        } else {
-          own.where('scenario_id', scenarioId);
-        }
-      })
-      .orWhere('source_type', 'pool');
-  });
-}
-
 /**
- * 窗口内有起止时间的需求行（与窗口相交）。
- * 供角色矩阵与项目级缺口共用，避免两处各写一遍筛选条件。
+ * 没填起止时间的需求行（按场景切片；进不了任何窗口的工时，只用于披露）。
+ * 带日期的需求行与场景切片谓词都在 demandHours.ts（I31：所有报表共用一个定义）。
  */
-export async function fetchDemandRowsInWindow(
-  db: Knex,
-  scenarioId: string,
-  window: { startDate: string; endDate: string }
-): Promise<DemandRow[]> {
-  const rows = await applyScenarioSlice(db('project_demands_view'), scenarioId)
-    .whereNotNull('start_date')
-    .whereNotNull('end_date')
-    .where('start_date', '<=', window.endDate)
-    .andWhere('end_date', '>=', window.startDate)
-    .select('role_id', 'project_id', 'allocation_percentage', 'start_date', 'end_date', 'source_type');
-  return rows as DemandRow[];
-}
-
-/** 没填起止时间的需求行（按场景切片；进不了任何窗口的工时） */
 async function fetchUnscheduledDemandRows(db: Knex, scenarioId: string): Promise<DemandRow[]> {
-  const rows = await applyScenarioSlice(db('project_demands_view'), scenarioId)
+  const rows = await applyDemandScenarioSlice(db('project_demands_view'), { scenarioId })
     .where((w) => {
       w.whereNull('start_date').orWhereNull('end_date');
     })
@@ -212,7 +176,7 @@ export async function roleCapacityGaps(db: Knex, scenarioId: string, window: Gap
     resolved.endDate
   );
   const [demandRows, unscheduledRows] = await Promise.all([
-    fetchDemandRowsInWindow(db, scenarioId, resolved),
+    fetchDemandRows(db, { scenarioId }, resolved),
     fetchUnscheduledDemandRows(db, scenarioId),
   ]);
 
@@ -228,9 +192,9 @@ export async function roleCapacityGaps(db: Knex, scenarioId: string, window: Gap
     byMonth.set(month, (byMonth.get(month) ?? 0) + hours);
   };
   for (const row of demandRows) {
-    if (!row.start_date || !row.end_date) continue;
+    if (!hasDemandDates(row)) continue;
     for (const m of months) {
-      addDemand(row.role_id, m.month, demandHoursInWindow(row.allocation_percentage, row.start_date, row.end_date, m.start, m.end));
+      addDemand(row.role_id, m.month, demandHoursWithin(row, m.start, m.end));
     }
   }
 

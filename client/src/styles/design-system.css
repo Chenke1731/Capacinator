@@ -46,7 +46,13 @@
   /* Minimum Interactive Sizes */
   --min-touch-target: 44px;
   --button-min-height: 40px;
-  --input-min-height: 40px;
+  /* 输入框/下拉的高度随浏览器字号缩放（2026-11-24）：框内的字号与上下内边距都是
+     rem，浏览器默认字号调大时文字会长大——高度若钉在 px，原生下拉就把文字上下裁掉
+     （用户默认字号 20px 时，报表/分配/审计日志/人员页 21 个下拉被切）。
+     2.5rem 在默认字号 16px 下仍是 40px。
+     按钮令牌保持 px：全局 button 都吃它，顶栏等 px 固定容器会被撑出；需要与输入框
+     同排等高的按钮显式改用本令牌。断言：lint:ui 规则 14（scripts/lint-ui-css.mjs）。 */
+  --input-min-height: 2.5rem;
   /* 页面顶边呼吸：tab 内容首行与 tab 栏的间距（悬停位移/阴影落点） */
   --page-top-gap: 0.5rem;
   

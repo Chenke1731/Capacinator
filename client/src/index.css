@@ -584,6 +584,14 @@ input:focus, select:focus, textarea:focus {
   outline: none !important;
 }
 
+/* 图表不留鼠标焦点框（2026-11-24）：recharts 的可访问层给 <svg role="application">
+   加了 tabindex，浏览器对 SVG 元素按 :focus 画默认焦点框（不看 :focus-visible）——
+   鼠标点一下报表/项目详情/人员详情的图表，四周就留下一圈 5px 黑框。
+   只在非键盘焦点时关掉；键盘焦点仍走 design-system 的 *:focus-visible。 */
+:is(svg, svg *):focus:not(:focus-visible) {
+  outline: none;
+}
+
 .recharts-tooltip-content {
   background: hsl(var(--card)) !important;
   border: 1px solid hsl(var(--border)) !important;

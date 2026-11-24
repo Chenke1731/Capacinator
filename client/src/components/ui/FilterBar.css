@@ -10,17 +10,15 @@
 }
 
 /* 2026-11-10 同类排查（F-06）：筛选行控件同高——select 默认 39px 与
-   44px 按钮混排；统一到控件高度令牌。 */
+   44px 按钮混排；统一到控件高度令牌。
+   2026-11-24：行内按钮也改用输入框高度令牌——它随浏览器字号缩放，字号调大时
+   按钮与输入框仍然同高（按钮自己的令牌是 px，不缩放）。 */
 .filter-bar .form-control,
 .filter-bar .form-select,
-.filter-bar .search-input {
-  height: var(--input-min-height, 40px);
-  min-height: var(--input-min-height, 40px);
-}
-
+.filter-bar .search-input,
 .filter-bar .btn {
-  height: var(--button-min-height, 40px);
-  min-height: var(--button-min-height, 40px);
+  height: var(--input-min-height, 2.5rem);
+  min-height: var(--input-min-height, 2.5rem);
 }
 
 .filter-bar-content {

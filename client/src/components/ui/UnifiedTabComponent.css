@@ -262,7 +262,10 @@
   outline: none;
 }
 
-.unified-tab-content:focus {
+/* 2026-11-24：只给键盘焦点画框（原为 :focus）。面板 tabIndex=0，鼠标点面板空白处
+   也会让它获得焦点——整块内容区因此留下一圈内描边，贴边的控件（报表页导出按钮）
+   被压在框线上。与 index.css 的 button:focus-visible（2026-11-22）同一约定。 */
+.unified-tab-content:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }

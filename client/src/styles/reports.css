@@ -459,16 +459,22 @@
 }
 
 /* 2026-11-10 同类排查（D-01 B+）：筛选行控件等高——日期/下拉实测 36px，
-   Reset 按钮 44px；统一到控件高度令牌（行内等比全局 40 更精准）。 */
+   Reset 按钮 44px；统一到控件高度令牌（行内等比全局 40 更精准）。
+   2026-11-24：按钮也改用输入框高度令牌——它随浏览器字号缩放；原先按钮用不缩放的
+   按钮令牌，高度仍是钉死的 40px，浏览器默认字号调到 20px 时下拉里的一行字
+   （约 25px）加上下内边距（各 10px）装不进框，"所有类型/所有地点"上下被裁。 */
 :where(.reports-tab-content) .report-filters .filter-group input,
-:where(.reports-tab-content) .report-filters .filter-group select {
-  height: var(--input-min-height, 40px);
-  min-height: var(--input-min-height, 40px);
+:where(.reports-tab-content) .report-filters .filter-group select,
+:where(.reports-tab-content) .report-filters .btn {
+  height: var(--input-min-height, 2.5rem);
+  min-height: var(--input-min-height, 2.5rem);
 }
 
-:where(.reports-tab-content) .report-filters .btn {
-  height: var(--button-min-height, 40px);
-  min-height: var(--button-min-height, 40px);
+/* 页头与下方筛选控件左对齐（2026-11-24）：页头原先贴着 tab 内容面板的左边缘
+   （间距 0，而筛选带有 1rem 内边距 + 1px 边框），导出按钮比下面所有内容都靠左，
+   又正好压在面板键盘焦点框（画在边缘内侧 2px）的左竖线上。取与筛选带相同的缩进。 */
+:where(.reports-tab-content) .page-header {
+  padding-inline: calc(1rem + 1px);
 }
 
 .filter-group {

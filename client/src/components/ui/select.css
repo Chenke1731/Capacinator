@@ -6,14 +6,15 @@
  * .dialog-field 只覆盖了少数弹窗）。
  *
  * 这里把触发钮重置成与原生输入框一致（index.css 的 input{} 同一套令牌）：白底、1px
- * --input-border、圆角 6px、内边距 0 12px、14px、40px 高；占位文字用弱化色。
+ * --input-border、圆角 6px、内边距 0 12px、14px；高度取 --input-min-height（2026-11-24
+ * 起随浏览器字号缩放，默认字号下 40px）——字号调大时与同排输入框一起长高。
  * 选择器 .ui-select-trigger.ui-select-trigger（0,2,0）高于 button:hover（0,1,1）；
  * 焦点态用 (0,3,0) 关掉全局 outline，改用与 input:focus 相同的描边 + 3px 光晕。
  * 断言：tests/unit/meta/ui-primitives-css-contracts.test.ts。 */
 
 .ui-select-trigger.ui-select-trigger {
-  height: 40px;
-  min-height: 40px;
+  height: var(--input-min-height, 2.5rem);
+  min-height: var(--input-min-height, 2.5rem);
   padding: 0 0.75rem;
   border: 1px solid var(--input-border);
   border-radius: 6px;

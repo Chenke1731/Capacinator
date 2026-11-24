@@ -82,6 +82,10 @@ const T2_STEPS = [
   // size. Every default-size check (states, visual, U1) is blind to text that only
   // clips when the browser's default font size is larger. ~33s for 29 jobs.
   ['control-box', 'Control box at 16px / 20px (text fits, rows equal, focus band, mouse/keyboard frame)', 'node', ['scripts/check-control-box.mjs']],
+  // I33 (2026-11-24): whether a dialog's footer buttons are reachable depends on viewport x
+  // font size x content height. No default-size check opens the dialogs that get tall.
+  // ~65s for 14 dialogs x 3 conditions.
+  ['dialog-footers', 'Dialog footers reachable (14 dialogs x 3 viewport/font conditions)', 'node', ['scripts/check-dialog-footers.mjs']],
   ['e2e', 'Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs']],
   ['e2e', 'Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
   ['e2e', 'Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],
@@ -93,6 +97,26 @@ const T2_RULE_FAMILIES = ['lint', 'typecheck', 'jest', 'colors', 'states', 'visu
 
 // Only the change-derived tiers may short-circuit on a clean tree.
 const nothingToVerify = (tier, changedCount) => changedCount === 0 && tier !== 't2';
+
+/** Files that decide whether a dialog's footer can scroll out of reach (I33). */
+const DIALOG_PRIMITIVES = new Set([
+  'client/src/components/ui/dialog.tsx',
+  'client/src/components/ui/dialog.css',
+  'client/src/components/forms/ModalFormLayout.tsx',
+]);
+/** 渲染 DialogContent 的组件从源码里读（不手维护清单——新弹窗不会漏）。 */
+function dialogSurfaceChanged(changed) {
+  if (changed.some((file) => DIALOG_PRIMITIVES.has(file))) return true;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) { if (!/__tests__|node_modules/.test(e.name) && walk(p)) return true; }
+      else if (p.endsWith('.tsx') && fs.readFileSync(path.join(ROOT, p), 'utf8').includes('<DialogContent') && changed.includes(p)) return true;
+    }
+    return false;
+  };
+  return walk('client/src');
+}
 
 function runT2() {
   if (base || value('--files')) console.log('note: T2 ignores --base/--files — a milestone run is unconditional');
@@ -118,6 +142,7 @@ function tierSelfTest() {
     // I30: the 125% font tier must be in the milestone manifest — left out, "font
     // size larger than default" has no runtime check anywhere but a manual run.
     ['T2 measures the control box at 16px and 20px', T2_STEPS.some(([, , , cmdArgs]) => cmdArgs.includes('scripts/check-control-box.mjs'))],
+    ['T2 checks that dialog footers stay reachable', T2_STEPS.some(([, , , cmdArgs]) => cmdArgs.includes('scripts/check-dialog-footers.mjs'))],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
@@ -320,6 +345,12 @@ function main() {
     // browser's default font size is larger. Not run at T0 on purpose (~33s).
     if (!run('Control box at 16px / 20px (I30)', 'node', ['scripts/check-control-box.mjs'])) return 1;
     if (!run('CSS isolation census (strict)', 'node', ['scripts/verify-css-isolation.mjs', '--all', '--strict'])) return 1;
+  }
+  // I33: the dialog footer contract. Runs when the shared dialog primitive, the shared form
+  // layout, or any component that renders a DialogContent changed (the list of dialog files
+  // is read from the source, not maintained by hand). ~65s; not at T0.
+  if (tier === 't1' && dialogSurfaceChanged(changed)) {
+    if (!run('Dialog footers reachable (I33)', 'node', ['scripts/check-dialog-footers.mjs'])) return 1;
   }
 
   // T1 E2E (mapped specs only). Dispatch follows lane ownership: the main

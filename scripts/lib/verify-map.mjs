@@ -249,6 +249,9 @@ export const TOOLING_SELFTESTS = {
   // 2026-11-24（I30）：浏览器字号 16px / 20px 两档的控件盒实测（需要开发栈）。自证 = 干净 0 条 +
   // C1–C6 各自注入必红；接线在 verify-tier（T1 改到样式时、T2 无条件）
   'scripts/check-control-box.mjs': [selftest('scripts/check-control-box.mjs')],
+  // 2026-11-24（I33）：弹窗底部按钮在三种视口 × 字号条件下不滚动即可见、滚到底不跳（需要开发栈）。
+  // 接线在 verify-tier（T1 改到弹窗原语或弹窗组件时、T2 无条件）
+  'scripts/check-dialog-footers.mjs': [selftest('scripts/check-dialog-footers.mjs')],
   'scripts/verify-tier.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/verify-map.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/ui-state-audit.mjs': [

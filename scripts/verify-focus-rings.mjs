@@ -102,10 +102,19 @@ function scanStatic() {
      :focus-visible 处理(编辑态需要可见光标位),:focus 画环是常规做法;
      本检测只抓"按钮/链接/tabindex 容器"——它们鼠标点击画环才是噪音 */
   const TEXT_ENTRY = /(?:^|[\s,])(?:input|select|textarea)(?![-\w])|form-(?:input|select|control|textarea)|inline-edit-input|duration-input|search-input|date-picker|range-input|allocation-input|draft-input|filter-input/;
-  /* 程序化焦点容器豁免: tabIndex=-1 / tabpanel 由代码 focus() 的元素,
-     程序化焦点不匹配 :focus-visible,用 :focus 是正确语义(如切 tab 后
-     焦点落内容区、提交条出现后聚焦播报) */
-  const PROGRAMMATIC = [/\.unified-tab-content(?::|$)/, /\.pw-commit-bar(?::|$)/];
+  /* 程序化焦点容器豁免: tabIndex={-1}、由代码 focus() 的元素。程序化焦点不匹配
+     :focus-visible,用 :focus 画环是正确语义(提交条出现后聚焦播报)。
+     2026-11-24 收紧——豁免必须带代码证据: TSX 里同一元素声明 tabIndex={-1}。
+     此前 .unified-tab-content 也在豁免之列("切 tab 后焦点落内容区"),但它其实是
+     tabIndex={0},且没有任何 focus() 调用点: 鼠标点面板空白处即获得焦点,整块内容区
+     留下一圈描边并压住贴边的报表导出按钮(用户红框)。豁免理由当时未经代码核实——
+     守卫"写了、接线了",却恰好在出事的元素上让路。证据缺失的豁免不生效。 */
+  const PROGRAMMATIC = ['pw-commit-bar'];
+  const tsx = tsxCorpus();
+  const hasProgrammaticEvidence = (sel) => PROGRAMMATIC.some((cls) => {
+    if (!new RegExp(`\\.${cls}(?![\\w-])`).test(sel)) return false;
+    return new RegExp(`<[^<>]*className="[^"]*\\b${cls}\\b[^"]*"[^<>]*tabIndex=\\{-1\\}`).test(tsx);
+  });
   for (const rel of cssFiles()) {
     const text = readFileSync(rel, 'utf8');
     const stripped = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
@@ -127,7 +136,7 @@ function scanStatic() {
       if (/:focus-within/.test(sel)) continue;
       const hasMouseFocus = /(^|[^-]):focus(?!-visible)/.test(sel);
       if (!hasMouseFocus || TEXT_ENTRY.test(sel)) continue;
-      if (PROGRAMMATIC.some((re) => re.test(sel))) continue;
+      if (hasProgrammaticEvidence(sel)) continue;
       const focusParts = sel.split(',').filter((p) => /(^|[^-]):focus(?!-visible)/.test(p));
       const allNeutralized = focusParts.every((p) => neutralized.has(p.replace(/:focus(?![-\w])[^,]*$/, '').trim()) || neutralized.has(p.replace(/:focus.*$/, '').trim()));
       if (focusParts.length && allNeutralized) continue;

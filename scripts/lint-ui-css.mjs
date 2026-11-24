@@ -346,6 +346,96 @@ export function matchTheadPositionalSelector(source) {
   }
 }
 
+// ── 规则 14: 表单控件盒的单位制（2026-11-24，浏览器字号 20px 下拉文字被裁事故）──
+// 事故：输入框/原生下拉的字号与上下内边距是 rem（随浏览器默认字号缩放），高度却钉在
+// px（height: var(--input-min-height, 40px)，令牌本身也是 40px）。浏览器默认字号调到
+// 20px 时一行字约 25px + 内边距 20px 装不进 40px 的框，报表/分配/审计日志/人员页 21 个
+// 原生下拉把文字上下裁掉；全站检查都在默认字号下做，从未触发。
+// 契约：一个控件盒的高度/内边距/字号只用一种单位制。判据两条——
+// 14a 作用于表单控件的规则里，精确 height 的值不得含 px 字面量或 px 值令牌
+//     （min-height 不限：盒子能随内容长大）；复选框/单选/开关的固定尺寸豁免。
+// 14b 这类 height 引用的令牌，定义值不得是 px 字面量（--input-min-height 须为 rem）。
+// 存量精确 px 高度登记在 CONTROL_BOX_ALLOWLIST，只降不升。
+// 新增的机制切片：选择器目标(表单控件) × 精确高度声明的单位制——规则 9 只管未分层
+// 元素规则的位置类属性，EXP-017 记过"尺寸属性是盲区"。
+const CONTROL_BOX_ALLOWLIST = new Map([
+  // 格式 "文件 :: 选择器项" → { expiry, note }
+  // 2026-11-24 普查：三处紧凑控件的精确 px 高度（路线图表头/时间轴日期框、迭代行挂接下拉）。
+  // 浏览器字号 125% 实测不裁字（行高预算是 px，换算成 rem 要连同行高预算一起调），冻结到期转红。
+  ['client/src/pages/ProjectRoadmap.css :: .header-date-picker', { expiry: '2026-12-31', note: '路线图表头日期框 36px，行高预算 px' }],
+  ['client/src/pages/ProjectRoadmap.css :: .timeline-date-picker', { expiry: '2026-12-31', note: '时间轴日期框 24/28px，行高预算 px' }],
+  ['client/src/pages/Iterations.css :: .it-attach-select', { expiry: '2026-12-31', note: '迭代行挂接下拉 24px，行高预算 px' }],
+]);
+const CONTROL_WORDS = new Set(['input', 'select', 'textarea', 'combobox', 'picker', 'editor', 'control']);
+const FORM_CONTROL_CLASS = (cls) => cls.split('-').some((seg) => CONTROL_WORDS.has(seg));
+const FIXED_SIZE_CONTROL = /checkbox|radio|toggle|switch|\[type=['"]?(?:checkbox|radio|range|color|file|hidden)/i;
+const PX_VALUED_TOKENS_FALLBACK = new Set(['--button-min-height', '--min-touch-target']);
+
+/** 收集样式表里定义值为 px 字面量的自定义属性名（14b 的令牌口径）。 */
+export function collectPxValuedTokens(texts) {
+  const tokens = new Set();
+  for (const text of texts) {
+    const stripped = String(text).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of stripped.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
+      if (/^-?\d+(\.\d+)?px$/.test(m[2].trim())) tokens.add(m[1]);
+    }
+  }
+  return tokens;
+}
+
+const classNamesOf = (item) => item.split('.').slice(1).map((c) => c.replace(/[:#\[][\s\S]*$/, ''));
+
+export function matchControlBoxUnits(source, pxTokens = PX_VALUED_TOKENS_FALLBACK) {
+  const stripped = String(source).replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+  const hits = [];
+  for (const m of stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = m[1].trim();
+    if (!sel || sel.startsWith('@') || sel.includes('@')) continue;
+    const h = m[2].match(/(?:^|[;\s])height\s*:\s*([^;]+)/);
+    if (!h) continue;
+    const value = h[1].trim();
+    for (const raw of sel.split(',')) {
+      const item = raw.replace(/\s+/g, ' ').trim();
+      if (FIXED_SIZE_CONTROL.test(item)) continue;
+      const targetsControl =
+        /(^|[\s>+~])(?:input|select|textarea)(?![\w-])/.test(` ${item} `) ||
+        /\[role=['"]?combobox/i.test(item) ||
+        classNamesOf(item).some(FORM_CONTROL_CLASS);
+      if (!targetsControl) continue;
+      const pxLiteral = /-?\d+(\.\d+)?px/.test(value);
+      const token = value.match(/var\(\s*(--[\w-]+)/);
+      const pxToken = token && pxTokens.has(token[1]) ? token[1] : null;
+      if (pxLiteral || pxToken) hits.push({ selector: item, value, pxToken, index: m.index });
+    }
+  }
+  return hits;
+}
+
+const controlBoxFiles = [...new Set(['client/src/index.css', 'client/src/App.css', ...listCss('client/src/styles', true), ...listCss('client/src/pages', true), ...listCss('client/src/components', true)])];
+const controlBoxTexts = controlBoxFiles.map((rel) => [rel, readFileSync(resolve(root, rel), 'utf8')]);
+const pxValuedTokens = collectPxValuedTokens(controlBoxTexts.map(([, t]) => t));
+const controlBoxSeen = new Set();
+for (const [rel, text] of controlBoxTexts) {
+  for (const hit of matchControlBoxUnits(text, pxValuedTokens)) {
+    const key = `${rel} :: ${hit.selector}`;
+    const entry = CONTROL_BOX_ALLOWLIST.get(key);
+    const expired = entry && entry.expiry && new Date(entry.expiry).getTime() < Date.now();
+    if (entry && !expired) { controlBoxSeen.add(key); continue; }
+    const line = text.slice(0, hit.index).split('\n').length;
+    const why = hit.pxToken
+      ? `引用了 px 值令牌 ${hit.pxToken}（规则 14b）`
+      : `height: ${hit.value}（px 字面量，规则 14a）`;
+    violations.push(`${rel}:${line} 「${hit.selector}」 ${why} → 控件盒内字号/内边距是 rem（随浏览器字号缩放），精确高度必须同样缩放：用 rem 或 --input-min-height；只需保底高度时写 min-height`);
+  }
+}
+for (const key of CONTROL_BOX_ALLOWLIST.keys()) {
+  if (!controlBoxSeen.has(key)) console.log(`note: 控件盒白名单条目已无对应违例,可删除: ${key}`);
+}
+
+// （规则 15 曾在此：非输入框 :focus 画环。2026-11-24 撤回——与 scripts/verify-focus-rings.mjs
+//   静态面 A 是同一切片、同一触发时机（CSS 暂存时的提交前扫描），按防线准入规则不重复设防；
+//   该扫描对 .unified-tab-content 的错误豁免已在它自己的文件里修正。）
+
 // ── 规则 4: 未作用域 .btn* 的 hover 位移（2026-11-10 收件箱录入按钮事故）──
 // 事故链: ProjectRoadmap.css 裸定义 `.btn-primary:hover{transform:translateY(-1px)}`
 // → 随 /projects 路由全量加载 → 泄漏到收件箱的录入按钮 → 悬停上移越过 tab 栏
@@ -782,6 +872,37 @@ if (process.env.SELF_TEST === '1') {
     process.exit(1);
   }
   console.log('SELF-TEST PASS: 表头 nth-child 定位隐藏检测器(5 例)——生产函数直调');
+
+  // 规则 14 自证: 事故原样（px 令牌 + px 回退 / px 字面量）必红；
+  // rem 令牌 / min-height / 复选框固定尺寸 / 非控件选择器必绿；px 令牌口径只认 px 字面量定义
+  const BTN_TOKEN = new Set(['--button-min-height']);
+  const boxCases = [
+    // 事故原样：输入框令牌当时定义成 40px
+    [':where(.reports-tab-content) .report-filters .filter-group select { height: var(--input-min-height, 40px); }', new Set(['--input-min-height']), true],
+    // 修复前的筛选行按钮：px 值的按钮令牌
+    ['.filter-bar .btn { height: var(--button-min-height, 40px); }', BTN_TOKEN, false],
+    ['.filter-bar .form-select { height: var(--button-min-height, 40px); }', BTN_TOKEN, true],
+    ['.ui-select-trigger.ui-select-trigger { height: 40px; }', BTN_TOKEN, true],
+    ['.ui-select-trigger.ui-select-trigger { height: var(--input-min-height, 2.5rem); }', BTN_TOKEN, false],
+    ['.filter-bar .form-control { min-height: 24px; height: auto; }', BTN_TOKEN, false],
+    ['.form-check input[type="checkbox"] { height: 15px; }', BTN_TOKEN, false],
+    ['.x-btn { height: 40px; }', BTN_TOKEN, false],
+    // 类名里的 trigger/filter 不是输入框：按钮的精确高度不受本条管（归 EXP-017 的尺寸族）
+    ['.profile-dropdown-trigger { height: 28px; }', BTN_TOKEN, false],
+    ['.warn-filter-clear { height: 14px; }', BTN_TOKEN, false],
+  ];
+  const boxFails = boxCases.filter(([src, tokens, expect]) => (matchControlBoxUnits(src, tokens).length > 0) !== expect);
+  if (boxFails.length) {
+    console.error(`SELF-TEST FAIL: 控件盒单位制检测器失灵 ${JSON.stringify(boxFails.map(([s]) => s))}`);
+    process.exit(1);
+  }
+  const pxTokens = collectPxValuedTokens([':root { --a: 40px; --b: 2.5rem; --c: 0; /* --d: 9px; */ }']);
+  if (!pxTokens.has('--a') || pxTokens.has('--b') || pxTokens.has('--c') || pxTokens.has('--d')) {
+    console.error('SELF-TEST FAIL: px 值令牌口径失灵（只认 px 字面量，注释不算）');
+    process.exit(1);
+  }
+  console.log('SELF-TEST PASS: 控件盒单位制检测器(10 例)+px 令牌口径(4 例)——生产函数直调');
+
   process.exit(violations.length ? 1 : 0);
 }
 

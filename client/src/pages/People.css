@@ -200,6 +200,20 @@
   min-width: 30px;
   min-height: 0;
   padding: 0.25rem 0.4rem;
+  /* 与同格的快捷操作文字钮等高（2026-11-24，I30 余项）：文字钮的高度 = 内边距 + 一行字 +
+     边框；图标钮只有一个 14px 图标、不随字号长，原先矮 6px（使用者字号 20px 时矮 11px）。
+     字号取与文字钮相同的基数，再补一个零宽的空行盒（::after 高 1lh），两颗钮走同一条
+     高度公式；gap 清零，免得空行盒多占一格间距把图标钮撑宽。浏览器不支持 lh 单位时
+     这条声明失效，回到原来的高度。 */
+  font-size: 0.875rem;
+  gap: 0;
+}
+
+.people-page .btn.quick-action-icon::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1lh;
 }
 
 :where(.people-page) .btn-danger {

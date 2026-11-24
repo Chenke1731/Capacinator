@@ -115,6 +115,13 @@
   border-radius: var(--radius-sm);
 }
 
+/* 焦点环的落点（2026-11-24，I30 余项）：键盘把元素滚进视野时，浏览器让它贴齐滚动容器边缘，
+   画在盒子外面的焦点环（3px + 2px 偏移）就被边缘裁掉一截。给可聚焦元素留 6px 滚动边距——
+   只影响"滚到可见"的对齐位置，不影响布局。贴着滚动内容顶边的首行（需求台前几行）不在此列。 */
+:where(button, a, input, select, textarea, [tabindex], [role="button"]) {
+  scroll-margin: 6px;
+}
+
 /* Smooth transitions for interactive elements */
 button,
 a,

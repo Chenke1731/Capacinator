@@ -1237,7 +1237,11 @@ body.dragging * {
   transition: all 0.15s ease;
   display: inline-block;
   text-align: left;
-  overflow: hidden;
+  /* 2026-11-24（I30 余项）：overflow:hidden 会把首字顶上不到 1px 的一笔裁掉（标准字号下），
+     而行高 1.2 是 52px 行头预算的一部分、不能加大。改成 clip 并留 2px 余量：只放开可见
+     范围，布局不变，长名字的省略号照常显示。 */
+  overflow: clip;
+  overflow-clip-margin: 2px;
   white-space: nowrap;
   text-overflow: ellipsis;
   line-height: 1.2;

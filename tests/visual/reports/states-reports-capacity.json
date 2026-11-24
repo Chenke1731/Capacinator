@@ -25,9 +25,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -175,8 +175,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "staticGaps": [],
       "axe": [],
@@ -206,9 +206,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -356,8 +356,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -386,9 +386,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -536,8 +536,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -566,9 +566,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -716,8 +716,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -746,9 +746,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -896,8 +896,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -926,9 +926,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -1076,8 +1076,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1106,9 +1106,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -1256,8 +1256,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "staticGaps": [],
       "axe": [],
@@ -1287,9 +1287,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -1437,8 +1437,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1467,9 +1467,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -1617,8 +1617,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1647,9 +1647,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -1797,8 +1797,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1827,9 +1827,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -1977,8 +1977,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -2007,9 +2007,9 @@
           "top": 108,
           "clipTop": 100,
           "offsetTop": 8,
-          "left": 250,
+          "left": 267,
           "clipLeft": 250,
-          "offsetLeft": 0
+          "offsetLeft": 17
         },
         {
           "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
@@ -2157,8 +2157,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 834,
-      "signature": "47|161|237855050",
+      "domNodes": 844,
+      "signature": "48|205|433169379",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []

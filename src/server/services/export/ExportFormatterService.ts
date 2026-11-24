@@ -196,6 +196,7 @@ export class ExportFormatterService {
       { header: 'Demand (Hours)', key: 'demand', width: 20 },
       { header: 'Capacity (Hours)', key: 'capacity', width: 20 },
       { header: 'Gap (Hours)', key: 'gap', width: 20 },
+      { header: 'Peak Shortage Month', key: 'peak', width: 20 },
       { header: 'Status', key: 'status', width: 15 },
     ];
 
@@ -207,7 +208,8 @@ export class ExportFormatterService {
         demand: gap.demand,
         capacity: gap.capacity,
         gap: gap.gap,
-        status: gap.gap < 0 ? 'Gap' : 'Sufficient',
+        peak: gap.peakShortageMonth ?? '-',
+        status: gapStatusLabel(gap.status),
       });
     });
   }
@@ -261,13 +263,14 @@ export class ExportFormatterService {
   }
 
   private generateGapsCSV(data: ExportGapsData): string {
-    const headers = ['Role', 'Demand (Hours)', 'Capacity (Hours)', 'Gap (Hours)', 'Status'];
+    const headers = ['Role', 'Demand (Hours)', 'Capacity (Hours)', 'Gap (Hours)', 'Peak Shortage Month', 'Status'];
     const rows = data.gapsByRole?.map((gap: ExportRoleGap) => [
       gap.roleName,
       gap.demand,
       gap.capacity,
       gap.gap,
-      gap.gap < 0 ? 'Gap' : 'Sufficient',
+      gap.peakShortageMonth ?? '-',
+      gapStatusLabel(gap.status),
     ]) || [];
 
     return this.arrayToCSV([headers, ...rows]);
@@ -421,11 +424,13 @@ export class ExportFormatterService {
         ${this.getCommonStyles()}
         <style>
           .gap { background-color: #ffebee; }
+          .tight { background-color: #fff8e1; }
           .sufficient { background-color: #e8f5e8; }
         </style>
       </head>
       <body>
         <h1>Capacity Gaps Report</h1>
+        ${data.window ? `<p>Period: ${data.window.startDate} to ${data.window.endDate}. Hours within the selected range; shortages are summed per role and month and are never offset by surpluses.</p>` : ''}
         <table>
           <thead>
             <tr>
@@ -433,19 +438,21 @@ export class ExportFormatterService {
               <th>Demand (Hours)</th>
               <th>Capacity (Hours)</th>
               <th>Gap (Hours)</th>
+              <th>Peak Shortage Month</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody>
             ${data.gapsByRole?.map((gap: ExportRoleGap) => {
-              const rowClass = gap.gap < 0 ? 'gap' : 'sufficient';
+              const rowClass = gap.status === 'GAP' ? 'gap' : gap.status === 'TIGHT' ? 'tight' : 'sufficient';
               return `
                 <tr class="${rowClass}">
                   <td>${gap.roleName}</td>
                   <td>${gap.demand} hours</td>
                   <td>${gap.capacity} hours</td>
                   <td>${gap.gap} hours</td>
-                  <td>${gap.gap < 0 ? 'Gap' : 'Sufficient'}</td>
+                  <td>${gap.peakShortageMonth ?? '-'}</td>
+                  <td>${gapStatusLabel(gap.status)}</td>
                 </tr>
               `;
             }).join('') || ''}
@@ -475,4 +482,9 @@ export class ExportFormatterService {
     if (utilization < 70) return 'Under-utilized';
     return 'Optimal';
   }
+}
+
+/** 状态列文案。I28 起 gap 是"不小于 0 的缺口小时"，不能再靠正负号判断有没有缺口 */
+function gapStatusLabel(status?: string): string {
+  return status === 'GAP' ? 'Gap' : status === 'TIGHT' ? 'Tight' : 'Sufficient';
 }

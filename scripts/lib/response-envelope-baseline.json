@@ -1,7 +1,7 @@
 {
   "note": "I22b 债-5：res.json 实参形状不可静态证明为信封的存量，按文件冻结。只降不升；新端点必须返回 { data } / { success } / { error, message }。修复后跑 node scripts/check-response-envelope.mjs --update-baseline 下调。",
-  "updated": "2026-11-23",
-  "total": 86,
+  "updated": "2026-11-24",
+  "total": 85,
   "files": {
     "src/server/api/controllers/AssignmentsController.ts": 5,
     "src/server/api/controllers/AuditController.ts": 3,
@@ -14,7 +14,7 @@
     "src/server/api/controllers/ProjectPhasesController.ts": 6,
     "src/server/api/controllers/ProjectTypesController.ts": 5,
     "src/server/api/controllers/ResourceTemplatesController.ts": 7,
-    "src/server/api/controllers/RolesController.ts": 7,
+    "src/server/api/controllers/RolesController.ts": 6,
     "src/server/api/controllers/ScenariosController.ts": 10,
     "src/server/api/controllers/SimpleController.ts": 5,
     "src/server/api/controllers/TestDataController.ts": 6

@@ -2,7 +2,8 @@ import type { Knex } from 'knex';
 import { BASELINE_SCENARIO_ID } from '../calc/effectiveAssignments.js';
 import { segmentedWorkHours } from '../calc/capacitySegments.js';
 import { fetchApprovedAvailabilityOverrides } from '../calc/availabilityOverrides.js';
-import { roleCapacityGaps } from '../calc/roleGaps.js';
+import { fetchDemandRowsInWindow, roleCapacityGaps, resolveGapWindow } from '../calc/roleGaps.js';
+import { HOURS_PER_WORKDAY, defaultPlanningWindow, demandHoursInWindow, workdaysBetween } from '../calc/workCalendar.js';
 import { utilizationTier } from '../calc/utilizationTier.js';
 import { personUtilizationRows } from '../calc/personUtilization.js';
 import { overdueProjects, resolveOverdueReferenceDate } from '../projects/overdueProjects.js';
@@ -18,18 +19,28 @@ import type {
   GapsAnalysisData,
   TimelineReportData,
   ProjectReportData,
-  CapacityGapRow,
   PersonUtilizationRow,
   TimelineEntry,
   RoleCapacityData,
   TransformedUtilizationData,
-  ExtendedCapacityGap,
   UnmetDemandProject,
   ProjectHealthRow,
   DemandDataRow,
   DemandTimelineEntry,
   GapTimelineEntry,
+  UnscheduledDemandSummary,
 } from './types.js';
+
+const round2 = (value: number) => Math.round(value * 100) / 100;
+
+/** 按状态计数——状态只由 calc/roleGaps.ts 判定，这里不再各自按 FTE 阈值重算一遍 */
+function countByStatus(rows: Array<{ status: string }>): { GAP: number; TIGHT: number; OK: number } {
+  const counts = { GAP: 0, TIGHT: 0, OK: 0 };
+  for (const row of rows) {
+    if (row.status === 'GAP' || row.status === 'TIGHT' || row.status === 'OK') counts[row.status] += 1;
+  }
+  return counts;
+}
 
 /**
  * Service for fetching and aggregating report data.
@@ -85,9 +96,12 @@ export class ReportDataService {
     const overdueIds = new Set(overdueRows.map((row) => row.project_id));
     const projectHealth = this.calculateProjectHealth(currentProjects, currentDate, overdueIds);
 
-    // Get capacity gaps（场景切片原语；055 CTE 内联 + 需求侧只计选定场景）
-    const capacityGapsData = await roleCapacityGaps(this.db, scenarioId);
-    const capacityGaps = this.categorizeCapacityGaps(capacityGapsData);
+    // 产能缺口（I28）：按默认规划窗口（本月 1 日 ~ 未来三个月末）统计，与报表缺口页的
+    // 缺省筛选是同一个窗口——跨页数字对得上。不跟随仪表盘的单日筛选：那个筛选回答的是
+    // "当天有哪些项目在跑"，单日（尤其周末）没有产能可比。
+    const capacityWindow = resolveGapWindow({});
+    const capacityGapsData = await roleCapacityGaps(this.db, scenarioId, capacityWindow);
+    const capacityGaps = countByStatus(capacityGapsData);
 
     // Get utilization overview（场景切片；非 baseline 时分子按场景重算）
     const personUtilizationData = await personUtilizationRows(this.db, scenarioId);
@@ -148,6 +162,9 @@ export class ReportDataService {
       },
       projectHealth,
       capacityGaps,
+      capacity_window: capacityWindow,
+      // 没填起止时间的需求（全职当量合计）——不进缺口的工时，但不能从仪表盘上消失
+      capacity_unscheduled_fte: round2(capacityGapsData.reduce((sum, gap) => sum + gap.unscheduled_demand_fte, 0)),
       utilization,
       availability,
       overdue_reference_date: overdueReferenceDate,
@@ -160,12 +177,15 @@ export class ReportDataService {
    * Get capacity report with gaps and utilization data
    */
   async getCapacityReport(filters: DateRangeFilter & { scenarioId?: string }): Promise<CapacityReportData> {
-    const { startDate, endDate } = filters;
     // I01v/D15：场景切片（缺省 baseline）；需求侧走 applyScenarioFilter
     const scenarioId = filters.scenarioId || BASELINE_SCENARIO_ID;
+    // I28：日期范围只解析一次——角色表、需求明细、产能时间线必须覆盖同一段时间。
+    // 只给起点或只给终点时整体回默认规划窗口（此前各部分各自回缺省，同一次响应里对不上）
+    const { startDate, endDate } = resolveGapWindow({ startDate: filters.startDate, endDate: filters.endDate });
 
-    // Get capacity gaps（场景切片原语，替代 capacity_gaps_view 全场景叠加）
-    const capacityGaps = await roleCapacityGaps(this.db, scenarioId) as CapacityGapRow[];
+    // 角色产能 / 需求 / 缺口（I28）：所选日期内的工时。原语按 角色 × 月 统计，这里取
+    // 窗口合计给图表与表格；缺口状态沿用原语的判定（看最缺的那个月）
+    const capacityGaps = await roleCapacityGaps(this.db, scenarioId, { startDate, endDate });
 
     // Get person utilization（场景切片；非 baseline 时分子按场景重算）
     const personUtilizationRaw = await personUtilizationRows(this.db, scenarioId) as unknown as PersonUtilizationRow[];
@@ -195,33 +215,40 @@ export class ReportDataService {
 
     const projectDemands = await demandsQuery.orderBy('project_demands_view.start_date');
 
-    // Calculate status for each gap
-    const capacityGapsWithStatus = this.addGapStatus(capacityGaps);
-
     // Transform for frontend chart
-    const byRole: RoleCapacityData[] = capacityGapsWithStatus.map((gap) => ({
+    const byRole: RoleCapacityData[] = capacityGaps.map((gap) => ({
       id: gap.role_id,
       role: gap.role_name,
-      capacity: Math.round(gap.total_capacity_hours || 0),
-      utilized: Math.round(gap.total_demand_hours || 0),
-      available: Math.round((gap.total_capacity_hours || 0) - (gap.total_demand_hours || 0)),
-      people_count: gap.people_count || 0,
-      status: gap.status as 'GAP' | 'TIGHT' | 'OK',
+      capacity: gap.total_capacity_hours,
+      utilized: gap.total_demand_hours,
+      available: round2(gap.total_capacity_hours - gap.total_demand_hours),
+      shortage_hours: gap.shortage_hours,
+      surplus_hours: gap.surplus_hours,
+      peak_shortage_month: gap.peak_shortage_month,
+      people_count: gap.people_count,
+      status: gap.status,
     }));
 
     // Calculate timeline
     const timeline = await this.calculateCapacityTimeline(startDate, endDate);
 
     return {
-      capacityGaps: capacityGapsWithStatus,
+      capacityGaps,
       byRole,
       personUtilization: personUtilizationRaw,
       utilizationData,
       projectDemands,
       timeline,
+      window: { startDate, endDate },
       summary: {
-        totalGaps: capacityGapsWithStatus.filter((gap) => gap.status === 'GAP').length,
-        totalTight: capacityGapsWithStatus.filter((gap) => gap.status === 'TIGHT').length,
+        totalGaps: capacityGaps.filter((gap) => gap.status === 'GAP').length,
+        totalTight: capacityGaps.filter((gap) => gap.status === 'TIGHT').length,
+        // 各角色各月缺口 / 富余之和（不抵消），单位是窗口内的小时——仪表盘的"即将出现
+        // 产能缺口"告警按它判断，此前拿 totalGaps（角色个数）去和 40 小时比较
+        totalGapHours: round2(capacityGaps.reduce((sum, gap) => sum + gap.shortage_hours, 0)),
+        unutilizedHours: round2(capacityGaps.reduce((sum, gap) => sum + gap.surplus_hours, 0)),
+        // 没填起止时间的需求（全职当量合计，实名 + 开放池）——不进工时，页面必须显示出来
+        unscheduled_demand_fte: round2(capacityGaps.reduce((sum, gap) => sum + gap.unscheduled_demand_fte, 0)),
         overAllocated: utilizationData.filter((p) => p.allocation_status === 'OVER_ALLOCATED').length,
         underAllocated: utilizationData.filter((p) => p.allocation_status === 'PARTIALLY_ALLOCATED').length,
       },
@@ -380,79 +407,32 @@ export class ReportDataService {
   }
 
   /**
-   * Get gaps analysis with capacity vs demand comparison
+   * Get gaps analysis（I28：卡片、角色图、项目卡与图都按所选日期范围统计）
    */
   async getGapsAnalysis(scenarioId?: string, dates: DateRangeFilter = {}): Promise<GapsAnalysisData> {
     // I01v/D15：场景切片（缺省 baseline）
     const sid = scenarioId || BASELINE_SCENARIO_ID;
+    const window = resolveGapWindow({ startDate: dates.startDate, endDate: dates.endDate });
 
-    // Get capacity gaps data（场景切片原语）
-    const capacityGapsRaw = await roleCapacityGaps(this.db, sid) as CapacityGapRow[];
+    // 各角色：窗口合计、按 角色 × 月 不抵消的缺口 / 富余、最缺的月份与状态（calc/roleGaps.ts）
+    const capacityGaps = await roleCapacityGaps(this.db, sid, window);
 
-    // Calculate gap percentage and status for each role
-    const capacityGaps: ExtendedCapacityGap[] = capacityGapsRaw.map((gap) => {
-      const demandVsCapacity = (gap.total_demand_fte || 0) - (gap.total_capacity_fte || 0);
-      const gapPercentage = gap.total_capacity_fte > 0
-        ? (demandVsCapacity / gap.total_capacity_fte) * 100
-        : (gap.total_demand_fte > 0 ? 100 : 0);
-
-      let status: string;
-      if (demandVsCapacity > 0.5) {
-        status = 'GAP';
-      } else if (demandVsCapacity > 0) {
-        status = 'TIGHT';
-      } else {
-        status = 'OK';
-      }
-
-      return {
-        ...gap,
-        gap_percentage: Math.round(gapPercentage * 100) / 100,
-        demand_vs_capacity: Math.round(demandVsCapacity * 100) / 100,
-        status,
-      };
-    }).sort((a, b) => b.gap_percentage - a.gap_percentage);
-
-    // Get project health data
+    // 项目健康（按全部时间的投入比例分档，不看日期）——只供"需要关注的项目"清单使用
     const projectHealth = await this.db('project_health_view')
       .select('*')
       .orderBy('total_allocation_percentage', 'asc') as ProjectHealthRow[];
 
-    // Get project demands（场景切片；缺省 baseline 不再全量叠加）
-    let projectDemandsQuery = this.db('project_demands_view')
-      .select('*')
-      .where('time_status', '!=', 'PAST');
-    const scenarioType = await this.getScenarioType(sid);
-    projectDemandsQuery = this.applyScenarioFilter(projectDemandsQuery, sid, undefined, scenarioType);
-    const projectDemands = await projectDemandsQuery;
+    // 危险角色：状态为缺口，且最缺月份的缺口超过该月产能的一半
+    const criticalRoleGaps = capacityGaps.filter((gap) => gap.status === 'GAP' && gap.peak_shortage_pct > 50);
 
-    // Calculate projects with unmet demands
-    const criticalProjectGaps = this.calculateProjectsWithUnmetDemands(projectDemands, projectHealth);
-
-    // Identify critical role gaps
-    const criticalRoleGaps = capacityGaps.filter((gap) => gap.status === 'GAP' && gap.gap_percentage > 50);
-
-    // Calculate summary metrics
-    const totalGapHours = capacityGaps.reduce((sum, gap) => {
-      const demandVsCapacity = (gap.total_demand_fte || 0) - (gap.total_capacity_fte || 0);
-      return sum + Math.max(0, demandVsCapacity) * 8 * 5;
-    }, 0);
-
-    const unutilizedHours = capacityGaps.reduce((sum, gap) => {
-      const demandVsCapacity = (gap.total_demand_fte || 0) - (gap.total_capacity_fte || 0);
-      return sum + Math.max(0, -demandVsCapacity) * 8 * 5;
-    }, 0);
+    // 还没分配给人的开放池需求（窗口内已排期的折成工时；没填时间的按人数披露）
+    const { criticalProjectGaps, unscheduled } = await this.projectGapsInWindow(sid, window);
 
     // I27（2026-11-24）：按月总缺口 = 当月需求（分摊口径，generateDemandTimeline）− 当月产能
     // （calculateCapacityTimeline），两条都是真实计算；gap_hours > 0 表示需求超过产能。
-    // 没给日期窗口时，产能取需求时间线覆盖的那几个月（与需求同一窗口）。
-    const demandTimeline = await this.generateDemandTimeline({ ...dates, scenarioId: sid });
-    const firstPeriod = demandTimeline[0]?.month;
-    const lastPeriod = demandTimeline[demandTimeline.length - 1]?.month;
-    const capacityStart = dates.startDate ?? (firstPeriod ? `${firstPeriod}-01` : undefined);
-    const capacityEnd = dates.endDate
-      ?? (lastPeriod ? toISODateLocal(new Date(Number(lastPeriod.slice(0, 4)), Number(lastPeriod.slice(5)), 0)) : undefined);
-    const capacityTimeline = await this.calculateCapacityTimeline(capacityStart, capacityEnd);
+    // I28：时间线与上面的角色数字用同一个解析后的窗口（只给一个日期时整体回默认规划窗口）。
+    const demandTimeline = await this.generateDemandTimeline({ ...window, scenarioId: sid });
+    const capacityTimeline = await this.calculateCapacityTimeline(window.startDate, window.endDate);
 
     const periods = [...new Set([...demandTimeline.map((entry) => entry.month), ...capacityTimeline.map((entry) => entry.period)])].sort();
     const demandByPeriod = new Map(demandTimeline.map((entry) => [entry.month, entry.total_hours]));
@@ -470,10 +450,15 @@ export class ReportDataService {
       criticalProjectGaps,
       timeline,
       summary: {
-        totalGapHours: Math.round(totalGapHours * 100) / 100,
+        // 各角色各月缺口 / 富余之和（不抵消），窗口内的小时
+        totalGapHours: round2(capacityGaps.reduce((sum, gap) => sum + gap.shortage_hours, 0)),
+        unutilizedHours: round2(capacityGaps.reduce((sum, gap) => sum + gap.surplus_hours, 0)),
         projectsWithGaps: criticalProjectGaps.length,
-        rolesWithGaps: criticalRoleGaps.length,
-        unutilizedHours: Math.round(unutilizedHours * 100) / 100,
+        rolesWithGaps: capacityGaps.filter((gap) => gap.status === 'GAP').length,
+        // 没填起止时间的需求（全职当量合计，实名 + 开放池）——与仪表盘、产能页同一个数
+        unscheduled_demand_fte: round2(capacityGaps.reduce((sum, gap) => sum + gap.unscheduled_demand_fte, 0)),
+        unscheduled,
+        window,
       },
     };
   }
@@ -611,27 +596,6 @@ export class ReportDataService {
     return health;
   }
 
-  private categorizeCapacityGaps(
-    capacityGapsData: Array<{ total_demand_fte?: number; total_capacity_fte?: number }>
-  ): { GAP: number; TIGHT: number; OK: number } {
-    let gapRoles = 0;
-    let okRoles = 0;
-    let tightRoles = 0;
-
-    capacityGapsData.forEach((role) => {
-      const demandVsCapacity = (role.total_demand_fte as number) - (role.total_capacity_fte as number);
-      if (demandVsCapacity > 0.5) {
-        gapRoles++;
-      } else if (demandVsCapacity > 0) {
-        tightRoles++;
-      } else {
-        okRoles++;
-      }
-    });
-
-    return { GAP: gapRoles, TIGHT: tightRoles, OK: okRoles };
-  }
-
   private calculateUtilizationStats(
     personUtilizationData: Record<string, unknown>[]
   ): Record<string, number> {
@@ -756,21 +720,6 @@ export class ReportDataService {
     });
   }
 
-  private addGapStatus(gaps: CapacityGapRow[]): (CapacityGapRow & { status: string })[] {
-    return gaps.map((role) => {
-      const demandVsCapacity = (role.total_demand_fte || 0) - (role.total_capacity_fte || 0);
-      let status: string;
-      if (demandVsCapacity > 0.5) {
-        status = 'GAP';
-      } else if (demandVsCapacity > 0) {
-        status = 'TIGHT';
-      } else {
-        status = 'OK';
-      }
-      return { ...role, status };
-    });
-  }
-
   /**
    * 容量时间线（2026-10-16 缺口①重写）。旧实现四宗罪：每月写死 22 天
    * （查 1 个工作日也回 176h）、可用率 `|| 100` 回退（显式 0% 被吞）、
@@ -780,9 +729,10 @@ export class ReportDataService {
    */
   async calculateCapacityTimeline(startDate?: string, endDate?: string): Promise<TimelineEntry[]> {
     // 默认窗口与客户端 utils/date.ts 对齐（IP-02e/U10）：本月 1 日 ~ 未来三个月末
-    const now = new Date();
-    const startISO = startDate ?? toISODateLocal(new Date(now.getFullYear(), now.getMonth(), 1));
-    const endISO = endDate ?? toISODateLocal(new Date(now.getFullYear(), now.getMonth() + 4, 0)); // +4 月的第 0 日 = +3 月末
+    // （defaultPlanningWindow：角色缺口、仪表盘与这里共用同一个默认窗口，I28）
+    const defaults = defaultPlanningWindow();
+    const startISO = startDate ?? defaults.startDate;
+    const endISO = endDate ?? defaults.endDate;
 
     const people = await this.db('people')
       .select('id', 'name', 'default_hours_per_day', 'default_availability_percentage')
@@ -829,56 +779,92 @@ export class ReportDataService {
     return entries;
   }
 
-  private calculateProjectsWithUnmetDemands(
-    projectDemands: Record<string, unknown>[],
-    projectHealth: ProjectHealthRow[]
-  ): UnmetDemandProject[] {
-    const projectsWithGaps: UnmetDemandProject[] = [];
+  /**
+   * 项目级缺口（I28）= 还没分配给人的开放池需求。
+   * - 窗口内有起止时间的：按与窗口相交的工作日折成工时；
+   * - 没填时间的：没有工时，按人数（FTE）计入并单独返回给页面披露——不静默丢掉；
+   * - 窗口内已有实名分配工时的项目记 UNDER_COVERED，否则记 UNASSIGNED。
+   *
+   * 旧规则（"实名占比低于 80% 才算缺口"，且用"全部时间的实名合计"比"未过去的需求数"）
+   * 去掉：只要还有没分配的需求就是缺口。
+   */
+  private async projectGapsInWindow(
+    scenarioId: string,
+    window: { startDate: string; endDate: string }
+  ): Promise<{ criticalProjectGaps: UnmetDemandProject[]; unscheduled: UnscheduledDemandSummary }> {
+    const poolRows = await this.db('project_pool_demands as pmd')
+      .join('projects as p', 'pmd.project_id', 'p.id')
+      .where('pmd.status', 'open')
+      .where('p.include_in_demand', 1)
+      .select(
+        'pmd.project_id',
+        'p.name as project_name',
+        'pmd.headcount',
+        'pmd.start_date',
+        'pmd.end_date',
+        'p.aspiration_start',
+        'p.aspiration_finish'
+      );
 
-    // Group demands by project_id
-    const demandsByProject = projectDemands.reduce((acc: Record<string, Record<string, unknown>[]>, demand) => {
-      const projectId = demand.project_id as string;
-      if (!acc[projectId]) {
-        acc[projectId] = [];
-      }
-      acc[projectId].push(demand);
-      return acc;
-    }, {});
-
-    for (const [projectId, demandsRaw] of Object.entries(demandsByProject)) {
-      const demands = demandsRaw as Record<string, unknown>[];
-      const projectHealthRecord = projectHealth.find((p) => p.project_id === projectId);
-
-      if (!projectHealthRecord || projectHealthRecord.allocation_health === 'UNASSIGNED') {
-        projectsWithGaps.push({
-          project_id: projectId,
-          project_name: (demands[0]?.project_name as string) || 'Unknown',
-          gap_type: 'UNASSIGNED',
-          unmet_demands: demands.length,
-          total_demand_percentage: demands.reduce((sum, d) =>
-            sum + ((d.allocation_percentage as number) || 0), 0),
-        });
-        continue;
-      }
-
-      const totalDemandPercentage = demands.reduce((sum, d) =>
-        sum + ((d.allocation_percentage as number) || 0), 0);
-      const actualAllocation = projectHealthRecord.total_allocation_percentage || 0;
-
-      if (totalDemandPercentage > 0 && (actualAllocation / totalDemandPercentage) < 0.8) {
-        projectsWithGaps.push({
-          project_id: projectId,
-          project_name: (demands[0]?.project_name as string) || 'Unknown',
-          gap_type: 'UNDER_COVERED',
-          unmet_demands: demands.length,
-          total_demand_percentage: totalDemandPercentage,
-          actual_allocation_percentage: actualAllocation,
-          coverage_ratio: actualAllocation / totalDemandPercentage,
-        });
-      }
+    // 窗口内各项目的实名分配工时（用来区分 UNDER_COVERED / UNASSIGNED）
+    const demandRows = await fetchDemandRowsInWindow(this.db, scenarioId, window);
+    const namedHoursByProject = new Map<string, number>();
+    for (const row of demandRows) {
+      if (row.source_type === 'pool' || !row.start_date || !row.end_date) continue;
+      const hours = demandHoursInWindow(
+        row.allocation_percentage,
+        row.start_date,
+        row.end_date,
+        window.startDate,
+        window.endDate
+      );
+      namedHoursByProject.set(row.project_id, (namedHoursByProject.get(row.project_id) ?? 0) + hours);
     }
 
-    return projectsWithGaps;
+    const byProject = new Map<string, { name: string; openDemands: number; unassignedHours: number; unscheduledFte: number }>();
+    const unscheduled: UnscheduledDemandSummary = { projects: 0, demands: 0, fte: 0 };
+    const unscheduledProjects = new Set<string>();
+    for (const row of poolRows as Array<Record<string, unknown>>) {
+      const projectId = String(row.project_id);
+      let acc = byProject.get(projectId);
+      if (!acc) {
+        acc = { name: String(row.project_name ?? ''), openDemands: 0, unassignedHours: 0, unscheduledFte: 0 };
+        byProject.set(projectId, acc);
+      }
+      const headcount = Number(row.headcount) || 0;
+      acc.openDemands += 1;
+
+      const start = (row.start_date as string | null) ?? (row.aspiration_start as string | null);
+      const end = (row.end_date as string | null) ?? (row.aspiration_finish as string | null);
+      if (start && end) {
+        acc.unassignedHours += demandHoursInWindow(headcount * 100, start, end, window.startDate, window.endDate);
+      } else {
+        acc.unscheduledFte += headcount;
+        unscheduled.demands += 1;
+        unscheduled.fte += headcount;
+        unscheduledProjects.add(projectId);
+      }
+    }
+    unscheduled.projects = unscheduledProjects.size;
+    unscheduled.fte = round2(unscheduled.fte);
+
+    const windowWorkdays = workdaysBetween(window.startDate, window.endDate);
+    const windowFteHours = windowWorkdays * HOURS_PER_WORKDAY;
+    const criticalProjectGaps: UnmetDemandProject[] = [...byProject.entries()]
+      .filter(([, acc]) => acc.unassignedHours > 1e-6 || acc.unscheduledFte > 0)
+      .map(([projectId, acc]) => ({
+        project_id: projectId,
+        project_name: acc.name,
+        gap_type: (namedHoursByProject.get(projectId) ?? 0) > 0 ? 'UNDER_COVERED' as const : 'UNASSIGNED' as const,
+        open_demands: acc.openDemands,
+        unassigned_hours: round2(acc.unassignedHours),
+        unscheduled_fte: round2(acc.unscheduledFte),
+        // 窗口平均的未分配全职当量：已排期部分 = 工时 / (8 × 窗口工作日)，未排期部分就是人数
+        unassigned_fte: round2(acc.unscheduledFte + (windowFteHours > 0 ? acc.unassignedHours / windowFteHours : 0)),
+      }))
+      .sort((a, b) => b.unassigned_fte - a.unassigned_fte || a.project_name.localeCompare(b.project_name));
+
+    return { criticalProjectGaps, unscheduled };
   }
 
   /**

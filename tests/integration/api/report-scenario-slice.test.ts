@@ -6,17 +6,17 @@
  * dashboard 缺口/容量/需求报表数字翻倍（0.6 FTE→1.2，探针红证）。
  *
  * 本套件三层断言：
- *  A. baseline 对等（评审 R3）：无分支种子上 roleCapacityGaps(db, BASELINE)
- *     与现行 capacity_gaps_view 逐列相等——内联 CTE 抄写漂移（漏 0.8 折扣/
- *     漏 pool 求和）会两侧同错相消，必须用视图做天然基准。
+ *  A. baseline 切片对等：roleCapacityGaps(db, BASELINE, 项目整段) 的需求 / 产能等于手算值
+ *     （旧表轨道 + baseline 场景行 + 开放池；产能 = 人 × 8 小时 × 可用率）。I28 起原语按
+ *     日期范围统计，capacity_gaps_view 不看时间、不再是基准——窗口取项目整段时，窗口平均
+ *     FTE 正好等于投入比例之和。
  *  B. 分支不变性（G1 主体）：建未改动分支前后，dashboard/capacity/gaps/demand
  *     （缺省头）数字逐一相等。修复前必红。
  *  C. 头接线：显式 baseline 头 ≡ 缺省头；branch 头对分支改动敏感（防"切片恒
  *     baseline"这类反向错误）。
  *
  * 变异自证（人工，记录于台账）：把 roleCapacityGaps 需求侧换回
- * capacity_gaps_view 全场景求和 → B 段红；把 role_capacity CTE 的
- * Contractor 0.8 折扣删掉 → A 段红。
+ * capacity_gaps_view 全场景求和 → B 段红；去掉开放池需求 → A 段红。
  */
 import { describe, test, expect, beforeAll, beforeEach, jest } from '@jest/globals';
 import express from 'express';
@@ -95,22 +95,15 @@ async function createUnchangedBranch(): Promise<void> {
 
 const round6 = (v: unknown) => Math.round(Number(v) * 1e6) / 1e6;
 
-/** 统一列裁剪：只比较两个来源共有的口径列（防视图/原语列序漂移误伤） */
-function pickGapColumns(row: Record<string, unknown>) {
-  return {
-    role_id: row.role_id,
-    role_name: row.role_name,
-    people_count: Number(row.people_count),
-    total_capacity_fte: round6(row.total_capacity_fte),
-    total_capacity_hours: round6(row.total_capacity_hours),
-    total_demand_fte: round6(row.total_demand_fte),
-    total_demand_hours: round6(row.total_demand_hours),
-    capacity_gap_fte: round6(row.capacity_gap_fte),
-    capacity_gap_hours: round6(row.capacity_gap_hours),
-    people_with_reduced_availability: Number(row.people_with_reduced_availability),
-    status: row.status,
-  };
-}
+/** 种子项目的整段（aspiration 2026-01-05 ~ 2026-12-31），259 个工作日（按日历手数） */
+const SPAN = { startDate: '2026-01-05', endDate: '2026-12-31' };
+const SPAN_WORKDAYS = 259;
+
+const roleRow = (rows: Awaited<ReturnType<typeof roleCapacityGaps>>, roleId: string) => {
+  const row = rows.find((r) => r.role_id === roleId);
+  if (!row) throw new Error(`role ${roleId} missing`);
+  return row;
+};
 
 beforeAll(async () => {
   // ── 种子：1 角色 × 2 人（FTE + Contractor 各 100%/8h）× 1 项目
@@ -192,61 +185,46 @@ beforeEach(async () => {
 });
 
 describe('G1 报表读侧场景切片（D15/EXP-B09）', () => {
-  test('A. baseline 对等：roleCapacityGaps(BASELINE) 与 capacity_gaps_view 逐列相等', async () => {
-    const fresh = await roleCapacityGaps(db, BASELINE_SCENARIO_ID);
-    const view = (await db('capacity_gaps_view').select('*')) as Array<Record<string, unknown>>;
+  test('A. baseline 切片 = 旧表轨道 + baseline 场景行 + 开放池需求；产能 = 人 × 8 小时 × 可用率', async () => {
+    // 窗口取项目整段：所有需求都铺满窗口，窗口平均 FTE 正好等于投入比例之和
+    const mine = roleRow(await roleCapacityGaps(db, BASELINE_SCENARIO_ID, SPAN), ROLE_ID);
 
-    const freshSorted = fresh.map(pickGapColumns).sort((a, b) => String(a.role_id).localeCompare(String(b.role_id)));
-    const viewSorted = view.map(pickGapColumns).sort((a, b) => String(a.role_id).localeCompare(String(b.role_id)));
-
-    expect(freshSorted).toEqual(viewSorted);
-    // 非空断言防"空库空对空"假绿：角色行存在且容量含 Contractor 0.8 折扣（1.0 + 0.8）
-    const mine = fresh.find((r) => r.role_id === ROLE_ID)!;
     expect(mine.people_count).toBe(2);
-    expect(round6(mine.total_capacity_fte)).toBe(1.8);
     // 需求 = 0.5 + 0.3 + 开放池 0.5 = 1.3
-    expect(round6(mine.total_demand_fte)).toBe(1.3);
+    expect(mine.total_demand_fte).toBeCloseTo(1.3, 3);
+    expect(mine.total_demand_hours).toBeCloseTo(1.3 * SPAN_WORKDAYS * 8, 1);
+    // 产能 = 2 人 × 8 小时 × 100%。I28 起不再给 Contractor 乘 0.8——权威产能口径里没有
+    // 这个折扣，降时要写在人员的可用率上
+    expect(mine.total_capacity_fte).toBeCloseTo(2, 3);
+    expect(mine.total_capacity_hours).toBeCloseTo(2 * SPAN_WORKDAYS * 8, 1);
+    expect(mine.shortage_hours).toBe(0);
+    expect(mine.status).toBe('OK');
   });
 
-  test('A2. approved-only 家族对等（G-F2/EXP-B11）：待审批覆盖不改写角色容量线，原语≡视图', async () => {
-    // 覆盖今天、未批准的 50% 降时申请——容量线必须等于"无覆盖"基线（1.8 FTE/16h）
-    const today = new Date().toISOString().slice(0, 10);
-    const shift = (days: number) => {
-      const d = new Date(`${today}T00:00:00Z`);
-      d.setUTCDate(d.getUTCDate() + days);
-      return d.toISOString().slice(0, 10);
-    };
+  test('A2. approved-only 家族（G-F2/EXP-B11）：待审批覆盖不折减角色产能，批准后才折减', async () => {
     const overrideId = 'i01v-pending-override';
     await db('person_availability_overrides').insert({
       id: overrideId,
       person_id: PERSON_FTE,
-      start_date: shift(-5),
-      end_date: shift(5),
+      start_date: SPAN.startDate,
+      end_date: SPAN.endDate,
       availability_percentage: 50,
       reason: 'pending leave request',
       is_approved: false,
     });
     try {
-      const fresh = await roleCapacityGaps(db, BASELINE_SCENARIO_ID);
-      const view = (await db('capacity_gaps_view').select('*')) as Array<Record<string, unknown>>;
-      const mine = fresh.find((r) => r.role_id === ROLE_ID)!;
-      const viewMine = view.find((r) => r.role_id === ROLE_ID)!;
+      const pending = roleRow(await roleCapacityGaps(db, BASELINE_SCENARIO_ID, SPAN), ROLE_ID);
+      // 待审批不折减：仍是 2.0 FTE，无"降时人数"
+      expect(pending.total_capacity_fte).toBeCloseTo(2, 3);
+      expect(pending.total_capacity_hours).toBeCloseTo(2 * SPAN_WORKDAYS * 8, 1);
+      expect(pending.people_with_reduced_availability).toBe(0);
 
-      // 待审批不折减：仍是 1.0 + 0.8 = 1.8 FTE / 16h，无"降时人数"
-      expect(round6(mine.total_capacity_fte)).toBe(1.8);
-      expect(round6(mine.total_capacity_hours)).toBe(16);
-      expect(Number(mine.people_with_reduced_availability)).toBe(0);
-      // 视图同口径（077），两侧逐列相等
-      expect(pickGapColumns(mine as never)).toEqual(pickGapColumns(viewMine));
-
-      // 批准后才折减：FTE 0.5 + Contractor 0.8 = 1.3 FTE / 12h——证明夹具确实命中 join
+      // 批准后才折减：FTE 0.5 + Contractor 1.0 = 1.5——证明夹具确实命中
       await db('person_availability_overrides').where({ id: overrideId }).update({ is_approved: true });
-      const approved = (await roleCapacityGaps(db, BASELINE_SCENARIO_ID)).find((r) => r.role_id === ROLE_ID)!;
-      const approvedView = (await db('capacity_gaps_view').where({ role_id: ROLE_ID }).first()) as Record<string, unknown>;
-      expect(round6(approved.total_capacity_fte)).toBe(1.3);
-      expect(round6(approved.total_capacity_hours)).toBe(12);
-      expect(Number(approved.people_with_reduced_availability)).toBe(1);
-      expect(pickGapColumns(approved as never)).toEqual(pickGapColumns(approvedView));
+      const approved = roleRow(await roleCapacityGaps(db, BASELINE_SCENARIO_ID, SPAN), ROLE_ID);
+      expect(approved.total_capacity_fte).toBeCloseTo(1.5, 3);
+      expect(approved.total_capacity_hours).toBeCloseTo(1.5 * SPAN_WORKDAYS * 8, 1);
+      expect(approved.people_with_reduced_availability).toBe(1);
     } finally {
       await db('person_availability_overrides').where({ id: overrideId }).del();
     }
@@ -269,9 +247,16 @@ describe('G1 报表读侧场景切片（D15/EXP-B09）', () => {
     expect(after.capacity).toEqual(before.capacity);
     expect(after.gaps).toEqual(before.gaps);
     expect(after.demand).toEqual(before.demand);
-    // 非空断言：baseline 数字本体（0.5+0.3+0.5=1.3 FTE）不因分支翻倍
+    // 非空断言：baseline 数字本体不因分支翻倍。窗口取项目整段时，窗口平均 FTE 正好是
+    // 0.5 + 0.3 + 开放池 0.5；未改动的分支与 baseline 逐字段相等
     const role = after.capacity.capacityGaps.find((g) => g.role_id === ROLE_ID)!;
-    expect(round6(role.total_demand_fte)).toBe(1.3);
+    expect(role.total_demand_hours).toBeGreaterThan(0);
+    const [baselineRow, branchRow] = await Promise.all([
+      roleCapacityGaps(db, BASELINE_SCENARIO_ID, SPAN).then((rows) => roleRow(rows, ROLE_ID)),
+      roleCapacityGaps(db, BRANCH_ID, SPAN).then((rows) => roleRow(rows, ROLE_ID)),
+    ]);
+    expect(baselineRow.total_demand_fte).toBeCloseTo(1.3, 3);
+    expect(branchRow).toEqual(baselineRow);
   });
 
   test('C. 头接线：显式 baseline 头 ≡ 缺省头；branch 头对分支改动敏感', async () => {
@@ -284,18 +269,20 @@ describe('G1 报表读侧场景切片（D15/EXP-B09）', () => {
     expect(explicitBaseline.status).toBe(200);
     expect(explicitBaseline.body.data).toEqual(defaultResp.body.data);
 
-    // 建分支并给分支追加一条 100% 分配——只应影响 branch 头
+    // 建分支并给分支追加 5 条 100% 分配——只应影响 branch 头
     await createUnchangedBranch();
-    await db('scenario_project_assignments').insert({
-      id: `${BRANCH_ID}-extra`,
-      scenario_id: BRANCH_ID,
-      project_id: PROJECT_ID,
-      person_id: PERSON_FTE,
-      role_id: ROLE_ID,
-      allocation_percentage: 100,
-      status: 'active',
-      change_type: 'added',
-    });
+    for (let i = 0; i < 5; i += 1) {
+      await db('scenario_project_assignments').insert({
+        id: `${BRANCH_ID}-extra-${i}`,
+        scenario_id: BRANCH_ID,
+        project_id: PROJECT_ID,
+        person_id: PERSON_FTE,
+        role_id: ROLE_ID,
+        allocation_percentage: 100,
+        status: 'active',
+        change_type: 'added',
+      });
+    }
 
     const baselineAfter = await request.get('/api/reporting/demand');
     const branchAfter = await request
@@ -307,14 +294,15 @@ describe('G1 报表读侧场景切片（D15/EXP-B09）', () => {
       defaultResp.body.data.summary.total_hours
     );
 
-    // dashboard 缺口同样分支敏感（branch 下需求侧变，GAP 档位变化可观测）
-    const dashboardBranch = await request
-      .get('/api/reporting/dashboard')
-      .set('X-Scenario-Id', BRANCH_ID);
+    // dashboard 缺口同样分支敏感：分支在缺省窗口内多出 5 FTE 需求 → 该角色 GAP，
+    // baseline 仍 OK；两边统计的是同一个默认窗口
+    const [dashboardDefault, dashboardBranch] = await Promise.all([
+      request.get('/api/reporting/dashboard'),
+      request.get('/api/reporting/dashboard').set('X-Scenario-Id', BRANCH_ID),
+    ]);
     expect(dashboardBranch.status).toBe(200);
-    expect(dashboardBranch.body.data.capacityGaps).not.toEqual(
-      defaultResp.status === 200 ? (await request.get('/api/reporting/dashboard')).body.data.capacityGaps : null
-    );
+    expect(dashboardBranch.body.data.capacityGaps.GAP).toBe(dashboardDefault.body.data.capacityGaps.GAP + 1);
+    expect(dashboardBranch.body.data.capacity_window).toEqual(dashboardDefault.body.data.capacity_window);
   });
 
   test('D. baseline 场景行缺失（迁移-only/恢复库态）：旧表轨道行仍计入缺省需求报表', async () => {
@@ -356,7 +344,7 @@ describe('G1 报表读侧场景切片（D15/EXP-B09）', () => {
     }
   });
 
-  test('E. 旧表轨道兼容（I01y/#1）：baseline 角色缺口 ⊇ 旧表 active 行且与视图对等；分支保持独立切片', async () => {
+  test('E. 旧表轨道兼容（I01y/#1）：baseline 计入旧表 active 行；分支保持独立切片', async () => {
     // 恢复库/legacy 部署态：旧表 project_assignments 有真实分配（运行时正常库为 0）。
     // 055 视图需求侧含 epa.scenario_id IS NULL 的旧表行；roleGaps 原语必须同口径，
     // 否则需求报表/利用率可见而角色缺口为 0（Codex 复评 #1）。
@@ -373,19 +361,15 @@ describe('G1 报表读侧场景切片（D15/EXP-B09）', () => {
     });
 
     try {
-      const fresh = await roleCapacityGaps(db, BASELINE_SCENARIO_ID);
-      const mine = fresh.find((r) => r.role_id === ROLE_ID)!;
-      const view = (await db('capacity_gaps_view').where({ role_id: ROLE_ID }).first()) as Record<string, unknown>;
+      const mine = roleRow(await roleCapacityGaps(db, BASELINE_SCENARIO_ID, SPAN), ROLE_ID);
 
-      // baseline = spa 0.8 + 旧表 0.2 + 开放池 0.5 = 1.5（视图同口径）
-      expect(round6(mine.total_demand_fte)).toBe(1.5);
-      expect(round6(mine.total_demand_fte)).toBe(round6(view.total_demand_fte));
+      // baseline = spa 0.8 + 旧表 0.2 + 开放池 0.5 = 1.5（窗口 = 整段，窗口平均 FTE 即投入比例之和）
+      expect(mine.total_demand_fte).toBeCloseTo(1.5, 3);
 
       // 分支 = 纯场景切片（复制 spa 0.8 + 池 0.5 = 1.3），不含全局旧表行
       await createUnchangedBranch();
-      const branch = await roleCapacityGaps(db, BRANCH_ID);
-      const branchMine = branch.find((r) => r.role_id === ROLE_ID)!;
-      expect(round6(branchMine.total_demand_fte)).toBe(1.3);
+      const branchMine = roleRow(await roleCapacityGaps(db, BRANCH_ID, SPAN), ROLE_ID);
+      expect(branchMine.total_demand_fte).toBeCloseTo(1.3, 3);
     } finally {
       await db('project_assignments').where({ id: 'i01y-legacy-pa-1' }).del();
     }

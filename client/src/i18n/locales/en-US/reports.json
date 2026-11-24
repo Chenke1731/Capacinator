@@ -82,9 +82,13 @@
     "headers": {
       "dailyHours": "Daily Hours",
       "availability": "Availability",
-      "totalCapacityHrs": "Total Capacity",
+      "totalCapacityHrs": "Capacity",
       "utilizedHrs": "Utilized",
-      "availableHrs": "Available"
+      "availableHrs": "Available",
+      "demandHrs": "Demand",
+      "shortageHrs": "Shortage",
+      "surplusHrs": "Surplus",
+      "peakShortageMonth": "Worst Month"
     },
     "summary": {
       "totalCapacity": "Total Capacity",
@@ -96,15 +100,17 @@
       "description": "No people or capacity information is available for the selected date range.",
       "addPeople": "Add people"
     },
+    "unscheduledNote": "{{value}} FTE of demand has no start or end date and is not included in the hours on this tab.",
     "charts": {
       "byPerson": "Daily Hours by Person",
-      "byRole": "Daily Capacity by Role",
+      "byRole": "Capacity by Role (Selected Range)",
+      "byRoleHint": "Capacity per role within the selected date range, in hours.",
       "trend": "Capacity Trend Over Time",
       "noTrend": "No timeline data — trend cannot be generated"
     },
     "tables": {
       "peopleOverview": "People Capacity Overview",
-      "roleAnalysis": "Role Capacity Analysis (hrs/day)"
+      "roleAnalysis": "Role Capacity Analysis (Hours in Selected Range)"
     }
   },
   "utilization": {
@@ -172,9 +178,14 @@
       "title": "No Capacity Gaps Found",
       "description": "Great! Your capacity matches demand perfectly for the selected date range."
     },
+    "basisNote": "Cards and bar charts cover the selected date range. Shortages are counted per role and per month; surpluses in other roles or months never offset them.",
+    "unscheduledNote": "{{projects}} project(s) have {{demands}} open demand(s) without dates ({{fte}} FTE in total): counted in the project count, not in the hours.",
     "charts": {
       "byProject": "Gaps by Project",
+      "byProjectHint": "Unassigned open demand per project, in FTE averaged over the selected range; undated demand counts at its headcount.",
+      "noProjectGaps": "No unassigned open demand in the selected date range",
       "byRole": "Gaps by Role",
+      "byRoleHint": "Sum of each role's monthly shortages within the selected range; 0 means no month is short.",
       "trend": "Monthly Gap Trend",
       "trendHint": "Gap = demand − capacity per month, in hours, summed over all roles. Above the zero line means demand exceeds capacity.",
       "noTrend": "No timeline data — trend cannot be generated"
@@ -182,18 +193,21 @@
     "series": {
       "demand": "Demand",
       "capacity": "Capacity",
-      "gap": "Gap"
+      "gap": "Gap",
+      "unassigned": "Unassigned Demand"
     },
     "actionable": {
       "projects": "Actionable Projects",
-      "criticalProjects": "Projects with Critical Gaps",
-      "coveredProjects": "Projects with Adequate Coverage",
+      "openDemandProjects": "Projects with Unassigned Demand",
       "roles": "Actionable Roles",
       "criticalRoles": "Roles with Critical Shortages",
       "adequateRoles": "Roles with Adequate Capacity"
     },
-    "percentAllocated": "{{value}}% allocated",
-    "hoursShort": "{{value}} hours short",
+    "projectGapScheduled": "{{fte}} FTE of unassigned demand (average over the selected range)",
+    "projectGapUndated": "{{fte}} FTE of unassigned demand without dates",
+    "projectGapMixed": "{{fte}} FTE of unassigned demand, {{unscheduled}} FTE of it without dates",
+    "hoursShortWithPeak": "{{value}} hours short (worst in {{month}})",
+    "unscheduledRoleNote": "plus {{value}} FTE of demand without dates",
     "hoursExcess": "{{value}} hours excess capacity"
   },
   "scenario": {

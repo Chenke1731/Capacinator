@@ -1,5 +1,10 @@
 import { RolesController } from '../RolesController.js';
 import { createMockDb, flushPromises } from './helpers/mockDb.js';
+import { roleCapacityGaps } from '../../../services/calc/roleGaps.js';
+
+// I28：缺口原语改为按日期范围计算（多步查询 + 内存矩阵），控制器单测只钉接线；
+// 真库断言在 tests/integration/api/role-gaps-window.test.ts
+jest.mock('../../../services/calc/roleGaps.js', () => ({ roleCapacityGaps: jest.fn() }));
 
 const mockLogger = {
   info: jest.fn(),
@@ -467,51 +472,43 @@ describe('RolesController', () => {
   });
 
   describe('getCapacityGaps - Get Capacity Gaps', () => {
-    it('retrieves capacity gaps from view', async () => {
-      // I01v/D15：改吃 roleCapacityGaps 原语（场景切片），旧视图/死列
-      // orderBy('gap_fte') 退役——原语行按 capacity_gap_fte 降序返回
-      const mockGaps = [
-        { role_id: 'role-1', role_name: 'Software Engineer', capacity_gap_fte: -5.5 },
-        { role_id: 'role-2', role_name: 'Product Manager', capacity_gap_fte: -2.0 }
-      ];
+    const roleCapacityGapsMock = roleCapacityGaps as jest.Mock;
 
-      mockDb.raw = jest.fn().mockResolvedValue(mockGaps);
+    it('按场景头取角色缺口（默认规划窗口），原语顺序原样返回，按信封包装', async () => {
+      // I01v/D15：场景切片原语。I28：窗口 = 默认规划窗口，缺口最大的角色在前（原语已排序），
+      // 并按信封规范返回（此前是裸数组）。场景切片本身（baseline 并入旧表行、分支不掺）
+      // 由 tests/integration/api/report-scenario-slice.test.ts 用真库钉住。
+      const mockGaps = [
+        { role_id: 'role-1', role_name: 'Software Engineer', shortage_hours: 5.5 },
+        { role_id: 'role-2', role_name: 'Product Manager', shortage_hours: 0 }
+      ];
+      roleCapacityGapsMock.mockResolvedValue(mockGaps);
 
       await controller.getCapacityGaps(mockReq, mockRes);
       await flushPromises();
 
-      expect(mockDb.raw).toHaveBeenCalledTimes(1);
-      expect(String((mockDb.raw as jest.Mock).mock.calls[0][0])).toContain('role_capacity');
-      // 缺省场景头 = baseline（resolveScenarioId）；I01y/#1：baseline 捆绑参数
-      // includeLegacy=1（并入旧表 active 行）
-      expect((mockDb.raw as jest.Mock).mock.calls[0][1]).toEqual([
-        'baseline-0000-0000-0000-000000000000',
-        1,
-      ]);
-      // 降序：-2.0 在 -5.5 之前
-      expect(mockRes.json).toHaveBeenCalledWith([
-        expect.objectContaining({ role_id: 'role-2' }),
-        expect.objectContaining({ role_id: 'role-1' })
-      ]);
+      // 缺省场景头 = baseline（resolveScenarioId）
+      expect(roleCapacityGapsMock).toHaveBeenCalledWith(mockDb, 'baseline-0000-0000-0000-000000000000', {});
+      expect(mockRes.json).toHaveBeenCalledWith({ data: mockGaps });
     });
 
-    it('I01y/#1：分支场景 includeLegacy=0（纯切片，不掺旧表全局行）', async () => {
-      mockDb.raw = jest.fn().mockResolvedValue([]);
+    it('分支场景头透传给原语', async () => {
+      roleCapacityGapsMock.mockResolvedValue([]);
       mockReq.headers['x-scenario-id'] = 'branch-x';
 
       await controller.getCapacityGaps(mockReq, mockRes);
       await flushPromises();
 
-      expect((mockDb.raw as jest.Mock).mock.calls[0][1]).toEqual(['branch-x', 0]);
+      expect(roleCapacityGapsMock).toHaveBeenCalledWith(mockDb, 'branch-x', {});
     });
 
-    it('returns empty array when no gaps exist', async () => {
-      mockDb.raw = jest.fn().mockResolvedValue([]);
+    it('returns an empty list in the envelope when no gaps exist', async () => {
+      roleCapacityGapsMock.mockResolvedValue([]);
 
       await controller.getCapacityGaps(mockReq, mockRes);
       await flushPromises();
 
-      expect(mockRes.json).toHaveBeenCalledWith([]);
+      expect(mockRes.json).toHaveBeenCalledWith({ data: [] });
     });
   });
 

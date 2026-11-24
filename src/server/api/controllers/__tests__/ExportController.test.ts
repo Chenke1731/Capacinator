@@ -150,9 +150,15 @@ describe('ExportController', () => {
       };
 
       const mockGapsReport = {
-        summary: { totalGapHours: 320 },
+        summary: {
+          totalGapHours: 320,
+          unutilizedHours: 88,
+          unscheduled: { projects: 0, demands: 0, fte: 0 },
+          window: { startDate: '2026-11-01', endDate: '2027-02-28' },
+        },
         capacityGaps: [
-          { role_id: 'r1', role_name: 'Developer', total_demand_fte: 12, total_capacity_fte: 8, demand_vs_capacity: -4 }
+          { role_id: 'r1', role_name: 'Developer', total_demand_hours: 1056, total_capacity_hours: 1408, shortage_hours: 0, surplus_hours: 352, peak_shortage_month: null, status: 'OK' },
+          { role_id: 'r2', role_name: 'Tester', total_demand_hours: 704, total_capacity_hours: 0, shortage_hours: 704, surplus_hours: 0, peak_shortage_month: '2026-11', status: 'GAP' }
         ]
       };
 
@@ -160,6 +166,18 @@ describe('ExportController', () => {
 
       await controller.exportReportAsExcel(mockReq, mockRes);
       await flushPromises();
+
+      // I28：导出直接用后端算好的窗口内工时——此前页面、导出、后端汇总各按不同的倍数
+      // 把 FTE 换成"小时"，同一个缺口写出三种数
+      expect(mockExportFormatterService.generateExcel).toHaveBeenCalledWith('gaps', {
+        totalGap: 320,
+        unutilizedHours: 88,
+        window: { startDate: '2026-11-01', endDate: '2027-02-28' },
+        gapsByRole: [
+          { roleId: 'r1', roleName: 'Developer', demand: 1056, capacity: 1408, gap: 0, peakShortageMonth: null, status: 'OK' },
+          { roleId: 'r2', roleName: 'Tester', demand: 704, capacity: 0, gap: 704, peakShortageMonth: '2026-11', status: 'GAP' }
+        ]
+      });
 
       expect(mockRes.setHeader).toHaveBeenCalledWith(
         'Content-Disposition',
@@ -287,7 +305,7 @@ describe('ExportController', () => {
       const mockGapsReport = {
         summary: { totalGapHours: 320 },
         capacityGaps: [
-          { role_id: 'r1', role_name: 'Developer', total_demand_fte: 12, total_capacity_fte: 8, demand_vs_capacity: -4 }
+          { role_id: 'r1', role_name: 'Developer', total_demand_hours: 1056, total_capacity_hours: 1408, shortage_hours: 0, peak_shortage_month: null, status: 'OK' }
         ]
       };
 
@@ -420,7 +438,7 @@ describe('ExportController', () => {
       const mockGapsReport = {
         summary: { totalGapHours: 320 },
         capacityGaps: [
-          { role_id: 'r1', role_name: 'Developer', total_demand_fte: 12, total_capacity_fte: 8, demand_vs_capacity: -4 }
+          { role_id: 'r1', role_name: 'Developer', total_demand_hours: 1056, total_capacity_hours: 1408, shortage_hours: 0, peak_shortage_month: null, status: 'OK' }
         ]
       };
 
@@ -537,7 +555,7 @@ describe('ExportController', () => {
       expect(mockReportDataService.getDemandReport).toHaveBeenCalledWith(
         expect.objectContaining({ scenarioId: BRANCH })
       );
-      expect(mockReportDataService.getGapsAnalysis).toHaveBeenCalledWith(BRANCH);
+      expect(mockReportDataService.getGapsAnalysis).toHaveBeenCalledWith(BRANCH, { startDate: undefined, endDate: undefined });
       expect(mockReportDataService.getUtilizationReport).toHaveBeenCalledWith(
         expect.objectContaining({ scenarioId: BRANCH })
       );
@@ -563,7 +581,7 @@ describe('ExportController', () => {
       expect(mockReportDataService.getDemandReport).toHaveBeenCalledWith(
         expect.objectContaining({ scenarioId: BRANCH })
       );
-      expect(mockReportDataService.getGapsAnalysis).toHaveBeenCalledWith(BRANCH);
+      expect(mockReportDataService.getGapsAnalysis).toHaveBeenCalledWith(BRANCH, { startDate: undefined, endDate: undefined });
     });
   });
 });

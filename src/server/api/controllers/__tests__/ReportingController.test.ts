@@ -83,6 +83,8 @@ describe('ReportingController', () => {
           TIGHT: 2,
           OK: 5
         },
+        capacity_window: { startDate: '2026-11-01', endDate: '2027-02-28' },
+        capacity_unscheduled_fte: 0,
         utilization: {
           OVER_ALLOCATED: 2,
           OPTIMAL: 10,
@@ -122,6 +124,8 @@ describe('ReportingController', () => {
         },
         projectHealth: {},
         capacityGaps: { GAP: 0, TIGHT: 0, OK: 0 },
+        capacity_window: { startDate: '2026-11-01', endDate: '2027-02-28' },
+        capacity_unscheduled_fte: 0,
         utilization: {},
         overdue_reference_date: '2026-11-13',
         availability: { AVAILABLE: 0, ASSIGNED: 0, UNAVAILABLE: 0, LIMITED: 0 },

@@ -306,7 +306,7 @@ export const CHECK_STEPS = {
   // them, so `--findRelatedTests` never selects them when the source they describe
   // changes. They are selected by name whenever their inputs change (2026-11-23,
   // I24 follow-ups; I26 added the people-candidates contract).
-  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts)'] },
+  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts)'] },
   'build:client': { group: 'test', label: 'client production build', command: 'npm', args: ['run', 'build:client'] },
 };
 /**
@@ -423,13 +423,17 @@ export function classifyChangedFile(file) {
   // computed on <html>). The guard is static and reads the whole client tree.
   if (/^client\/src\/.*\.(css|ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p) && !/__tests__|__fixtures__/.test(p)) out.checks.push('css-vars');
   // The static source contract tests describe stylesheets, theme configuration, report
-  // transformations and the people-candidate helper; select them by name when those
-  // inputs change (see the step above).
+  // transformations, the people-candidate helper and the report gap-hour wiring; select
+  // them by name when those inputs change (see the step above).
   if (/^client\/src\/.*\.css$/.test(p)
     || /^client\/src\/components\/ui\/(button|select)\.tsx$/.test(p)
     || p === 'client/src/lib/theme-config.ts'
     || p === 'client/src/pages/ReportsTabContent.tsx'
+    || p === 'client/src/components/reports/GapsReport.tsx'
+    || p === 'client/src/hooks/useCriticalAlerts.ts'
     || p === 'client/src/lib/peopleOptions.ts'
+    || p === 'src/server/services/calc/roleGaps.ts'
+    || p === 'src/server/api/controllers/ExportController.ts'
     || /^client\/src\/(components\/modals\/(Project|Person)Modal|pages\/(Person|Project)New)\.tsx$/.test(p)) out.checks.push('jest:source-contracts');
   // Its own guard owns the allowed-to-rise direction: this ledger may only go
   // down, so a change re-runs the variable reference scan (I24 follow-up).
@@ -842,6 +846,10 @@ export function selfTest() {
   expectChecks('client/src/index.css', 'jest:source-contracts');
   expectChecks('client/src/components/ui/select.tsx', 'jest:source-contracts');
   expectChecks('client/src/pages/ReportsTabContent.tsx', 'jest:source-contracts');
+  expectChecks('client/src/components/reports/GapsReport.tsx', 'jest:source-contracts');
+  expectChecks('client/src/hooks/useCriticalAlerts.ts', 'jest:source-contracts');
+  expectChecks('src/server/services/calc/roleGaps.ts', 'jest:source-contracts');
+  expectChecks('src/server/api/controllers/ExportController.ts', 'jest:source-contracts');
   expectChecks('client/src/lib/peopleOptions.ts', 'jest:source-contracts');
   expectChecks('client/src/components/modals/PersonModal.tsx', 'jest:source-contracts');
   expectChecks('client/src/pages/ProjectNew.tsx', 'jest:source-contracts');

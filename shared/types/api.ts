@@ -16,6 +16,10 @@ export interface DashboardSummary {
   };
   projectHealth: Record<string, number>;
   capacityGaps: Record<string, number>;
+  /** I28：capacityGaps 统计的日期范围（默认规划窗口：本月 1 日 ~ 未来三个月末） */
+  capacity_window?: { startDate: string; endDate: string };
+  /** I28：没填起止时间的需求（全职当量合计）——不进缺口的工时，界面必须显示出来 */
+  capacity_unscheduled_fte?: number;
   utilization: Record<string, number>;
   availability: Record<string, number>;
 }

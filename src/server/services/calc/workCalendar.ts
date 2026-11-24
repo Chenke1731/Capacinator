@@ -66,6 +66,44 @@ function toISODate(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
+export interface MonthRange {
+  month: string; // 'YYYY-MM'
+  /** 该月与窗口相交的那一段（含两端），已按窗口起点 / 终点裁剪 */
+  start: string;
+  end: string;
+}
+
+/** 把窗口按自然月切开，首尾两个月只取与窗口相交的部分；无效窗口返回空 */
+export function monthRanges(startISO: string, endISO: string): MonthRange[] {
+  const a = parseDate(startISO);
+  const b = parseDate(endISO);
+  if (!a || !b || b < a) return [];
+  const ranges: MonthRange[] = [];
+  const cursor = new Date(a.getFullYear(), a.getMonth(), 1);
+  while (cursor <= b) {
+    const lastOfMonth = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
+    ranges.push({
+      month: `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}`,
+      start: toISODate(cursor >= a ? cursor : a),
+      end: toISODate(lastOfMonth <= b ? lastOfMonth : b),
+    });
+    cursor.setMonth(cursor.getMonth() + 1);
+  }
+  return ranges;
+}
+
+/**
+ * 报表的默认规划窗口：本月 1 日 ~ 未来三个月末（含）。缺省筛选、产能时间线、
+ * 角色缺口与仪表盘的产能缺口共用同一个窗口，跨页数字才对得上；
+ * 与客户端 utils/date.ts 的默认日期范围一致。
+ */
+export function defaultPlanningWindow(now: Date = new Date()): { startDate: string; endDate: string } {
+  return {
+    startDate: toISODate(new Date(now.getFullYear(), now.getMonth(), 1)),
+    endDate: toISODate(new Date(now.getFullYear(), now.getMonth() + 4, 0)), // +4 月的第 0 日 = +3 月末
+  };
+}
+
 export interface MonthBucket {
   month: string; // 'YYYY-MM'
   workdays: number;

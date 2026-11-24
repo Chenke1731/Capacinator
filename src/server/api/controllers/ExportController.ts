@@ -169,16 +169,23 @@ export class ExportController extends BaseController {
 
   private async getGapsExportData(filters: ReportFilters): Promise<ExportGapsData> {
     // I01y/#2：缺口导出同接场景头（此前无参 → 恒 baseline）
-    const report = await this.reportDataService.getGapsAnalysis(filters.scenarioId);
+    // I28：带上日期范围（没给就是默认规划窗口），直接取后端算好的窗口内工时——
+    // 此前页面按 FTE × 160、这里也 × 160、后端汇总 × 40，同一个缺口写成三种"小时"
+    const window = { startDate: filters.startDate, endDate: filters.endDate };
+    const report = await this.reportDataService.getGapsAnalysis(filters.scenarioId, window);
 
     return {
       totalGap: report.summary.totalGapHours,
+      unutilizedHours: report.summary.unutilizedHours,
+      window: report.summary.window,
       gapsByRole: report.capacityGaps.map((g) => ({
         roleId: g.role_id,
         roleName: g.role_name,
-        demand: Math.round((g.total_demand_fte || 0) * 160),
-        capacity: Math.round((g.total_capacity_fte || 0) * 160),
-        gap: Math.round((g.demand_vs_capacity || 0) * 160),
+        demand: g.total_demand_hours,
+        capacity: g.total_capacity_hours,
+        gap: g.shortage_hours,
+        peakShortageMonth: g.peak_shortage_month,
+        status: g.status,
       })),
     };
   }

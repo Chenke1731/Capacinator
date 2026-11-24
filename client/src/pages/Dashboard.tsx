@@ -372,6 +372,12 @@ export function Dashboard() {
               </div>
             ))}
           </div>
+          {/* I28：没填起止时间的需求不进缺口的工时——在仪表盘上也要说出来 */}
+          {(dashboard.capacity_unscheduled_fte ?? 0) > 0 && (
+            <p className="chart-subtitle dashboard-inline-note" role="note">
+              {t('dashboard:stats.capacityUnscheduledNote', { value: dashboard.capacity_unscheduled_fte })}
+            </p>
+          )}
         </Card>
 
         <Card title={t('dashboard:charts.quickStats')}>

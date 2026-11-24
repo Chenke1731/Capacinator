@@ -233,15 +233,24 @@ export interface PersonUtilization {
     allocation_status: 'OVER_ALLOCATED' | 'FULLY_ALLOCATED' | 'PARTIALLY_ALLOCATED' | 'UNDER_ALLOCATED';
 }
 export interface CapacityGap {
+    /** I28：按日期范围统计；与 shared/types/views.ts 的 CapacityGap 同形 */
     role_id: string;
     role_name: string;
-    role_planners?: string;
     people_count: number;
-    total_capacity_fte: number;
-    projects_needing_role: number;
-    avg_allocation_needed: number;
+    window_start: string;
+    window_end: string;
+    total_demand_hours: number;
+    total_capacity_hours: number;
+    shortage_hours: number;
+    surplus_hours: number;
     total_demand_fte: number;
-    gap_fte: number;
+    total_capacity_fte: number;
+    peak_shortage_month: string | null;
+    peak_shortage_hours: number;
+    peak_shortage_fte: number;
+    peak_shortage_pct: number;
+    unscheduled_demand_fte: number;
+    people_with_reduced_availability: number;
     status: 'GAP' | 'TIGHT' | 'OK';
 }
 export interface ProjectHealth {
@@ -279,6 +288,10 @@ export interface DashboardSummary {
     };
     projectHealth: Record<string, number>;
     capacityGaps: Record<string, number>;
+    /** I28：capacityGaps 统计的日期范围（默认规划窗口：本月 1 日 ~ 未来三个月末） */
+    capacity_window?: { startDate: string; endDate: string };
+    /** I28：没填起止时间的需求（全职当量合计）——不进缺口的工时，界面必须显示出来 */
+    capacity_unscheduled_fte?: number;
     utilization: Record<string, number>;
     availability: Record<string, number>;
     /** I02g：逾期计数参考日（服务端已钳制到今天） */

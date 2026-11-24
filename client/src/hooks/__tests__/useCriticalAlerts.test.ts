@@ -301,16 +301,10 @@ describe('useCriticalAlerts', () => {
     expect(result.current.alerts).toHaveLength(0);
   });
 
-  it('should generate upcoming staffing shortfall alerts', () => {
-    const mockDashboard = {
-      capacityGaps: {},
-      utilization: {},
-      projectHealth: {}
-    };
-
-    const mockCapacityReport = {
-      summary: { totalGaps: 120 }
-    };
+  it('folds the shortage hours into the capacity gap alert (I28)', () => {
+    const mockDashboard = { capacityGaps: { GAP: 2 }, utilization: {}, projectHealth: {} };
+    // totalGaps 是缺口角色个数，totalGapHours 才是小时（各角色各月缺口之和）
+    const mockCapacityReport = { summary: { totalGaps: 2, totalGapHours: 1645.44 } };
 
     mockUseQuery
       .mockReturnValueOnce({ data: mockDashboard, isLoading: false, error: null } as any)
@@ -320,10 +314,37 @@ describe('useCriticalAlerts', () => {
 
     expect(result.current.alerts).toHaveLength(1);
     expect(result.current.alerts[0]).toMatchObject({
-      id: 'upcoming-gaps',
-      type: 'deadline_warning',
-      severity: 'high'
+      id: 'capacity-gaps',
+      type: 'capacity_gap',
+      severity: 'high',
+      count: 2
     });
+    expect(result.current.alerts[0].description).toContain('1645');
+    // 只此一条：不再另起一条说同一件事的"即将出现人力缺口"告警
+    expect(result.current.alerts.some((alert) => alert.id === 'upcoming-gaps')).toBe(false);
+  });
+
+  it('does not treat the number of gap roles as hours (I28)', () => {
+    // 旧实现另有一条"即将出现人力缺口"告警，拿 totalGaps（角色个数）与 40 小时比较——
+    // 120 个角色曾被当成 120 小时。没有缺口角色时，不应因为它而出现任何告警
+    const mockDashboard = { capacityGaps: {}, utilization: {}, projectHealth: {} };
+    const mockCapacityReport = { summary: { totalGaps: 120, totalGapHours: 0 } };
+
+    mockUseQuery
+      .mockReturnValueOnce({ data: mockDashboard, isLoading: false, error: null } as any)
+      .mockReturnValueOnce({ data: mockCapacityReport, isLoading: false, error: null } as any);
+
+    const { result } = renderHook(() => useCriticalAlerts());
+
+    expect(result.current.alerts).toHaveLength(0);
+
+    // 没有小时数（旧版接口）时，产能缺口告警用不带小时的文案
+    mockUseQuery
+      .mockReturnValueOnce({ data: { ...mockDashboard, capacityGaps: { GAP: 3 } }, isLoading: false, error: null } as any)
+      .mockReturnValueOnce({ data: { summary: { totalGaps: 3 } }, isLoading: false, error: null } as any);
+    const plain = renderHook(() => useCriticalAlerts());
+    expect(plain.result.current.alerts).toHaveLength(1);
+    expect(plain.result.current.alerts[0].description).not.toMatch(/hours short/);
   });
 
   it('should handle multiple alert types simultaneously', () => {

@@ -387,9 +387,11 @@ export class DemandCalculationService {
    * Get demand gaps where demand exceeds capacity
    * I01v/D15：改吃场景切片原语（缺省 baseline）——旧 capacity_gaps_view 汇总
    * 全部 active 分支，建分支即翻倍（EXP-B09 同缺陷，报表读侧同批修复）
+   * I28：原语按日期范围统计，这里取默认规划窗口（本月 1 日 ~ 未来三个月末）；
+   * 两个 FTE 都是窗口平均全职当量。
    */
   async getDemandGaps(scenarioId: string = BASELINE_SCENARIO_ID): Promise<DemandGapsData> {
-    const gapsData = await roleCapacityGaps(this.db, scenarioId);
+    const gapsData = await roleCapacityGaps(this.db, scenarioId, {});
 
     const gaps = gapsData
       .map((role) => {

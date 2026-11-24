@@ -81,3 +81,86 @@ describe('GapsReport 月度缺口趋势 (I27)', () => {
     expect(screen.getByText(/No timeline data/i)).toBeInTheDocument();
   });
 });
+
+/**
+ * I28（2026-11-24）：卡片、项目图 / 清单、角色清单都读后端算好的"所选日期范围内"的数，
+ * 没填时间的需求必须显示出来。这里的数据照着开发库 2026-10 ~ 2027-01 的实测值写。
+ */
+describe('GapsReport 按日期范围统计 (I28)', () => {
+  const CustomTooltip = () => <div />;
+  const renderReport = (data: Record<string, unknown>) => render(
+    <MemoryRouter>
+      <GapsReport data={data as never} filters={{}} CustomTooltip={CustomTooltip} />
+    </MemoryRouter>
+  );
+
+  test('卡片读后端汇总并取整；没填时间的开放需求有一行说明', () => {
+    renderReport({
+      totalGap: 1680,
+      criticalRolesCount: 2,
+      summary: { projectsWithGaps: 2, unutilizedHours: 4030.24, unscheduled: { projects: 2, demands: 3, fte: 1.5 } },
+      gapsByRole: [],
+      gapsByProject: []
+    });
+    // 卡片的大数字在 .metric 里（带单位的与单位同在一个元素里）
+    const metricStartingWith = (value: string) => screen.getByText((_, element) =>
+      element !== null && element.classList.contains('metric') && (element.textContent ?? '').trim().startsWith(value)
+    );
+    expect(metricStartingWith('1680')).toBeInTheDocument();
+    expect(metricStartingWith('4030')).toBeInTheDocument();
+    expect(screen.getAllByText(/^2$/)).toHaveLength(2);
+    expect(screen.getByText(/2 project\(s\) have 3 open demand\(s\) without dates \(1\.5 FTE in total\)/)).toBeInTheDocument();
+    // 说清卡片怎么读：按角色、按月分别算，不让富余抵消
+    expect(screen.getByText(/Shortages are counted per role and per month/)).toBeInTheDocument();
+  });
+
+  test('没有未填时间的需求时不显示那一行', () => {
+    renderReport({ totalGap: 0, criticalRolesCount: 0, summary: { projectsWithGaps: 0 }, gapsByRole: [], gapsByProject: [] });
+    expect(screen.queryByText(/open demand\(s\) without dates/)).not.toBeInTheDocument();
+  });
+
+  test('项目图与项目清单来自后端的未分配需求；没有时明确写出来', () => {
+    const withProjects = renderReport({
+      totalGap: 1680,
+      criticalRolesCount: 2,
+      summary: { projectsWithGaps: 2 },
+      gapsByRole: [],
+      gapsByProject: [
+        { project_id: 'p1', project_name: '数据平台升级', unassigned_fte: 1, unscheduled_fte: 1 },
+        { project_id: 'p2', project_name: '门户登录改造', unassigned_fte: 0.5, unscheduled_fte: 0.5 }
+      ]
+    });
+    expect(screen.getByText('数据平台升级')).toBeInTheDocument();
+    expect(screen.getByText('1 FTE of unassigned demand without dates')).toBeInTheDocument();
+    expect(screen.getByText('0.5 FTE of unassigned demand without dates')).toBeInTheDocument();
+    expect(screen.queryByText(/No unassigned open demand/)).not.toBeInTheDocument();
+    withProjects.unmount();
+
+    renderReport({ totalGap: 0, criticalRolesCount: 0, summary: { projectsWithGaps: 0 }, gapsByRole: [], gapsByProject: [] });
+    // 图里一处、清单里一处
+    expect(screen.getAllByText(/No unassigned open demand in the selected date range/)).toHaveLength(2);
+  });
+
+  test('角色清单写明缺口小时与最缺月份，没填时间的需求单独标出，链接带着缺口小时', () => {
+    renderReport({
+      totalGap: 1680,
+      criticalRolesCount: 2,
+      summary: { projectsWithGaps: 0 },
+      gapsByProject: [],
+      gapsByRole: [
+        { roleId: 'r1', roleName: 'MDE', demand: 1539, capacity: 696, gap: 1187, surplus: 344, peakMonth: 'Nov 2026', unscheduledFte: 0, isShortage: true },
+        { roleId: 'r2', roleName: 'SE', demand: 1549, capacity: 1392, gap: 493, surplus: 336, peakMonth: 'Nov 2026', unscheduledFte: 0.5, isShortage: true },
+        { roleId: 'r3', roleName: '开发', demand: 2914, capacity: 5568, gap: 0, surplus: 2654, peakMonth: null, unscheduledFte: 1, isShortage: false }
+      ]
+    });
+    expect(screen.getByText(/1187 hours short \(worst in Nov 2026\)/)).toBeInTheDocument();
+    expect(screen.getByText(/493 hours short \(worst in Nov 2026\)/)).toBeInTheDocument();
+    expect(screen.getByText(/plus 0\.5 FTE of demand without dates/)).toBeInTheDocument();
+    // 没有缺口的角色显示"各月富余之和"，并同样标出未填时间的需求
+    expect(screen.getByText(/2654 hours excess capacity/)).toBeInTheDocument();
+    expect(screen.getByText(/plus 1 FTE of demand without dates/)).toBeInTheDocument();
+    const hireLinks = screen.getAllByRole('link', { name: /Hire More/ });
+    expect(hireLinks[0].getAttribute('href')).toContain('gap=1187');
+    expect(hireLinks[1].getAttribute('href')).toContain('gap=493');
+  });
+});

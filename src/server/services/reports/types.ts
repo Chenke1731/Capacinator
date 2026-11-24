@@ -1,6 +1,7 @@
 /**
  * Shared types for report services
  */
+import type { RoleGapRow } from '../calc/roleGaps.js';
 
 // ============================================================================
 // Filter Types
@@ -39,11 +40,19 @@ export interface DashboardStats {
     roles: number;
   };
   projectHealth: Record<string, number>;
+  /** 各状态的角色个数；状态由 calc/roleGaps.ts 判定（看最缺的那个月） */
   capacityGaps: {
     GAP: number;
     TIGHT: number;
     OK: number;
   };
+  /** I28：capacityGaps 统计的日期范围（默认规划窗口：本月 1 日 ~ 未来三个月末） */
+  capacity_window: {
+    startDate: string;
+    endDate: string;
+  };
+  /** I28：没填起止时间的需求（全职当量合计）——不进缺口的工时，界面必须显示出来 */
+  capacity_unscheduled_fte: number;
   utilization: Record<string, number>;
   /** I02g：排期逾期计数使用的参考日（已钳制到今天） */
   overdue_reference_date: string;
@@ -76,23 +85,17 @@ export interface DashboardStats {
 export interface RoleCapacityData {
   id: string;
   role: string;
+  /** 以下都是所选日期内的工时（I28 起；此前是"小时 / 天"） */
   capacity: number;
   utilized: number;
   available: number;
+  /** 按月分别取、不抵消的缺口 / 富余（与缺口分析页同一个数） */
+  shortage_hours: number;
+  surplus_hours: number;
+  /** 最缺的月份（'YYYY-MM'），没有缺口为 null */
+  peak_shortage_month: string | null;
   people_count: number;
   status: 'GAP' | 'TIGHT' | 'OK';
-}
-
-export interface CapacityGapRow {
-  role_id: string;
-  role_name: string;
-  total_capacity_fte: number;
-  total_demand_fte: number;
-  total_capacity_hours?: number;
-  total_demand_hours?: number;
-  people_count?: number;
-  gap_fte?: number;
-  status?: string;
 }
 
 export interface PersonUtilizationRow {
@@ -120,15 +123,25 @@ export interface TimelineEntry {
 }
 
 export interface CapacityReportData {
-  capacityGaps: CapacityGapRow[];
+  capacityGaps: RoleGapRow[];
   byRole: RoleCapacityData[];
   personUtilization: PersonUtilizationRow[];
   utilizationData: TransformedUtilizationData[];
   projectDemands: ProjectDemandRow[];
   timeline: TimelineEntry[];
+  /** I28：本次响应实际统计的日期范围（只给一个日期时整体回默认规划窗口） */
+  window: {
+    startDate: string;
+    endDate: string;
+  };
   summary: {
     totalGaps: number;
     totalTight: number;
+    /** I28：各角色各月缺口 / 富余之和（不抵消），所选日期内的小时 */
+    totalGapHours: number;
+    unutilizedHours: number;
+    /** 没填起止时间的需求（全职当量合计，实名 + 开放池）——不进工时，界面必须显示出来 */
+    unscheduled_demand_fte: number;
     overAllocated: number;
     underAllocated: number;
   };
@@ -255,23 +268,37 @@ export interface GapTimelineEntry {
 // Gaps Analysis Types
 // ============================================================================
 
+/** 没填起止时间的开放需求（不进任何窗口的工时，页面必须显示出来） */
+export interface UnscheduledDemandSummary {
+  projects: number;
+  demands: number;
+  fte: number;
+}
+
 export interface GapsAnalysisData {
-  capacityGaps: ExtendedCapacityGap[];
+  /** 各角色在所选日期范围内的产能 / 需求 / 缺口（calc/roleGaps.ts） */
+  capacityGaps: RoleGapRow[];
   projectHealth: ProjectHealthRow[];
-  criticalRoleGaps: ExtendedCapacityGap[];
+  criticalRoleGaps: RoleGapRow[];
   criticalProjectGaps: UnmetDemandProject[];
   timeline: GapTimelineEntry[];
   summary: {
+    /** Σ 各角色各月缺口（不抵消），小时 */
     totalGapHours: number;
     projectsWithGaps: number;
+    /** 状态为 GAP 的角色数 */
     rolesWithGaps: number;
+    /** Σ 各角色各月富余（不抵消），小时 */
     unutilizedHours: number;
+    /** 没填起止时间的需求（全职当量合计，实名 + 开放池）；与仪表盘、产能页同一个数 */
+    unscheduled_demand_fte: number;
+    /** 其中还没分配给人的开放需求的明细（给页面的说明行用） */
+    unscheduled: UnscheduledDemandSummary;
+    window: {
+      startDate: string;
+      endDate: string;
+    };
   };
-}
-
-export interface ExtendedCapacityGap extends CapacityGapRow {
-  gap_percentage: number;
-  demand_vs_capacity: number;
 }
 
 export interface ProjectHealthRow {
@@ -283,14 +310,20 @@ export interface ProjectHealthRow {
   priority?: number;
 }
 
+/** 项目级缺口（I28）：还没分配给人的开放池需求 */
 export interface UnmetDemandProject {
   project_id: string;
   project_name: string;
+  /** 窗口内已有实名分配 → UNDER_COVERED；只有开放需求 → UNASSIGNED */
   gap_type: 'UNASSIGNED' | 'UNDER_COVERED';
-  unmet_demands: number;
-  total_demand_percentage: number;
-  actual_allocation_percentage?: number;
-  coverage_ratio?: number;
+  /** 开放需求数 */
+  open_demands: number;
+  /** 窗口内有起止时间的开放需求折成的工时 */
+  unassigned_hours: number;
+  /** 没填起止时间的开放需求（人数合计） */
+  unscheduled_fte: number;
+  /** 窗口平均的未分配全职当量 = 已排期工时 / (8 × 窗口工作日) + 未排期人数 */
+  unassigned_fte: number;
 }
 
 // ============================================================================

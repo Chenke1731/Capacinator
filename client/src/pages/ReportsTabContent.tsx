@@ -13,6 +13,7 @@ import { queryKeys, type ReportFilters } from '../lib/queryKeys';
 import { useScenario } from '../contexts/ScenarioContext';
 import { getDefaultReportDateRange } from '../utils/date';
 import { getLocale } from '../i18n';
+import { capacityHealthLabel } from '../lib/enum-labels';
 import {
   ReportSummaryCard,
   ReportEmptyState,
@@ -46,8 +47,16 @@ interface CustomTooltipProps {
 
 interface RoleCapacityData {
   role: string;
+  /** 所选日期内的工时（I28 起；此前是"小时 / 天"） */
   capacity: number;
   utilized?: number;
+  /** 整段净额（产能 − 需求），可为负 */
+  available?: number;
+  /** 按月分别取、不抵消的缺口 / 富余 */
+  shortage_hours?: number;
+  surplus_hours?: number;
+  peak_shortage_month?: string | null;
+  status?: 'GAP' | 'TIGHT' | 'OK';
 }
 
 interface PersonCapacityData {
@@ -181,13 +190,32 @@ export function buildGapTrend(
 
 // DemandReportData interface reserved for future demand report feature
 
+/**
+ * I28：所选日期范围内的工时，缺口 / 富余按 角色 × 月 分别取、不抵消
+ * （算法在服务端 calc/roleGaps.ts；这里只做展示映射）。
+ */
 interface GapsByRole {
   roleId: string;
   roleName: string;
   demand: number;
   capacity: number;
+  /** 各月缺口之和，> 0 表示有缺口 */
   gap: number;
+  /** 各月富余之和 */
+  surplus: number;
+  /** 最缺的月份，已按当前语言格式化；没有缺口为 null */
+  peakMonth: string | null;
+  /** 没填起止时间的需求（FTE）——不进工时，清单里单独标出来 */
+  unscheduledFte: number;
   isShortage: boolean;
+}
+
+/** I28：还没分配给人的开放需求（项目级） */
+interface GapByProject {
+  project_id: string;
+  project_name: string;
+  unscheduled_fte: number;
+  unassigned_fte: number;
 }
 
 interface GapTrendPoint {
@@ -288,7 +316,15 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
       // Transform the API data to match chart requirements
       if (data) {
         // Use the correctly calculated byRole data from the API instead of frontend calculation
-        const byRole: RoleCapacityData[] = data.byRole || [];
+        // （I28：展示取整到小时；后端给两位小数）
+        const byRole: RoleCapacityData[] = (data.byRole || []).map((r) => ({
+          ...r,
+          capacity: Math.round(r.capacity),
+          utilized: Math.round(r.utilized || 0),
+          available: Math.round(r.available ?? (r.capacity - (r.utilized || 0))),
+          shortage_hours: Math.round(r.shortage_hours || 0),
+          surplus_hours: Math.round(r.surplus_hours || 0)
+        }));
 
         // Calculate totals
         const totalCapacity = byRole.reduce((sum: number, r: RoleCapacityData) => sum + r.capacity, 0);
@@ -337,9 +373,10 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
 
         return {
           ...data,
-          // byRole 的 capacity 是"小时/天"（Σ 每日工时 × 可用率，见 roleGaps.ts），只用于角色图
-          // 与缺口状态；卡片上的"总产能"改用窗口内各月真实产能之和，和需求报表的"总需求"（同一
-          // 窗口）可比——原先卡片写的 96 其实是 12 人 × 8 小时/天，却标着"小时"。
+          // I25：卡片上的"总产能"取窗口内各月真实产能之和（见 buildCapacityTrend），与需求
+          // 报表的"总需求"同一窗口可比。
+          // I28：byRole 也已经是所选日期内的工时（此前是"小时 / 天"）——角色图、角色表、
+          // 缺口状态（GAP / TIGHT / OK，看最缺的月份）都直接用后端的数。
           dailyCapacity: totalCapacity,
           utilizedCapacity: utilizedCapacity,
           windowCapacity: capacityTrend.windowCapacity,
@@ -465,41 +502,42 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
       const data = response.data.data;
       
       if (data) {
-        // Transform capacity gaps data for charts
-        interface CapacityGapApiItem {
-          role_id: string;
-          role_name: string;
-          total_demand_fte: number;
-          total_capacity_fte: number;
-          capacity_gap_fte: number;
-        }
-        const gapsByRole: GapsByRole[] = ((data.capacityGaps || []) as unknown as CapacityGapApiItem[])
-          .filter((gap: CapacityGapApiItem) => gap.total_demand_fte > 0 || gap.total_capacity_fte > 0)
-          .map((gap: CapacityGapApiItem) => ({
+        // I28：后端已经按"所选日期范围内、角色 × 月 不抵消"算好窗口内的工时与状态，这里
+        // 只做展示映射。此前前端把不看时间的 FTE 乘 160 当"小时"，与导出（×160）、后端
+        // 汇总（×40）是三种不同的数，而且换日期范围数字不变。
+        const gapsByRole: GapsByRole[] = (data.capacityGaps || [])
+          .filter((gap) => gap.total_demand_hours > 0 || gap.total_capacity_hours > 0 || gap.unscheduled_demand_fte > 0)
+          .map((gap) => ({
             roleId: gap.role_id,
             roleName: gap.role_name,
-            demand: Math.round(gap.total_demand_fte * 160),
-            capacity: Math.round(gap.total_capacity_fte * 160),
-            gap: Math.round(-gap.capacity_gap_fte * 160), // Negative means shortage
-            isShortage: gap.capacity_gap_fte < 0
-          }))
-          .filter((gap: GapsByRole) => gap.gap !== 0)
-          .sort((a: GapsByRole, b: GapsByRole) => b.gap - a.gap);
+            // 展示取整到小时（后端给两位小数）
+            demand: Math.round(gap.total_demand_hours),
+            capacity: Math.round(gap.total_capacity_hours),
+            gap: Math.round(gap.shortage_hours),
+            surplus: Math.round(gap.surplus_hours),
+            peakMonth: gap.peak_shortage_month ? formatMonthYear(gap.peak_shortage_month) : null,
+            unscheduledFte: gap.unscheduled_demand_fte,
+            isShortage: gap.shortage_hours > 0
+          }));
+
+        const gapsByProject: GapByProject[] = (data.criticalProjectGaps || []).map((project) => ({
+          project_id: project.project_id,
+          project_name: project.project_name,
+          unscheduled_fte: project.unscheduled_fte,
+          unassigned_fte: project.unassigned_fte
+        }));
 
         // I27：缺口趋势取后端的真实按月时间线（需求 − 产能，见 buildGapTrend）
         const gapTrend = buildGapTrend(data.timeline, formatMonthYear);
 
-        // Calculate total gap hours and other metrics
-        const totalGapFte = ((data.capacityGaps || []) as unknown as CapacityGapApiItem[]).reduce((sum: number, g: CapacityGapApiItem) => sum + Math.max(0, -g.capacity_gap_fte || 0), 0);
-        const totalGap = Math.round(totalGapFte * 160); // Convert to hours
-        const criticalRolesCount = gapsByRole.filter((g: GapsByRole) => g.gap > 80).length;
-        
         return {
           ...data,
           gapsByRole,
+          gapsByProject,
           gapTrend,
-          totalGap,
-          criticalRolesCount
+          // 卡片直接读后端汇总：Σ 各角色各月缺口（不抵消）；缺口角色数按状态计
+          totalGap: Math.round(data.summary?.totalGapHours || 0),
+          criticalRolesCount: data.summary?.rolesWithGaps || 0
         };
       }
       
@@ -851,27 +889,27 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
     };
 
     // Define columns for role capacity table
+    // I28：数值都是所选日期内的小时；缺口 / 富余按月分别取（不抵消），状态看最缺的月份——
+    // 此前是"小时 / 天"，且用不看时间的 FTE 换算
     const roleCapacityColumns: Column[] = [
       { header: t('common:role'), accessor: 'role' },
       { header: t('reports:capacity.headers.totalCapacityHrs'), accessor: 'capacity' },
-      { header: t('reports:capacity.headers.utilizedHrs'), accessor: (row: any) => row.utilized || 0 },
-      { header: t('reports:capacity.headers.availableHrs'), accessor: (row: any) => row.capacity - (row.utilized || 0) },
+      { header: t('reports:capacity.headers.demandHrs'), accessor: (row: RoleCapacityData) => row.utilized || 0 },
+      { header: t('reports:capacity.headers.shortageHrs'), accessor: (row: RoleCapacityData) => row.shortage_hours || 0 },
+      { header: t('reports:capacity.headers.surplusHrs'), accessor: (row: RoleCapacityData) => row.surplus_hours || 0 },
+      {
+        header: t('reports:capacity.headers.peakShortageMonth'),
+        accessor: (row: RoleCapacityData) => (row.peak_shortage_month ? formatMonthYear(row.peak_shortage_month) : '—')
+      },
       {
         header: t('common:status'),
-        accessor: (row: any) => {
-          const utilizationRate = row.capacity > 0 ? ((row.utilized || 0) / row.capacity) * 100 : 0;
-          if (utilizationRate >= 90) return 'CRITICAL';
-          if (utilizationRate >= 70) return 'HIGH';
-          if (utilizationRate >= 50) return 'MODERATE';
-          return 'AVAILABLE';
-        },
-        render: (value: any) => {
-          const variant = value === 'AVAILABLE' ? 'success' : 
-                         value === 'MODERATE' ? 'info' :
-                         value === 'HIGH' ? 'warning' : 
-                         value === 'CRITICAL' ? 'danger' : 'default';
-          return <ReportStatusBadge status={value} variant={variant} />;
-        }
+        accessor: (row: RoleCapacityData) => row.status || 'OK',
+        render: (value: any) => (
+          <ReportStatusBadge
+            status={capacityHealthLabel(value)}
+            variant={value === 'GAP' ? 'danger' : value === 'TIGHT' ? 'warning' : 'success'}
+          />
+        )
       }
     ];
 
@@ -908,6 +946,13 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
             metric={capacityReport.peakMonth || t('common:na')}
           />
         </div>
+
+        {/* I28：没填起止时间的需求不进工时——必须说出来，不能让它在页面上消失 */}
+        {(capacityReport.summary?.unscheduled_demand_fte || 0) > 0 && (
+          <p className="chart-subtitle report-inline-note" role="note">
+            {t('reports:capacity.unscheduledNote', { value: capacityReport.summary?.unscheduled_demand_fte })}
+          </p>
+        )}
 
         {(!capacityReport.personUtilization || capacityReport.personUtilization.length === 0) && (
           <ReportEmptyState
@@ -946,6 +991,8 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
                 <Bar dataKey="capacity" name={t('reports:series.capacity')} fill={getChartColor('capacity', 1)} />
               </BarChart>
             </ResponsiveContainer>
+            {/* I28：数值是所选日期内的工时（此前是"小时 / 天"） */}
+            <p className="chart-subtitle">{t('reports:capacity.charts.byRoleHint')}</p>
           </div>
 
           <div className="chart-container">
@@ -984,12 +1031,10 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
             title={t('reports:capacity.tables.roleAnalysis')}
             columns={roleCapacityColumns}
             data={capacityReport.byRole || []}
-            rowClassName={(row) => {
-              const utilizationRate = row.capacity > 0 ? ((row.utilized || 0) / row.capacity) * 100 : 0;
-              if (utilizationRate >= 90) return 'report-table-row-danger';
-              if (utilizationRate >= 70) return 'report-table-row-warning';
-              return '';
-            }}
+            rowClassName={(row) =>
+              row.status === 'GAP' ? 'report-table-row-danger' :
+              row.status === 'TIGHT' ? 'report-table-row-warning' : ''
+            }
             actions={roleCapacityActions}
           />
         </div>

@@ -80,7 +80,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -127,8 +127,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "36|179|3476098974",
+      "domNodes": 538,
+      "signature": "36|208|2989408756",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -213,7 +213,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -260,8 +260,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "36|179|3476098974",
+      "domNodes": 541,
+      "signature": "36|208|2989408756",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -321,7 +321,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -368,8 +368,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "47|292|1311589555",
+      "domNodes": 541,
+      "signature": "47|321|3498588025",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -453,7 +453,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -500,8 +500,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "36|179|3476098974",
+      "domNodes": 541,
+      "signature": "36|208|2989408756",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -585,7 +585,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -632,8 +632,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 537,
-      "signature": "36|179|3476098974",
+      "domNodes": 538,
+      "signature": "36|208|2989408756",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -718,7 +718,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -765,8 +765,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "36|179|3476098974",
+      "domNodes": 541,
+      "signature": "36|208|2989408756",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -826,7 +826,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -873,8 +873,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "47|292|1311589555",
+      "domNodes": 541,
+      "signature": "47|321|3498588025",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -958,7 +958,7 @@
         {
           "selector": "div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
           "family": "p-4|",
-          "text": "产能消耗率60%/ 70% 目标可用产能的消耗速度查看产能报",
+          "text": "产能消耗率40%/ 70% 目标可用产能的消耗速度查看产能报",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(0, 0, 0, 0)",
           "effectiveBackground": [
@@ -1005,8 +1005,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 540,
-      "signature": "36|179|3476098974",
+      "domNodes": 541,
+      "signature": "36|208|2989408756",
       "scope": "main",
       "axe": [],
       "newIssues": []

@@ -82,9 +82,13 @@
     "headers": {
       "dailyHours": "每日工时",
       "availability": "可用性",
-      "totalCapacityHrs": "总产能",
+      "totalCapacityHrs": "产能",
       "utilizedHrs": "已利用",
-      "availableHrs": "可用"
+      "availableHrs": "可用",
+      "demandHrs": "需求",
+      "shortageHrs": "缺口",
+      "surplusHrs": "富余",
+      "peakShortageMonth": "最缺月份"
     },
     "summary": {
       "totalCapacity": "总产能",
@@ -96,15 +100,17 @@
       "description": "所选日期范围内没有可用的人员或产能信息。",
       "addPeople": "添加人员"
     },
+    "unscheduledNote": "另有 {{value}} FTE 的需求还没填写时间，未计入本页的工时。",
     "charts": {
       "byPerson": "人员日工时",
-      "byRole": "角色日产能",
+      "byRole": "角色产能（所选日期内）",
+      "byRoleHint": "数值为所选日期内各角色的产能合计（小时）。",
       "trend": "产能趋势",
       "noTrend": "无时间数据——无法生成趋势"
     },
     "tables": {
       "peopleOverview": "人员产能总览",
-      "roleAnalysis": "角色产能分析(小时/天)"
+      "roleAnalysis": "角色产能分析（所选日期内，小时）"
     }
   },
   "utilization": {
@@ -172,9 +178,14 @@
       "title": "未发现产能缺口",
       "description": "很好!所选日期范围内产能与需求完全匹配。"
     },
+    "basisNote": "卡片与两张柱状图按所选日期范围统计：缺口按角色、按月分别计算，不让其他角色或其他月份的富余来抵消。",
+    "unscheduledNote": "{{projects}} 个项目有 {{demands}} 项开放需求还没填写时间（共 {{fte}} FTE）：计入项目数，未计入工时。",
     "charts": {
       "byProject": "项目缺口",
+      "byProjectHint": "项目缺口 = 还没分配给人的开放需求（FTE，所选日期内的平均；没填时间的按人数计）。",
+      "noProjectGaps": "所选日期范围内没有未分配的开放需求",
       "byRole": "角色缺口",
+      "byRoleHint": "各角色在所选日期内各月缺口小时之和；为零表示每个月都不缺。",
       "trend": "月度缺口趋势",
       "trendHint": "缺口 = 当月需求 − 当月产能（所有角色合计，单位小时）。零线以上表示需求超过产能。",
       "noTrend": "无时间数据——无法生成趋势"
@@ -182,18 +193,21 @@
     "series": {
       "demand": "需求",
       "capacity": "产能",
-      "gap": "缺口"
+      "gap": "缺口",
+      "unassigned": "未分配需求"
     },
     "actionable": {
       "projects": "可采取行动的项目",
-      "criticalProjects": "存在严重缺口的项目",
-      "coveredProjects": "覆盖充足的项目",
+      "openDemandProjects": "有未分配需求的项目",
       "roles": "可采取行动的角色",
       "criticalRoles": "严重短缺的角色",
       "adequateRoles": "产能充足的角色"
     },
-    "percentAllocated": "{{value}}% 已分配",
-    "hoursShort": "缺少 {{value}} 小时",
+    "projectGapScheduled": "未分配需求 {{fte}} FTE（所选日期内平均）",
+    "projectGapUndated": "未分配需求 {{fte}} FTE，还没填写时间",
+    "projectGapMixed": "未分配需求 {{fte}} FTE，其中 {{unscheduled}} FTE 还没填写时间",
+    "hoursShortWithPeak": "缺少 {{value}} 小时（最缺：{{month}}）",
+    "unscheduledRoleNote": "另有 {{value}} FTE 需求未填写时间",
     "hoursExcess": "产能富余 {{value}} 小时"
   },
   "scenario": {

@@ -69,13 +69,19 @@ export function useCriticalAlerts(dateRange?: AlertDateRange) {
 
     // Critical capacity gaps
     const criticalGaps = dashboard.capacityGaps?.GAP || 0;
+    // I28：缺口小时（所选日期内各角色各月缺口之和）并进这一条告警。此前另有一条"即将出现
+    // 人力缺口"告警，拿 totalGaps（角色个数）去和 40 小时比较——角色不到 40 个就永远不触发；
+    // 直接修好它又会和这一条说同一件事，所以删掉那条，把小时写进这里
+    const gapHours = capacityReport.summary?.totalGapHours || 0;
     if (criticalGaps > 0) {
       alertList.push({
         id: 'capacity-gaps',
         type: 'capacity_gap',
         severity: criticalGaps >= 5 ? 'critical' : criticalGaps >= 2 ? 'high' : 'medium',
         title: t('dashboard:alerts.types.capacityGap.title'),
-        description: t('dashboard:alerts.types.capacityGap.description', { count: criticalGaps }),
+        description: gapHours > 0
+          ? t('dashboard:alerts.types.capacityGap.descriptionWithHours', { count: criticalGaps, hours: Math.round(gapHours) })
+          : t('dashboard:alerts.types.capacityGap.description', { count: criticalGaps }),
         actionText: t('dashboard:alerts.types.capacityGap.action'),
         navigationPath: '/reports?tab=capacity',
         count: criticalGaps
@@ -174,22 +180,6 @@ export function useCriticalAlerts(dateRange?: AlertDateRange) {
         navigationPath: '/reports?tab=capacity',
         count: tightCapacity
       });
-    }
-
-    // Future deadline warnings (projects starting soon without full staffing)
-    if (capacityReport?.summary) {
-      const totalGapHours = capacityReport.summary.totalGaps || 0;
-      if (totalGapHours > 40) { // More than a week of work
-        alertList.push({
-          id: 'upcoming-gaps',
-          type: 'deadline_warning',
-          severity: 'high',
-          title: t('dashboard:alerts.types.upcomingGaps.title'),
-          description: t('dashboard:alerts.types.upcomingGaps.description', { hours: Math.round(totalGapHours) }),
-          actionText: t('dashboard:alerts.types.upcomingGaps.action'),
-          navigationPath: '/reports?tab=gaps'
-        });
-      }
     }
 
     return alertList;

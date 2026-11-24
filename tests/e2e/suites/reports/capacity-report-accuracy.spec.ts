@@ -43,7 +43,8 @@ async function readSummaryAndTables(page: Page) {
       )?.querySelector<HTMLTableElement>('table.report-table');
     const rows = (tableEl: HTMLTableElement | undefined | null) => (tableEl ? [...tableEl.querySelectorAll('tbody tr')] : []);
     // 2026-11-23（I25）：表题带上了单位，h3 文本要整串相等才认得出
-    const roles = rows(table('Role Capacity Analysis (hrs/day)'));
+    // （2026-11-24 I28：角色表的数值是所选日期内的工时，表题随之改名）
+    const roles = rows(table('Role Capacity Analysis (Hours in Selected Range)'));
     return {
       cardTotal: metricOf('Total Capacity'),
       cardPeople: metricOf('# People with Capacity'),
@@ -51,6 +52,8 @@ async function readSummaryAndTables(page: Page) {
       peopleRows: rows(table('People Capacity Overview')).length,
       roleRows: roles.length,
       roleCapacitySum: roles.reduce((sum, row) => sum + number(row.querySelectorAll('td')[1]?.textContent), 0),
+      roleDemandSum: roles.reduce((sum, row) => sum + number(row.querySelectorAll('td')[2]?.textContent), 0),
+      roleShortageSum: roles.reduce((sum, row) => sum + number(row.querySelectorAll('td')[3]?.textContent), 0),
     };
   });
 }
@@ -96,14 +99,14 @@ test.describe('Capacity Report Accuracy', () => {
   });
 
   test(`${tags.reports} should display capacity charts with data`, async ({ authenticatedPage }) => {
-    // 2026-11-23（I25）：两个柱状图是"每人/每角色 每天"的小时数，标题带上了单位
-    for (const title of ['Daily Hours by Person', 'Daily Capacity by Role', 'Capacity Trend Over Time']) {
+    // 2026-11-23（I25）：柱状图带单位。2026-11-24（I28）：角色图从"每天"改成"所选日期内"
+    for (const title of ['Daily Hours by Person', 'Capacity by Role (Selected Range)', 'Capacity Trend Over Time']) {
       await expect(chart(authenticatedPage, title)).toBeVisible({ timeout: 20000 });
       await expect(chart(authenticatedPage, title).locator('.recharts-surface')).toBeVisible();
     }
     // Two bar charts have a series each; a rendered frame with no bars means the
     // response never reached the chart (Recharts animates, so poll).
-    for (const title of ['Daily Hours by Person', 'Daily Capacity by Role']) {
+    for (const title of ['Daily Hours by Person', 'Capacity by Role (Selected Range)']) {
       await expect(chart(authenticatedPage, title).locator('.recharts-bar-rectangle')).not.toHaveCount(0, { timeout: 15000 });
     }
   });
@@ -124,21 +127,25 @@ test.describe('Capacity Report Accuracy', () => {
 
     const roleRows = authenticatedPage.locator(`${ROLE_TABLE} tbody tr`);
     expect(await roleRows.count()).toBeGreaterThan(0);
-    expect(await headers(authenticatedPage, ROLE_TABLE, 5)).toEqual([
-      // 2026-11-23（I25）：角色表是"每天"的快照（见 roleGaps.ts：Σ 每日工时 × 可用率）——单位写在表题
-      // "Role Capacity Analysis (hrs/day)" 上，表头保持短（1366 宽度下不换行）
-      'Role', 'Total Capacity', 'Utilized', 'Available', 'Status',
+    // 2026-11-24（I28）：角色表是所选日期内的小时——产能 / 需求，以及按月分别取、不抵消的
+    // 缺口 / 富余；状态看最缺的那个月。此前是"每天"的快照，且用不看时间的 FTE 换算。
+    // 表头不带单位（单位在表题里）：8 列在 1366 宽度下才放得下、不折行
+    expect(await headers(authenticatedPage, ROLE_TABLE, 7)).toEqual([
+      'Role', 'Capacity', 'Demand', 'Shortage', 'Surplus', 'Worst Month', 'Status',
     ]);
     for (const row of await roleRows.all()) {
       const cells = row.locator('td');
-      const [total, utilized, available] = await Promise.all(
-        [1, 2, 3].map(async (index) => Number((await cells.nth(index).textContent())?.trim()))
+      const [capacity, demand, shortage, surplus] = await Promise.all(
+        [1, 2, 3, 4].map(async (index) => Number((await cells.nth(index).textContent())?.trim()))
       );
-      expect([total, utilized, available].every(Number.isFinite)).toBe(true);
-      expect(total).toBeGreaterThanOrEqual(0);
-      expect(utilized).toBeGreaterThanOrEqual(0);
-      // Available is what is left of the capacity after utilisation.
-      expect(available).toBe(total - utilized);
+      expect([capacity, demand, shortage, surplus].every(Number.isFinite)).toBe(true);
+      expect(capacity).toBeGreaterThanOrEqual(0);
+      expect(demand).toBeGreaterThanOrEqual(0);
+      expect(shortage).toBeGreaterThanOrEqual(0);
+      expect(surplus).toBeGreaterThanOrEqual(0);
+      // 各月缺口之和 − 各月富余之和 = 需求 − 产能（整段净额）；逐行取整，允许 2 小时误差
+      expect(Math.abs((shortage - surplus) - (demand - capacity))).toBeLessThanOrEqual(2);
+      await expect(cells.nth(6)).toHaveText(/\S/);
     }
   });
 
@@ -149,8 +156,9 @@ test.describe('Capacity Report Accuracy', () => {
       .toBeGreaterThanOrEqual(testData.people.length);
     // The cards are summaries of the response behind the tab, not independent numbers.
     // 2026-11-23（I25）："Total Capacity" is the total over the selected dates — the sum of
-    // the real monthly capacity timeline the page received. The role table is a per-day
-    // snapshot (hrs/day), so the window total is never below the table's sum.
+    // the real monthly capacity timeline the page received.
+    // 2026-11-24（I28）：角色表的产能也是所选日期内的小时，各角色之和 = 时间线之和
+    // （每个人的产能只归一个角色）；逐行取整，允许每行 1 小时误差
     const snapshot = await readSummaryAndTables(authenticatedPage);
     expect(snapshot.roleRows).toBeGreaterThan(0);
     const body = await (await capacityResponse).json();
@@ -158,7 +166,7 @@ test.describe('Capacity Report Accuracy', () => {
     expect(timeline.length).toBeGreaterThan(0);
     const timelineSum = timeline.reduce((sum, point) => sum + (Number(point.capacity) || 0), 0);
     expect(snapshot.cardTotal).toBe(timelineSum);
-    expect(snapshot.cardTotal).toBeGreaterThanOrEqual(snapshot.roleCapacitySum);
+    expect(Math.abs(snapshot.cardTotal - snapshot.roleCapacitySum)).toBeLessThanOrEqual(snapshot.roleRows);
     // 峰值月份 = 时间线里产能最高的那个月（并列取先出现的），不再写死 N/A
     const peak = timeline.reduce((best, point) => ((Number(point.capacity) || 0) > (Number(best.capacity) || 0) ? point : best), timeline[0]);
     const [peakYear, peakMonth] = peak.period.split('-').map(Number);
@@ -182,9 +190,17 @@ test.describe('Capacity Report Accuracy', () => {
       expect(role.people_count).toBeGreaterThanOrEqual(0);
       // Each figure is rounded on its own, so allow one unit of rounding.
       expect(Math.abs(role.available - (role.capacity - role.utilized))).toBeLessThanOrEqual(1);
+      expect(role.shortage_hours).toBeGreaterThanOrEqual(0);
+      expect(role.surplus_hours).toBeGreaterThanOrEqual(0);
     }
     // The summary is a count over the same response.
+    expect(summary.totalGaps).toBe(byRole.filter((role: any) => role.status === 'GAP').length);
+    expect(summary.totalTight).toBe(byRole.filter((role: any) => role.status === 'TIGHT').length);
     expect(summary.totalGaps + summary.totalTight).toBeLessThanOrEqual(byRole.length);
+    // 2026-11-24（I28）：缺口 / 富余小时是各角色各月之和（不抵消）——与缺口分析页同一个数
+    const sum = (field: string) => byRole.reduce((total: number, role: any) => total + role[field], 0);
+    expect(Math.abs(summary.totalGapHours - sum('shortage_hours'))).toBeLessThanOrEqual(0.05 * byRole.length + 0.01);
+    expect(Math.abs(summary.unutilizedHours - sum('surplus_hours'))).toBeLessThanOrEqual(0.05 * byRole.length + 0.01);
     expect(summary.overAllocated).toBe(
       utilizationData.filter((person: any) => person.allocation_status === 'OVER_ALLOCATED').length
     );
@@ -194,6 +210,12 @@ test.describe('Capacity Report Accuracy', () => {
   });
 
   test(`${tags.reports} should handle date filtering accurately`, async ({ authenticatedPage }) => {
+    // 2026-11-24（I28）：角色表的数值跟着日期范围走。缺省窗口（本月起四个月）里有测试数据
+    // 建出来的分配；2000 年 1 月没有任何分配，需求与缺口都应该是 0
+    await expect
+      .poll(async () => (await readSummaryAndTables(authenticatedPage)).roleDemandSum, { timeout: 20000 })
+      .toBeGreaterThan(0);
+
     const dates = authenticatedPage.locator('.report-filters input[type="date"]');
     await expect(dates).toHaveCount(2);
     await dates.nth(0).fill('2000-01-01');
@@ -208,5 +230,11 @@ test.describe('Capacity Report Accuracy', () => {
     expect((await filtered).status()).toBe(200);
     // The tab re-renders from the filtered response.
     await expect(authenticatedPage.locator('.summary-card')).toHaveCount(4, { timeout: 20000 });
+    await expect
+      .poll(async () => {
+        const snapshot = await readSummaryAndTables(authenticatedPage);
+        return [snapshot.roleDemandSum, snapshot.roleShortageSum];
+      }, { timeout: 15000 })
+      .toEqual([0, 0]);
   });
 });

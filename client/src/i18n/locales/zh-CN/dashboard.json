@@ -19,13 +19,14 @@
     "totalPeopleAria": "{{count}} 名人员。点击查看人员目录。",
     "totalRoles": "角色总数",
     "totalRolesAria": "已定义 {{count}} 个角色。点击查看人员与角色。",
-    "capacityGaps": "产能缺口",
-    "capacityGapsAria": "检测到 {{count}} 个产能缺口。点击查看详细报表。"
+    "capacityGaps": "产能缺口（本月起四个月）",
+    "capacityGapsAria": "检测到 {{count}} 个产能缺口（统计范围：本月 1 日至未来三个月末）。点击查看详细报表。",
+    "capacityUnscheduledNote": "另有 {{value}} FTE 的需求还没填写时间，未计入缺口"
   },
   "charts": {
     "projectHealth": "当前项目健康度",
     "resourceUtilization": "资源利用率",
-    "capacityByRole": "按角色的产能状态",
+    "capacityByRole": "按角色的产能状态（本月起四个月）",
     "quickStats": "快捷统计",
     "healthBreakdownAria": "项目健康度分布:{{items}}。点击查看全部项目。",
     "healthBreakdownItem": "{{name}} {{count}} 个项目",
@@ -66,6 +67,7 @@
       "capacityGap": {
         "title": "关键产能缺口",
         "description": "{{count}} 个角色的产能无法满足项目需求",
+        "descriptionWithHours": "{{count}} 个角色的产能无法满足项目需求（本月起四个月缺口合计约 {{hours}} 小时）",
         "action": "查看产能报表"
       },
       "overAllocation": {
@@ -87,11 +89,6 @@
         "title": "产能接近上限",
         "description": "{{count}} 个角色已达到或接近产能上限",
         "action": "查看产能分析"
-      },
-      "upcomingGaps": {
-        "title": "即将出现人力缺口",
-        "description": "近期项目有 {{hours}} 小时需求尚未落实人力",
-        "action": "查看缺口分析"
       },
       "designDeadlineOverdue": {
         "title": "设计死线已到期：{{name}}",

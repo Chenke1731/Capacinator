@@ -56,18 +56,30 @@ export interface PersonUtilization {
 export type CapacityGapStatus = 'GAP' | 'TIGHT' | 'OK';
 
 /**
- * Capacity gap view - shows role-level supply/demand gaps
+ * 角色在一段日期内的产能 / 需求 / 缺口（I28，2026-11-24 起按日期范围统计）。
+ * 与 src/server/services/calc/roleGaps.ts 的 RoleGapRow 同形：工时都是窗口内的；
+ * 缺口与富余按 角色 × 月 分别取、不抵消；状态看最缺的那个月。
  */
 export interface CapacityGap {
   role_id: string;
   role_name: string;
-  role_planners?: string;
   people_count: number;
-  total_capacity_fte: number;
-  projects_needing_role: number;
-  avg_allocation_needed: number;
+  window_start: string;
+  window_end: string;
+  total_demand_hours: number;
+  total_capacity_hours: number;
+  shortage_hours: number;
+  surplus_hours: number;
+  /** 窗口平均全职当量 = 工时 / (8 × 窗口工作日) */
   total_demand_fte: number;
-  gap_fte: number;
+  total_capacity_fte: number;
+  peak_shortage_month: string | null;
+  peak_shortage_hours: number;
+  peak_shortage_fte: number;
+  peak_shortage_pct: number;
+  /** 没填起止时间的需求（全职当量合计）——不进工时，界面必须显示出来 */
+  unscheduled_demand_fte: number;
+  people_with_reduced_availability: number;
   status: CapacityGapStatus;
 }
 

@@ -221,7 +221,8 @@
   .dialog-footer {
     box-shadow: 0 2rem 0 var(--dialog-bg, hsl(var(--background)));
   }
-  /* 细线画在渐隐带的下边缘：画在操作区自己的 box-shadow 上会被这条带的底色盖住 */
+  /* 细线画在渐隐带的下边缘：画在操作区自己的 box-shadow 上会被这条带的底色盖住。
+     带子不接指针事件：紧贴操作区上沿、被带子罩住一半的控件仍然点得到（伪元素默认参与命中测试）。 */
   .dialog-footer::before {
     content: '';
     position: absolute;
@@ -231,6 +232,7 @@
     height: 1.25rem;
     border-bottom: 1px solid var(--border-color);
     background: linear-gradient(to bottom, transparent, var(--dialog-bg, hsl(var(--background))));
+    pointer-events: none;
   }
 }
 

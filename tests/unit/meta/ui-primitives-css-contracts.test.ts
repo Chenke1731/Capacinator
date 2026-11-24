@@ -225,6 +225,8 @@ describe('dialog height contract: the footer stays reachable (I33)', () => {
     const band = declarations(inside, '.dialog-footer::before');
     if (!/linear-gradient\(/.test(band.background ?? '')) throw new Error('the band above the stuck footer must fade from transparent to the dialog colour — it is the only sign that the dialog can still scroll down when a whole row hides under the footer');
     if (band['border-bottom'] == null) throw new Error('the band must end in a hairline so the footer has a visible top edge while stuck');
+    // 带子罩在紧贴操作区的控件上半截：伪元素默认参与命中测试，不关掉就点不到（场景页的状态检查抓到过）
+    if (band['pointer-events'] !== 'none') throw new Error('.dialog-footer::before must be pointer-events: none — a control half under the band could not be clicked there (states: scenarios-rich opened-4)');
   });
 
   test('the wrapper rule that moves trailing padding into the footer stays unlayered', () => {

@@ -428,8 +428,8 @@ source: incident/2026-11-24-i30-control-box-font-scale（台账 I30；用户截�
 class: 控件盒单位制混用×浏览器默认字号
 mechanism_slice: px-height-token × rem-font-and-padding × browser-default-font-size
 disposition: GUARD
-guard: enabled — lint:ui 规则 14（scripts/lint-ui-css.mjs，已接 pre-commit / verify-affected）：14a 作用于表单控件的规则里，精确 height 不得含 px 字面量或 px 值令牌（min-height 不限——盒子能随内容长大；复选框 / 单选 / 开关的固定尺寸豁免）；14b 这类 height 引用的令牌，定义值不得是 px。3 条存量（路线图表头日期框、时间轴日期框、迭代行挂接下拉——行高预算是 px，125% 实测不裁字）登记白名单，2026-12-31 到期转红
-verification: done 2026-11-24 — 变异：--input-min-height 还原成 40px → 规则 14 报 6 处（FilterBar / 报表筛选行 / 共用下拉触发钮），恢复后 0 处；自测 10 例 + px 令牌口径 4 例。全站 36 个页面状态 × 16/20px 前后对照：20px 下原生下拉裁字 12 个页签 → 0，16px 下筛选行控件仍为 40px；标准字号下 21 个页面逐元素比对，除报表页头缩进外全等
+guard: enabled — ① lint:ui 规则 14（scripts/lint-ui-css.mjs，已接 pre-commit / verify-affected）：14a 作用于表单控件的规则里，精确 height 不得含 px 字面量或 px 值令牌（min-height 不限——盒子能随内容长大；复选框 / 单选 / 开关的固定尺寸豁免）；14b 这类 height 引用的令牌，定义值不得是 px。② 渲染时兜底 scripts/check-control-box.mjs（C1 文字装得下——不依赖声明来源，CSS / Tailwind 高度类 / 内联 style 一视同仁；C2 筛选行与表格操作列等高；C3 标准字号不回退），在 16 / 20 / 150% 三档根字号下量，接在 verify-tier 的批次档（改到样式时）与里程碑档。白名单 2 条存量（路线图表头日期框、迭代行挂接下拉：各属一整组 px 定尺寸的紧凑工具条，到 150% 仍装得下一行字），150% 档盯防，2026-12-31 到期二选一（整组换 rem / 把 px 高度写进契约）；第三条时间轴日期框续查为废弃样式，已删
+verification: done 2026-11-24 — 变异：--input-min-height 还原成 40px → 规则 14 报 6 处（FilterBar / 报表筛选行 / 共用下拉触发钮），恢复后 0 处；自测 10 例 + px 令牌口径 4 例。全站 36 个页面状态 × 16/20px 前后对照：20px 下原生下拉裁字 12 个页签 → 0，16px 下筛选行控件仍为 40px；标准字号下 21 个页面逐元素比对，除报表页头缩进外全等。运行时检查（续）：真实文件变异——令牌还原 40px → 7 组红、人员页图标钮样式还原 → C2 操作列红、挂接下拉压到 18px @150% → 42 处红；恢复后 31 组全绿
 status: enforced
 note: 三个容易再踩的点。① 使用者的浏览器字号不一定是默认值——全站检查都在 16px 下做，rem 与 px 混用的控件只在把字号调大的使用者那里出问题，本机默认条件下永远复现不了；用户报"文字被截 / 挤 / 重叠"，先把根字号设成 20px 看一眼。② 改全局尺寸令牌前先列出它的全部消费者：第一版把 --button-min-height 也改成 rem，顶栏图标按钮从 40 长到 50、撑出 40px 高的顶栏，整遍对照作废；收窄成只动输入框令牌、行内按钮显式改用同一个令牌才干净。③ "同排等高"要在任意字号下成立，行里的按钮和输入框必须吃同一个会缩放的高度；按钮令牌有意保持 px（全局 button 都吃它），所以筛选行按钮要显式指向输入框令牌，不能各吃各的
 ```
@@ -452,8 +452,32 @@ source: incident/2026-11-24-i30-side-edge-flush（台账 I30；报表页顶栏�
 class: 几何贴边×容器侧边边缘
 mechanism_slice: control × container-side-boundary × inset-contract-missing
 disposition: GUARD
-guard: proposed — scripts/check-control-box.mjs 的 C4（评审配方）：对每个页签面板，沿左右边缘内侧 1px、每 6px 取 elementsFromPoint，排除面板自身与它的祖先，栈顶是交互元素或含直接文字即 FAIL；下边缘不查（滚动内容在那里被裁是正常的），加载态不计。脚本与自证已完成并暂存仓库外，29 组实测全过；登记入口 scripts/lib/verify-map.mjs 当时被并行会话占用，接线后在台账 I30 余项登记
-verification: pending — 接线后自证：报表页头缩进去掉 → C4 必红（注入已验）；设置页内边距还原 → C4 必红
-status: candidate
+guard: enabled — scripts/check-control-box.mjs 的 C4（评审配方）：对每个页签面板，沿左右边缘内侧 1px、每 6px 取 elementsFromPoint，排除面板自身与它的祖先，栈顶是交互元素或含直接文字即 FAIL；下边缘不查（滚动内容在那里被裁是正常的），加载态不计。已登记自测并接在 verify-tier 批次档（改到样式或共用控件时）与里程碑档（无条件），全部 22 个页签页在 20px 档量
+verification: done 2026-11-24 — 真实文件变异：报表页头缩进去掉 → 6 组红（C4，5 个报表页签）；设置页内边距还原 → 4 组红（C4：「保存」按钮与标题贴左边缘）；恢复后全绿。自证里 C4 另有一份注入必红
+status: enforced
 note: "贴边"事故的第三次命中（EXP-001 顶边、收件箱录入按钮顶边、这次左右边）。页签外壳把顶部留白收成了共享契约，左右留白没有，同一个页面里三种缩进（0 / 17 / 33）就是这么来的。修法不是给按钮补一个边距，而是让它与下方第一行控件对齐（报表页头取筛选带同样的缩进，设置页根容器给 1.5rem）。检查范围要跟着契约走：契约只写了顶边，检查就只量顶边——补契约的同时补检查面。普查同族时别把"贴边"默认成只发生在页头：我只量了面板顶部 160px，设置页贴边是独立评审沿全高做命中测试才找到的
+```
+
+```yaml exp
+id: EXP-038
+source: incident/2026-11-24-i30-selftest-negative-space（台账 I30 余项；给 check-control-box 加"表格操作列按钮等高"断言时，Math.min 漏了展开符——相等的高度被当成 NaN 比较，全量 31 组里 11 组误报。自证当时是绿的：它的"干净页面"只放了报表页，而报表页没有表格操作列，新断言在自证里一次都没走到"相等"这个分支）
+class: 自证干净样本×断言负空间
+mechanism_slice: selftest-clean-sample × assertion-never-exercised × typo-stays-green
+disposition: GUARD
+guard: enabled — scripts/check-control-box.mjs --selftest 的干净样本按断言的负空间选页：报表页（筛选行 / 页签面板 / 图表 / 页头）、人员页（表格操作列，一格四颗钮）、迭代页 150% 档（挂接下拉，须先点开卡片）。每条断言除了"注入必红"，都要在干净样本里真的跑过"应当通过"的那一侧；跑不到的准备动作会让对应的必红用例缺项（150% 档那条同时证明不是空转）
+verification: done 2026-11-24 — 把 Math.min 的展开符再去掉 → 自证「干净页面」报 1 条误报而红（之前同一处笔误在自证里是绿的）；恢复后 6 例全过
+status: enforced
+note: "注入必红"只证明检查会报，不证明它在该安静的时候安静。给检查脚本加一条新断言时，先问干净样本里有没有一个页面会让它走到"相等 / 装得下 / 没压到"的那一侧；没有就补页面。否则断言里的笔误要到全量实跑才暴露——这次好在是接线的同一轮，否则就是下一次批次档莫名其妙 11 组红
+```
+
+```yaml exp
+id: EXP-039
+source: incident/2026-11-24-i30-allowlist-dead-rule（台账 I30 余项；lint:ui 规则 14 的白名单里有一条 .timeline-date-picker，备注写的是"当前页面状态不渲染，未量到"，到期复核的打算是"先让它渲染出来再量"。续查：全库没有任何组件使用这个类名，它是废弃样式——"没渲染"其实是"不存在"）
+class: 白名单条目×未查运行时可达性
+mechanism_slice: allowlist-entry × unverified-reachability × dead-rule-frozen-with-expiry
+disposition: GUARD
+guard: enabled — lint:ui 规则 14c（scripts/lint-ui-css.mjs）：控件盒白名单条目的类名必须出现在 client/src 的组件源码里（不含测试与夹具），否则直接报"不可达，删规则与白名单"。白名单只收"活着且确实暂时不改"的违例；活着的条目备注要带量测数字与到期时的二选一（I30 留下的两条：整组 px 紧凑工具条一起换 rem，或把 px 高度写进契约），并有运行时盯防（check-control-box 的 150% 档）
+verification: done 2026-11-24 — 变异：把已删除的 .timeline-date-picker 加回白名单 → 规则 14c 报 1 处、exit 1；当前两条（.header-date-picker、.it-attach-select）均可达，0 处
+status: enforced
+note: 把一条废弃样式登记进白名单，等于给自己安排了一次"到期前先把它救活再量"的返工。"当前状态不渲染"是观察不是结论——渲染与否取决于路由、数据、交互前置，而静态查可达性（全库 grep 类名，含动态拼接，排除测试与归档）更快也更确定。同一次续查里白名单从 3 条缩到 2 条，保留的两条各自写明理由，而不是笼统的"冻结到期转红"
 ```

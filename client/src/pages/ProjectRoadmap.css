@@ -337,13 +337,6 @@
     height: 24px;
     font-size: 0.75rem;
   }
-  
-  .timeline-date-picker {
-    min-width: 100px;
-    height: 24px;
-    font-size: 0.75rem;
-    padding: 0 6px;
-  }
 }
 
 .timeline-nav-btn {
@@ -387,45 +380,6 @@
 .timeline-nav-btn.today-btn:hover {
   background: hsl(var(--accent));
   color: var(--primary-text);
-}
-
-/* Timeline Date Picker */
-.timeline-date-picker {
-  height: 28px;
-  padding: 0 8px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: hsl(var(--muted-foreground));
-  background: hsl(var(--card));
-  /* backdrop-filter removed for solid background */
-  cursor: pointer;
-  transition: all 0.15s ease;
-  min-width: 120px;
-}
-
-.timeline-date-picker:hover {
-  background: hsl(var(--accent));
-  border-color: hsl(var(--border));
-  color: hsl(var(--foreground));
-}
-
-.timeline-date-picker:focus {
-  outline: none;
-  border-color: hsl(var(--ring));
-  box-shadow: 0 0 0 2px hsl(var(--ring) / 0.1);
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-}
-
-.timeline-date-picker::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  filter: opacity(0.6);
-}
-
-.timeline-date-picker::-webkit-calendar-picker-indicator:hover {
-  filter: opacity(1);
 }
 
 /* Side Navigation Bars */

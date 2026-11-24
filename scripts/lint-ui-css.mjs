@@ -433,6 +433,29 @@ for (const [rel, text] of controlBoxTexts) {
     violations.push(`${rel}:${line} 「${hit.selector}」 ${why} → 控件盒内字号/内边距是 rem（随浏览器字号缩放），精确高度必须同样缩放：用 rem 或 --input-min-height；只需保底高度时写 min-height`);
   }
 }
+// 14c 白名单条目必须可达：选择器里的类名要出现在 client/src 的组件源码里（不含测试与夹具）。
+// 2026-11-24（I30 余项）：.timeline-date-picker 以"当前页面状态不渲染"为由登记在册，到期复核的
+// 打算是"先让它渲染出来再量"；续查发现全库没有组件使用这个类名，它是废弃样式。
+// 不可达的规则应当删除，而不是冻结到期——白名单只收"活着且确实暂时不改"的违例。
+{
+  const words = new Set();
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) { if (!/__tests__|__fixtures__|node_modules/.test(e.name)) walk(p); }
+      else if (/\.(tsx|ts)$/.test(e.name) && !/\.test\.tsx?$/.test(e.name)) {
+        for (const w of readFileSync(resolve(root, p), 'utf8').split(/[^A-Za-z0-9_-]+/)) words.add(w);
+      }
+    }
+  };
+  walk('client/src');
+  for (const key of CONTROL_BOX_ALLOWLIST.keys()) {
+    const cls = key.match(/::\s*\.([\w-]+)/)?.[1];
+    if (cls && !words.has(cls)) {
+      violations.push(`${key.split(' :: ')[0]} 白名单条目 .${cls} 在组件源码里不可达（规则 14c）→ 废弃样式直接删除规则与这条白名单，不要冻结到期`);
+    }
+  }
+}
 for (const key of CONTROL_BOX_ALLOWLIST.keys()) {
   if (!controlBoxSeen.has(key)) console.log(`note: 控件盒白名单条目已无对应违例,可删除: ${key}`);
 }

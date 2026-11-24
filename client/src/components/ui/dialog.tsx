@@ -30,10 +30,24 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+/** 焦点落进弹窗时，如果被贴底的操作区盖住，就把它滚到操作区上方。
+ *  浏览器只看控件在不在滚动视口里，不知道下面有一块操作区：控件整个在视口内、却在操作区
+ *  下面时，它不会滚动（使用者条件下「新增需求」的描述框）。样式里的 scroll-padding 只在
+ *  浏览器决定要滚的时候才起作用，所以这里兜底。 */
+function keepFocusAboveFooter(event: React.FocusEvent<HTMLElement>) {
+  const dialog = event.currentTarget
+  const footer = dialog.querySelector<HTMLElement>('.dialog-footer')
+  const target = event.target
+  if (!footer || !(target instanceof HTMLElement) || footer.contains(target)) return
+  if (dialog.scrollHeight <= dialog.clientHeight + 1) return
+  const covered = target.getBoundingClientRect().bottom - footer.getBoundingClientRect().top
+  if (covered > -8) dialog.scrollTop += covered + 8
+}
+
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, style, ...props }, ref) => {
+>(({ className, children, style, onFocus, ...props }, ref) => {
   const { t } = useTranslation()
   // 弹窗高度契约（2026-11-24，台账 I33）：内容超过视口时弹窗自己滚动，底部操作区贴底
   // （.dialog-content / .dialog-footer，见 dialog.css）。贴底的底色要盖住下方滚过的内容，
@@ -65,6 +79,10 @@ const DialogContent = React.forwardRef<
             ...restStyle,
           } as React.CSSProperties
         }
+        onFocus={(event) => {
+          keepFocusAboveFooter(event)
+          onFocus?.(event)
+        }}
         {...props}
       >
         {children}

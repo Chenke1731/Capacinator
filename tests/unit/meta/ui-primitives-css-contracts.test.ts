@@ -195,6 +195,38 @@ describe('dialog height contract: the footer stays reachable (I33)', () => {
     if (!/\.dialog-content\s*\{[^}]*container-type:\s*scroll-state/.test(stripped)) throw new Error('.dialog-content must declare container-type: scroll-state (the scroll-state query is evaluated against it)');
   });
 
+  /** @container scroll-state(scrollable: bottom) 块内的文本（括号配平） */
+  function containerText(css: string): string {
+    const start = css.indexOf('@container scroll-state(scrollable: bottom)');
+    if (start < 0) throw new Error('dialog.css has no scroll-state container block');
+    const open = css.indexOf('{', start);
+    let depth = 1;
+    for (let i = open + 1; i < css.length; i++) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') { depth--; if (depth === 0) return css.slice(open + 1, i); }
+    }
+    throw new Error('unbalanced @container block in dialog.css');
+  }
+
+  test('keyboard focus is kept clear of the stuck footer: the scrollport leaves room, and the component scrolls a covered field up itself', () => {
+    const content = declarations(layerBaseText(stripped), '.dialog-content');
+    const room = parseFloat(String(content['scroll-padding-block-end']));
+    if (!(room >= 4)) throw new Error('.dialog-content must leave room for the stuck footer (scroll-padding-block-end >= 4rem) — without it "scroll into view" ends under the buttons');
+    // 浏览器在控件"已经在视口里"时不为焦点滚动（使用者条件下「新增需求」的描述框）：组件里要有兜底
+    if (!/onFocus=\{\(event\) => \{\s*keepFocusAboveFooter\(event\)/.test(dialogTsx)) throw new Error('DialogContent must call keepFocusAboveFooter in its onFocus handler — a field that is inside the scrollport but under the sticky footer gets focus without the dialog scrolling');
+    if (!/if \(covered > -8\) dialog\.scrollTop \+= covered \+ 8/.test(dialogTsx)) throw new Error('keepFocusAboveFooter must scroll the dialog so the focused control ends above the footer');
+  });
+
+  test('while stuck, the strip below the footer is covered and a fading band marks the content sliding under it — both only inside the scroll-state container query', () => {
+    const inside = containerText(stripped);
+    const cover = declarations(inside, '.dialog-footer');
+    if (!/^0 2rem 0 /.test(cover['box-shadow'] ?? '')) throw new Error("the stuck footer must carry a solid shadow shifted 2rem down: it covers the dialog's own bottom padding, where scrolled content would otherwise show (a pseudo-element cannot do this job — it would count towards the scrollable area and move the footer at the end of the scroll)");
+    if (/\.dialog-footer\s*\{[^}]*box-shadow/.test(stripped.replace(inside, ''))) throw new Error("the footer's cover shadow must only exist inside the scroll-state container query — a dialog that does not scroll must not carry it");
+    const band = declarations(inside, '.dialog-footer::before');
+    if (!/linear-gradient\(/.test(band.background ?? '')) throw new Error('the band above the stuck footer must fade from transparent to the dialog colour — it is the only sign that the dialog can still scroll down when a whole row hides under the footer');
+    if (band['border-bottom'] == null) throw new Error('the band must end in a hairline so the footer has a visible top edge while stuck');
+  });
+
   test('the wrapper rule that moves trailing padding into the footer stays unlayered', () => {
     const selector = '.dialog-content > .py-4:has(> form > .dialog-footer:last-child)';
     const outside = Object.keys(declarations(unlayered, selector)).length > 0;

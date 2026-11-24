@@ -167,7 +167,7 @@
  *    max-h-[90vh] / overflow-y-auto 是工具类，仍然盖得过它；没有声明的弹窗由它兜底。
  * ② 底部操作区贴底：.dialog-footer 在滚动容器里 sticky、bottom: 0。停位 = 滚动容器内容盒的
  *    底边（弹窗自己的底部内边距仍在它下面）。弹窗不滚动时它就在原位，布局逐像素不变。
- *    上方 0.75rem 的底色带画在 ::before（盒子外侧）。
+ *    上方一条渐隐带、下方一条遮盖带，分别画在 ::before / ::after（盒子外侧）。
  *    包装层尾部留白：ProjectModal / PersonModal / AssignmentModalNew 都是
  *    `.py-4 > form > DialogFooter`——包装层底部那 1rem 留白排在操作区之后，滚到末尾时
  *    操作区的自然位置比停位高 1rem（跳一下）。把这段留白挪进操作区自己的 padding-bottom：
@@ -187,6 +187,11 @@
     container-type: scroll-state;
     max-height: calc(100dvh - 1.5rem);
     overflow-y: auto;
+    /* 被贴底操作区盖住的那一段不算"看得见"：滚动视口给操作区留出高度，让"滚到可见"
+       （scrollIntoView、浏览器自己为焦点做的滚动）以操作区上沿为下界。浏览器在控件
+       "已经在视口里"时不会为焦点滚动——那种情况由 dialog.tsx 里的焦点处理兜底。
+       取值大于最高的操作区（约 95px @20px）；偏大只是多滚一点，没有副作用。 */
+    scroll-padding-block-end: 6rem;
   }
 
   .dialog-footer {
@@ -202,19 +207,30 @@
   }
 }
 
-/* 贴底时上方的一条底色带：盖住紧贴操作区上沿滚过的内容。只在"弹窗还能往下滚"时画——
-   这正好是操作区被贴底、下面有内容的时候；弹窗不滚动或已滚到末尾时不画，所以不会压到
-   操作区上方原本紧挨着的内容（快速录入弹窗的提示行被压掉过 7px）。
-   scroll-state() 查询不被支持时这条规则不生效 = 没有色带，功能不受影响。 */
+/* 贴底时的三条。只在"弹窗还能往下滚"时画——这正好是操作区被贴底、下面有内容的时候；
+   弹窗不滚动或已滚到末尾时不画，所以不会压到操作区上下原本紧挨着的内容
+   （快速录入弹窗的提示行被压掉过 7px）。scroll-state() 查询不被支持时这三条都不生效。
+   上方：从透明渐隐到底色的一条带，下边缘一条细线。既盖住滚过的内容，也是"下面还有内容"的
+       提示——整行字段刚好完全藏在操作区下面、上方没有任何被截断的元素时，靠它看得出弹窗
+       还能往下滚。
+   下方：贴底停在滚动容器内容盒的底边，弹窗自己的底部内边距（最多 1.5rem）在它下面，那一条
+       会露出正在滚过的内容——用操作区向下平移的实心阴影盖住（一块底色，不参与布局）。
+       不能用伸到操作区下方的伪元素来盖：它会算进可滚动范围（多出 10px），滚到末尾时它消失、
+       可滚动范围又缩回去，操作区的停位跟着变（检查器的"滚到底不跳"当场报红）。 */
 @container scroll-state(scrollable: bottom) {
+  .dialog-footer {
+    box-shadow: 0 2rem 0 var(--dialog-bg, hsl(var(--background)));
+  }
+  /* 细线画在渐隐带的下边缘：画在操作区自己的 box-shadow 上会被这条带的底色盖住 */
   .dialog-footer::before {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
     bottom: 100%;
-    height: 0.75rem;
-    background-color: inherit;
+    height: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(to bottom, transparent, var(--dialog-bg, hsl(var(--background))));
   }
 }
 

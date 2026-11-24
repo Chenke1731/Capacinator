@@ -13,13 +13,21 @@
  *  D2 滚到底不跳：弹窗可滚动时，操作区在"滚动条=0"与"滚动条=末尾"两个位置的下沿相差 ≤ 1.5px。
  *  D3 不滚动的弹窗里操作区在原位：操作区是弹窗最后一个盒子时，它下沿到弹窗内沿的距离
  *     = 弹窗底部内边距（贴底偏移写错会把按钮整体抬高，按钮仍可见，D1 看不见）。
+ *  D4 键盘焦点不被操作区盖住：可滚动的弹窗里从第一个字段逐次 Tab 到进入操作区，每一步
+ *     焦点控件的下沿都在操作区上沿之上（浏览器只看控件在不在滚动视口里，不知道下面有
+ *     一块操作区——盲评实测：使用者条件下「添加人员」的"状态"、「新建分配」的"可计费分配"）。
+ *  D5 操作区下方不漏内容：贴底停在滚动容器内容盒的底边，弹窗自己的底部内边距那一条会露出
+ *     滚过的内容——贴底时必须有遮盖（操作区向下平移的实心阴影，向下伸出的距离不小于这一条
+ *     带的高度），滚到末尾、不滚动的弹窗不带遮盖。
+ *  D6 "下面还有内容"的提示：可滚动的弹窗在滚动起点画着渐隐带，滚到末尾撤掉；不滚动的弹窗不画
+ *     （整行字段刚好完全藏在操作区下面时，没有它就看不出弹窗还能往下滚）。
  *
  * 三种条件各量一遍：使用者（1912×936、根字号 20px）、标准（1600×900、16px）、
  * 小窗口（1366×768、16px）。
  *
  * 用法：
  *   node scripts/check-dialog-footers.mjs              # 检查（有问题 exit 1）
- *   node scripts/check-dialog-footers.mjs --selftest   # 自证：干净必绿；去掉贴底 / 让尾部留白回来 必红
+ *   node scripts/check-dialog-footers.mjs --selftest   # 自证：干净必绿；每种缺陷形态注入必红
  *   ONLY=people,locations node scripts/check-dialog-footers.mjs   # 调试：按路径关键字过滤
  * 前置：开发栈在跑（UI_AUDIT_BASE=3120 / UI_AUDIT_API=3110）。只读：非 GET 请求一律中止
  *（直接读开发库而不是回放录制——弹窗里的行数与字段数要跟真实数据走）。
@@ -34,7 +42,7 @@ const CONDITIONS = [
   { name: 'standard', width: 1600, height: 900, root: 16 },
   { name: 'small', width: 1366, height: 768, root: 16 },
 ];
-/** 自证用注入：每份对应一条断言的"原缺陷形态"。 */
+/** 自证用注入：每份对应一条断言的"原缺陷形态"。inject = 样式；scripts = 页面加载后执行的脚本。 */
 const INJECT = {
   // D1：去掉贴底（整个弹窗一起滚动，操作区跟着内容走）
   noSticky: '.dialog-footer { position: static !important; }',
@@ -42,6 +50,16 @@ const INJECT = {
   trailing: '.dialog-content > .py-4:has(> form > .dialog-footer:last-child) { padding-bottom: 1rem !important; } .dialog-content > .py-4 > form > .dialog-footer:last-child { padding-bottom: 0 !important; }',
   // D3：贴底偏移不是 0——不滚动的弹窗里操作区被整体抬高（按钮仍在可视区，D1 看不见）
   lift: '.dialog-footer { bottom: 1.5rem !important; }',
+  // D4：焦点保护的两层都拿掉——样式层的滚动内边距归零，脚本层在捕获阶段截住焦点事件
+  //    （React 的 onFocus 挂在根容器上，事件到不了那里）
+  noFocusScroll: {
+    inject: '.dialog-content { scroll-padding-block-end: 0 !important; }',
+    scripts: ['document.addEventListener("focusin", (e) => e.stopPropagation(), true);'],
+  },
+  // D5：操作区下方的遮盖拿掉（贴底停在内容盒底边，弹窗自己的底部内边距里露出滚过的内容）
+  noCover: '.dialog-footer { box-shadow: none !important; }',
+  // D6：上方的渐隐带去掉
+  noFade: '.dialog-footer::before { content: none !important; }',
 };
 
 /** 弹窗族：[页面, 入口按钮的可访问名, 标签]。入口 = 打开弹窗的按钮（文字或 aria-label）。 */
@@ -72,11 +90,15 @@ async function family(token) {
   ];
 }
 
-const MEASURE = `const ds = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].filter((d) => { const r = d.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+// 整段是 async：scroll-state 容器查询不在滚动的那一帧里同步更新——同一段脚本里"滚到末尾、
+// 立刻读渐隐带在不在"读到的还是滚动前的状态。每次改完滚动位置等两帧再读。
+const MEASURE = `return (async () => {
+const ds = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].filter((d) => { const r = d.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
 if (!ds.length) return { opened: false };
 const d = ds[ds.length - 1];
 const f = d.querySelector('.dialog-footer');
 if (!f) return { opened: true, footer: false, title: (d.querySelector('h2')?.textContent || '').trim().slice(0, 20) };
+const settle = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 const shown = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 const btns = [...f.querySelectorAll('button')].filter(shown);
 const rects = btns.map((b) => b.getBoundingClientRect());
@@ -92,15 +114,52 @@ for (let p = f; p && p !== d && last; p = p.parentElement) {
 }
 const dcs = getComputedStyle(d);
 const gapBelow = d.getBoundingClientRect().bottom - parseFloat(dcs.borderBottomWidth) - f.getBoundingClientRect().bottom;
+// D5：操作区下沿到弹窗内沿这一条带（弹窗自己的底部内边距）会露出滚过的内容，贴底时必须被盖住。
+// 盖的方式是操作区向下平移的实心阴影——阴影不参与命中测试，问不了"谁画在最上面"，所以量的是
+// "贴底时遮盖在不在"：阴影向下伸出的距离不小于这一条带的高度。
+const stripHeight = d.getBoundingClientRect().bottom - parseFloat(dcs.borderBottomWidth) - f.getBoundingClientRect().bottom;
+const coverDepth = () => {
+  const shadow = getComputedStyle(f).boxShadow;
+  if (!shadow || shadow === 'none') return 0;
+  const px = [...shadow.matchAll(/(-?\\d+(?:\\.\\d+)?)px/g)].map((m) => parseFloat(m[1]));
+  return px.length >= 2 ? px[1] : 0;
+};
+const faded = () => getComputedStyle(f, '::before').content !== 'none';
+const cover = { start: 0, end: 0 };
+const fade = { start: false, end: false };
+if (scrollable) {
+  const top0 = d.scrollTop;
+  await settle(); cover.start = coverDepth(); fade.start = faded();
+  d.scrollTop = d.scrollHeight; await settle(); cover.end = coverDepth(); fade.end = faded();
+  d.scrollTop = top0; await settle();
+} else {
+  cover.start = coverDepth(); fade.start = faded();
+}
 return {
   opened: true, footer: true, title: (d.querySelector('h2')?.textContent || '').trim().slice(0, 20),
   buttons: btns.map((b) => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 8)),
   footerTop: Math.min(...rects.map((q) => q.top)), footerBottom: Math.max(...rects.map((q) => q.bottom)), viewportH: innerHeight,
-  inView, scrollable, atStart, atEnd, last, gapBelow, padBottom: parseFloat(dcs.paddingBottom),
-};`;
+  inView, scrollable, atStart, atEnd, last, gapBelow, padBottom: parseFloat(dcs.paddingBottom), stripHeight, cover, fade,
+};
+})();`;
 
-/** 打开一个弹窗并量测。任务 = { page, trigger, condition, inject }；返回 { bad: string[] }。 */
-async function measure({ browser, auth, page, trigger, condition, inject = [] }) {
+/** D4 的每一步：焦点控件的名称、它下沿与操作区上沿的关系。焦点进了操作区或离开弹窗就停。 */
+const FOCUS_STEP = `const d = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).pop();
+const f = d.querySelector('.dialog-footer');
+const el = document.activeElement;
+if (!el || !d.contains(el)) return { left: true };
+if (f.contains(el)) return { inFooter: true };
+const label = (el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('name') || el.id || el.tagName).trim().slice(0, 16);
+return { covered: el.getBoundingClientRect().bottom > f.getBoundingClientRect().top + 1, label, controlBottom: Math.round(el.getBoundingClientRect().bottom), footerTop: Math.round(f.getBoundingClientRect().top) };`;
+
+/** 把焦点放到弹窗表单的第一个字段上（操作区里的按钮不算）。 */
+const FOCUS_FIRST_FIELD = `const d = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).pop();
+const f = d.querySelector('.dialog-footer');
+const first = [...d.querySelectorAll('input:not([type="hidden"]), select, textarea')].find((el) => !f.contains(el) && el.getClientRects().length && !el.disabled);
+(first ?? null)?.focus();`;
+
+/** 打开一个弹窗并量测。任务 = { page, trigger, condition, inject, scripts }；返回 { bad: string[] }。 */
+async function measure({ browser, auth, page, trigger, condition, inject = [], scripts = [] }) {
   const context = await browser.newContext({ viewport: { width: condition.width, height: condition.height }, deviceScaleFactor: 1, locale: 'zh-CN' });
   try {
     await context.addInitScript(({ user, token }) => {
@@ -115,6 +174,7 @@ async function measure({ browser, auth, page, trigger, condition, inject = [] })
     await tab.waitForTimeout(1100);
     await tab.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
     for (const css of inject) await tab.addStyleTag({ content: css });
+    for (const script of scripts) await tab.evaluate(script);
     // 字号在点开弹窗之前设好：弹窗的尺寸从第一步就按目标字号排
     await tab.evaluate((r) => { document.documentElement.style.fontSize = `${r}px`; }, condition.root);
     await tab.waitForTimeout(250);
@@ -134,6 +194,29 @@ async function measure({ browser, auth, page, trigger, condition, inject = [] })
     // D1 看不见。
     if (!m.scrollable && m.last && Math.abs(m.gapBelow - m.padBottom) > 1.5) {
       bad.push(`D3 不滚动的弹窗里操作区不在原位：下沿到弹窗内沿 ${m.gapBelow.toFixed(1)}px，应为底部内边距 ${m.padBottom.toFixed(1)}px「${m.buttons.join('/')}」`);
+    }
+    // D5：贴底时（可滚动、还没到末尾）操作区下方那一条带必须被盖住——遮盖向下伸出的距离不小于
+    // 这条带的高度（= 弹窗底部内边距）；不滚动或已滚到末尾时不该有遮盖
+    if (m.scrollable && m.cover.start < m.stripHeight - 1) {
+      bad.push(`D5 贴底时操作区下方没有被盖住，会露出滚过的内容「${m.buttons.join('/')}」：遮盖向下 ${m.cover.start.toFixed(1)}px，这一条带有 ${m.stripHeight.toFixed(1)}px`);
+    }
+    if (m.scrollable && m.cover.end > 0) bad.push(`D5 滚到末尾操作区仍带着遮盖「${m.buttons.join('/')}」`);
+    if (!m.scrollable && m.cover.start > 0) bad.push(`D5 不滚动的弹窗里操作区带着遮盖「${m.buttons.join('/')}」`);
+    // D6：可滚动的弹窗在滚动起点有渐隐带、滚到末尾撤掉；不滚动的弹窗不画
+    if (m.scrollable && !m.fade.start) bad.push(`D6 滚动起点没有"下面还有内容"的提示（渐隐带）「${m.buttons.join('/')}」`);
+    if (m.scrollable && m.fade.end) bad.push(`D6 滚到末尾仍画着渐隐带「${m.buttons.join('/')}」`);
+    if (!m.scrollable && m.fade.start) bad.push(`D6 不滚动的弹窗画着渐隐带「${m.buttons.join('/')}」`);
+    // D4：键盘从第一个字段逐次 Tab 到进入操作区，每一步焦点控件都要在操作区上方
+    if (m.scrollable) {
+      await tab.evaluate(new Function(FOCUS_FIRST_FIELD));
+      const covered = [];
+      for (let i = 0; i < 120; i++) {
+        await tab.keyboard.press('Tab');
+        const s = await tab.evaluate(new Function(FOCUS_STEP));
+        if (!s || s.left || s.inFooter) break;
+        if (s.covered) covered.push(`「${s.label}」控件下沿 ${s.controlBottom} / 操作区上沿 ${s.footerTop}`);
+      }
+      if (covered.length) bad.push(`D4 键盘焦点落到被操作区盖住的控件上「${m.buttons.join('/')}」：${covered.slice(0, 3).join('；')}${covered.length > 3 ? ` 等 ${covered.length} 处` : ''}`);
     }
     return { bad, found: true, scrollable: m.scrollable };
   } finally {
@@ -168,14 +251,21 @@ try {
     const entries = await family(auth.accessToken);
     const tall = entries.find(([, , label]) => label === '需求-新增');
     const short = entries.find(([, , label]) => label === '地点');
+    const person = entries.find(([, , label]) => label === '人员-新增');
     const user = CONDITIONS[0];
     const cases = [
       { name: '干净（需求-新增 + 地点，使用者与标准条件）', jobs: [tallToJob(tall, user), tallToJob(short, CONDITIONS[1])], mustRed: [], mustGreen: true },
+      { name: '干净（人员-新增，使用者条件）', job: tallToJob(person, user), mustRed: [], mustGreen: true },
       { name: '去掉贴底', job: tallToJob(tall, user, { inject: [INJECT.noSticky] }), mustRed: ['D1'] },
       { name: '尾部留白回来（滚到底跳）', job: tallToJob(tall, CONDITIONS[2], { inject: [INJECT.trailing] }), mustRed: ['D2'] },
       // 这一条同时证明 D3 不是空转：不滚动的弹窗被抬高时 D1 看不见，只有 D3 会报
       { name: '贴底偏移写成 1.5rem（不滚动的弹窗被抬高）', job: tallToJob(short, CONDITIONS[1], { inject: [INJECT.lift] }), mustRed: ['D3'] },
       { name: '入口找不到', job: tallToJob(tall, user, { trigger: /^这个入口不存在xyz$/ }), mustRed: ['C0'] },
+      // D4：焦点保护的两层都拿掉。使用者条件下「添加人员」的最后一行（状态）整个在操作区下面，
+      // 浏览器认为它"已经在视口里"，不会为焦点滚动
+      { name: '焦点保护拿掉（焦点被操作区盖住）', job: tallToJob(person, user, { inject: [INJECT.noFocusScroll.inject], scripts: INJECT.noFocusScroll.scripts }), mustRed: ['D4'] },
+      { name: '操作区下方的遮盖带去掉（漏出滚过的内容）', job: tallToJob(tall, user, { inject: [INJECT.noCover] }), mustRed: ['D5'] },
+      { name: '上方的渐隐带去掉（滚动起点没有提示）', job: tallToJob(tall, user, { inject: [INJECT.noFade] }), mustRed: ['D6'] },
     ];
     // 多任务的用例按顺序展开；结果按用例归并
     const flat = [];
@@ -189,12 +279,12 @@ try {
       console.log(`${ok ? 'PASS' : 'FAIL'} 自证「${c.name}」：${bad.length} 条${missing.length ? `，缺 ${missing.join('、')}` : ''}`);
       for (const b of bad) console.log(`     ${b}`);
     });
-    console.log(failed ? 'SELF-TEST FAIL: check-dialog-footers 检测器失灵' : 'SELF-TEST PASS: check-dialog-footers（干净 0 条；D1 / D2 / D3 / C0 注入必红）');
+    console.log(failed ? 'SELF-TEST FAIL: check-dialog-footers 检测器失灵' : 'SELF-TEST PASS: check-dialog-footers（干净 0 条；D1 / D2 / D3 / D4 / D5 / D6 / C0 注入必红）');
   } else {
     const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
     const entries = (await family(auth.accessToken)).filter(([page]) => !ONLY || ONLY.some((k) => page.includes(k)));
     const jobs = [];
-    for (const condition of CONDITIONS) for (const [page, trigger, label] of entries) jobs.push({ page, trigger, label, condition, inject: [] });
+    for (const condition of CONDITIONS) for (const [page, trigger, label] of entries) jobs.push({ page, trigger, label, condition, inject: [], scripts: [] });
     const { results, wall } = await runJobs(browser, auth, jobs);
     const scrolled = new Set();
     results.forEach((r, i) => {
@@ -212,5 +302,5 @@ process.exit(failed ? 1 : 0);
 
 /** 族条目 + 条件 → 任务。自证里用 override 临时替换 trigger。 */
 function tallToJob([page, trigger, label], condition, override = {}) {
-  return { page, trigger, label, condition, inject: [], ...override };
+  return { page, trigger, label, condition, inject: [], scripts: [], ...override };
 }

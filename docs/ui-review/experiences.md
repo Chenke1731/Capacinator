@@ -215,7 +215,7 @@ disposition: GUARD
 guard: enforced — tests/e2e/suites/integration/person-workload.spec.ts 几何断言：全部 [data-testid=pw-gantt-bar/pw-ghost-bar] 计算高度 ≤20px 堆叠间距且同泳道 rect 零相交
 verification: done 2026-11-14 — lint:ui 规则 9（unlayered 元素规则）只管 position 类属性，尺寸属性是盲区；E2E 断言直接锁渲染结果（min-height 重置删除即红）
 status: enforced
-note: 新增 button 型控件（数据条/迷你图/链接式按钮）必须显式重置全局 button 尺寸规则或接受 40px 家族——EXP-002 同根因不同属性面（此前是 utilities 分层，这次是尺寸）。候选后续：lint 规则扩展到"组件类声明 height<40px 且作用于 button 时须同块重置 min-height"
+note: 新增 button 型控件（数据条/迷你图/链接式按钮）必须显式重置全局 button 尺寸规则或接受 40px 家族——EXP-002 同根因不同属性面（此前是 utilities 分层，这次是尺寸）。候选后续：lint 规则扩展到"组件类声明 height<40px 且作用于 button 时须同块重置 min-height"（2026-11-24 续：表单控件一侧的尺寸静态面已落地为 lint:ui 规则 14，见 EXP-035；button 自身的尺寸族仍由 E2E 几何断言守）
 ```
 
 ```yaml exp
@@ -420,4 +420,40 @@ guard: proposed — ① 报表页加带滚动的对照档（需求趋势 / 缺�
 verification: pending — 落地后自证：① 把趋势图容器高度改掉 → 像素对比红；② 用改动前的录制文件跑 → 提示行出现
 status: candidate
 note: 回放录制的检查回答的是"页面在一份固定数据下有没有变样"，不回答"数据对不对"，也不自动覆盖"后端返回变了"这种改动。改了某个接口的返回再去跑这类检查，先把该接口的录制键从真实接口重刷一遍，否则全绿只说明旧数据下页面没变。判断有没有被覆盖，看被改的元素是否真在截图里——首屏以下的元素不在。本批的替代做法：直接对真实接口实拍并量数（三条线各四个点、图注对比度浅色 4.83 / 深色 8.91、两种宽度无横向溢出）
+```
+
+```yaml exp
+id: EXP-035
+source: incident/2026-11-24-i30-control-box-font-scale（台账 I30；用户截图：报表页"所有类型 / 所有地点"两个下拉的文字上下被裁。根因是控件盒单位制混用——字号与上下内边距是 rem、随浏览器默认字号缩放，高度却精确钉在 px 令牌 --input-min-height（40px）；使用者浏览器默认字号是 20px，一行字约 25px + 内边距 20px 装不进框。2026-11-10"同排等高"批（3425766c / 906336e0 / 9e5a934b）把三处筛选行的 height 写死时引入，此前这些控件高度自适应）
+class: 控件盒单位制混用×浏览器默认字号
+mechanism_slice: px-height-token × rem-font-and-padding × browser-default-font-size
+disposition: GUARD
+guard: enabled — lint:ui 规则 14（scripts/lint-ui-css.mjs，已接 pre-commit / verify-affected）：14a 作用于表单控件的规则里，精确 height 不得含 px 字面量或 px 值令牌（min-height 不限——盒子能随内容长大；复选框 / 单选 / 开关的固定尺寸豁免）；14b 这类 height 引用的令牌，定义值不得是 px。3 条存量（路线图表头日期框、时间轴日期框、迭代行挂接下拉——行高预算是 px，125% 实测不裁字）登记白名单，2026-12-31 到期转红
+verification: done 2026-11-24 — 变异：--input-min-height 还原成 40px → 规则 14 报 6 处（FilterBar / 报表筛选行 / 共用下拉触发钮），恢复后 0 处；自测 10 例 + px 令牌口径 4 例。全站 36 个页面状态 × 16/20px 前后对照：20px 下原生下拉裁字 12 个页签 → 0，16px 下筛选行控件仍为 40px；标准字号下 21 个页面逐元素比对，除报表页头缩进外全等
+status: enforced
+note: 三个容易再踩的点。① 使用者的浏览器字号不一定是默认值——全站检查都在 16px 下做，rem 与 px 混用的控件只在把字号调大的使用者那里出问题，本机默认条件下永远复现不了；用户报"文字被截 / 挤 / 重叠"，先把根字号设成 20px 看一眼。② 改全局尺寸令牌前先列出它的全部消费者：第一版把 --button-min-height 也改成 rem，顶栏图标按钮从 40 长到 50、撑出 40px 高的顶栏，整遍对照作废；收窄成只动输入框令牌、行内按钮显式改用同一个令牌才干净。③ "同排等高"要在任意字号下成立，行里的按钮和输入框必须吃同一个会缩放的高度；按钮令牌有意保持 px（全局 button 都吃它），所以筛选行按钮要显式指向输入框令牌，不能各吃各的
+```
+
+```yaml exp
+id: EXP-036
+source: incident/2026-11-24-i30-focus-guard-exemption（台账 I30；用户截图：报表页鼠标点空白处后整块内容区留一圈主色描边，导出按钮压在左竖线上。scripts/verify-focus-rings.mjs 静态面 A（2026-11-22 折叠钮紫竖条事故后加，已接 pre-commit）本来就扫 :focus 画环，也扫到了 .unified-tab-content:focus，却把它列进"程序化聚焦容器"豁免——理由是"切 tab 后代码把焦点放进内容区"。对照代码：面板 tabIndex={0}，全库没有对它的 focus() 调用，鼠标点面板空白处即获得焦点）
+class: 守卫豁免×理由未经代码核实
+mechanism_slice: guard-exemption × unverified-assumption × blind-at-the-failing-element
+disposition: GUARD
+guard: enabled — verify-focus-rings.mjs 静态面 A 的豁免改为必须带代码证据（hasProgrammaticEvidence）：豁免类名须出现在 TSX 里同一元素声明 tabIndex={-1} 的标签上，证据缺失的豁免不生效。名单只剩 pw-commit-bar（DraftCommitBar.tsx 声明 tabIndex={-1}，PersonWorkload.tsx 里 commitBarRef.current?.focus() 主动聚焦）
+verification: done 2026-11-24 — 变异 A：面板还原 :focus → 静态面报 1 处、--strict exit 1；变异 B：把 unified-tab-content 加回豁免名单但无代码证据 → 仍报 1 处；合法邻近 .pw-commit-bar:focus 不误报；当前代码 0 处
+status: enforced
+note: 复审一条守卫链要连豁免名单一起看——"写了、接线了"不等于"该场景会红"，这次守卫恰好只在出事的那个元素上让路。豁免是一份断言（"这个元素只会被代码聚焦"），不是注释，必须能对着代码核实；把它写成判据（tabIndex 值 + 声明位置），代码一漂移豁免自动失效。反例：我核对 .pw-commit-bar 是否还存在时，grep 输出被 head 截断，误判成死规则、把它的 :focus 改成了 :focus-visible，事后查到 PersonWorkload.tsx:573 才还原——否定性结论（"代码里没有"）必须看完整输出再下
+```
+
+```yaml exp
+id: EXP-037
+source: incident/2026-11-24-i30-side-edge-flush（台账 I30；报表页顶栏没有左边距，导出按钮贴着页签内容面板左边缘（间距 0），同页筛选带内容缩进 17px、下方卡片 33px；设置页全部内容贴面板左右边缘 0px，「保存」按钮被键盘焦点框压线（独立评审发现——我的贴边普查只查了面板顶部 160px）。面板的键盘焦点框画在边缘内侧 2px。EXP-001 之后加的贴边检查只量"悬停后距容器顶边"，左右边缘是盲区；页签外壳只把顶部留白收成契约 --page-top-gap，左右留白各页自定：项目 38 / 人员 40 / 报表顶栏 0 / 设置 0）
+class: 几何贴边×容器侧边边缘
+mechanism_slice: control × container-side-boundary × inset-contract-missing
+disposition: GUARD
+guard: proposed — scripts/check-control-box.mjs 的 C4（评审配方）：对每个页签面板，沿左右边缘内侧 1px、每 6px 取 elementsFromPoint，排除面板自身与它的祖先，栈顶是交互元素或含直接文字即 FAIL；下边缘不查（滚动内容在那里被裁是正常的），加载态不计。脚本与自证已完成并暂存仓库外，29 组实测全过；登记入口 scripts/lib/verify-map.mjs 当时被并行会话占用，接线后在台账 I30 余项登记
+verification: pending — 接线后自证：报表页头缩进去掉 → C4 必红（注入已验）；设置页内边距还原 → C4 必红
+status: candidate
+note: "贴边"事故的第三次命中（EXP-001 顶边、收件箱录入按钮顶边、这次左右边）。页签外壳把顶部留白收成了共享契约，左右留白没有，同一个页面里三种缩进（0 / 17 / 33）就是这么来的。修法不是给按钮补一个边距，而是让它与下方第一行控件对齐（报表页头取筛选带同样的缩进，设置页根容器给 1.5rem）。检查范围要跟着契约走：契约只写了顶边，检查就只量顶边——补契约的同时补检查面。普查同族时别把"贴边"默认成只发生在页头：我只量了面板顶部 160px，设置页贴边是独立评审沿全高做命中测试才找到的
 ```

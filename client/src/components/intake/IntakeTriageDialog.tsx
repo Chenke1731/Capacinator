@@ -330,7 +330,8 @@ export function IntakeTriageDialog({ open, intake, onClose, onConverted }: Intak
           )}
         </div>
 
-        <div className="flex justify-end gap-2 pt-2">
+        {/* dialog-footer：弹窗高度契约的贴底操作区（2026-11-24，I33），样式见 ui/dialog.css */}
+        <div className="dialog-footer flex justify-end gap-2 pt-2" data-testid="intake-triage-footer">
           <Button type="button" variant="outline" className="dialog-secondary-btn" onClick={onClose} disabled={convertMutation.isPending}>
             {t('intake:triage.cancel')}
           </Button>

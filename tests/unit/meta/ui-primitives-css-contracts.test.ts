@@ -105,3 +105,103 @@ describe('shared button / select trigger explicitly reset the global button rule
     if (/@layer\b/.test(selectCss)) throw new Error('select.css must stay unlayered');
   });
 });
+
+/**
+ * 弹窗高度契约（2026-11-24，台账 I33）。
+ *
+ * 现象：「新增需求」弹窗内容超过视口时整个弹窗一起滚动，底部「取消 / 创建」要下滚
+ * 150–170px 才看得到（浏览器字号 20px 的使用者与 1366×768 标准字号下都如此）。
+ *
+ * 契约：共享原语 DialogContent / DialogFooter 承担三件事——弹窗不高于视口、底部操作区
+ * 贴底、贴底的底色跟随弹窗背景。这里钉住写法本身，因为三种"看起来等价"的写法实测都有问题
+ * （每条会红的原因见各断言）。几何结果（按钮在不在可视区、滚到末尾跳不跳）由
+ * scripts/check-dialog-footers.mjs 在真实浏览器里量。
+ */
+describe('dialog height contract: the footer stays reachable (I33)', () => {
+  const dialogCss = read('client/src/components/ui/dialog.css');
+  const dialogTsx = read('client/src/components/ui/dialog.tsx');
+  const stripped = dialogCss.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  /** 第一个 @layer base 块内的文本（括号配平）。 */
+  function layerBaseText(css: string): string {
+    const start = css.indexOf('@layer base');
+    if (start < 0) throw new Error('dialog.css has no @layer base block');
+    const open = css.indexOf('{', start);
+    let depth = 1;
+    for (let i = open + 1; i < css.length; i++) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') { depth--; if (depth === 0) return css.slice(open + 1, i); }
+    }
+    throw new Error('unbalanced @layer base block in dialog.css');
+  }
+
+  /** 第一条"选择器列表含该选择器"的规则：属性 → 原始值。 */
+  function declarations(css: string, selector: string): Record<string, string> {
+    for (const m of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      const selectors = m[1].trim().replace(/\s+/g, ' ').split(',').map((s) => s.trim());
+      if (!selectors.includes(selector)) continue;
+      const out: Record<string, string> = {};
+      for (const d of m[2].matchAll(/([a-z-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim();
+      return out;
+    }
+    return {};
+  }
+
+  const unlayered = stripped.replace(/@layer base\s*\{[\s\S]*?\n\}/, '');
+
+  test('DialogContent and DialogFooter carry the contract classes', () => {
+    expect(dialogTsx).toMatch(/["'`]dialog-content\s/);
+    expect(dialogTsx).toMatch(/["'`]dialog-footer\s/);
+  });
+
+  test('the dialog never grows past the viewport and scrolls instead (base layer, so max-h-[..] still wins)', () => {
+    const content = declarations(layerBaseText(stripped), '.dialog-content');
+    if (!/max-height:\s*calc\(100dvh - /.test(dialogCss)) throw new Error('.dialog-content must cap its height at the viewport (100dvh - margin)');
+    if (content['overflow-y'] !== 'auto') throw new Error('.dialog-content must scroll (overflow-y: auto) — without it a tall dialog overflows the viewport and its footer is unreachable');
+  });
+
+  test('the footer is sticky at bottom: 0 — any other offset lifts buttons in dialogs that do not scroll', () => {
+    const footer = declarations(layerBaseText(stripped), '.dialog-footer');
+    if (footer.position !== 'sticky') throw new Error('.dialog-footer must be position: sticky');
+    if (footer.bottom !== '0') throw new Error(`.dialog-footer must use bottom: 0 (got "${footer.bottom}") — a positive offset raises the footer by the same distance in every dialog that does not scroll`);
+    for (const prop of ['margin-top', 'margin-bottom', 'padding-top', 'padding-bottom']) {
+      if (prop in footer) throw new Error(`.dialog-footer must not set ${prop}: it overrides each dialog's own spacing utilities and moves buttons in dialogs that do not scroll`);
+    }
+  });
+
+  test('the footer is opaque and follows the dialog background', () => {
+    const footer = declarations(layerBaseText(stripped), '.dialog-footer');
+    if (!/var\(--dialog-bg/.test(footer['background-color'] ?? '')) throw new Error('.dialog-footer background must come from --dialog-bg: a hard-coded colour shows through dialogs that pass their own backgroundColor');
+    expect(dialogTsx).toMatch(/'--dialog-bg':\s*backgroundColor\s*\?\?\s*'hsl\(var\(--background\)\)'/);
+    expect(dialogTsx).toMatch(/backgroundColor:\s*'var\(--dialog-bg\)'/);
+  });
+
+  test('the band above the stuck footer is painted outside the footer box (no layout effect)', () => {
+    const start = stripped.indexOf('@container scroll-state(scrollable: bottom)');
+    if (start < 0) throw new Error('dialog.css lost the @container scroll-state(scrollable: bottom) block');
+    const open = stripped.indexOf('{', start);
+    let depth = 1;
+    let end = -1;
+    for (let i = open + 1; i < stripped.length; i++) {
+      if (stripped[i] === '{') depth++;
+      else if (stripped[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
+    }
+    if (end < 0) throw new Error('unbalanced @container block in dialog.css');
+    const band = declarations(stripped.slice(open + 1, end), '.dialog-footer::before');
+    if (band.position !== 'absolute' || band.bottom !== '100%') throw new Error('.dialog-footer::before must be an absolutely positioned band above the footer');
+    // 色带只能在"还能往下滚"时画：无条件画会压住不滚动的弹窗里紧挨操作区的内容
+    const outside = stripped.slice(0, start) + stripped.slice(end + 1);
+    if (Object.keys(declarations(outside, '.dialog-footer::before')).length) throw new Error('.dialog-footer::before must only exist inside the scroll-state container query — an unconditional band covers content above the footer in dialogs that do not scroll');
+    if (!/\.dialog-content\s*\{[^}]*container-type:\s*scroll-state/.test(stripped)) throw new Error('.dialog-content must declare container-type: scroll-state (the scroll-state query is evaluated against it)');
+  });
+
+  test('the wrapper rule that moves trailing padding into the footer stays unlayered', () => {
+    const selector = '.dialog-content > .py-4:has(> form > .dialog-footer:last-child)';
+    const outside = Object.keys(declarations(unlayered, selector)).length > 0;
+    if (!outside) {
+      if (Object.keys(declarations(layerBaseText(stripped), selector)).length) throw new Error('the .py-4 wrapper rule must be unlayered: inside @layer base it loses to the .py-4 utility and the dialog grows by the padding');
+      throw new Error(`dialog.css lost the rule for "${selector}"`);
+    }
+    expect(declarations(layerBaseText(stripped), '.dialog-content > .py-4 > form > .dialog-footer:last-child')['padding-bottom']).toBe('1rem');
+  });
+});

@@ -78,3 +78,39 @@ describe('Radix modal structure (D-04 Stage 2)', () => {
     expect(dialog.querySelectorAll('select.form-select').length).toBeGreaterThanOrEqual(3);
   });
 });
+
+// 弹窗高度契约（2026-11-24，台账 I33）：底部操作区贴底由共享原语的 .dialog-content /
+// .dialog-footer 承担（样式断言在 tests/unit/meta/ui-primitives-css-contracts.test.ts）。
+// 这里钉 DOM 侧：类名确实挂上了、贴底用的底色变量确实按弹窗背景设好了。
+// 几何（按钮在不在可视区）jsdom 量不了，由 scripts/check-dialog-footers.mjs 在浏览器里量。
+describe('dialog height contract (I33)', () => {
+  const renderPhaseAdd = () => render(wrap(
+    <PhaseAddModal
+      isOpen
+      formData={addForm}
+      phaseTemplates={[]}
+      onFormChange={() => {}}
+      onSubmit={() => {}}
+      onClose={() => {}}
+    />
+  ));
+
+  it('the dialog and its footer carry the classes the sticky-footer rule targets', () => {
+    renderPhaseAdd();
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveClass('dialog-content');
+    const footer = dialog.querySelector('.dialog-footer');
+    expect(footer).not.toBeNull();
+    // 操作区在弹窗的滚动内容里，且是表单的最后一个孩子（贴底停位才与滚到末尾的位置重合）
+    expect(footer!.closest('form')?.lastElementChild).toBe(footer);
+  });
+
+  it('the footer background follows the dialog background through --dialog-bg', () => {
+    renderPhaseAdd();
+    const dialog = screen.getByRole('dialog') as HTMLElement;
+    expect(dialog.style.getPropertyValue('--dialog-bg')).toBe('var(--bg-primary)');
+    // jsdom 的 style.longHand 不保留 var() 值，背景色这一句从内联样式文本里读
+    expect(dialog.getAttribute('style')).toContain('--dialog-bg: var(--bg-primary)');
+    expect(dialog.getAttribute('style')).toMatch(/background-color:\s*var\(--dialog-bg\)/);
+  });
+});

@@ -535,7 +535,9 @@ export function QuickCaptureDialog({ open, onClose }: { open: boolean; onClose: 
           )}
         </div>
 
-        <div className="flex justify-end gap-2 pt-4">
+        {/* dialog-footer：弹窗高度契约的贴底操作区（2026-11-24，I33）——本弹窗内容会超过视口，
+            底部两个按钮不能跟着内容滚出可视区。样式见 ui/dialog.css。 */}
+        <div className="dialog-footer flex justify-end gap-2 pt-4" data-testid="intake-capture-footer">
           <Button
             type="button"
             variant="outline"

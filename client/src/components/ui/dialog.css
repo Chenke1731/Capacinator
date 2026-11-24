@@ -155,3 +155,71 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* ── 弹窗高度契约（2026-11-24，台账 I33）──────────────────────────────────
+ * 现象：「新增需求」弹窗在你的条件下（窗口 1912×936、浏览器字号 20px）高 842px，内容需要
+ * 1107px，整个弹窗一起滚动——底部「取消 / 创建」在 1054px 处，要下滚 168px 才看得到；
+ * 1366×768 标准字号下同样（下滚 151px）。「添加人员」在你的字号下被切掉 11px。
+ * 全站普查三种条件共打开 19 个弹窗，只有这两个组件出问题。
+ *
+ * 三条规则（共享原语，禁止逐弹窗打补丁）：
+ * ① 兜底高度：任何弹窗不得高于视口，超过就自己滚动。放在 @layer base——各弹窗自己的
+ *    max-h-[90vh] / overflow-y-auto 是工具类，仍然盖得过它；没有声明的弹窗由它兜底。
+ * ② 底部操作区贴底：.dialog-footer 在滚动容器里 sticky、bottom: 0。停位 = 滚动容器内容盒的
+ *    底边（弹窗自己的底部内边距仍在它下面）。弹窗不滚动时它就在原位，布局逐像素不变。
+ *    上方 0.75rem 的底色带画在 ::before（盒子外侧）。
+ *    包装层尾部留白：ProjectModal / PersonModal / AssignmentModalNew 都是
+ *    `.py-4 > form > DialogFooter`——包装层底部那 1rem 留白排在操作区之后，滚到末尾时
+ *    操作区的自然位置比停位高 1rem（跳一下）。把这段留白挪进操作区自己的 padding-bottom：
+ *    不滚动时布局不变，滚到末尾自然位置与停位重合。
+ *    实测三条弯路（都靠改动前后逐弹窗对照抓到）：bottom: 1.5rem 会把不滚动弹窗里的按钮
+ *    整体抬高同样距离；用 -0.75rem 外边距 + 0.75rem 内边距"抵消底色带"会盖掉各弹窗自己的
+ *    间距（8 个弹窗按钮上移 8–24px）；把弹窗底部内边距挪进操作区写在 @layer base 里会被
+ *    p-6 盖掉、留白叠加（7 个弹窗高了 24px）。
+ * ③ 贴底的底色取 --dialog-bg（DialogContent 按调用方传入的背景色设置），不能写死。
+ * 除"包装层去尾部留白"那条（必须未分层才盖得过 .py-4 工具类）外都在 @layer base：弹窗
+ * 自己的 mt-2 / pt-6 / gap-2 等工具类照常盖得过它。
+ * 守卫：scripts/check-dialog-footers.mjs（三种条件下底部操作按钮必须在可视区内、滚到末尾不跳）；
+ * 契约测试：client/src/components/__tests__/ModalStyling.test.tsx。 */
+@layer base {
+  .dialog-content {
+    /* 让下面的 scroll-state 容器查询能问"这个弹窗还能不能往下滚" */
+    container-type: scroll-state;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+
+  .dialog-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background-color: var(--dialog-bg, hsl(var(--background)));
+  }
+
+  /* 包装层尾部留白的另一半（见规则 ②）：留白挪进操作区自己身上 */
+  .dialog-content > .py-4 > form > .dialog-footer:last-child {
+    padding-bottom: 1rem;
+  }
+}
+
+/* 贴底时上方的一条底色带：盖住紧贴操作区上沿滚过的内容。只在"弹窗还能往下滚"时画——
+   这正好是操作区被贴底、下面有内容的时候；弹窗不滚动或已滚到末尾时不画，所以不会压到
+   操作区上方原本紧挨着的内容（快速录入弹窗的提示行被压掉过 7px）。
+   scroll-state() 查询不被支持时这条规则不生效 = 没有色带，功能不受影响。 */
+@container scroll-state(scrollable: bottom) {
+  .dialog-footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 0.75rem;
+    background-color: inherit;
+  }
+}
+
+/* 包装层（.py-4）把表单连同操作区包在一起时，去掉它底部的 1rem 留白。
+   未分层：它要盖过 .py-4 工具类（@layer base 里写会被 p-6 一类的工具类反向盖掉）。 */
+.dialog-content > .py-4:has(> form > .dialog-footer:last-child) {
+  padding-bottom: 0;
+}

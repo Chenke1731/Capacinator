@@ -11,6 +11,11 @@ import { stateLabelKey } from './LifecycleBanner';
  *  - 当前态高亮不可点
  *  - 从开发侧跳"设计中" → 就地展开 暂停/释放/保留 三选
  *  - "裁决取消" → 行内二次点击确认
+ *  - 待排序选"已排序" → (仅当宿主提供 onSchedule) 就地展开人数占位小表单。
+ *    原"›"推进钮走的就是这条"排期时顺带占人数"的路; 需求台并入口径后由菜单承接。
+ *    行详情的横幅不传 onSchedule, 行为不变。
+ *  - "已启动"在 startBlocked 时置灰并注明原因: 没有需求编号不能进入已启动
+ *    (2026-11-25 用户裁决,"只提醒不拦截"之下唯一的硬门槛; 服务端同样把关)。
  */
 const ALL_STATES = [
   'pending_rat',
@@ -29,41 +34,74 @@ export function LifecycleStateList({
   current,
   isPending,
   onTransition,
-  onReopen
+  onReopen,
+  onSchedule,
+  startBlocked = false
 }: {
   current: string;
   isPending: boolean;
   onTransition: (to: string) => void;
   /** dev-side → designing: parent switches to the reopen drill */
   onReopen: () => void;
+  /** backlog → scheduled: open the headcount-placeholder form instead of jumping straight away */
+  onSchedule?: () => void;
+  /** no requirement number yet: "started" is offered but locked, with the reason */
+  startBlocked?: boolean;
 }) {
   const { t } = useTranslation();
   const [confirmingCancel, setConfirmingCancel] = useState(false);
   const fromDevSide = !DESIGN_SIDE.has(current);
 
   return (
-    <div className="lc-state-list" data-testid="lc-state-list">
+    <div className="lc-state-list" data-testid="lc-state-list" role="menu">
       <div className="lc-popover-title">{t('projects:lifecycle.selectorTitle')}</div>
       <div className="lc-popover-column">
         {ALL_STATES.map((s) => {
           const isCurrent = s === current;
           const isReopen = s === 'designing' && fromDevSide;
+          const isSchedule = s === 'scheduled' && current === 'backlog' && !!onSchedule;
+          const isStartLocked = s === 'in_iteration' && startBlocked;
           const isCancel = s === 'cancelled';
 
           if (isCurrent) {
             return (
-              <div key={s} className="lc-state-row lc-state-row--current">
+              <div key={s} className="lc-state-row lc-state-row--current" role="menuitem" aria-current="true">
                 <Check size={13} />
                 {t(stateLabelKey(s))}
                 <span className="lc-state-current-tag">{t('projects:lifecycle.currentLabel')}</span>
               </div>
             );
           }
-          if (isReopen) {
+          if (isReopen || isSchedule) {
             return (
-              <button key={s} type="button" className="lifecycle-btn lc-state-row" disabled={isPending} onClick={onReopen}>
+              <button
+                key={s}
+                type="button"
+                role="menuitem"
+                className="lifecycle-btn lc-state-row"
+                data-testid={isSchedule ? 'state-schedule' : 'state-reopen'}
+                disabled={isPending}
+                onClick={isSchedule ? onSchedule : onReopen}
+              >
                 {t(stateLabelKey(s))}
-                <ChevronRight size={13} className="ml-auto opacity-50" />
+                <ChevronRight size={13} className="ml-auto opacity-50" aria-hidden="true" />
+              </button>
+            );
+          }
+          if (isStartLocked) {
+            return (
+              <button
+                key={s}
+                type="button"
+                role="menuitem"
+                className="lifecycle-btn lc-state-row lc-state-row--locked"
+                data-testid="state-start-locked"
+                aria-disabled="true"
+                disabled
+                title={t('projects:lifecycle.startBlocked')}
+              >
+                {t(stateLabelKey(s))}
+                <span className="lc-state-lock-note">{t('projects:lifecycle.startBlocked')}</span>
               </button>
             );
           }
@@ -91,6 +129,7 @@ export function LifecycleStateList({
             <button
               key={s}
               type="button"
+              role="menuitem"
               className="lifecycle-btn lc-state-row"
               disabled={isPending}
               onClick={() => onTransition(s)}

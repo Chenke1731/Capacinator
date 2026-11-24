@@ -488,7 +488,7 @@ async function listTriggers(page) {
         const t = `${e.textContent || ''} ${e.getAttribute('title') || ''} ${e.getAttribute('aria-label') || ''} ${e.getAttribute('data-testid') || ''}`;
         if (/删除|确认|保存|创建|新建|提交|登出|delete|confirm|save|create|submit|signout|trash/i.test(t)) return; // 破坏/提交类只测态不点开
         if (e.closest('a')) return;
-        if (e.classList.contains('lifecycle-advance-btn') || e.closest('.lifecycle-cell')) return; // 生命周期推进钮点击即改数据
+        if (e.closest('.lifecycle-cell')) return; // 状态格: 点开是状态菜单,菜单项点击即改数据
         const r = e.getBoundingClientRect();
         if (!(r.width && r.top >= 0 && r.bottom <= innerHeight)) return;
         const fam = `${String(e.className).split(' ').sort().join('.')}::${(e.textContent || e.getAttribute('title') || '').trim().slice(0, 6)}`;

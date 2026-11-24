@@ -274,7 +274,7 @@
       "markNok": "Mark NOK",
       "backToPendingRat": "Back to Pending RAT",
       "admit": "Admit → Backlog",
-      "schedule": "Schedule (create pool)",
+      "schedule": "Schedule (headcount placeholder)",
       "startIteration": "Start iteration",
       "deliver": "Deliver",
       "reopen": "Reopen design",
@@ -282,13 +282,13 @@
       "confirmCancel": "Confirm cancel?"
     },
     "scheduleForm": {
-      "title": "Schedule: create the dev pool placeholder",
+      "title": "Schedule: headcount placeholder",
       "role": "Role",
       "headcount": "Headcount (FTE)",
       "startDate": "Start",
       "endDate": "End",
       "confirm": "Confirm scheduling",
-      "hint": "Scheduling is embodied by a pool placeholder — pools consume capacity exactly like named assignments; naming is how they get satisfied."
+      "hint": "Scheduling can set a headcount placeholder — it consumes capacity exactly like a named assignment; naming someone is how it gets filled."
     },
     "reopenForm": {
       "title": "Reopen design (scheme regression)",
@@ -310,7 +310,7 @@
       "deliver": "Deliver",
       "more": "All state actions",
       "dateAuto": "empty = project window",
-      "dateAutoHint": "Dates default to the project aspiration window; scheduling creates a pool placeholder that consumes capacity like named staffing.",
+      "dateAutoHint": "Dates default to the project aspiration window; the headcount placeholder consumes capacity like named staffing.",
       "transitionFailed": "Transition failed"
     },
     "selectorTitle": "Switch state",
@@ -334,7 +334,7 @@
       "SE_WONT_MAKE_IT": "SE effort exceeds available capacity before iteration start"
     },
     "numberLabel": "Number",
-    "advanceHint": "Advance to {{to}}",
+    "startBlocked": "Decompose first",
     "warningImpact": {
       "NO_DEV_DEMAND": "Dev headcount demand is invisible — staffing decisions have nothing to anchor on.",
       "NO_NAMED_DEV": "Nobody is named for this requirement — staffing cannot be tracked.",
@@ -732,9 +732,9 @@
     "hint": "Primary dev & window",
     "none": "—",
     "title": "Primary dev",
-    "editHint": "Adjust primary dev / window / pool",
+    "editHint": "Adjust named staffing / window / headcount placeholder",
     "windowHint": "Window defaults to iteration ({{start}}~{{end}})",
-    "poolTitle": "Dev pool"
+    "poolTitle": "Headcount placeholder"
   },
   "iteration": {
     "pickTitle": "Pick iteration",

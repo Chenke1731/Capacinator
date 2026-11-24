@@ -85,13 +85,16 @@ const headers = await page.$$eval('.requirements-thead > span', els => els.filte
 check('新列集(代码规模/人力/SE/MDE/实名投入)',
   ['代码规模', '人力(人月)', 'SE', 'MDE', '实名投入'].every(h => headers.includes(h)), headers.join('|'));
 
-// ── 3. 状态单胶囊 ──
+// ── 3. 状态胶囊 ──
 {
   const capsules = await page.$$eval('.lifecycle-capsule', els => els.length);
-  const adv = await page.$eval('.lifecycle-advance-btn', el => Math.round(Math.min(el.getBoundingClientRect().width, el.getBoundingClientRect().height)));
-  const advTitle = await page.$eval('.lifecycle-advance-btn', el => el.getAttribute('title') || '');
-  check('状态单胶囊存在', capsules >= 4, String(capsules));
-  check('› 命中 ≥24px', adv >= 24, `${adv}px`);
+  // 2026-11-25 用户裁决: 一点即生效的"›"推进钮并进了点开后的菜单——状态本身是带下拉箭头的按钮
+  const badge = await page.$eval('.lifecycle-badge-btn', el => Math.round(Math.min(el.getBoundingClientRect().width, el.getBoundingClientRect().height)));
+  const carets = await page.$$eval('.lifecycle-badge-btn .lifecycle-badge-caret', els => els.length);
+  const advanceLeft = await page.$$eval('.lifecycle-advance-btn', els => els.length);
+  check('状态胶囊存在', capsules >= 4, String(capsules));
+  check('状态按钮命中 ≥24px', badge >= 24, `${badge}px`);
+  check('状态按钮带下拉箭头', carets >= 4 && advanceLeft === 0, `箭头 ${carets} / 残留推进钮 ${advanceLeft}`);
   // 编辑热区全量扫描(2026-09-29): SE/MDE 空值曾缩到 17px 漏网——单元素断言
   // 只护住量过的那个,按类名族全量扫才能防"同类新格件漏加 width:100%"
   const minEditHit = await page.evaluate(() => {

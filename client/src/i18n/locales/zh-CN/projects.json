@@ -272,7 +272,7 @@
       "markNok": "标记 NOK",
       "backToPendingRat": "返回待RAT",
       "admit": "准入 → 待排序",
-      "schedule": "排序(建池)",
+      "schedule": "排序（填人数占位）",
       "startIteration": "启动迭代",
       "deliver": "交付",
       "reopen": "退回设计",
@@ -280,13 +280,13 @@
       "confirmCancel": "确认取消?"
     },
     "scheduleForm": {
-      "title": "排序:建立开发池占位",
+      "title": "排序：填人数占位",
       "role": "角色",
       "headcount": "人数(FTE)",
       "startDate": "开始",
       "endDate": "结束",
       "confirm": "确认排序",
-      "hint": "排序即建池——池占位与实名分配同权参与产能计算,实名是它的满足方式。"
+      "hint": "排序时可以顺带填人数占位——人数占位与实名投入同样参与产能计算，实名投入是它的落实方式。"
     },
     "reopenForm": {
       "title": "退回设计(方案倒退)",
@@ -308,7 +308,7 @@
       "deliver": "交付",
       "more": "全部状态操作",
       "dateAuto": "留空=项目周期",
-      "dateAutoHint": "日期留空则默认取项目期望起止;排序即建池,池占位与实名同权参与产能计算。",
+      "dateAutoHint": "日期留空则默认取项目期望起止；人数占位与实名投入同样参与产能计算。",
       "transitionFailed": "流转失败"
     },
     "selectorTitle": "切换状态",
@@ -332,7 +332,7 @@
       "SE_WONT_MAKE_IT": "SE 分析工作量超出迭代开工前的可用产能——赶不上目标迭代"
     },
     "numberLabel": "编号",
-    "advanceHint": "一键推进到：{{to}}",
+    "startBlocked": "需先分解",
     "warningImpact": {
       "NO_DEV_DEMAND": "开发侧人力需求不可见——排产决策没有锚点。",
       "NO_NAMED_DEV": "不知道这项需求是谁在做——人力分布无法跟踪。",
@@ -729,9 +729,9 @@
     "hint": "主投入开发与投入窗口",
     "none": "未投入",
     "title": "实名投入(开发)",
-    "editHint": "点击调整主投入/窗口/开发池",
+    "editHint": "点击调整实名投入 / 窗口 / 人数占位",
     "windowHint": "窗口默认=迭代窗口（{{start}}~{{end}}）",
-    "poolTitle": "开发池(占位)"
+    "poolTitle": "人数占位"
   },
   "iteration": {
     "pickTitle": "选择迭代",

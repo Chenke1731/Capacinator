@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PopoverPortal } from '../PopoverPortal';
 import { queryKeys } from '../../lib/queryKeys';
@@ -14,27 +14,16 @@ import { LifecycleStateList } from './LifecycleStateList';
  * LifecycleCellControls — 列表页就地推进生命周期 (2026-09-21 用户裁决:
  * 状态流转必须在列表页直接可操作, 不进详情).
  *
- * 交互分层:
- *  - 主路径一键推进: 徽章旁常驻当前态的下一步按钮 (进入设计/准入/排序/
- *    启动迭代/交付) — 80% 场景一次点击
- *  - 徽章点开 = 全量转换气泡 (非模态, fixed 定位不被表格裁剪): NOK、
- *    退回三选(暂停/释放/保留)、取消(二次点击确认)
- *  - 排序需要建池输入: 气泡内 3 字段小表单, 日期留空=项目周期
+ * 交互(2026-11-25 用户裁决起只有一个入口):
+ *  - 状态徽章带下拉箭头, 点开 = 全量状态菜单 (非模态, fixed 定位不被表格裁剪):
+ *    选下一态即推进; NOK; 退回三选(暂停/释放/保留); 取消(二次点击确认);
+ *    待排序选"已排序"→ 就地展开人数占位小表单(日期留空=项目周期)。
+ *  - 徽章旁原有一个一点即生效的"›"推进钮。它长得像"展开", 浏览时容易误点,
+ *    而推进之后多数情况退不回去, 所以并进了菜单: 从点 1 下变成点 2 下。
+ *  - 没有需求编号时"已启动"置灰并注明"需先分解"(唯一的硬门槛, 服务端同样把关)。
  */
 
-/** Primary forward action per state; null = terminal / needs the form */
-const PRIMARY_NEXT: Record<string, { to: string; labelKey: string } | null> = {
-  pending_rat: { to: 'designing', labelKey: 'projects:lifecycle.action.toDesigning' },
-  nok: { to: 'designing', labelKey: 'projects:lifecycle.action.toDesigning' },
-  designing: { to: 'backlog', labelKey: 'projects:lifecycle.quick.admit' },
-  backlog: { to: 'scheduled', labelKey: 'projects:lifecycle.quick.schedule' }, // opens form
-  scheduled: { to: 'in_iteration', labelKey: 'projects:lifecycle.quick.start' },
-  in_iteration: { to: 'delivered', labelKey: 'projects:lifecycle.quick.deliver' },
-  delivered: null,
-  cancelled: null
-};
-
-type PopoverMode = 'actions' | 'reopen' | 'cancel' | 'schedule';
+type PopoverMode = 'actions' | 'reopen' | 'schedule';
 
 export function LifecycleCellControls({ project }: { project: any }) {
   const { t } = useTranslation();
@@ -140,8 +129,9 @@ export function LifecycleCellControls({ project }: { project: any }) {
     );
   };
 
-  const primary = PRIMARY_NEXT[state] ?? null;
   const warnings: string[] = Array.isArray(project.lifecycle_warnings) ? project.lifecycle_warnings : [];
+  // 需求编号门禁(2026-11-25): 没有编号不能进入已启动——与服务端同一判断,这里是看得见的提前告知
+  const startBlocked = !String(project.external_number ?? '').trim();
 
   const btn = 'lifecycle-btn';
   const btnPrimary = 'lifecycle-btn lifecycle-btn-primary';
@@ -152,50 +142,33 @@ export function LifecycleCellControls({ project }: { project: any }) {
       className="lifecycle-cell"
       onClick={(e) => e.stopPropagation()} // row click must not fire from the controls
     >
-      {/* B3b 单胶囊(设计 §7): 徽章段=身份+全量选择, › 段=一键推进主路径。
-          死线已迁出状态列(逾期警示走告警层, B5)。SR 行不进此格(页面侧状态分布)。 */}
+      {/* 状态是一个带下拉箭头的按钮(死线已迁出状态列,逾期警示走告警层)。SR 行不进此格(页面侧状态分布)。 */}
       <span className="lifecycle-cell-badges">
         <span className={`lifecycle-capsule lifecycle-capsule--${state}`}>
           <button
             type="button"
             tabIndex={-1}
             className={`lifecycle-state-badge lifecycle-state-badge--${state} lifecycle-badge-btn`}
+            data-testid="lifecycle-badge-btn"
+            aria-haspopup="menu"
+            aria-expanded={mode !== null}
             onClick={() => (mode ? closePopover() : openPopover('actions'))}
             title={
               warnings.length > 0
-                ? `${t('projects:lifecycle.warningDot')}: ${warnings.map((w) => t(`projects:lifecycle.warnings.${w}`)).join('；')}`
+                ? `${t('projects:lifecycle.quick.more')} · ${t('projects:lifecycle.warningDot')}: ${warnings.map((w) => t(`projects:lifecycle.warnings.${w}`)).join('；')}`
                 : t('projects:lifecycle.quick.more')
             }
           >
             {t(stateLabelKey(state))}
+            <ChevronDown size={12} className="lifecycle-badge-caret" aria-hidden="true" />
           </button>
-          {primary && (
-            <button
-              type="button"
-              tabIndex={-1}
-              className="lifecycle-advance-btn"
-              disabled={transition.isPending}
-              title={
-                state === 'backlog'
-                  ? t('projects:lifecycle.advanceHint', { to: t('projects:lifecycle.quick.schedule') })
-                  : t('projects:lifecycle.advanceHint', { to: t(stateLabelKey(primary.to)) })
-              }
-              onClick={() =>
-                state === 'backlog'
-                  ? (mode === 'schedule' ? closePopover() : openPopover('schedule'))
-                  : doTransition(primary.to)
-              }
-            >
-              <ChevronRight size={12} />
-            </button>
-          )}
         </span>
       </span>
 
       {mode && (
         <PopoverPortal>
         <div ref={popRef} className={`lc-popover ${mode === 'actions' ? 'lc-state-pop' : ''}`} style={{ top: pos.top, left: pos.left }}>
-          {/* ---- schedule form (排序即建池) ---- */}
+          {/* ---- schedule form (待排序 → 已排序: 顺带填人数占位) ---- */}
           {mode === 'schedule' && (
             <>
               <div className="lc-popover-title">{t('projects:lifecycle.scheduleForm.title')}</div>
@@ -279,8 +252,10 @@ export function LifecycleCellControls({ project }: { project: any }) {
             <LifecycleStateList
               current={state}
               isPending={transition.isPending}
+              startBlocked={startBlocked}
               onTransition={(to) => doTransition(to)}
               onReopen={() => setMode('reopen')}
+              onSchedule={() => setMode('schedule')}
             />
           )}
 

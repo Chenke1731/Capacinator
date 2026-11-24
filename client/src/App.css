@@ -1620,7 +1620,8 @@ input[type="checkbox"] {
 .requirements-name:hover .req-ar-add { display: inline-flex; }
 .req-ar-add:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent)); color: var(--primary-text); }
 
-/* B3b 状态单胶囊(设计 §7): 徽章段+›段拼一个胶囊,同底同高 */
+/* 状态胶囊: 一个带下拉箭头的按钮(2026-11-25 用户裁决)。原先右侧还有一个一点即生效的
+   "›"推进钮——长得像"展开",浏览时容易误点,推进之后多数情况退不回去——已并进点开后的菜单。 */
 .lifecycle-capsule {
   display: inline-flex;
   align-items: stretch;
@@ -1628,21 +1629,7 @@ input[type="checkbox"] {
   overflow: hidden;
 }
 .lifecycle-capsule .lifecycle-state-badge { border-radius: 0; }
-.lifecycle-advance-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 7px;
-  min-width: 24px;
-  background: none;
-  border: none;
-  color: inherit;
-  opacity: 0.65;
-  cursor: pointer;
-}
-.projects-board .lifecycle-advance-btn { min-width: 24px; min-height: 24px; }
-.lifecycle-advance-btn:hover { opacity: 1; background: var(--bg-secondary); }
-.lifecycle-advance-btn:disabled { opacity: 0.35; cursor: default; }
+.lifecycle-badge-caret { margin-left: 5px; opacity: 0.6; flex: none; }
 .lifecycle-cell-badges {
   display: inline-flex;
   align-items: center;
@@ -1920,6 +1907,17 @@ input[type="checkbox"] {
   font-size: 0.75rem;
   font-weight: 400;
   color: var(--text-secondary);
+}
+/* "已启动"被锁住(还没有需求编号,2026-11-25): 整行淡出,右侧写明原因。
+   仍占着位置——让人知道有这一步、现在为什么不行。 */
+.lc-state-row--locked { opacity: 0.55; cursor: not-allowed; }
+.lc-state-lock-note {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.85;
+  white-space: nowrap;
 }
 .lc-state-row--danger {
   border-color: var(--status-danger-border);

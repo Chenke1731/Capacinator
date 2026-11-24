@@ -313,6 +313,7 @@ export function LifecycleBanner({ project }: { project: any }) {
           <LifecycleStateList
             current={state}
             isPending={transitionMutation.isPending}
+            startBlocked={!String(project.external_number ?? '').trim()}
             onTransition={(to) =>
               transitionMutation.mutate({ to }, { onSuccess: () => setStateMenu(false) })
             }

@@ -542,7 +542,7 @@ describe('Requirements Board (需求台)', () => {
   });
 
   describe('Lifecycle in place', () => {
-    test('advances lifecycle from the row (one click ›)', async () => {
+    test('advances lifecycle from the row through the status menu (two clicks, not one)', async () => {
       (api.lifecycle.transition as jest.Mock).mockResolvedValue({
         data: { project: { lifecycle_state: 'designing' }, event: {} }
       });
@@ -552,11 +552,16 @@ describe('Requirements Board (需求台)', () => {
         expect(screen.getAllByText('Pending RAT').length).toBeGreaterThan(0);
       });
 
-      // B3b 单胶囊: 一键推进收进 ›(.lifecycle-advance-btn),不再有文字快捷钮
+      // 2026-11-25 用户裁决: 状态旁一点即生效的"›"并进了菜单——状态本身是带下拉箭头的按钮
+      expect(document.querySelectorAll('.lifecycle-advance-btn')).toHaveLength(0);
+      const badges = document.querySelectorAll('.lifecycle-badge-btn');
+      expect(badges.length).toBeGreaterThan(0);
+      badges.forEach((b) => expect(b.querySelector('.lifecycle-badge-caret')).toBeInTheDocument());
+
       const childRow = screen.getByText('Portal Login Rework').closest('.requirements-row') as HTMLElement;
-      const advance = within(childRow).getByTitle('Advance to Designing');
-      expect(advance).toHaveClass('lifecycle-advance-btn');
-      fireEvent.click(advance);
+      fireEvent.click(within(childRow).getByTestId('lifecycle-badge-btn'));
+      const menu = await screen.findByTestId('lc-state-list');
+      fireEvent.click(within(menu).getByText('Designing'));
 
       await waitFor(() => {
         expect(api.lifecycle.transition).toHaveBeenCalledWith('proj-1a', { to: 'designing' });
@@ -623,7 +628,7 @@ describe('Requirements Board (需求台)', () => {
       // 当前实名一档: 人 · 占用% · 窗口
       expect(within(pop).getByText('李四 · 100% · 11-01~11-30')).toBeInTheDocument();
       // 池步进器常驻,自带 ±0.5 语义(不靠猜)
-      expect(within(pop).getByText('Dev pool')).toBeInTheDocument();
+      expect(within(pop).getByText('Headcount placeholder')).toBeInTheDocument();
       expect(pop.querySelector('.staff-stepper-val')!.textContent).toBe('1.0');
       expect(pop.querySelector('button[title="+0.5"]')).toBeInTheDocument();
       expect(pop.querySelector('button[title="-0.5"]')).not.toBeDisabled();
@@ -2196,6 +2201,92 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => screen.getByTestId('row-detail-drawer'));
     // SR 的详情含子行清单
     expect(screen.getByTestId('row-detail-drawer').textContent).toContain('U16 Child AR');
+  });
+});
+
+// ── 状态菜单(2026-11-25 用户裁决): 一点即生效的"›"并进菜单;没有需求编号时"已启动"置灰 ──
+describe('Status menu (2026-11-25)', () => {
+  const row = (over: Record<string, any>) => ({
+    id: 's-1', seq_number: 50, name: 'Status Item', parent_id: null,
+    project_type_id: 'type-1', project_type_name: '需求交付', project_sub_type_name: '标准需求',
+    priority: 1, tags: [], estimation_summary: null, external_number: null, component: null, ...over,
+  });
+  const renderRows = (rows: any[]) => {
+    jest.clearAllMocks();
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 2546 });
+    (useScenario as jest.Mock).mockReturnValue({
+      currentScenario: { id: 'baseline-0000-0000-0000-000000000000', name: 'Baseline' }
+    });
+    (api.projects.boardFeed as jest.Mock).mockResolvedValue({ data: { data: { data: rows, total: rows.length } } });
+    (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: rows } });
+    (api.tags.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+    (api.projects.update as jest.Mock).mockResolvedValue({ data: {} });
+    (api.projects.delete as jest.Mock).mockResolvedValue({ data: {} });
+    (api.projects.batchDelete as jest.Mock).mockResolvedValue({ data: { deleted: 0, items: [] } });
+    (api.projects.batchUpdate as jest.Mock).mockResolvedValue({ data: { updated: 0, skipped: 0, items: [] } });
+    (api.roles.list as jest.Mock).mockResolvedValue({ data: [{ id: 'r-dev', name: '开发' }] });
+    (api.people.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+    (api.people.getUtilization as jest.Mock).mockResolvedValue({ data: [] });
+    (api.iterations.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+    (api.lifecycle.transition as jest.Mock).mockResolvedValue({ data: { project: {}, event: {} } });
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <Projects />
+      </QueryClientProvider>
+    );
+  };
+  const openMenu = async () => {
+    await waitFor(() => expect(screen.getByText('Status Item')).toBeInTheDocument());
+    const r = screen.getByText('Status Item').closest('.requirements-row') as HTMLElement;
+    fireEvent.click(within(r).getByTestId('lifecycle-badge-btn'));
+    return within(await screen.findByTestId('lc-state-list'));
+  };
+
+  test('without a requirement number "Started" is offered but locked, and says why', async () => {
+    renderRows([row({ lifecycle_state: 'scheduled', lifecycle_warnings: ['NO_ITERATION_NUMBER'] })]);
+    const menu = await openMenu();
+    const locked = menu.getByTestId('state-start-locked');
+    expect(locked).toBeDisabled();
+    expect(locked.textContent).toContain('Started');
+    expect(locked.textContent).toContain('Decompose first');
+    fireEvent.click(locked);
+    expect(api.lifecycle.transition).not.toHaveBeenCalled();
+    // 其余状态照旧可选
+    expect(menu.getByText('Backlog')).toBeEnabled();
+    expect(menu.getByText('Delivered')).toBeEnabled();
+  });
+
+  test('with a requirement number "Started" is a normal choice', async () => {
+    renderRows([row({ lifecycle_state: 'scheduled', external_number: 'SR-26-012', lifecycle_warnings: [] })]);
+    const menu = await openMenu();
+    expect(menu.queryByTestId('state-start-locked')).toBeNull();
+    fireEvent.click(menu.getByText('Started'));
+    await waitFor(() => expect(api.lifecycle.transition).toHaveBeenCalledWith('s-1', { to: 'in_iteration' }));
+  });
+
+  test('on a backlog row, choosing Scheduled opens the headcount-placeholder form (what the removed › did)', async () => {
+    renderRows([row({ lifecycle_state: 'backlog', lifecycle_warnings: [] })]);
+    const menu = await openMenu();
+    // 不是直接流转: 先出现小表单
+    fireEvent.click(menu.getByTestId('state-schedule'));
+    await waitFor(() => expect(screen.getByText('Schedule: headcount placeholder')).toBeInTheDocument());
+    expect(api.lifecycle.transition).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByDisplayValue('Select role…'), { target: { value: 'r-dev' } });
+    fireEvent.click(screen.getByText('Confirm scheduling'));
+    await waitFor(() => expect(api.lifecycle.transition).toHaveBeenCalledWith('s-1', {
+      to: 'scheduled',
+      pool: { role_id: 'r-dev', headcount: 2, start_date: null, end_date: null },
+    }));
+  });
+
+  test('from other states, choosing Scheduled jumps directly (no form)', async () => {
+    renderRows([row({ lifecycle_state: 'designing', external_number: 'SR-1', lifecycle_warnings: [] })]);
+    const menu = await openMenu();
+    expect(menu.queryByTestId('state-schedule')).toBeNull();
+    fireEvent.click(menu.getByText('Scheduled'));
+    await waitFor(() => expect(api.lifecycle.transition).toHaveBeenCalledWith('s-1', { to: 'scheduled' }));
   });
 });
 

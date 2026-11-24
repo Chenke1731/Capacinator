@@ -1016,8 +1016,11 @@ input:focus, select:focus, textarea:focus {
 /* Settings Page Styles */
 /* 2026-11-22: .settings-tabs/.settings-content 删除——全库零组件引用;
    .settings-section 仍在使用,保留 */
+/* 2026-11-24: 左右内边距 1.5rem(原为 0)。设置页内容原先贴着 tab 内容面板的左右边缘
+   (间距 0)——面板键盘可达(tabIndex=0),键盘焦点框画在边缘内侧 2px,「保存」按钮的
+   左沿被压在框线下;与报表页头贴边同一根因(页签外壳只规定了顶部留白)。 */
 .settings-section {
-  padding: 1.5rem 0;
+  padding: 1.5rem;
 }
 
 .settings-section h2 {
@@ -1164,7 +1167,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .settings-section {
-  padding: 1.5rem 0 !important;
+  padding: 1.5rem !important;
 }
 
 /* Responsive grid layout for better space utilization */

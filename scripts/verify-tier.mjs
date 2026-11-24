@@ -78,6 +78,10 @@ const T2_STEPS = [
   // U2 strict 82s, U4 all pages 36s — both green on the current tree.
   ['u2', 'U2 CSS isolation (strict)', 'node', ['scripts/verify-css-isolation.mjs', '--all', '--strict']],
   ['u4', 'U4 state matrix (all pages)', 'node', ['scripts/verify-state-completeness.mjs', '--pages', U4_PAGE_IDS.join(','), '--states', 'loading,empty,error,forbidden', '--strict']],
+  // I30 (2026-11-24): the control box is measured at a 16px AND a 20px root font
+  // size. Every default-size check (states, visual, U1) is blind to text that only
+  // clips when the browser's default font size is larger. ~33s for 29 jobs.
+  ['control-box', 'Control box at 16px / 20px (text fits, rows equal, focus band, mouse/keyboard frame)', 'node', ['scripts/check-control-box.mjs']],
   ['e2e', 'Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs']],
   ['e2e', 'Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
   ['e2e', 'Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],
@@ -111,6 +115,9 @@ function tierSelfTest() {
     // A typo in the manifest used to surface only when that step ran — at
     // minute 25 of a milestone. Every node script must exist before T2 starts.
     ['every T2 node script exists', T2_STEPS.filter(([, , cmd]) => cmd === 'node').every(([, , , cmdArgs]) => fs.existsSync(path.join(ROOT, cmdArgs[0])))],
+    // I30: the 125% font tier must be in the milestone manifest — left out, "font
+    // size larger than default" has no runtime check anywhere but a manual run.
+    ['T2 measures the control box at 16px and 20px', T2_STEPS.some(([, , , cmdArgs]) => cmdArgs.includes('scripts/check-control-box.mjs'))],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} selftest ${name}`);
   return checks.every(([, ok]) => ok);
@@ -308,6 +315,10 @@ function main() {
     file === 'client/src/App.css'
   );
   if (tier === 't1' && cssSurfaceChanged) {
+    // I30: same trigger as the census below — any stylesheet or shared UI file. The
+    // default-font-size states matrix cannot see clipping that only appears when the
+    // browser's default font size is larger. Not run at T0 on purpose (~33s).
+    if (!run('Control box at 16px / 20px (I30)', 'node', ['scripts/check-control-box.mjs'])) return 1;
     if (!run('CSS isolation census (strict)', 'node', ['scripts/verify-css-isolation.mjs', '--all', '--strict'])) return 1;
   }
 

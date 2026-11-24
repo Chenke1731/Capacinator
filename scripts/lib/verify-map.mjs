@@ -246,6 +246,9 @@ export const TOOLING_SELFTESTS = {
   'scripts/check-conditional-assert.mjs': [selftest('scripts/check-conditional-assert.mjs')],
   'scripts/check-collection.mjs': [selftest('scripts/check-collection.mjs')],
   'scripts/check-skip-budget.mjs': [selftest('scripts/check-skip-budget.mjs')],
+  // 2026-11-24（I30）：浏览器字号 16px / 20px 两档的控件盒实测（需要开发栈）。自证 = 干净 0 条 +
+  // C1–C6 各自注入必红；接线在 verify-tier（T1 改到样式时、T2 无条件）
+  'scripts/check-control-box.mjs': [selftest('scripts/check-control-box.mjs')],
   'scripts/verify-tier.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/verify-map.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/ui-state-audit.mjs': [

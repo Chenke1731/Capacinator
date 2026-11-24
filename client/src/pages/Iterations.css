@@ -433,14 +433,21 @@
 .it-attach-select {
   min-height: 24px;
   height: 24px;
-  padding: 0 0.375rem;
+  /* 右侧 18px 给自绘箭头(2026-11-24):3px 边距 + 12px 箭头 + 3px 与文字的间距
+     (原 16px 时最长选项顶满内容区，箭头离文字只剩 1px),不再贴边 */
+  padding: 0 18px 0 0.375rem;
   font-size: 0.75rem;
   line-height: 1;
   border: 1px solid var(--border-color);
   border-radius: 4px;
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   max-width: 160px;
+  /* 全局 select 自绘箭头的行内密度档(24px 行内控件) */
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 3px center;
+  background-size: 12px 12px;
 }
 
 .it-attach-select:hover,

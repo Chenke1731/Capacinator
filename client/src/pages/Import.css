@@ -111,11 +111,13 @@
 }
 
 .import-container .form-select {
-  padding: 0.75rem 1rem;
+  /* 右侧 2.5rem 给箭头留位(2026-11-24，form-select 惯例)；background 改
+     长写——原先的简写把 form-select 自带的箭头图也清掉，此页下拉一直无箭头 */
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
   border: 2px solid var(--border-color);
   border-radius: 6px;
   font-size: 0.875rem;
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   transition: all 0.2s ease;
   min-height: 44px;

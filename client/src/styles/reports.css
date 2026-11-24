@@ -498,10 +498,15 @@
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   font-size: 0.875rem;
   transition: border-color 0.2s ease;
+}
+
+/* 2026-11-24 全局 select 自绘箭头：右侧给箭头留位（日期输入不受影响） */
+.filter-group select {
+  padding-right: 2.25rem;
 }
 
 .filter-group input[type="date"]:focus,

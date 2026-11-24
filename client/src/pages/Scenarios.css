@@ -527,11 +527,12 @@
 
 .scenario-select {
   width: 100%;
-  padding: 0.75rem;
+  /* 右侧 2.25rem 给全局自绘箭头(2026-11-24)，background 改长写不再清箭头 */
+  padding: 0.75rem 2.25rem 0.75rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 0.875rem;
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
 }
 
@@ -600,10 +601,12 @@
   border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 0.875rem;
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   transition: border-color 0.2s;
 }
+/* 2026-11-24 全局 select 自绘箭头：上面的 padding 简写会压掉全局的右侧留位，这里补回 */
+.scenarios-page .form-group select { padding-right: 2.25rem; }
 
 .scenarios-page .form-group input:focus,
 .scenarios-page .form-group textarea:focus,

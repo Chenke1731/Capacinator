@@ -133,6 +133,29 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-text) 8%, transparent);
 }
 
+/* 原生下拉箭头收归应用自绘（2026-11-24）：浏览器自画的箭头贴右边框
+   （Chromium 在根字号 20px 下距边仅 1px，文字距左边框却有 10px），且跨浏览器
+   长相不一。全局改为自绘箭头，右侧留白与左侧对称，颜色随主题。
+   全站原生 select 共用这一种箭头：板级/行内密度档在各自归属样式里覆写
+   (.board-select 见 App.css，.it-attach-select 见 Iterations.css)。
+   注意：对 select 写 background / padding 简写会清掉这里的箭头与留位——
+   各处一律用长写(background-color)或在简写之后补 padding-right。 */
+:root {
+  --select-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='%23111727' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M3.5 5.75l4.5 4.5 4.5-4.5'/%3e%3c/svg%3e");
+}
+:root[data-theme='dark'] {
+  --select-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='%23d1d5db' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M3.5 5.75l4.5 4.5 4.5-4.5'/%3e%3c/svg%3e");
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1.25em 1.25em;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;

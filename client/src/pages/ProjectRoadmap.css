@@ -226,11 +226,12 @@
 }
 
 .search-filters select {
-  padding: 0.5rem 0.75rem;
+  /* 右侧 2.25rem 给全局自绘箭头(2026-11-24)，background 改长写不再清箭头 */
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
   border: 1px solid hsl(var(--input));
   border-radius: var(--roadmap-border-radius);
   font-size: 0.875rem;
-  background: hsl(var(--background));
+  background-color: hsl(var(--background));
   transition: var(--roadmap-transition);
   box-shadow: var(--roadmap-shadow-sm);
 }

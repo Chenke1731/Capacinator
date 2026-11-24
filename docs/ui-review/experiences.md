@@ -481,3 +481,15 @@ verification: done 2026-11-24 — 变异：把已删除的 .timeline-date-picker
 status: enforced
 note: 把一条废弃样式登记进白名单，等于给自己安排了一次"到期前先把它救活再量"的返工。"当前状态不渲染"是观察不是结论——渲染与否取决于路由、数据、交互前置，而静态查可达性（全库 grep 类名，含动态拼接，排除测试与归档）更快也更确定。同一次续查里白名单从 3 条缩到 2 条，保留的两条各自写明理由，而不是笼统的"冻结到期转红"
 ```
+
+```yaml exp
+id: EXP-040
+source: incident/2026-11-24-native-select-arrow（用户截图：需求工具栏六个筛选下拉的箭头紧贴右边框。实测 Chromium 根字号 20px 下箭头右缘距边框内侧 1px、文字距左边框 10px；同类"浏览器画箭头"的下拉主页面有 52 个。改为全局自绘箭头时，既有规则里的 background / padding 简写把新箭头图和右侧留位清掉；追查发现导入页 .import-container .form-select 的 background 简写早已把 .form-select 自带的箭头清没——该页下拉一直没有箭头，无人发现）
+class: 下拉规则里的 CSS 简写×清掉别处写好的长写
+mechanism_slice: select-scoped-rule × css-shorthand × longhand-erase（background-image / padding-right）
+disposition: GUARD
+guard: proposed — lint:ui 新规则：选择器含 select 类型选择器、或含已登记的下拉类名（form-select / board-select / it-attach-select / scenario-select）的规则，规则体出现 background 简写即报红（改 background-color 长写）；padding 简写允许，但同一规则或其后同特异性及以上的规则必须给该下拉补 padding-right。类名清单是登记表，新增下拉类须登记
+verification: partial 2026-11-24 — 守卫未实现。原缺陷红证：给 .lc-popover-form select 注入 background:transparent（即改回简写），像素级几何 oracle 报"没有箭头图"；同一 oracle 另三处变异（箭头贴边 / 右内边距收到 8px / 还原浏览器原生）各自必红。守卫落地时须补：.import-container .form-select 改回简写必红、只写 background-color 的邻近规则绿、SELF_TEST
+status: candidate
+note: 简写不是"设一个值"，是"把这一组长写全部重置一遍"。全局给某类元素新增长写规则（箭头图、留位）之后，所有同元素规则里的简写都成了清掉它的手——而且清掉后页面不报错，只是少一个箭头、挤掉一段留白。排查要把规则体一起列出来（只看选择器名会漏掉 input, select 这种共享规则），并且要构造藏在面板 / 弹窗里的表单来量，默认页面上看不到它们
+```

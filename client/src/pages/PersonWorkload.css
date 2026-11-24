@@ -437,11 +437,16 @@
 .person-workload-page .pw-handover-form input,
 .person-workload-page .pw-handover-form select {
   color: var(--text-primary);
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 0.3rem 0.4rem;
   font: inherit;
+}
+
+/* 2026-11-24 全局 select 自绘箭头：右侧给箭头留位（input 不受影响） */
+.person-workload-page .pw-handover-form select {
+  padding-right: 2.25rem;
 }
 
 .person-workload-page .pw-handover-actions {

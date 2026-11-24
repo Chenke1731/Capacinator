@@ -225,11 +225,13 @@
 
 .form-select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  /* 2026-11-24：箭头统一到全站自绘那支(index.css 的 --select-chevron)——原先的
+     #9ca3af 浅灰箭头与之并存成两种箭头;尺寸随之 1.5em→1.25em、右内边距 2.5rem→2.25rem */
+  background-image: var(--select-chevron);
   background-position: right 0.5rem center;
   background-repeat: no-repeat;
-  background-size: 1.5em 1.5em;
-  padding-right: 2.5rem;
+  background-size: 1.25em 1.25em;
+  padding-right: 2.25rem;
   background-color: var(--input-bg);
   border: 1px solid var(--input-border);
   color: var(--text-primary);
@@ -1337,9 +1339,11 @@ input[type="checkbox"] {
   padding: 5px 8px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
-  background: transparent;
+  background-color: transparent; /* 长写:background 简写会清掉 select 的自绘箭头 */
   color: var(--text-primary);
 }
+/* 2026-11-24:右侧给全局自绘箭头留位(上面的 padding 简写会把它压回 8px) */
+.lifecycle-expand-form select { padding-right: 2.25rem; }
 .lifecycle-expand-form input[type='number'] { width: 80px; }
 
 .lifecycle-expand-options {
@@ -1457,9 +1461,11 @@ input[type="checkbox"] {
   padding: 5px 8px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
-  background: transparent;
+  background-color: transparent; /* 长写:background 简写会清掉 select 的自绘箭头 */
   color: var(--text-primary);
 }
+/* 2026-11-24:右侧给全局自绘箭头留位 */
+.staffing-naming-form select { padding-right: 2.25rem; }
 .staffing-naming-progress { font-size: 0.75rem; color: var(--text-secondary); margin-left: auto; }
 
 .staffing-candidates {
@@ -1725,9 +1731,11 @@ input[type="checkbox"] {
   padding: 5px 8px;
   border-radius: 4px;
   border: 1px solid var(--border-color);
-  background: transparent;
+  background-color: transparent; /* 长写:background 简写会清掉 select 的自绘箭头 */
   color: var(--text-primary);
 }
+/* 2026-11-24:右侧给全局自绘箭头留位 */
+.lc-popover-form select { padding-right: 2.25rem; }
 .lc-popover-form input[type='number'] { width: 90px; }
 .lc-popover-dates {
   display: flex;
@@ -2049,17 +2057,22 @@ input[type="checkbox"] {
 .board-select {
   min-height: 40px;
   min-width: 84px; /* P15: 宽度档统一,短选项(版本/子类型)不再窄一截 */
-  padding: 0 8px;
+  /* 右侧 25px 给自绘箭头(2026-11-24):4.5px 留白 + 16px 箭头 + 4.5px 与文字的间距。
+     浏览器原生箭头在根字号 20px 下距右边框仅 1px,已由 index.css 的全局 select
+     规则退役;箭头图与不重复来自该规则,这里只定板级密度 */
+  padding: 0 25px 0 8px;
   font-size: var(--b-fs-body);
   color: var(--text-primary);
-  background: transparent;
+  background-color: transparent; /* 长写:background 简写会清掉箭头图 */
   border: 1px solid var(--border-color);
   border-radius: var(--b-r-sm);
   max-width: 150px;
   cursor: pointer;
+  background-position: right 4.5px center;
+  background-size: 16px 16px;
 }
 /* P3: 下拉是全页唯一零反馈控件族——补 hover 确认与焦点环 */
-.board-select:hover { border-color: var(--border-color-hover, var(--border-color)); background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent)); }
+.board-select:hover { border-color: var(--border-color-hover, var(--border-color)); background-color: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent)); }
 .board-select:focus-visible,
 .nav-link:focus-visible {
   outline: none;

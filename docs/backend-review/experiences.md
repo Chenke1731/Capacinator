@@ -266,3 +266,37 @@ verification: done 2026-11-24 — 变异：工时换回 日历日 × 5/7 → 6 �
 status: enforced
 note: 三个做法。① 先量再劝：把"改与不改各是多少"用真实数据列成表，用户一眼能判断值不值；量的过程中才发现大头不是日历，而是卡片把整段工时算了进来（差 26%，日历只差 1%~7%）。② 汇总卡片与它下方的图表必须逐小时相等：把"总"定义成各月之和（逐月取整后再相加），不要另算一遍再取整——否则两边永远对不上，没人说得清哪个对；分组表各自取整，合计允许差每表 1 小时。③ 一个定义落在一个文件里（calc/demandHours.ts），所有读取方从它取数；数据库视图里的旧公式留着不读、登记为遗留（台账 I32），不急着重建视图。流程用例的教训：页面新增的说明文字不要重复卡片名——旧用例用 text=卡片名 找元素，会撞成"匹配到两个"
 ```
+
+```yaml exp
+id: EXP-B23
+source: review/2026-11-24-i33-conflict-detail（台账 I33，a12067bf 的后端盲评；冲突窗口的集成夹具日期偏移全是 ±30 / 60 / 90 天，结束或开始条件漂移 29 天以内三个入口照样全绿——"今天结束算、昨天结束不算"没有被任何用例钉住）
+class: 日期窗口夹具×偏移过大钉不住边界
+mechanism_slice: date-window-boundary × fixture-offset-magnitude
+disposition: GUARD
+guard: enabled — tests/integration/api/board-feed.test.ts H1b（结束 = 今天 → 算；结束 = 昨天 → 不算；开始 = 今天 → 算）与 H1c（守恒：每个超负荷人员在各需求上的占比之和 = 他的分配比例）
+verification: done 2026-11-24 — 变异：窗口结束条件 >= 改成 > → H1b 与 H1c 两例红；恢复后 10 例全过
+status: enforced
+note: 日期窗口的夹具要用"相对今天的 0、±1 天"把两端夹住，其余偏移只负责"明显在内 / 明显在外"。守恒断言（明细之和 = 负荷）比逐条边界更便宜：窗口谓词的任何一处手抄漂移都会让它红
+```
+
+```yaml exp
+id: EXP-B24
+source: review/2026-11-24-i33-conflict-detail（台账 I33；同一份 board-feed 返回里，逾期天数按本机日期算（overdueProjects），冲突窗口按 SQLite date('now') 的 UTC 日算（与 person_utilization_view 同钟）。东八区 00:00–08:00 两者差一天；读码推导，未在跨越时段实测）
+class: 同一响应×本地日与UTC日混用
+mechanism_slice: response-composition × local-vs-utc-day
+disposition: DECISION
+decision: I33 详卡 §6（2026-11-25，实现侧自决并留痕）——保持与人员页一致优先（窗口必须和视图分子的时钟相同，否则守恒不成立）；统一时钟要动视图或逾期原语，人员页与报表跟着变，另立批次
+status: enforced
+note: 组合两个原语的返回时，核对它们各自认为的"今天"是不是同一个：SQLite 的 date('now') 是 UTC，JS 的本地日期不是
+```
+
+```yaml exp
+id: EXP-B25
+source: review/2026-11-24-i33-conflict-detail（台账 I33；评审员按给定命令加 --selectProjects server-unit 跑测试入口，只跑了 1 个套件就退出 0，另两个集成套件被静默跳过；去掉项目过滤后 3 套件 24 例全绿）
+class: 测试命令×项目过滤静默丢套件
+mechanism_slice: test-command × project-filter-silent-skip
+disposition: NIT
+expires: 2026-12-31
+status: candidate
+note: 给评审员（或自己）写测试命令时，核对结果里的 Test Suites: N 与入口文件数；退出 0 不等于都跑了。与 EXP-B06（管道掩码）是相邻的两类：那边是输出被吞，这边是输入被过滤
+```

@@ -493,3 +493,117 @@ verification: partial 2026-11-24 — 守卫未实现。原缺陷红证：给 .lc
 status: candidate
 note: 简写不是"设一个值"，是"把这一组长写全部重置一遍"。全局给某类元素新增长写规则（箭头图、留位）之后，所有同元素规则里的简写都成了清掉它的手——而且清掉后页面不报错，只是少一个箭头、挤掉一段留白。排查要把规则体一起列出来（只看选择器名会漏掉 input, select 这种共享规则），并且要构造藏在面板 / 弹窗里的表单来量，默认页面上看不到它们
 ```
+
+```yaml exp
+id: EXP-041
+source: review/2026-11-24-i33-risk-detail（台账 I33，a12067bf；冲突明细侧栏的脚注、表头说明与后端注释都写"与人员页一致"，侧栏列的却是"分配 / 可用"两个原始数，而人员页显示的是 分配 ÷ 可用率——可用率不是 100% 的人两边对不上。开发库 8 位超负荷人员可用率恰好都是 100%，真实数据核对与走查都发现不了，盲评读 People.tsx 的显示函数才指出）
+class: 跨页口径声明×未核对对方显示的口径
+mechanism_slice: cross-page-consistency-claim × displayed-derived-ratio × raw-values-shown
+disposition: GUARD
+guard: enabled — client/src/lib/__tests__/riskDetails.test.ts：利用率 = 分配 ÷ 可用率 × 100（"the number the People page shows"），可用率 0 显示"—"；client/src/pages/__tests__/Projects.test.tsx 钉侧栏对可用率非 100% 的人另列分配与可用率；tests/integration/api/board-feed.test.ts H2 钉明细里的分配与可用率等于 personUtilizationRows（人员页接口原样返回的函数）的同人两字段
+verification: done 2026-11-25 — 变异：utilizationPct 改成直接返回分配比例 → riskDetails 单测红；去掉可用率 0 的分支 → 单测红。H2 随实现先红后绿
+status: enforced
+note: "与某页一致"是可证伪的声明，写进界面之前先打开那一页的显示函数看它渲染的是什么——原始值、派生比率还是别的。原始数据全是整数巧合（可用率 100%）时，"同源"不等于"同显示"。同批做法：列的定义写进常显说明，而不是只放在悬停提示里
+```
+
+```yaml exp
+id: EXP-042
+source: review/2026-11-24-i33-risk-detail（台账 I33；页面检查回放的录制数据里没有冲突 / 逾期行，侧栏"风险"区从未被任何渲染时刻的检查走过；新用例夹具里两人可用率又都是 100%，可用率非 100% 这一支也没有测试走到）
+class: 录制数据×目标状态缺失
+mechanism_slice: recorded-data × target-state-missing × never-exercised
+disposition: DECISION
+decision: I33 详卡 §4（2026-11-24，实现侧自决并留痕）——runtime-data.json 的 board-feed 键从运行中的服务重刷（47 → 48 行，15 行有冲突、3 行逾期）；不加"录制必须含目标状态"的守卫：哪些状态该在录制里没有通用答案，仍靠 EXP-034 的流程（改了接口返回就刷录制键）。真实数据里没有可用率非 100% 的超负荷人员，这一支只由单测与走查覆盖
+status: enforced
+note: 与 EXP-034 不是一回事：那条是"录旧了"，这条是"从未录到"。回放录制的检查全绿时，先问录制里有没有你要看的那一行
+```
+
+```yaml exp
+id: EXP-043
+source: review/2026-11-24-i33-risk-detail（台账 I33；逾期天数按地址里的参考日算、冲突负荷按今天算，而页面上没有显示参考日——从首页告警带着历史参考日进来时，"已逾期 N 天"读者会拿今天去数）
+class: 同一面板内两个指标参照日不同源
+mechanism_slice: panel-metric × reference-date-source × mixed-window
+disposition: GUARD
+guard: enabled — client/src/lib/__tests__/riskDetails.test.ts：参考日不是今天时文案带"截至 <日期>"、是今天时不带；tests/integration/api/board-feed.test.ts H6 钉逾期行带 overdue_reference_date、不逾期的行不带
+verification: done 2026-11-25 — 变异：去掉 overdueLine 里的参考日分支 → 单测红
+status: enforced
+note: 指标依赖一个页面上看不见的参数（地址参数、全局状态）时，要么把它显示出来，要么别让两个指标各用各的。天数还要写明是日历日
+```
+
+```yaml exp
+id: EXP-044
+source: review/2026-11-24-i33-dialog-footer（台账 I33，001f0bad 的盲评；贴底操作区修好了"按钮可见"，却在报告者条件下让键盘焦点落到被操作区完全盖住的控件上、弹窗不滚动——「添加人员」的"状态"、「新建分配」的"可计费分配"，后者默认勾选、不滚动看不到）
+class: 贴底操作区×被盖住的控件×焦点
+mechanism_slice: sticky-footer × covered-control × focus-scroll
+disposition: GUARD
+guard: enabled — scripts/check-dialog-footers.mjs D4：可滚动弹窗从第一个字段逐次 Tab 到进入操作区，每一步焦点控件下沿在操作区上沿之上（14 弹窗 × 3 条件；接批次档与里程碑档）；契约测试钉 scroll-padding 与组件里的 onFocus 兜底
+verification: done 2026-11-25 — 自证：把焦点保护两层拿掉（scroll-padding 归零 + 捕获阶段截住 focusin）→ D4 报「status 控件下沿 857 / 操作区上沿 788」；干净 0 条
+status: enforced
+note: 浏览器只看控件在不在滚动视口里，不知道下面贴着一块操作区；而且对"已经在视口里"的控件不为焦点滚动——样式层的 scroll-padding 只在浏览器决定要滚的时候才起作用，组件里要有兜底。修"看得见"时同时问"点得到吗、键盘到得了吗"
+```
+
+```yaml exp
+id: EXP-045
+source: review/2026-11-24-i33-dialog-footer（台账 I33；贴底停在滚动容器内容盒的底边，弹窗自己的底部内边距那 30px 露出正在滚过的内容，被弹窗下沿切断）
+class: 滚动容器内边距区×贴底停位
+mechanism_slice: scroll-container-padding-strip × sticky-stop-position × painted-content
+disposition: GUARD
+guard: enabled — scripts/check-dialog-footers.mjs D5：贴底时操作区带向下平移的实心阴影（深度 ≥ 内边距带高度），滚到末尾与不滚动时不带；契约测试钉写法并要求带子 pointer-events: none
+verification: done 2026-11-25 — 自证：box-shadow 置 none → D5 报"遮盖向下 0px，这一条带有 30px"；另一条弯路自证：改用伸到操作区下方的伪元素来盖 → 它算进可滚动范围（多 10px），滚到末尾消失后停位变化 → D2 当场报红
+status: enforced
+note: 盖住一条带的办法不止一种，选不参与布局、不进可滚动范围的那种（实心阴影）；伪元素是真实盒子，会改滚动范围。带子还要 pointer-events: none——伪元素默认参与命中测试，罩住的控件点不到（场景页的状态检查抓到，283b176e）。量 scroll-state 容器查询的结果要等两帧：同一段脚本里改完滚动位置立刻读，读到的是滚动前的状态
+```
+
+```yaml exp
+id: EXP-046
+source: review/2026-11-24-i33-dialog-footer（台账 I33；001f0bad 的改动前后对照只比了"操作区按钮在不在可视区"和"不滚动的弹窗逐像素相同"，没有比"滚动起点看得见的表单控件"——修复把报告者条件下原本露出的最后一行换成了被盖住）
+class: 修复目标指标×被挤走的可见性
+mechanism_slice: fix-target-metric × displaced-visibility × before-after-scope
+disposition: DECISION
+decision: I33 详卡 §1（2026-11-25）——不加"改动前后滚动起点可见控件集合只增不减"的对照检查；后果由 check-dialog-footers 的 D4（焦点可见）与 D6（滚动起点有"下面还有内容"的提示）承担
+status: enforced
+note: 改动前后对照的清单要包括"修复目标之外、同一块区域里原本看得见的东西"：可见的控件集合和它们的位置。只对照目标指标，等于把新问题留给下一位评审
+```
+
+```yaml exp
+id: EXP-047
+source: review/2026-11-24-i33-dialog-footer（台账 I33；check-dialog-footers 只查清单里的 14 个弹窗，没有"全部已登记或已豁免"的检查；本次改了 IntakeTriageDialog 的操作区，它却没有任何渲染证据——入口只在 status=new 的录入行上，开发库里没有）
+class: 检查清单×清单外成员无豁免记录
+mechanism_slice: check-family-list × unlisted-member × exemption-without-expiry
+disposition: DECISION
+decision: I33 详卡 §1（2026-11-25）——不在本批加"每个弹窗要么在清单、要么在带理由和到期日的豁免表里"的提交时刻静态检查；未量的三个（IntakeTriageDialog、TagManagerDialog、ScenarioMergeModal）记在详卡
+status: enforced
+note: 与 EXP-036、EXP-039 同族相邻（那两条是"白名单 / 豁免条目本身没核实"，这条是"清单外的没人管"）。清单型守卫上线时，同时写下"什么不在清单里、为什么、什么时候回来看"
+```
+
+```yaml exp
+id: EXP-048
+source: review/2026-11-24-i33-board（台账 I33，看板整页盲评；浏览器字号 20px 下默认列宽截断迭代窗口、外部编号、组件名——列宽是 px 定值、字号是 rem。16px 下迭代与组件 0 处截断）
+class: 表格列宽px×字号rem×浏览器默认字号
+mechanism_slice: px-column-width × rem-font × browser-default-font-size
+disposition: DECISION
+decision: D33（2026-11-25，待用户裁决）——默认列宽要不要随浏览器字号放大；代价是窗口不变时列更挤：隐藏更多列或横向滚动（列宽预算的决定）。裁决前维持 px 定值；"自适应列宽"已修好可用（79ad844d、b877d67a）
+status: candidate
+note: 与 EXP-035 同机制，换的是宽度这个属性面：lint:ui 规则 14 只管表单控件高度，check-control-box 只量控件盒，都量不到表格列
+```
+
+```yaml exp
+id: EXP-049
+source: review/2026-11-24-i33-board（台账 I33，看板整页盲评；任务视图芯片"有冲突 13"，接口里冲突标记是 15 行。举证：芯片数的是本看板上的需求类型行；多出的 2 行是别的项目类型的常驻事项，不在这块看板上显示）
+class: 摘要计数谓词×行标记谓词各算各的
+mechanism_slice: summary-count-predicate × row-marker-predicate × hidden-rows
+disposition: DECISION
+decision: I33 详卡 §6（2026-11-25）——不改：芯片口径与本页行一致。"别的项目类型的常驻事项有冲突但没有任何地方显示"记为已知缺口
+status: enforced
+note: 同屏两个数不一致时，先举证差在哪几行，再决定是改数还是写口径说明。差出来的行往往指向一个没人显示的角落
+```
+
+```yaml exp
+id: EXP-050
+source: review/2026-11-24-i33-board（台账 I33；作为证据的 20px 截图里工具栏被裁、两个下拉顶部被切、"默认 / 我的视图"出现两份，评审据读图提出质疑；评审自己把根字号设成 20px、等布局稳定后量，工具栏四向被裁为 0。取证脚本在改根字号后立刻截了图）
+class: 取证时机×改根字号后布局未稳定
+mechanism_slice: capture-timing × root-font-change × unsettled-layout
+disposition: NIT
+expires: 2026-12-31
+status: candidate
+note: 改根字号的截图先等布局稳定（至少两帧）再截；交给评审的证据被自己的取证方式污染，评审会把它当产品问题追一轮
+```

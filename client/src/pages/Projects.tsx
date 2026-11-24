@@ -14,6 +14,8 @@ import { queryKeys } from '../lib/queryKeys';
 import { invalidateSchedulingReads } from '../lib/invalidateSchedulingReads';
 import { PriorityCell, TagsCell, ComponentCell } from '../components/boards/EditableCells';
 import { KlocCell, EffortCell, RoleCell, PrimaryDevCell, VersionPart, ReleaseCell, IterationCell } from '../components/boards/BoardCells';
+import { CellEmpty, titleWithGap } from '../components/boards/CellEmpty';
+import { boardGaps } from '../lib/boardGaps';
 import { ReqCheckbox } from '../components/boards/ReqCheckbox';
 import { RowDetailDrawer } from '../components/boards/RowDetailDrawer';
 import { BulkActionBar } from '../components/boards/BulkActionBar';
@@ -78,45 +80,60 @@ function RiskIcons({ row }: { row: Record<string, any> }) {
   );
 }
 
-/** 编号列: 每行(顶层/SR/子行)统一就地编辑,自由文本——前缀(SRxxx/ARxxx)
-    自述粒度,混排世界粒度是事项属性不是树结构位置(2026-09-22 裁决) */
+/** 需求编号列（原名"外部编号"，2026-11-25 用户裁决改名）: 每行(顶层/SR/子行)统一就地编辑,
+    自由文本——前缀(SRxxx/ARxxx)自述粒度,混排世界粒度是事项属性不是树结构位置(2026-09-22 裁决)。
+    需求编号是 SE 分析、分解后才有的: 已排序/已启动还没有编号时,格子显示橙色"待分解"
+    (规则在服务端,见 lib/boardGaps)。已启动的需求可以改编号、不能清空——这里先拦,服务端同样把关。 */
 function NumberPart({ project, onSaved }: { project: any; onSaved: () => void }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [blocked, setBlocked] = useState(false);
   const updateMutation = useMutation({
     mutationFn: (patch: Record<string, string | null>) => api.projects.update(project.id, patch),
     onSuccess: () => { setEditing(false); onSaved(); }
   });
   const value = (project.external_number ?? '') as string;
+  const gap = boardGaps(project).number;
+  const started = project.lifecycle_state === 'in_iteration';
   if (editing) {
     return (
-      <input
-        className="inline-edit-input req-number-input inline-edit-input--expand"
-        value={draft}
-        style={{ width: `${Math.max(4, draft.length + 2)}ch` }}
-        autoFocus
-        placeholder={t('projects:number.placeholder')}
-        onChange={(e) => { setDraft(e.target.value); e.target.size = Math.max(2, e.target.value.length + 1); }}
-        onBlur={() => {
-          const trimmed = draft.trim();
-          if (trimmed !== value) updateMutation.mutate({ external_number: trimmed || null });
-          else setEditing(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
-          if (e.key === 'Escape') setEditing(false);
-        }}
-      />
+      <span className="req-inline-edit">
+        <input
+          className="inline-edit-input req-number-input inline-edit-input--expand"
+          value={draft}
+          style={{ width: `${Math.max(4, draft.length + 2)}ch` }}
+          autoFocus
+          aria-invalid={blocked || undefined}
+          placeholder={t('projects:number.placeholder')}
+          onChange={(e) => { setDraft(e.target.value); setBlocked(false); e.target.size = Math.max(2, e.target.value.length + 1); }}
+          onBlur={() => {
+            const trimmed = draft.trim();
+            if (trimmed !== value) {
+              // 已启动的需求编号可改不可清(2026-11-25 用户裁决): 保持编辑面并说明,不发出请求
+              if (!trimmed && started) { setBlocked(true); return; }
+              updateMutation.mutate({ external_number: trimmed || null });
+            } else setEditing(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
+            if (e.key === 'Escape') { setBlocked(false); setEditing(false); }
+          }}
+        />
+        {blocked && <span className="req-inline-edit-error" role="alert">{t('projects:number.keepWhenStarted')}</span>}
+      </span>
     );
   }
   return (
     <span className="req-edit-cell req-edit-cell--number req-col--number" onClick={(e) => e.stopPropagation()}>
       <button type="button" tabIndex={-1} className="req-number-part req-editable"
-              title={value ? `${value} · ${t('projects:number.hint')}` : t('projects:number.hint')}
-              onClick={() => { setDraft(value); setEditing(true); }}>
-        {/* 空外部号时弱化显示 #序号: 列表截图永远携带可指代标识(# 自区分于 SR/AR 号) */}
-        {value || <span className="text-muted">CAP-{project.seq_number}</span>}
+              data-testid="number-edit-btn"
+              title={value ? `${value} · ${t('projects:number.hint')}` : titleWithGap(t('projects:number.hint'), gap, t)}
+              onClick={() => { setDraft(value); setBlocked(false); setEditing(true); }}>
+        {/* 还没有编号、也还没到该分解的阶段: 弱化显示内部序号(列表截图永远携带可指代标识) */}
+        {value || (gap === 'decompose'
+          ? <CellEmpty gap="decompose" />
+          : <span className="text-muted">CAP-{project.seq_number}</span>)}
       </button>
     </span>
   );
@@ -356,11 +373,9 @@ export function Projects() {
   };
   /** U16 行详情侧栏: 承接被预设/窄视口隐藏的字段 */
   const [detailRow, setDetailRow] = useState<Record<string, any> | null>(null);
-  /** U17 侧栏聚焦段: 告警 chip 进入时滚到告警区 */
-  const [detailFocus, setDetailFocus] = useState<'warnings' | null>(null);
   /** U17 只看同类: 按告警码过滤——接入属性管线(chips 计数随筛选联动) */
   const [warningFilter, setWarningFilter] = useState(searchParams.get('warn') ?? '');
-  const closeDetail = () => { setDetailRow(null); setDetailFocus(null); };
+  const closeDetail = () => { setDetailRow(null); };
 
   /** U20 URL 写回: 任一视图状态变化 → replace 到当前查询串(空值不写)。
    *  deps 不含 searchParams——写回不回流,无环 */
@@ -1455,7 +1470,9 @@ export function Projects() {
         {(() => {
           const renderFlatRow = (row: FlatRow) => {
           const project = row.project;
-          const warned = (project.lifecycle_warnings ?? []).length > 0;
+          // 提醒不再在行上另画记号（2026-11-25 用户裁决）：缺什么标在缺的那一格（橙色空位），
+          // 有问题标在状态旁（RiskIcons）。原先名称格的提醒小字与左侧竖条只画在顶层行和 SR 行，
+          // 子行上什么都看不到，且一行缺几样时只写第一条。
           const isSR = row.kind === 'sr';
           const srCollapsed = isSR && collapsedSR.has(project.id);
 
@@ -1464,7 +1481,7 @@ export function Projects() {
           return (
             <div
               key={project.id}
-              className={`requirements-row ${hitCls} ${warned ? 'requirements-row--warned' : ''} ${project.id === flashId ? 'requirements-row--flash' : ''}`}
+              className={`requirements-row ${hitCls} ${project.id === flashId ? 'requirements-row--flash' : ''}`}
               onClick={() => { scrollPosRef.current = tableRef.current?.scrollTop ?? scrollPosRef.current; navigate(`/projects/${project.id}`); }}
             >
               <span className="req-select req-col--select" onClick={(e) => e.stopPropagation()}>
@@ -1483,24 +1500,6 @@ export function Projects() {
                           setDetailRow(project);
                         }
                       }}>{project.name}</span>
-                {(project.lifecycle_warnings ?? []).length > 0 && (
-                  <button
-                    type="button"
-                    tabIndex={-1}
-                    className="lifecycle-warn-chip"
-                    title={(project.lifecycle_warnings ?? [])
-                      .map((w: string) => t(`projects:lifecycle.warnings.${w}`))
-                      .join('\n')}
-                    onClick={(e) => { e.stopPropagation(); setDetailRow(project); setDetailFocus('warnings'); }}
-                  >
-                    {t(`projects:lifecycle.warningShort.${(project.lifecycle_warnings ?? [])[0]}`, {
-                      defaultValue: t('projects:lifecycle.warningShort.GENERIC')
-                    })}
-                    {(project.lifecycle_warnings ?? []).length > 1
-                      ? `+${(project.lifecycle_warnings ?? []).length - 1}`
-                      : ''}
-                  </button>
-                )}
                 <TagsCell project={project} allTags={tags} onSaved={() => handleCellSaved(project.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
                 <button type="button" tabIndex={-1} className="req-ar-add" title={t('projects:board.decompose')}
                         aria-label={t('projects:board.decompose')}
@@ -1577,7 +1576,7 @@ export function Projects() {
           return (
             <div
               key={project.id}
-              className={`requirements-row requirements-row--sr ${hitCls} ${warned ? 'requirements-row--warned' : ''} ${project.id === flashId ? 'requirements-row--flash' : ''}`}
+              className={`requirements-row requirements-row--sr ${hitCls} ${project.id === flashId ? 'requirements-row--flash' : ''}`}
               onClick={() => { scrollPosRef.current = tableRef.current?.scrollTop ?? scrollPosRef.current; navigate(`/projects/${project.id}`); }}
             >
               <span className="req-select req-col--select" onClick={(e) => e.stopPropagation()}>
@@ -1600,24 +1599,6 @@ export function Projects() {
                 </button>
                 <span className="requirements-name-text" title={project.name}>{project.name}</span>
                 <span className="req-sr-note">{t('projects:board.arCountNote', { count: agg.count })}</span>
-                {(project.lifecycle_warnings ?? []).length > 0 && (
-                  <button
-                    type="button"
-                    tabIndex={-1}
-                    className="lifecycle-warn-chip"
-                    title={(project.lifecycle_warnings ?? [])
-                      .map((w: string) => t(`projects:lifecycle.warnings.${w}`))
-                      .join('\n')}
-                    onClick={(e) => { e.stopPropagation(); setDetailRow(project); setDetailFocus('warnings'); }}
-                  >
-                    {t(`projects:lifecycle.warningShort.${(project.lifecycle_warnings ?? [])[0]}`, {
-                      defaultValue: t('projects:lifecycle.warningShort.GENERIC')
-                    })}
-                    {(project.lifecycle_warnings ?? []).length > 1
-                      ? `+${(project.lifecycle_warnings ?? []).length - 1}`
-                      : ''}
-                  </button>
-                )}
                 <TagsCell project={project} allTags={tags} onSaved={() => handleCellSaved(project.id)} onFilterByTag={toggleTagFilter} activeTagId={filters.tag_id} />
                 <button type="button" tabIndex={-1} className="req-ar-add" title={t('projects:board.decompose')}
                         aria-label={t('projects:board.decompose')}
@@ -1669,16 +1650,18 @@ export function Projects() {
                 childTotal={agg.effortPm}
                 onSaved={() => handleCellSaved(project.id)} />}
 
+              {/* SR 的 SE/MDE/实名投入是子行聚合(只读): 空着只画短横线,不画橙色空位——那一格补不了,
+                  缺口在子行上各自提示 */}
               {colVisible('se') && <span className="req-role req-role--agg req-col--se" title={t('projects:roleCell.srTooltip', { role: 'SE', persons: agg.sePersons.join('、') || '—' })}>
                 {agg.sePm != null
                   ? <span className="req-role-pm">Σ{agg.sePm}{agg.sePersons.length > 1 ? `·${agg.sePersons.length}人` : ''}</span>
-                  : <span className="text-muted">—</span>}
+                  : <CellEmpty />}
               </span>}
 
               {colVisible('mde') && <span className="req-role req-role--agg req-col--mde" title={t('projects:roleCell.srTooltip', { role: 'MDE', persons: agg.mdePersons.join('、') || '—' })}>
                 {agg.mdePm != null
                   ? <span className="req-role-pm">Σ{agg.mdePm}{agg.mdePersons.length > 1 ? `·${agg.mdePersons.length}人` : ''}</span>
-                  : <span className="text-muted">—</span>}
+                  : <CellEmpty />}
               </span>}
 
               {colVisible('version') && <VersionPart project={project} field="product_version"
@@ -1694,7 +1677,7 @@ export function Projects() {
               {colVisible('primary') && <span className="req-primary req-primary--agg req-col--primary" title={agg.primaryPersons.join('、') || undefined}>
                 {agg.primaryPersons.length > 0
                   ? <span className="req-primary-person">{agg.primaryPersons.length}人</span>
-                  : <span className="text-muted">—</span>}
+                  : <CellEmpty />}
               </span>}
 
               <span className="requirements-actions req-col--actions" onClick={(e) => e.stopPropagation()}>
@@ -1922,7 +1905,6 @@ export function Projects() {
             ? `P${Math.min(5, Math.max(1, Number(detailRow.priority) || 5))}·${priorityRanks.get(detailRow.id)}`
             : `P${Math.min(5, Math.max(1, Number(detailRow.priority) || 5))}`}
           childRows={demandRows.filter((p: any) => p.parent_id === detailRow.id)}
-          focusSection={detailFocus}
           onClose={closeDetail}
           onFilterWarning={(code) => { setWarningFilter(code); closeDetail(); }}
         />

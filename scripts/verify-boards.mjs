@@ -195,7 +195,14 @@ check('新列集(代码规模/人力/SE/MDE/实名投入)',
 // ── 6. 实名投入格 ──
 {
   const primaries = await page.$$eval('.req-primary', els => els.map(e => e.textContent.trim()));
-  check('实名投入格(人+窗口)', primaries.some(t => /11-01/.test(t)) && primaries.some(t => t.includes('未投入')), primaries.slice(0, 4).join(','));
+  // 2026-11-25 用户裁决: 空格子不再写"未投入"——空着是一条短横线(无文字),
+  // 该安排却还没有人时写"待安排"(橙色空位)
+  check('实名投入格(人+窗口)',
+    primaries.some(t => /11-01/.test(t)) && primaries.some(t => t === '' || t.includes('待安排')) && !primaries.some(t => t.includes('未投入')),
+    primaries.slice(0, 4).join(','));
+  // 提醒各归其位: 名称格没有提醒小字,行左侧没有竖条
+  const marks = await page.$$eval('.lifecycle-warn-chip, .requirements-row--warned', els => els.length);
+  check('行上无提醒小字与左侧竖条', marks === 0, String(marks));
 }
 
 // ── 7. 计数口径 + 引用码闭环 ──

@@ -15,11 +15,9 @@ import { conflictDroppedCount, conflictPeople, formatPct, overdueLine, personRol
  * 原因(既有全文)/排产影响/推荐动作 + 对应字段定位(字段卡高亮) +
  * “只看同类问题”(回调宿主设筛选)。卡片内容是建议,不是生命周期门禁。
  */
-export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilterWarning, priorityLabel }: {
+export function RowDetailDrawer({ row, childRows, onClose, onFilterWarning, priorityLabel }: {
   row: Record<string, any>;
   childRows?: Record<string, any>[];
-  /** 'warnings' = 由告警 chip 进入,滚动聚焦告警区 */
-  focusSection?: 'warnings' | null;
   onClose: () => void;
   onFilterWarning?: (code: string) => void;
   /** I21b/③: 与表格同格式的优先级标签（P2·9） */
@@ -27,16 +25,12 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
 }) {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const warnRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
-    if (focusSection === 'warnings' && warnRef.current) {
-      warnRef.current.scrollIntoView?.({ block: 'start' }); // jsdom 无此 API,可选调用
-    }
     return () => document.removeEventListener('keydown', onKey);
-  }, [onClose, focusSection]);
+  }, [onClose]);
 
   const warnings: string[] = Array.isArray(row.lifecycle_warnings) ? row.lifecycle_warnings : [];
   /* I33 风险明细：直读 board-feed 行；残缺条目由 riskDetails 丢弃并把丢弃的人数报出来，不会显示"undefined%" */
@@ -263,7 +257,7 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
           )}
         </div>
       )}
-      <div ref={warnRef} data-warn-section className="row-detail-warnings">
+      <div data-warn-section className="row-detail-warnings">
         <div className="row-detail-warnings-title">{t('projects:rowDetail.warnings')}</div>
         {warnings.length === 0 && <div className="row-detail-warn-empty">{t('projects:rowDetail.noWarnings')}</div>}
         {warnings.map((w) => (

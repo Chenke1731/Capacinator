@@ -326,7 +326,7 @@ describe('Requirements Board (需求台)', () => {
       // 其后 B3a 14 列: 名称|编号|组件|状态|代码规模|人力人月|SE|MDE|
       // 版本规划|交付计划|迭代|优先级|实名投入|操作(标签已并入名称格)
       expect(headers).toEqual([
-        '', 'Name', 'External No.', 'Component', 'Lifecycle', 'KLOC', 'Effort (PM)',
+        '', 'Name', 'Requirement No.', 'Component', 'Lifecycle', 'KLOC', 'Effort (PM)',
         'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Lead dev', 'Actions'
       ]);
     });
@@ -393,16 +393,22 @@ describe('Requirements Board (需求台)', () => {
       expect(screen.queryByText('Ticket Pool')).not.toBeInTheDocument();
     });
 
-    test('warning row tint + short-word chip', async () => {
+    // 2026-11-25 用户裁决: 提醒各归其位。名称格不再放提醒小字,行左侧不再画竖条
+    // (旧实现只画在顶层行和 SR 行,一行缺几样时只写第一条)。缺什么标在缺的那一格,
+    // 细则见下方 "Empty cells and gaps"。
+    test('no reminder chip and no left bar on any row; nothing is written in the name cell', async () => {
       renderComponent();
 
       await waitFor(() => {
         expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       });
 
-      expect(screen.getByText('no pool')).toBeInTheDocument();
-      const alphaRow = screen.getByText('Project Alpha').closest('.requirements-row');
-      expect(alphaRow).toHaveClass('requirements-row--warned');
+      expect(document.querySelectorAll('.lifecycle-warn-chip')).toHaveLength(0);
+      expect(document.querySelectorAll('.requirements-row--warned')).toHaveLength(0);
+      expect(screen.queryByText('no pool')).not.toBeInTheDocument();
+      for (const row of document.querySelectorAll('.requirements-name')) {
+        expect(row.querySelector('.req-gap')).toBeNull();
+      }
     });
 
     // 旧 "staffing summary renders both sides (named + pool)" 的等价断言:
@@ -422,17 +428,21 @@ describe('Requirements Board (需求台)', () => {
       expect(mde.textContent).toContain('赵设计');
       expect(mde.textContent).toContain('0.8');
 
-      // I21a/F-01: 未派人但有估算 → 值 + 未派标记（不再与"无估算"同符号）
+      // I21a/F-01 + 2026-11-25: 未派人但有估算 → 值后面一条短横线(人名的位置),
+      // 不再与"无估算"同符号,也不再写"未派"
       const betaRow = screen.getByText('Project Beta').closest('.requirements-row') as HTMLElement;
       expect(betaRow.querySelector('.req-role--se')!.textContent).toContain('2');
-      expect(betaRow.querySelector('.req-role--se')!.textContent).toContain('Unassigned');
+      expect(betaRow.querySelector('.req-role--se .req-empty-dash--after')).toBeInTheDocument();
+      expect(betaRow.querySelector('.req-role--se')!.textContent).not.toContain('Unassigned');
       expect(betaRow.querySelector('.req-role--mde')!.textContent).toContain('1');
-      expect(betaRow.querySelector('.req-role--mde')!.textContent).toContain('Unassigned');
+      expect(betaRow.querySelector('.req-role--mde .req-empty-dash--after')).toBeInTheDocument();
 
-      // 无估算仍是 —（Portal Home Rework 没有 design_estimates）
+      // 无估算: 短横线,不写字(Portal Home Rework 没有 design_estimates)
       const noEstimateRow = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
-      expect(noEstimateRow.querySelector('.req-role--se')!.textContent).toContain('—');
-      expect(noEstimateRow.querySelector('.req-role--mde')!.textContent).toContain('—');
+      for (const role of ['.req-role--se', '.req-role--mde']) {
+        expect(noEstimateRow.querySelector(`${role} .req-empty-dash`)).toBeInTheDocument();
+        expect(noEstimateRow.querySelector(role)!.textContent).not.toContain('—');
+      }
     });
 
     // U13/U14(2026-10-17,IP-06d 第一批):分配先预览再确认;0 工作量保护
@@ -782,9 +792,11 @@ describe('Requirements Board (需求台)', () => {
       expect(childRow.querySelector('.req-effort-num')!.textContent).toBe('8');
 
       const betaRow = screen.getByText('Project Beta').closest('.requirements-row') as HTMLElement;
-      // 空值仍是可编辑按钮(2026-09-23 就地编辑),文本 —
-      expect(betaRow.querySelector('.req-kloc')!.textContent).toBe('—');
-      expect(betaRow.querySelector('.req-effort')!.textContent).toBe('—');
+      // 空值仍是可编辑按钮(2026-09-23 就地编辑);2026-11-25 起空格子画一条短横线,不写字
+      for (const cell of ['.req-kloc', '.req-effort']) {
+        expect(betaRow.querySelector(`${cell} .req-empty-dash`)).toBeInTheDocument();
+        expect(betaRow.querySelector(cell)!.textContent).not.toContain('—');
+      }
     });
 
     // I21a/F-03: parseFloat 会把 1,5 存成 1、12k 存成 12，abc 静默关面；
@@ -2064,7 +2076,7 @@ describe('Column presets & row detail (U16)', () => {
   });
 
   const HEADER_LABELS: Record<string, string> = {
-    name: 'Name', number: 'External No.', component: 'Component', lifecycle: 'Lifecycle',
+    name: 'Name', number: 'Requirement No.', component: 'Component', lifecycle: 'Lifecycle',
     kloc: 'KLOC', effort: 'Effort (PM)', se: 'SE', mde: 'MDE',
     version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Lead dev'
   };
@@ -2090,7 +2102,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(headText()).not.toContain('Lead dev');
     expect(headText()).not.toContain('Iteration');
     // 非预设列仍在(1700 档无联合隐藏;批 2C 后 1700=中档,预设不吃档位隐藏)
-    expect(headText()).toContain('External No.');
+    expect(headText()).toContain('Requirement No.');
     expect(headText()).toContain('Release');
     // 受保护三列 + 评估域列仍在
     expect(headText()).toContain('Name');
@@ -2107,7 +2119,7 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
     setPreset('staffing');
     await waitFor(() => expect(headText()).not.toContain('Version'));
-    expect(headText()).not.toContain('External No.');
+    expect(headText()).not.toContain('Requirement No.');
     expect(headText()).not.toContain('Release');
     expect(headText()).not.toContain('Iteration');
     expect(headText()).toContain('Lead dev'); // 配人域列(1700 档无联合隐藏)
@@ -2125,7 +2137,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(headText()).not.toContain('Effort (PM)');
     expect(headText()).not.toContain('SE');
     expect(headText()).not.toContain('MDE');
-    expect(headText()).not.toContain('Number');
+    expect(headText()).not.toContain('Requirement No.');
     expect(headText()).not.toContain('Component');
     expect(headText()).toContain('Version');
     expect(headText()).toContain('Lifecycle');
@@ -2187,9 +2199,161 @@ describe('Column presets & row detail (U16)', () => {
   });
 });
 
-// ── U17 可操作告警(IP-06d,2026-10-18): chip 点击打开问题面板(侧栏聚焦告警 ──
-// 区),每条告警含原因/排产影响/推荐动作+对应字段定位;“只看同类”接入属性
-// 筛选管线;纯建议不设生命周期硬门禁。
+// ── 空格子两级与提醒归位(2026-11-25 用户裁决) ──
+// 空着 = 一条淡短横线;这一步该有、却还没有 = 橙色空位写明待办。规则在服务端
+// (lifecycle_warnings),这里只验"哪一格画什么",以及需求编号的可改不可清。
+describe('Empty cells and gaps (2026-11-25)', () => {
+  const row = (over: Record<string, any>) => ({
+    id: 'g-1', seq_number: 40, name: 'Gap Item', parent_id: null,
+    project_type_id: 'type-1', project_type_name: '需求交付', project_sub_type_name: '标准需求',
+    priority: 1, tags: [], estimation_summary: null, external_number: null, component: null,
+    product_version: null, release_version: null, ...over,
+  });
+  const renderRows = (rows: any[]) => {
+    jest.clearAllMocks();
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 2546 });
+    (useScenario as jest.Mock).mockReturnValue({
+      currentScenario: { id: 'baseline-0000-0000-0000-000000000000', name: 'Baseline' }
+    });
+    (api.projects.boardFeed as jest.Mock).mockResolvedValue({ data: { data: { data: rows, total: rows.length } } });
+    (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: rows } });
+    (api.tags.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+    (api.projects.update as jest.Mock).mockResolvedValue({ data: {} });
+    (api.projects.delete as jest.Mock).mockResolvedValue({ data: {} });
+    (api.projects.batchDelete as jest.Mock).mockResolvedValue({ data: { deleted: 0, items: [] } });
+    (api.projects.batchUpdate as jest.Mock).mockResolvedValue({ data: { updated: 0, skipped: 0, items: [] } });
+    (api.roles.list as jest.Mock).mockResolvedValue({ data: [] });
+    (api.people.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+    (api.people.getUtilization as jest.Mock).mockResolvedValue({ data: [] });
+    (api.iterations.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <Projects />
+      </QueryClientProvider>
+    );
+  };
+  const rowOf = (name: string) => screen.getByText(name).closest('.requirements-row') as HTMLElement;
+  const cell = (r: HTMLElement, col: string) => within(r).queryByTestId(`cell-gap-${col}`);
+
+  test('a started item missing everything: each gap sits in its own cell with its to-do', async () => {
+    renderRows([row({
+      lifecycle_state: 'in_iteration',
+      lifecycle_warnings: ['NO_NAMED_DEV', 'NO_ITERATION_NUMBER', 'NO_ITERATION', 'NO_LOC_ESTIMATE'],
+    })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const r = rowOf('Gap Item');
+    expect(cell(r, 'decompose')?.textContent).toContain('To decompose');
+    expect(cell(r, 'staffing')?.textContent).toContain('To staff');
+    expect(cell(r, 'estimate')?.textContent).toContain('To estimate');
+    expect(cell(r, 'iteration')?.textContent).toContain('To schedule');
+    // 各自在自己的列里
+    expect(r.querySelector('.req-col--number [data-testid="cell-gap-decompose"]')).toBeInTheDocument();
+    expect(r.querySelector('.req-col--primary [data-testid="cell-gap-staffing"]')).toBeInTheDocument();
+    expect(r.querySelector('.req-col--kloc [data-testid="cell-gap-estimate"]')).toBeInTheDocument();
+    expect(r.querySelector('.req-col--iter [data-testid="cell-gap-iteration"]')).toBeInTheDocument();
+    // 有缺口的格子,title 先说待办
+    expect(r.querySelector('.req-col--primary button')!.getAttribute('title')).toMatch(/^To staff · /);
+  });
+
+  test('empty cells that are not due yet show only the short dash — no words at all', async () => {
+    renderRows([row({ lifecycle_state: 'backlog', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const r = rowOf('Gap Item');
+    for (const col of ['.req-col--version', '.req-col--release', '.req-col--iter', '.req-col--primary', '.req-col--se', '.req-col--mde', '.req-col--component']) {
+      const el = r.querySelector(col)!;
+      expect(el.querySelector('.req-empty-dash')).toBeInTheDocument();
+      expect(el.querySelector('.req-gap')).toBeNull();
+    }
+    // 五种旧写法都不再出现;还没到该分解的阶段,编号格仍显示内部序号
+    expect(r.textContent).not.toMatch(/—|unset|unscheduled|Unassigned/);
+    expect(r.querySelector('.req-col--number')!.textContent).toContain('CAP-40');
+    // 人力(人月)由代码量换算,代码规模空着时它也只是短横线
+    expect(r.querySelector('.req-col--effort .req-empty-dash')).toBeInTheDocument();
+  });
+
+  test('scheduled: missing number and staffing are flagged, a missing iteration is not', async () => {
+    renderRows([row({ lifecycle_state: 'scheduled', lifecycle_warnings: ['NO_DEV_DEMAND', 'NO_ITERATION_NUMBER'] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const r = rowOf('Gap Item');
+    expect(cell(r, 'decompose')).toBeInTheDocument();
+    expect(cell(r, 'staffing')).toBeInTheDocument();
+    expect(r.querySelector('.req-col--iter .req-empty-dash')).toBeInTheDocument();
+    expect(cell(r, 'iteration')).toBeNull();
+  });
+
+  test('a scheduled item with a number shows it; the internal CAP id only stands in while there is none', async () => {
+    renderRows([row({ lifecycle_state: 'scheduled', external_number: 'SR-26-012', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    expect(rowOf('Gap Item').querySelector('.req-col--number')!.textContent).toContain('SR-26-012');
+  });
+
+  test('the same gap is visible on a child row (it used to be drawn on top-level and SR rows only)', async () => {
+    const parent = row({ id: 'g-parent', seq_number: 39, name: 'Parent SR', lifecycle_state: 'scheduled', lifecycle_warnings: ['NO_ITERATION_NUMBER'] });
+    const child = row({
+      id: 'g-child', seq_number: 41, name: 'Parent SR:Child AR', parent_id: 'g-parent', lifecycle_state: 'in_iteration',
+      lifecycle_warnings: ['NO_NAMED_DEV', 'NO_ITERATION_NUMBER', 'NO_ITERATION'],
+    });
+    renderRows([parent, child]);
+    await waitFor(() => expect(screen.getByText('Child AR')).toBeInTheDocument());
+    const childRow = document.querySelectorAll('.requirements-row--child')[0] as HTMLElement;
+    expect(childRow.querySelectorAll('[data-testid="cell-gap-decompose"]')).toHaveLength(1);
+    expect(childRow.querySelector('[data-testid="cell-gap-staffing"]')).toBeInTheDocument();
+    expect(childRow.querySelector('[data-testid="cell-gap-iteration"]')).toBeInTheDocument();
+    // 父行(SR)的迭代格是子行聚合的只读窗: 空着只画短横线,不画空位
+    const parentRow = document.querySelector('.requirements-row--sr') as HTMLElement;
+    expect(parentRow.querySelector('[data-testid="cell-gap-decompose"]')).toBeInTheDocument();
+    // 任何行上都没有名称格小字与左侧竖条
+    expect(document.querySelectorAll('.lifecycle-warn-chip, .requirements-row--warned')).toHaveLength(0);
+  });
+
+  test('clicking an amber to-do opens the same editor as the cell', async () => {
+    renderRows([row({ lifecycle_state: 'in_iteration', lifecycle_warnings: ['NO_NAMED_DEV'] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    fireEvent.click(rowOf('Gap Item').querySelector('.req-col--primary [data-testid="cell-gap-staffing"]')!);
+    await waitFor(() => expect(document.querySelector('.primary-pop')).toBeInTheDocument());
+  });
+
+  test('a started requirement keeps its number: clearing is refused on the page, changing it is saved', async () => {
+    renderRows([row({ lifecycle_state: 'in_iteration', external_number: 'SR-1', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const button = rowOf('Gap Item').querySelector('[data-testid="number-edit-btn"]') as HTMLElement;
+    fireEvent.click(button);
+    const input = document.querySelector('.req-number-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    await waitFor(() => expect(document.querySelector('.req-inline-edit-error')).not.toBeNull());
+    expect(document.querySelector('.req-inline-edit-error')!.textContent).toContain('must keep its requirement number');
+    expect(api.projects.update).not.toHaveBeenCalled();
+    // 改成别的编号: 照常保存
+    fireEvent.change(input, { target: { value: 'SR-2' } });
+    fireEvent.blur(input);
+    await waitFor(() => expect(api.projects.update).toHaveBeenCalledWith('g-1', { external_number: 'SR-2' }));
+  });
+
+  test('a requirement that is not started can still clear its number', async () => {
+    renderRows([row({ lifecycle_state: 'scheduled', external_number: 'SR-3', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    fireEvent.click(rowOf('Gap Item').querySelector('[data-testid="number-edit-btn"]')!);
+    const input = document.querySelector('.req-number-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    await waitFor(() => expect(api.projects.update).toHaveBeenCalledWith('g-1', { external_number: null }));
+    expect(document.querySelector('.req-inline-edit-error')).toBeNull();
+  });
+
+  test('the counter above the table is named like the cell: To staff', async () => {
+    renderRows([row({ lifecycle_state: 'in_iteration', lifecycle_warnings: ['NO_NAMED_DEV'] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const chips = Array.from(document.querySelectorAll('.task-view-chip')).map((c) => c.textContent);
+    expect(chips.some((t) => t?.startsWith('To staff'))).toBe(true);
+  });
+});
+
+// ── U17 可操作告警(IP-06d,2026-10-18): 行详情侧栏的问题面板,每条告警含
+// 原因/排产影响/推荐动作+对应字段定位;“只看同类”接入属性筛选管线;纯建议不设
+// 生命周期硬门禁。入口原为名称格的提醒小字;2026-11-25 小字移除后从行详情按钮进入。
 describe('Actionable warnings (U17)', () => {
   const warnRows = [
     {
@@ -2246,23 +2410,28 @@ describe('Actionable warnings (U17)', () => {
     (api.iterations.list as jest.Mock).mockResolvedValue({ data: { data: [] } });
   });
 
-  test('告警 chip 点击打开侧栏并聚焦告警区(不再只靠悬停 title)', async () => {
+  /** 问题面板的入口: 行详情按钮(名称格的提醒小字 2026-11-25 已移除) */
+  const openDetailOf = async (name: string) => {
+    const row = screen.getByText(name).closest('.requirements-row') as HTMLElement;
+    fireEvent.click(within(row).getByTestId('row-detail-btn'));
+    return waitFor(() => screen.getByTestId('row-detail-drawer'));
+  };
+
+  test('行详情按钮打开侧栏,告警区仍在;小字与竖条已不在行上(缺的标在格子里)', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('Warned SR')).toBeInTheDocument());
-    // chip 是可聚焦按钮
-    const chip = document.querySelector('.lifecycle-warn-chip') as HTMLElement;
-    expect(chip.tagName).toBe('BUTTON');
-    fireEvent.click(chip);
-    await waitFor(() => expect(screen.getByTestId('row-detail-drawer')).toBeInTheDocument());
-    // 聚焦标志: 告警区滚动目标存在
-    expect(document.querySelector('[data-warn-section]')).not.toBeNull();
+    // 两种行上都没有小字和竖条;缺的 LOC 估算标在代码规模那一格(SR 行与子行各一处)
+    expect(document.querySelectorAll('.lifecycle-warn-chip')).toHaveLength(0);
+    expect(document.querySelectorAll('.requirements-row--warned')).toHaveLength(0);
+    expect(document.querySelectorAll('[data-testid="cell-gap-estimate"]')).toHaveLength(2);
+    const drawer = await openDetailOf('Warned SR');
+    expect(drawer.querySelector('[data-warn-section]')).not.toBeNull();
   });
 
   test('告警卡片含 原因/排产影响/推荐动作 三段 + 对应字段高亮', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('Warned SR')).toBeInTheDocument());
-    fireEvent.click(document.querySelector('.lifecycle-warn-chip') as HTMLElement);
-    const drawer = await waitFor(() => screen.getByTestId('row-detail-drawer'));
+    const drawer = await openDetailOf('Warned SR');
     // 原因(已有全文)
     expect(drawer.textContent).toContain('Scheduled / in iteration but no LOC estimation');
     // 排产影响 + 推荐动作(本批新增文案)
@@ -2276,8 +2445,7 @@ describe('Actionable warnings (U17)', () => {
   test('“只看同类”过滤看板:点 NO_LOC_ESTIMATE 后只剩命中树,清筛选恢复', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('Warned SR')).toBeInTheDocument());
-    fireEvent.click(document.querySelector('.lifecycle-warn-chip') as HTMLElement);
-    await waitFor(() => screen.getByTestId('row-detail-drawer'));
+    await openDetailOf('Warned SR');
     // 卡片上的“只看同类”
     const sameBtn = screen.getAllByTestId('filter-same-warn')[0];
     fireEvent.click(sameBtn);
@@ -2294,8 +2462,7 @@ describe('Actionable warnings (U17)', () => {
   test('同类筛选与属性筛选 AND 组合,reset 一并清', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('Warned SR')).toBeInTheDocument());
-    fireEvent.click(document.querySelector('.lifecycle-warn-chip') as HTMLElement);
-    await waitFor(() => screen.getByTestId('row-detail-drawer'));
+    await openDetailOf('Warned SR');
     fireEvent.click(screen.getAllByTestId('filter-same-warn')[0]);
     await waitFor(() => expect(screen.queryByText('Clean Peer SR')).not.toBeInTheDocument());
     fireEvent.click(screen.getByTestId('reset-filters'));

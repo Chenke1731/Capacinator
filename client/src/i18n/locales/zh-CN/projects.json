@@ -331,23 +331,6 @@
       "ASSIGN_AFTER_DELIVERY": "主投入窗口晚于迭代窗口末——投入与交付承诺打架，请对齐",
       "SE_WONT_MAKE_IT": "SE 分析工作量超出迭代开工前的可用产能——赶不上目标迭代"
     },
-    "warningShort": {
-      "NO_DEV_DEMAND": "缺池",
-      "NO_NAMED_DEV": "无实名投入",
-      "NO_LOC_ESTIMATE": "未评估",
-      "NO_DESIGN_ESTIMATE": "无粗估",
-      "DESIGN_NOT_BACKFILLED": "设计未回填",
-      "DELIVERED_NOT_BACKFILLED": "未回填",
-      "GENERIC": "告警",
-      "NO_ITERATION_NUMBER": "缺外部编号",
-      "NO_ITERATION": "未挂迭代",
-      "ITER_RHYTHM_MISMATCH": "节奏不符",
-      "ITER_OVER_DEADLINE": "逾期风险",
-      "ITER_ENDED_UNDONE": "迭代未清",
-      "DEV_NO_MDE": "无结对",
-      "ASSIGN_AFTER_DELIVERY": "投入晚于交付",
-      "SE_WONT_MAKE_IT": "SE赶不上"
-    },
     "numberLabel": "编号",
     "advanceHint": "一键推进到：{{to}}",
     "warningImpact": {
@@ -463,7 +446,7 @@
     "arCount": "{{count}} AR",
     "decompose": "分解出 AR",
     "decomposeInto": "将作为「{{name}}」的 AR 分解项创建",
-    "colNumber": "外部编号",
+    "colNumber": "需求编号",
     "filterSubtype": "子类型",
     "srToggleHint": "展开/收起分解出的 AR",
     "emptyFiltered": "无匹配事项——调整或清除筛选后再试",
@@ -475,7 +458,7 @@
     "colMde": "MDE",
     "colPrimary": "实名投入",
     "colHints": {
-      "number": "外部编号（SR/AR 号，用于外部系统对账）；CAP-序号是内部 ID",
+      "number": "需求编号（SR/AR 号，SE 分析、分解需求后产生；没有它不能进入已启动）；CAP-序号是内部 ID",
       "kloc": "代码规模（KLOC）。Σ=子项汇总；!=父级估值与子项合计不一致，点击行详情看对比",
       "effort": "投入人力，单位=人月。Σ/! 同代码规模列",
       "se": "SE 角色投入（人月）；Σ=子行汇总",
@@ -483,6 +466,12 @@
       "release": "发布计划（RP 节奏）；父行显示 SR 自身或子项发布聚合",
       "iter": "迭代窗口（起~止）；父行为子项窗口汇总",
       "priority": "P1–P5 优先级；·N=同优先级组内位次"
+    },
+    "gaps": {
+      "decompose": "待分解",
+      "staffing": "待安排",
+      "estimate": "待估算",
+      "iteration": "待挂迭代"
     },
     "arCountNote": "({{count}} AR)",
     "colIteration": "迭代",
@@ -537,8 +526,8 @@
   "version": {
     "productTitle": "产品版本，点击填写（如 B）",
     "releaseTitle": "交付版本，点击填写（如 26.RP4）",
-    "productPlaceholder": "未排",
-    "releasePlaceholder": "—"
+    "productPlaceholder": "如 B",
+    "releasePlaceholder": "如 26.RP4"
   },
   "cellSave": {
     "failed": "{{field}}没有保存成功：{{reason}}"
@@ -582,7 +571,6 @@
     "hint": "点击设置所属组件",
     "title": "所属组件",
     "searchPlaceholder": "输入或选择组件…",
-    "none": "—",
     "empty": "暂无组件，输入即新建",
     "clear": "清除组件",
     "fieldLabel": "所属组件"
@@ -616,8 +604,9 @@
     }
   },
   "number": {
-    "placeholder": "SR/AR号",
-    "hint": "点击填写编号（SR-26-012 / AR-2026-101，注记不作门槛）"
+    "placeholder": "需求编号",
+    "hint": "点击填写需求编号（如 SR-26-012 / AR-2026-101；没有需求编号不能进入已启动）",
+    "keepWhenStarted": "已启动的需求必须保留需求编号：可以修改，不能清空"
   },
   "refCode": {
     "hint": "引用码，点击复制；需求台搜索框粘贴可直接定位"
@@ -670,7 +659,7 @@
     "riskOverdueHint": "计划完成日早于参考日且未交付/未取消",
     "primaryHeadcount": "主投入 {{count}} 人",
     "fieldName": {
-      "number": "编号",
+      "number": "需求编号",
       "component": "组件",
       "kloc": "代码规模",
       "effort": "人力",
@@ -691,8 +680,8 @@
     "pendingDecisionHint": "处于待RAT裁决门的需求",
     "pendingEstimate": "待估算",
     "pendingEstimateHint": "当前状态缺 LOC 或设计估算（服务端告警）",
-    "pendingStaffing": "待配人",
-    "pendingStaffingHint": "SE/MDE 有估算未派人、开发侧无主投入或缺开放池需求",
+    "pendingStaffing": "待安排",
+    "pendingStaffingHint": "SE/MDE 有估算未派人、已排序缺人数占位、或已启动还没有实名投入",
     "hasConflict": "有冲突",
     "hasConflictHint": "分配人员超载（服务端按可用率统一判档）",
     "overdue": "排期逾期",
@@ -713,7 +702,6 @@
     "pickHint": "点击安排 {{role}} 投入",
     "srTooltip": "子行{{role}}投入：{{persons}}",
     "titleSuffix": " 投入",
-    "unassigned": "未派",
     "pmLabel": "这件事工作量",
     "pmUnit": "人月",
     "seWindow": "窗口(派生)：今天 → {{end}}（迭代开工），剩 {{days}} 工作日",

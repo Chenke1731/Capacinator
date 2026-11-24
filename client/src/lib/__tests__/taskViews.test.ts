@@ -32,7 +32,7 @@ describe('taskViewPredicate (U15)', () => {
     expect(taskViewPredicate('pendingEstimate', { ...baseRow, lifecycle_warnings: ['SE_WONT_MAKE_IT'] })).toBe(false);
   });
 
-  test('待配人: SE/MDE 有估算无分配、开发侧无主投入、缺池告警三源命中', () => {
+  test('待安排: SE/MDE 有估算无分配、已排序缺人数占位、已启动无实名投入——与服务端提醒同口径(2026-11-25)', () => {
     // SE 有估算无分配
     expect(taskViewPredicate('pendingStaffing', {
       ...baseRow, design_estimates: { se: 0.5, mde: null }
@@ -41,22 +41,28 @@ describe('taskViewPredicate (U15)', () => {
     expect(taskViewPredicate('pendingStaffing', {
       ...baseRow, lifecycle_state: 'designing', design_estimates: { se: null, mde: 1 }, mde_assignment: null
     })).toBe(true);
-    // 开发侧无主投入
-    expect(taskViewPredicate('pendingStaffing', { ...baseRow, lifecycle_state: 'scheduled' })).toBe(true);
-    // 缺池告警
+    // 已排序: 连人数占位都没有(NO_DEV_DEMAND)
     expect(taskViewPredicate('pendingStaffing', {
-      ...baseRow, lifecycle_state: 'in_iteration', primary_dev: { name: '张三' }, lifecycle_warnings: ['NO_DEV_DEMAND']
+      ...baseRow, lifecycle_state: 'scheduled', lifecycle_warnings: ['NO_DEV_DEMAND']
     })).toBe(true);
-    // 反例: SE 已分配、开发侧有主投入、无告警
+    // 已启动: 没有实名投入(NO_NAMED_DEV)——只有人数占位不算
+    expect(taskViewPredicate('pendingStaffing', {
+      ...baseRow, lifecycle_state: 'in_iteration', lifecycle_warnings: ['NO_NAMED_DEV']
+    })).toBe(true);
+    // 反例: 已排序、没有实名投入、但没有缺人数占位的提醒——已排序只是开发节奏已定,
+    // 人可以晚一步落实(2026-11-25 用户裁决: 已排序不要求实名投入)
+    expect(taskViewPredicate('pendingStaffing', { ...baseRow, lifecycle_state: 'scheduled' })).toBe(false);
+    // 反例: SE 已分配、开发侧有实名投入、无相关提醒
     expect(taskViewPredicate('pendingStaffing', {
       ...baseRow, lifecycle_state: 'in_iteration',
       design_estimates: { se: 0.5, mde: 1 },
       se_assignment: { person_name: '陈' }, mde_assignment: { person_name: '李' },
-      primary_dev: { person_name: '王' }
+      primary_dev: { person_name: '王' },
+      lifecycle_warnings: ['NO_ITERATION_NUMBER', 'NO_ITERATION']
     })).toBe(false);
-    // 反例: 无估算且非开发侧的空行不命中(无工作事实=无配人义务)
+    // 反例: 无估算且非开发侧的空行不命中(无工作事实=无安排义务)
     expect(taskViewPredicate('pendingStaffing', baseRow)).toBe(false);
-    // 反例: backlog 无主投入不命中——排队期无配人义务(与 NO_DEV_DEMAND 告警门同集)
+    // 反例: backlog 无主投入不命中——排队期无安排义务
     expect(taskViewPredicate('pendingStaffing', { ...baseRow, lifecycle_state: 'backlog' })).toBe(false);
   });
 

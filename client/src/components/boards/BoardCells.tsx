@@ -11,6 +11,8 @@ import { useScenario } from '../../contexts/ScenarioContext';
 import { useCellPopover } from '../../hooks/useCellPopover';
 import { saveWithRetry } from '../../lib/retryableSave';
 import { useCellSave } from './useCellSave';
+import { CellEmpty, titleWithGap } from './CellEmpty';
+import { boardGaps } from '../../lib/boardGaps';
 import { asList } from '@/lib/apiPayload';
 
 /**
@@ -107,11 +109,12 @@ export function KlocCell({ project, kloc, derived, deviated, childTotal, onSaved
     derived ? t('projects:scale.derivedHint') : null,
     !deviated && !derived ? t('projects:scale.tooltip') : null
   ].filter(Boolean).join(' · ');
+  const gap = boardGaps(project).kloc;
   return (
     <button type="button" tabIndex={-1} className={`req-kloc req-editable req-col--kloc ${deviated ? 'req-kloc--deviated' : ''}`}
-            title={title}
+            title={titleWithGap(title, gap, t)}
             onClick={(e) => { e.stopPropagation(); setDraft(kloc != null ? String(kloc) : ''); setEditing(true); }}>
-      {kloc != null ? <span className="req-kloc-num">{derived ? 'Σ' : ''}{kloc}K{deviated ? '!' : ''}</span> : <span className="text-muted">—</span>}
+      {kloc != null ? <span className="req-kloc-num">{derived ? 'Σ' : ''}{kloc}K{deviated ? '!' : ''}</span> : <CellEmpty gap={gap} />}
     </button>
   );
 }
@@ -183,7 +186,7 @@ export function EffortCell({ project, pm, overridden, derived, deviated, childTo
     <button type="button" tabIndex={-1} className={`req-effort req-editable req-col--effort ${overridden ? 'req-effort--overridden' : ''} ${deviated ? 'req-effort--deviated' : ''}`}
             title={title}
             onClick={(e) => { e.stopPropagation(); setDraft(pm != null ? String(pm) : ''); setEditing(true); }}>
-      {pm != null ? <span className="req-effort-num">{derived ? 'Σ' : ''}{pm}{deviated ? '!' : ''}</span> : <span className="text-muted">—</span>}
+      {pm != null ? <span className="req-effort-num">{derived ? 'Σ' : ''}{pm}{deviated ? '!' : ''}</span> : <CellEmpty />}
     </button>
   );
 }
@@ -233,7 +236,7 @@ export function VersionPart({ project, field, placeholder, hint, onSaved }: {
       <button type="button" tabIndex={-1} className="projects-version-part projects-version-part--single"
               title={hint}
               onClick={() => { setDraft(value); setEditing(true); }}>
-        {value || <span className="text-muted">{placeholder}</span>}
+        {value || <CellEmpty />}
       </button>
     </span>
   );
@@ -375,10 +378,11 @@ export function RoleCell({
     save(columnLabel, () => api.assignments.delete(person.id));
   };
 
+  const gap = boardGaps(project)[roleName];
   return (
     <span ref={pop.anchorRef} onClick={(e) => e.stopPropagation()}>
       <button type="button" tabIndex={-1} aria-expanded={pop.open} className={`req-role req-role--${roleName} req-col--${roleName} req-editable`}
-              title={person ? `${label} · ${person.person_name}` : t('projects:roleCell.pickHint', { role: label })}
+              title={person ? `${label} · ${person.person_name}` : titleWithGap(t('projects:roleCell.pickHint', { role: label }), gap, t)}
               onClick={() => { setPmDraft(pm != null ? String(pm) : ''); setQ(''); pop.toggle(); }}>
         {person ? (
           <>
@@ -387,13 +391,14 @@ export function RoleCell({
             {pm != null && <span className="req-role-pm">{pm}</span>}
           </>
         ) : pm != null ? (
-          /* I21a/F-01: 未派人仍显示估算值——"待配人"筛选下 SE/MDE 不能与"无估算"同符号 */
+          /* I21a/F-01: 未派人仍显示估算值——"待安排"筛选下 SE/MDE 不能与"无估算"同符号。
+             人名的位置画一条短横线（原"未派"二字，2026-11-25 统一成短横线） */
           <>
             <span className="req-role-pm">{pm}</span>
-            <span className="req-role-unassigned">{t('projects:roleCell.unassigned')}</span>
+            <CellEmpty className="req-empty-dash--after" />
           </>
         ) : (
-          <span className="text-muted">—</span>
+          <CellEmpty gap={gap} />
         )}
       </button>
 
@@ -639,6 +644,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
     });
   };
 
+  const gap = boardGaps(project).primary;
   return (
     <span ref={pop.anchorRef} className="req-primary-wrap req-col--primary" onClick={(e) => e.stopPropagation()}>
       <button type="button" tabIndex={-1} aria-expanded={pop.open} className="req-primary req-editable"
@@ -651,7 +657,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
                       : null,
                     t('projects:primaryDev.editHint')
                   ].filter(Boolean).join(' · ')
-                : t('projects:primaryDev.hint')}
+                : titleWithGap(t('projects:primaryDev.hint'), gap, t)}
               onClick={() => { setQ(''); pop.toggle(); }}>
         {primary ? (
           <>
@@ -664,7 +670,7 @@ export function PrimaryDevCell({ primary, project, onSaved }: {
             )}
           </>
         ) : (
-          <span className="text-muted">{t('projects:primaryDev.none')}</span>
+          <CellEmpty gap={gap} />
         )}
       </button>
 
@@ -746,7 +752,7 @@ export function ReleaseCell({ project, onSaved, srReleases }: {
       <span className="req-release req-col--release">
         {display
           ? <span className="req-iter-val" title={title}>{display}</span>
-          : <span className="text-muted">—</span>}
+          : <CellEmpty />}
       </span>
     );
   }
@@ -818,6 +824,8 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
 
   const fmt = (d: string) => String(d).slice(5);
   const it = project.iteration;
+  // SR 聚合窗只读: 空着也不画橙色空位——那一格补不了,子行上各自会提示
+  const gap = readOnlyWindow ? undefined : boardGaps(project).iter;
 
   return (
     <span ref={pop.anchorRef} className="req-iter-cell req-col--iter" onClick={(e) => e.stopPropagation()}>
@@ -833,10 +841,10 @@ export function IterationCell({ project, onSaved, readOnlyWindow }: {
           type="button"
           tabIndex={-1}
           className={`req-iter-val req-editable ${it ? '' : 'is-empty'}`}
-          title={it ? `${it.name} | ${it.start_date}~${it.end_date}` : t('projects:iteration.pickHint')}
+          title={it ? `${it.name} | ${it.start_date}~${it.end_date}` : titleWithGap(t('projects:iteration.pickHint'), gap, t)}
           aria-expanded={pop.open} onClick={pop.toggle}
         >
-          {it ? `${fmt(it.start_date)}~${fmt(it.end_date)}` : t('projects:iteration.unscheduled')}
+          {it ? `${fmt(it.start_date)}~${fmt(it.end_date)}` : <CellEmpty gap={gap} />}
         </button>
       )}
 

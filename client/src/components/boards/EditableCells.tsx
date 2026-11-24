@@ -10,6 +10,7 @@ import { queryKeys } from '../../lib/queryKeys';
 import { useCellPopover } from '../../hooks/useCellPopover';
 import { saveWithRetry } from '../../lib/retryableSave';
 import { useCellSave } from './useCellSave';
+import { CellEmpty } from './CellEmpty';
 
 /**
  * 需求台行内编辑三件套: 优先级 / 负责人 / 标签。
@@ -436,7 +437,7 @@ export function ComponentCell({
         title={t('projects:component.hint')}
         aria-expanded={pop.open} onClick={pop.toggle}
       >
-        {value || t('projects:component.none')}
+        {value || <CellEmpty />}
       </button>
       {pop.open && (
         <PopoverPortal>

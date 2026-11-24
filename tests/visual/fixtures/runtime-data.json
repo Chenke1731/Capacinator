@@ -771,7 +771,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_ITERATION_NUMBER"
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -858,8 +859,8 @@
               "conflict_people": [],
               "is_overdue": true,
               "planned_finish": "2026-11-19",
-              "overdue_days": 5,
-              "overdue_reference_date": "2026-11-24"
+              "overdue_days": 6,
+              "overdue_reference_date": "2026-11-25"
             },
             {
               "id": "project-1790060477097-ukqzb62ls",
@@ -969,8 +970,8 @@
               ],
               "is_overdue": true,
               "planned_finish": "2026-11-21",
-              "overdue_days": 3,
-              "overdue_reference_date": "2026-11-24"
+              "overdue_days": 4,
+              "overdue_reference_date": "2026-11-25"
             },
             {
               "id": "project-1789912193169-c7bg4iere",
@@ -1200,8 +1201,8 @@
               ],
               "is_overdue": true,
               "planned_finish": "2026-11-21",
-              "overdue_days": 3,
-              "overdue_reference_date": "2026-11-24"
+              "overdue_days": 4,
+              "overdue_reference_date": "2026-11-25"
             },
             {
               "id": "project-1790694013842-u2z7lkm56",
@@ -1511,8 +1512,9 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
-                "NO_ITERATION_NUMBER"
+                "NO_NAMED_DEV",
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -1606,9 +1608,10 @@
                 }
               ],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
+                "NO_NAMED_DEV",
                 "NO_LOC_ESTIMATE",
-                "NO_ITERATION_NUMBER"
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -1695,8 +1698,9 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
-                "NO_ITERATION_NUMBER"
+                "NO_NAMED_DEV",
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -1791,8 +1795,9 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
-                "NO_ITERATION_NUMBER"
+                "NO_NAMED_DEV",
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -1893,7 +1898,8 @@
                 }
               ],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -1969,7 +1975,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -2047,7 +2054,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -2123,7 +2131,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -3022,7 +3031,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3082,7 +3092,8 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND",
-                "DESIGN_NOT_BACKFILLED"
+                "DESIGN_NOT_BACKFILLED",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3138,7 +3149,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3194,7 +3206,8 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND"
+                "NO_DEV_DEMAND",
+                "NO_ITERATION_NUMBER"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3539,8 +3552,9 @@
                 }
               ],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
-                "NO_ITERATION_NUMBER"
+                "NO_NAMED_DEV",
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3599,9 +3613,10 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
+                "NO_NAMED_DEV",
                 "DESIGN_NOT_BACKFILLED",
-                "NO_ITERATION_NUMBER"
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3671,9 +3686,10 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
+                "NO_NAMED_DEV",
                 "DESIGN_NOT_BACKFILLED",
-                "NO_ITERATION_NUMBER"
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": true,
               "conflict_people": [
@@ -3741,9 +3757,10 @@
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
-                "NO_DEV_DEMAND",
+                "NO_NAMED_DEV",
                 "DESIGN_NOT_BACKFILLED",
-                "NO_ITERATION_NUMBER"
+                "NO_ITERATION_NUMBER",
+                "NO_ITERATION"
               ],
               "has_conflict": false,
               "conflict_people": [],
@@ -3802,9 +3819,9 @@
           ],
           "total": 48,
           "overdue_total": 3,
-          "overdue_reference_date": "2026-11-24"
+          "overdue_reference_date": "2026-11-25"
         },
-        "requestId": "06025b30-886a-4964-9a9d-a5b27a8f78c5"
+        "requestId": "423c3f11-27de-4129-bf76-e2936686e6c7"
       }
     },
     "/api/phases": {
@@ -4533,6 +4550,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193028,
             "updated_at": 1789923020489,
@@ -4556,15 +4574,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.3
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
@@ -4576,11 +4590,15 @@
                     "fte": 0.3
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.3
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.3
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.3
                   },
                   {
@@ -4636,6 +4654,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193067,
             "updated_at": 1789912193067,
@@ -4664,15 +4683,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.25
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
@@ -4684,11 +4699,15 @@
                     "fte": 0.25
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.25
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.25
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.25
                   },
                   {
@@ -4750,6 +4769,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1789912193111,
             "updated_at": 1790756869767,
@@ -4813,13 +4833,14 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
             "id": "project-1789912193228-89aoh4wyx",
             "seq_number": 5,
-            "iteration_id": null,
+            "iteration_id": "iter-2026-11",
             "name": "移动端改版",
             "description": "虚拟低优需求:暂不排产",
             "priority": 3,
@@ -4840,9 +4861,10 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193228,
-            "updated_at": 1791862163360,
+            "updated_at": 1792052866699,
             "location_name": "总部",
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -4865,15 +4887,20 @@
               }
             },
             "estimation_summary": null,
-            "iteration": null,
+            "iteration": {
+              "id": "iter-2026-11",
+              "name": "门户项目11月迭代",
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30"
+            },
             "design_estimates": {
               "se": 0.2,
               "mde": 0.2
             },
             "se_assignment": null,
             "mde_assignment": null,
-            "iter_start_date": null,
-            "iter_end_date": null,
+            "iter_start_date": "2026-11-01",
+            "iter_end_date": "2026-11-30",
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": null,
@@ -4892,7 +4919,7 @@
           {
             "id": "project-1790060477097-ukqzb62ls",
             "seq_number": 7,
-            "iteration_id": "iter-2026-11",
+            "iteration_id": null,
             "name": "门户首页改版",
             "description": null,
             "priority": 2,
@@ -4913,9 +4940,10 @@
             "component": null,
             "component_id": null,
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477097,
-            "updated_at": 1790160277699,
+            "updated_at": 1792332321944,
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -4927,22 +4955,22 @@
             "design_deadline": "2026-10-22",
             "staffing_summary": {
               "design": {
-                "named": 0.27,
+                "named": 0.3,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.27
+                    "fte": 0.3
                   }
                 ]
               },
               "dev": {
-                "named": 1.3,
+                "named": 0.9,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "王开发",
-                    "fte": 1
+                    "fte": 0.6
                   },
                   {
                     "name": "赵设计",
@@ -4956,12 +4984,7 @@
               "pm": 0.6,
               "pm_overridden": false
             },
-            "iteration": {
-              "id": "iter-2026-11",
-              "name": "门户项目11月迭代",
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "iteration": null,
             "design_estimates": {
               "se": 0.3,
               "mde": 0.3
@@ -4969,9 +4992,9 @@
             "se_assignment": {
               "id": "spa-3ac71370-660f-486d-9147-916177151eb2",
               "person_name": "沈设计",
-              "allocation_pct": 27,
+              "allocation_pct": 30,
               "start_date": "2026-09-29",
-              "end_date": "2026-11-01"
+              "end_date": "2026-11-03"
             },
             "mde_assignment": {
               "id": "spa-f7daead9-b230-40f7-99c8-3309a9c485a4",
@@ -4980,13 +5003,13 @@
               "start_date": "2026-11-01",
               "end_date": "2026-11-30"
             },
-            "iter_start_date": "2026-11-01",
-            "iter_end_date": "2026-11-30",
+            "iter_start_date": null,
+            "iter_end_date": null,
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.3,
-            "se_pct": 27,
+            "se_pct": 30,
             "primary_dev": null,
             "tags": [
               {
@@ -5023,6 +5046,7 @@
             "component": "调度组",
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193169,
             "updated_at": 1790693163416,
@@ -5135,6 +5159,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477017,
             "updated_at": 1790478863442,
@@ -5159,65 +5184,9 @@
                 ]
               },
               "dev": {
-                "named": 9.4,
+                "named": 1,
                 "pool": 0.5,
                 "named_detail": [
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
                   {
                     "name": "孙前端",
                     "fte": 0.6
@@ -5260,19 +5229,12 @@
             },
             "iter_start_date": "2026-11-01",
             "iter_end_date": "2026-11-30",
-            "primary_dev_name": "孙前端",
-            "primary_dev_end": "2026-11-30",
+            "primary_dev_name": null,
+            "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.2,
             "se_pct": 18,
-            "primary_dev": {
-              "id": "31643bce-2c8b-4ee4-b25f-dd5cd839e928",
-              "person_name": "孙前端",
-              "role_name": "开发",
-              "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "primary_dev": null,
             "tags": [
               {
                 "id": 1,
@@ -5308,6 +5270,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013842,
             "updated_at": "2026-09-29 15:00:13",
@@ -5384,6 +5347,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013868,
             "updated_at": "2026-09-29 15:00:13",
@@ -5454,6 +5418,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013889,
             "updated_at": "2026-09-29 15:00:13",
@@ -5530,6 +5495,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013929,
             "updated_at": "2026-09-29 15:00:13",
@@ -5540,8 +5506,8 @@
             "owner_name": null,
             "current_phase_name": null,
             "start_date": "2026-09-29",
-            "end_date": "2026-11-28",
-            "design_deadline": "2026-10-29",
+            "end_date": "2026-12-24",
+            "design_deadline": "2026-12-24",
             "staffing_summary": {
               "design": {
                 "named": 0,
@@ -5600,6 +5566,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013954,
             "updated_at": "2026-09-29 15:00:13",
@@ -5614,22 +5581,22 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0.25,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "陈主管",
-                    "fte": 0.25
+                    "fte": 0.35
                   }
                 ]
               },
               "dev": {
-                "named": 0.4,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.4
+                    "fte": 0.35
                   }
                 ]
               }
@@ -5644,14 +5611,14 @@
             "se_assignment": {
               "id": "spa-74a919e4-094e-46e6-ac7b-a08759205891",
               "person_name": "陈主管",
-              "allocation_pct": 25,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
             "mde_assignment": {
               "id": "spa-35b3aa88-378e-47e8-9b45-39d656efda3a",
               "person_name": "沈设计",
-              "allocation_pct": 40,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
@@ -5661,12 +5628,13 @@
             "primary_dev_end": null,
             "mde_person_name": "沈设计",
             "se_estimate_pm": null,
-            "se_pct": 25,
+            "se_pct": 35,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -5693,6 +5661,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013979,
             "updated_at": "2026-09-29 15:00:13",
@@ -5707,9 +5676,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0.5,
@@ -5725,7 +5699,13 @@
             "estimation_summary": null,
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-fbed59eb-d2a3-4498-beca-826d14d15208",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": null,
+              "end_date": null
+            },
             "mde_assignment": {
               "id": "spa-fea05c14-1800-4c61-aad1-212b5fb8f332",
               "person_name": "王开发",
@@ -5739,7 +5719,7 @@
             "primary_dev_end": null,
             "mde_person_name": "王开发",
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [
               {
@@ -5754,9 +5734,10 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "NO_LOC_ESTIMATE",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -5783,6 +5764,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013994,
             "updated_at": "2026-09-29 15:00:14",
@@ -5848,8 +5830,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -5876,6 +5859,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014019,
             "updated_at": "2026-09-29 15:00:14",
@@ -5941,8 +5925,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -5969,6 +5954,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014039,
             "updated_at": "2026-09-29 15:00:14",
@@ -6040,7 +6026,8 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -6067,6 +6054,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014063,
             "updated_at": "2026-09-29 15:00:14",
@@ -6121,7 +6109,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -6148,9 +6137,10 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014087,
-            "updated_at": "2026-09-29 15:00:14",
+            "updated_at": "2026-11-24 15:24:07",
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -6213,7 +6203,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -6240,6 +6231,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014107,
             "updated_at": "2026-09-29 15:00:14",
@@ -6281,8 +6273,8 @@
               "id": "spa-3778a26f-4e5e-4859-8a03-9f3282de3b5e",
               "person_name": "王开发",
               "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-12-31"
+              "start_date": "2027-02-01",
+              "end_date": "2027-03-31"
             },
             "iter_start_date": null,
             "iter_end_date": null,
@@ -6294,7 +6286,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -6321,6 +6314,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014151,
             "updated_at": "2026-09-29 15:00:14",
@@ -6385,6 +6379,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014167,
             "updated_at": "2026-09-29 15:00:14",
@@ -6453,6 +6448,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014201,
             "updated_at": 1790696301051,
@@ -6552,6 +6548,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014225,
             "updated_at": "2026-09-29 15:00:14",
@@ -6622,6 +6619,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014249,
             "updated_at": "2026-09-29 15:00:14",
@@ -6692,6 +6690,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014270,
             "updated_at": "2026-09-29 15:00:14",
@@ -6762,6 +6761,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014298,
             "updated_at": 1790694014303,
@@ -6826,6 +6826,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014312,
             "updated_at": 1790694014318,
@@ -6890,6 +6891,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014326,
             "updated_at": 1790694014331,
@@ -6960,6 +6962,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014340,
             "updated_at": 1790694014346,
@@ -7024,6 +7027,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014355,
             "updated_at": "2026-09-29 15:00:14",
@@ -7088,6 +7092,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014369,
             "updated_at": "2026-09-29 15:00:14",
@@ -7158,6 +7163,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014383,
             "updated_at": "2026-09-29 15:00:14",
@@ -7222,6 +7228,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014411,
             "updated_at": "2026-09-29 15:00:14",
@@ -7292,6 +7299,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014425,
             "updated_at": "2026-09-29 15:00:14",
@@ -7356,6 +7364,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014439,
             "updated_at": "2026-09-29 15:00:14",
@@ -7399,7 +7408,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -7426,6 +7436,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014488,
             "updated_at": 1790695145615,
@@ -7473,7 +7484,8 @@
             "tags": [],
             "lifecycle_warnings": [
               "NO_DEV_DEMAND",
-              "DESIGN_NOT_BACKFILLED"
+              "DESIGN_NOT_BACKFILLED",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -7500,6 +7512,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014508,
             "updated_at": "2026-09-29 15:00:14",
@@ -7543,7 +7556,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -7570,6 +7584,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014527,
             "updated_at": "2026-09-29 15:00:14",
@@ -7613,7 +7628,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -7640,6 +7656,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1790694014546,
             "updated_at": "2026-09-29 15:00:14",
@@ -7654,9 +7671,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0,
@@ -7671,7 +7693,13 @@
             },
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-b3f51263-10c3-415a-9495-90dc190acd29",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": "2026-11-07",
+              "end_date": "2026-11-28"
+            },
             "mde_assignment": null,
             "iter_start_date": null,
             "iter_end_date": null,
@@ -7679,7 +7707,7 @@
             "primary_dev_end": null,
             "mde_person_name": null,
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
@@ -7710,6 +7738,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014565,
             "updated_at": 1791699033368,
@@ -7780,6 +7809,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014585,
             "updated_at": 1791699033368,
@@ -7850,6 +7880,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 1,
             "iteration_label": null,
             "created_at": 1790694014599,
             "updated_at": "2026-09-29 15:00:14",
@@ -7914,6 +7945,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": "project-1790694014598-97qz29gjk",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014613,
             "updated_at": "2026-09-29 15:00:14",
@@ -7982,6 +8014,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014631,
             "updated_at": "2026-09-29 15:00:14",
@@ -8031,8 +8064,9 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -8059,6 +8093,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014653,
             "updated_at": 1790694424723,
@@ -8105,9 +8140,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -8134,6 +8170,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014671,
             "updated_at": 1790695649277,
@@ -8191,9 +8228,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -8220,6 +8258,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014690,
             "updated_at": 1790695134398,
@@ -8266,21 +8305,88 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
+          },
+          {
+            "id": "project-1794533827866-69sdhrcrp",
+            "seq_number": 51,
+            "iteration_id": null,
+            "name": "用户登录改造",
+            "description": "SR123456 用户登录改造",
+            "priority": 3,
+            "project_type_id": "0a1bb90f-62dc-4779-b78a-eb686789b79e",
+            "project_sub_type_id": "30f5e4a9-be36-489d-ab25-8dec2194dd89",
+            "location_id": null,
+            "owner_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+            "current_phase_id": null,
+            "aspiration_start": null,
+            "aspiration_finish": null,
+            "include_in_demand": 1,
+            "data_restrictions": null,
+            "external_id": null,
+            "lifecycle_state": "pending_rat",
+            "external_number": "SR123456",
+            "product_version": null,
+            "release_version": null,
+            "component": null,
+            "component_id": null,
+            "parent_id": null,
+            "child_count": 0,
+            "iteration_label": null,
+            "created_at": "2026-11-13T01:37:07.866Z",
+            "updated_at": "2026-11-13T01:37:07.866Z",
+            "location_name": null,
+            "project_type_name": "需求交付",
+            "project_type_color_code": "#000000",
+            "project_sub_type_name": "标准需求",
+            "owner_name": "李后端",
+            "current_phase_name": null,
+            "start_date": null,
+            "end_date": null,
+            "design_deadline": null,
+            "staffing_summary": {
+              "design": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              },
+              "dev": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              }
+            },
+            "estimation_summary": null,
+            "iteration": null,
+            "design_estimates": null,
+            "se_assignment": null,
+            "mde_assignment": null,
+            "iter_start_date": null,
+            "iter_end_date": null,
+            "primary_dev_name": null,
+            "primary_dev_end": null,
+            "mde_person_name": null,
+            "se_estimate_pm": null,
+            "se_pct": null,
+            "primary_dev": null,
+            "tags": [],
+            "lifecycle_warnings": []
           }
         ],
         "pagination": {
           "page": 1,
           "limit": 50,
-          "total": 47,
+          "total": 48,
           "totalPages": 1,
           "hasNextPage": false,
-          "hasPrevPage": false
+          "hasPrevPage": false,
+          "has_more": false
         },
-        "requestId": "cc3e37bd-2ec7-42e5-baf4-289da5773e74"
+        "requestId": "f20ce3d6-a8a9-4cfc-971b-42bcbc05038a"
       }
     },
     "/api/project-allocations/project-1789912193028-uo604tadh": {
@@ -11896,6 +12002,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193028,
             "updated_at": 1789923020489,
@@ -11919,15 +12026,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.3
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
@@ -11939,11 +12042,15 @@
                     "fte": 0.3
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.3
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.3
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.3
                   },
                   {
@@ -11999,6 +12106,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193067,
             "updated_at": 1789912193067,
@@ -12027,15 +12135,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.25
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
@@ -12047,11 +12151,15 @@
                     "fte": 0.25
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.25
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.25
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.25
                   },
                   {
@@ -12113,6 +12221,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1789912193111,
             "updated_at": 1790756869767,
@@ -12176,13 +12285,14 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
             "id": "project-1789912193228-89aoh4wyx",
             "seq_number": 5,
-            "iteration_id": null,
+            "iteration_id": "iter-2026-11",
             "name": "移动端改版",
             "description": "虚拟低优需求:暂不排产",
             "priority": 3,
@@ -12203,9 +12313,10 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193228,
-            "updated_at": 1791862163360,
+            "updated_at": 1792052866699,
             "location_name": "总部",
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -12228,15 +12339,20 @@
               }
             },
             "estimation_summary": null,
-            "iteration": null,
+            "iteration": {
+              "id": "iter-2026-11",
+              "name": "门户项目11月迭代",
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30"
+            },
             "design_estimates": {
               "se": 0.2,
               "mde": 0.2
             },
             "se_assignment": null,
             "mde_assignment": null,
-            "iter_start_date": null,
-            "iter_end_date": null,
+            "iter_start_date": "2026-11-01",
+            "iter_end_date": "2026-11-30",
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": null,
@@ -12255,7 +12371,7 @@
           {
             "id": "project-1790060477097-ukqzb62ls",
             "seq_number": 7,
-            "iteration_id": "iter-2026-11",
+            "iteration_id": null,
             "name": "门户首页改版",
             "description": null,
             "priority": 2,
@@ -12276,9 +12392,10 @@
             "component": null,
             "component_id": null,
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477097,
-            "updated_at": 1790160277699,
+            "updated_at": 1792332321944,
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -12290,22 +12407,22 @@
             "design_deadline": "2026-10-22",
             "staffing_summary": {
               "design": {
-                "named": 0.27,
+                "named": 0.3,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.27
+                    "fte": 0.3
                   }
                 ]
               },
               "dev": {
-                "named": 1.3,
+                "named": 0.9,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "王开发",
-                    "fte": 1
+                    "fte": 0.6
                   },
                   {
                     "name": "赵设计",
@@ -12319,12 +12436,7 @@
               "pm": 0.6,
               "pm_overridden": false
             },
-            "iteration": {
-              "id": "iter-2026-11",
-              "name": "门户项目11月迭代",
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "iteration": null,
             "design_estimates": {
               "se": 0.3,
               "mde": 0.3
@@ -12332,9 +12444,9 @@
             "se_assignment": {
               "id": "spa-3ac71370-660f-486d-9147-916177151eb2",
               "person_name": "沈设计",
-              "allocation_pct": 27,
+              "allocation_pct": 30,
               "start_date": "2026-09-29",
-              "end_date": "2026-11-01"
+              "end_date": "2026-11-03"
             },
             "mde_assignment": {
               "id": "spa-f7daead9-b230-40f7-99c8-3309a9c485a4",
@@ -12343,13 +12455,13 @@
               "start_date": "2026-11-01",
               "end_date": "2026-11-30"
             },
-            "iter_start_date": "2026-11-01",
-            "iter_end_date": "2026-11-30",
+            "iter_start_date": null,
+            "iter_end_date": null,
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.3,
-            "se_pct": 27,
+            "se_pct": 30,
             "primary_dev": null,
             "tags": [
               {
@@ -12386,6 +12498,7 @@
             "component": "调度组",
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193169,
             "updated_at": 1790693163416,
@@ -12498,6 +12611,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477017,
             "updated_at": 1790478863442,
@@ -12522,65 +12636,9 @@
                 ]
               },
               "dev": {
-                "named": 9.4,
+                "named": 1,
                 "pool": 0.5,
                 "named_detail": [
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
                   {
                     "name": "孙前端",
                     "fte": 0.6
@@ -12623,19 +12681,12 @@
             },
             "iter_start_date": "2026-11-01",
             "iter_end_date": "2026-11-30",
-            "primary_dev_name": "孙前端",
-            "primary_dev_end": "2026-11-30",
+            "primary_dev_name": null,
+            "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.2,
             "se_pct": 18,
-            "primary_dev": {
-              "id": "31643bce-2c8b-4ee4-b25f-dd5cd839e928",
-              "person_name": "孙前端",
-              "role_name": "开发",
-              "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "primary_dev": null,
             "tags": [
               {
                 "id": 1,
@@ -12671,6 +12722,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013842,
             "updated_at": "2026-09-29 15:00:13",
@@ -12747,6 +12799,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013868,
             "updated_at": "2026-09-29 15:00:13",
@@ -12817,6 +12870,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013889,
             "updated_at": "2026-09-29 15:00:13",
@@ -12893,6 +12947,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013929,
             "updated_at": "2026-09-29 15:00:13",
@@ -12903,8 +12958,8 @@
             "owner_name": null,
             "current_phase_name": null,
             "start_date": "2026-09-29",
-            "end_date": "2026-11-28",
-            "design_deadline": "2026-10-29",
+            "end_date": "2026-12-24",
+            "design_deadline": "2026-12-24",
             "staffing_summary": {
               "design": {
                 "named": 0,
@@ -12963,6 +13018,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013954,
             "updated_at": "2026-09-29 15:00:13",
@@ -12977,22 +13033,22 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0.25,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "陈主管",
-                    "fte": 0.25
+                    "fte": 0.35
                   }
                 ]
               },
               "dev": {
-                "named": 0.4,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.4
+                    "fte": 0.35
                   }
                 ]
               }
@@ -13007,14 +13063,14 @@
             "se_assignment": {
               "id": "spa-74a919e4-094e-46e6-ac7b-a08759205891",
               "person_name": "陈主管",
-              "allocation_pct": 25,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
             "mde_assignment": {
               "id": "spa-35b3aa88-378e-47e8-9b45-39d656efda3a",
               "person_name": "沈设计",
-              "allocation_pct": 40,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
@@ -13024,12 +13080,13 @@
             "primary_dev_end": null,
             "mde_person_name": "沈设计",
             "se_estimate_pm": null,
-            "se_pct": 25,
+            "se_pct": 35,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -13056,6 +13113,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013979,
             "updated_at": "2026-09-29 15:00:13",
@@ -13070,9 +13128,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0.5,
@@ -13088,7 +13151,13 @@
             "estimation_summary": null,
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-fbed59eb-d2a3-4498-beca-826d14d15208",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": null,
+              "end_date": null
+            },
             "mde_assignment": {
               "id": "spa-fea05c14-1800-4c61-aad1-212b5fb8f332",
               "person_name": "王开发",
@@ -13102,7 +13171,7 @@
             "primary_dev_end": null,
             "mde_person_name": "王开发",
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [
               {
@@ -13117,9 +13186,10 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "NO_LOC_ESTIMATE",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -13146,6 +13216,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013994,
             "updated_at": "2026-09-29 15:00:14",
@@ -13211,8 +13282,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -13239,6 +13311,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014019,
             "updated_at": "2026-09-29 15:00:14",
@@ -13304,8 +13377,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -13332,6 +13406,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014039,
             "updated_at": "2026-09-29 15:00:14",
@@ -13403,7 +13478,8 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -13430,6 +13506,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014063,
             "updated_at": "2026-09-29 15:00:14",
@@ -13484,7 +13561,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -13511,9 +13589,10 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014087,
-            "updated_at": "2026-09-29 15:00:14",
+            "updated_at": "2026-11-24 15:24:07",
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -13576,7 +13655,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -13603,6 +13683,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014107,
             "updated_at": "2026-09-29 15:00:14",
@@ -13644,8 +13725,8 @@
               "id": "spa-3778a26f-4e5e-4859-8a03-9f3282de3b5e",
               "person_name": "王开发",
               "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-12-31"
+              "start_date": "2027-02-01",
+              "end_date": "2027-03-31"
             },
             "iter_start_date": null,
             "iter_end_date": null,
@@ -13657,7 +13738,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -13684,6 +13766,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014151,
             "updated_at": "2026-09-29 15:00:14",
@@ -13748,6 +13831,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014167,
             "updated_at": "2026-09-29 15:00:14",
@@ -13816,6 +13900,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014201,
             "updated_at": 1790696301051,
@@ -13915,6 +14000,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014225,
             "updated_at": "2026-09-29 15:00:14",
@@ -13985,6 +14071,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014249,
             "updated_at": "2026-09-29 15:00:14",
@@ -14055,6 +14142,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014270,
             "updated_at": "2026-09-29 15:00:14",
@@ -14125,6 +14213,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014298,
             "updated_at": 1790694014303,
@@ -14189,6 +14278,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014312,
             "updated_at": 1790694014318,
@@ -14253,6 +14343,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014326,
             "updated_at": 1790694014331,
@@ -14323,6 +14414,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014340,
             "updated_at": 1790694014346,
@@ -14387,6 +14479,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014355,
             "updated_at": "2026-09-29 15:00:14",
@@ -14451,6 +14544,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014369,
             "updated_at": "2026-09-29 15:00:14",
@@ -14521,6 +14615,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014383,
             "updated_at": "2026-09-29 15:00:14",
@@ -14585,6 +14680,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014411,
             "updated_at": "2026-09-29 15:00:14",
@@ -14655,6 +14751,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014425,
             "updated_at": "2026-09-29 15:00:14",
@@ -14719,6 +14816,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014439,
             "updated_at": "2026-09-29 15:00:14",
@@ -14762,7 +14860,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -14789,6 +14888,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014488,
             "updated_at": 1790695145615,
@@ -14836,7 +14936,8 @@
             "tags": [],
             "lifecycle_warnings": [
               "NO_DEV_DEMAND",
-              "DESIGN_NOT_BACKFILLED"
+              "DESIGN_NOT_BACKFILLED",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -14863,6 +14964,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014508,
             "updated_at": "2026-09-29 15:00:14",
@@ -14906,7 +15008,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -14933,6 +15036,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014527,
             "updated_at": "2026-09-29 15:00:14",
@@ -14976,7 +15080,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -15003,6 +15108,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1790694014546,
             "updated_at": "2026-09-29 15:00:14",
@@ -15017,9 +15123,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0,
@@ -15034,7 +15145,13 @@
             },
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-b3f51263-10c3-415a-9495-90dc190acd29",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": "2026-11-07",
+              "end_date": "2026-11-28"
+            },
             "mde_assignment": null,
             "iter_start_date": null,
             "iter_end_date": null,
@@ -15042,7 +15159,7 @@
             "primary_dev_end": null,
             "mde_person_name": null,
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
@@ -15073,6 +15190,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014565,
             "updated_at": 1791699033368,
@@ -15143,6 +15261,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014585,
             "updated_at": 1791699033368,
@@ -15213,6 +15332,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 1,
             "iteration_label": null,
             "created_at": 1790694014599,
             "updated_at": "2026-09-29 15:00:14",
@@ -15277,6 +15397,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": "project-1790694014598-97qz29gjk",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014613,
             "updated_at": "2026-09-29 15:00:14",
@@ -15345,6 +15466,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014631,
             "updated_at": "2026-09-29 15:00:14",
@@ -15394,8 +15516,9 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -15422,6 +15545,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014653,
             "updated_at": 1790694424723,
@@ -15468,9 +15592,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -15497,6 +15622,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014671,
             "updated_at": 1790695649277,
@@ -15554,9 +15680,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -15583,6 +15710,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014690,
             "updated_at": 1790695134398,
@@ -15629,21 +15757,88 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
+          },
+          {
+            "id": "project-1794533827866-69sdhrcrp",
+            "seq_number": 51,
+            "iteration_id": null,
+            "name": "用户登录改造",
+            "description": "SR123456 用户登录改造",
+            "priority": 3,
+            "project_type_id": "0a1bb90f-62dc-4779-b78a-eb686789b79e",
+            "project_sub_type_id": "30f5e4a9-be36-489d-ab25-8dec2194dd89",
+            "location_id": null,
+            "owner_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+            "current_phase_id": null,
+            "aspiration_start": null,
+            "aspiration_finish": null,
+            "include_in_demand": 1,
+            "data_restrictions": null,
+            "external_id": null,
+            "lifecycle_state": "pending_rat",
+            "external_number": "SR123456",
+            "product_version": null,
+            "release_version": null,
+            "component": null,
+            "component_id": null,
+            "parent_id": null,
+            "child_count": 0,
+            "iteration_label": null,
+            "created_at": "2026-11-13T01:37:07.866Z",
+            "updated_at": "2026-11-13T01:37:07.866Z",
+            "location_name": null,
+            "project_type_name": "需求交付",
+            "project_type_color_code": "#000000",
+            "project_sub_type_name": "标准需求",
+            "owner_name": "李后端",
+            "current_phase_name": null,
+            "start_date": null,
+            "end_date": null,
+            "design_deadline": null,
+            "staffing_summary": {
+              "design": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              },
+              "dev": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              }
+            },
+            "estimation_summary": null,
+            "iteration": null,
+            "design_estimates": null,
+            "se_assignment": null,
+            "mde_assignment": null,
+            "iter_start_date": null,
+            "iter_end_date": null,
+            "primary_dev_name": null,
+            "primary_dev_end": null,
+            "mde_person_name": null,
+            "se_estimate_pm": null,
+            "se_pct": null,
+            "primary_dev": null,
+            "tags": [],
+            "lifecycle_warnings": []
           }
         ],
         "pagination": {
           "page": 1,
           "limit": 500,
-          "total": 47,
+          "total": 48,
           "totalPages": 1,
           "hasNextPage": false,
-          "hasPrevPage": false
+          "hasPrevPage": false,
+          "has_more": false
         },
-        "requestId": "58eac147-ef51-4426-922e-6718bd5158cb"
+        "requestId": "dda19232-85b6-44c4-8501-fadf2d9106bf"
       }
     },
     "/api/reporting/dashboard?start_date=2026-10-14&end_date=2026-10-14": {
@@ -17641,6 +17836,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193028,
             "updated_at": 1789923020489,
@@ -17664,15 +17860,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.3
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
@@ -17684,11 +17876,15 @@
                     "fte": 0.3
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.3
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.3
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.3
                   },
                   {
@@ -17744,6 +17940,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193067,
             "updated_at": 1789912193067,
@@ -17772,15 +17969,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.25
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
@@ -17792,11 +17985,15 @@
                     "fte": 0.25
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.25
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.25
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.25
                   },
                   {
@@ -17858,6 +18055,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1789912193111,
             "updated_at": 1790756869767,
@@ -17921,13 +18119,14 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
             "id": "project-1789912193228-89aoh4wyx",
             "seq_number": 5,
-            "iteration_id": null,
+            "iteration_id": "iter-2026-11",
             "name": "移动端改版",
             "description": "虚拟低优需求:暂不排产",
             "priority": 3,
@@ -17948,9 +18147,10 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193228,
-            "updated_at": 1791862163360,
+            "updated_at": 1792052866699,
             "location_name": "总部",
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -17973,15 +18173,20 @@
               }
             },
             "estimation_summary": null,
-            "iteration": null,
+            "iteration": {
+              "id": "iter-2026-11",
+              "name": "门户项目11月迭代",
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30"
+            },
             "design_estimates": {
               "se": 0.2,
               "mde": 0.2
             },
             "se_assignment": null,
             "mde_assignment": null,
-            "iter_start_date": null,
-            "iter_end_date": null,
+            "iter_start_date": "2026-11-01",
+            "iter_end_date": "2026-11-30",
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": null,
@@ -18000,7 +18205,7 @@
           {
             "id": "project-1790060477097-ukqzb62ls",
             "seq_number": 7,
-            "iteration_id": "iter-2026-11",
+            "iteration_id": null,
             "name": "门户首页改版",
             "description": null,
             "priority": 2,
@@ -18021,9 +18226,10 @@
             "component": null,
             "component_id": null,
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477097,
-            "updated_at": 1790160277699,
+            "updated_at": 1792332321944,
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -18035,22 +18241,22 @@
             "design_deadline": "2026-10-22",
             "staffing_summary": {
               "design": {
-                "named": 0.27,
+                "named": 0.3,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.27
+                    "fte": 0.3
                   }
                 ]
               },
               "dev": {
-                "named": 1.3,
+                "named": 0.9,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "王开发",
-                    "fte": 1
+                    "fte": 0.6
                   },
                   {
                     "name": "赵设计",
@@ -18064,12 +18270,7 @@
               "pm": 0.6,
               "pm_overridden": false
             },
-            "iteration": {
-              "id": "iter-2026-11",
-              "name": "门户项目11月迭代",
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "iteration": null,
             "design_estimates": {
               "se": 0.3,
               "mde": 0.3
@@ -18077,9 +18278,9 @@
             "se_assignment": {
               "id": "spa-3ac71370-660f-486d-9147-916177151eb2",
               "person_name": "沈设计",
-              "allocation_pct": 27,
+              "allocation_pct": 30,
               "start_date": "2026-09-29",
-              "end_date": "2026-11-01"
+              "end_date": "2026-11-03"
             },
             "mde_assignment": {
               "id": "spa-f7daead9-b230-40f7-99c8-3309a9c485a4",
@@ -18088,13 +18289,13 @@
               "start_date": "2026-11-01",
               "end_date": "2026-11-30"
             },
-            "iter_start_date": "2026-11-01",
-            "iter_end_date": "2026-11-30",
+            "iter_start_date": null,
+            "iter_end_date": null,
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.3,
-            "se_pct": 27,
+            "se_pct": 30,
             "primary_dev": null,
             "tags": [
               {
@@ -18131,6 +18332,7 @@
             "component": "调度组",
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193169,
             "updated_at": 1790693163416,
@@ -18243,6 +18445,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477017,
             "updated_at": 1790478863442,
@@ -18267,65 +18470,9 @@
                 ]
               },
               "dev": {
-                "named": 9.4,
+                "named": 1,
                 "pool": 0.5,
                 "named_detail": [
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
                   {
                     "name": "孙前端",
                     "fte": 0.6
@@ -18368,19 +18515,12 @@
             },
             "iter_start_date": "2026-11-01",
             "iter_end_date": "2026-11-30",
-            "primary_dev_name": "孙前端",
-            "primary_dev_end": "2026-11-30",
+            "primary_dev_name": null,
+            "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.2,
             "se_pct": 18,
-            "primary_dev": {
-              "id": "31643bce-2c8b-4ee4-b25f-dd5cd839e928",
-              "person_name": "孙前端",
-              "role_name": "开发",
-              "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "primary_dev": null,
             "tags": [
               {
                 "id": 1,
@@ -18416,6 +18556,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013842,
             "updated_at": "2026-09-29 15:00:13",
@@ -18492,6 +18633,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013868,
             "updated_at": "2026-09-29 15:00:13",
@@ -18562,6 +18704,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013889,
             "updated_at": "2026-09-29 15:00:13",
@@ -18638,6 +18781,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013929,
             "updated_at": "2026-09-29 15:00:13",
@@ -18648,8 +18792,8 @@
             "owner_name": null,
             "current_phase_name": null,
             "start_date": "2026-09-29",
-            "end_date": "2026-11-28",
-            "design_deadline": "2026-10-29",
+            "end_date": "2026-12-24",
+            "design_deadline": "2026-12-24",
             "staffing_summary": {
               "design": {
                 "named": 0,
@@ -18708,6 +18852,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013954,
             "updated_at": "2026-09-29 15:00:13",
@@ -18722,22 +18867,22 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0.25,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "陈主管",
-                    "fte": 0.25
+                    "fte": 0.35
                   }
                 ]
               },
               "dev": {
-                "named": 0.4,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.4
+                    "fte": 0.35
                   }
                 ]
               }
@@ -18752,14 +18897,14 @@
             "se_assignment": {
               "id": "spa-74a919e4-094e-46e6-ac7b-a08759205891",
               "person_name": "陈主管",
-              "allocation_pct": 25,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
             "mde_assignment": {
               "id": "spa-35b3aa88-378e-47e8-9b45-39d656efda3a",
               "person_name": "沈设计",
-              "allocation_pct": 40,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
@@ -18769,12 +18914,13 @@
             "primary_dev_end": null,
             "mde_person_name": "沈设计",
             "se_estimate_pm": null,
-            "se_pct": 25,
+            "se_pct": 35,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -18801,6 +18947,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013979,
             "updated_at": "2026-09-29 15:00:13",
@@ -18815,9 +18962,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0.5,
@@ -18833,7 +18985,13 @@
             "estimation_summary": null,
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-fbed59eb-d2a3-4498-beca-826d14d15208",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": null,
+              "end_date": null
+            },
             "mde_assignment": {
               "id": "spa-fea05c14-1800-4c61-aad1-212b5fb8f332",
               "person_name": "王开发",
@@ -18847,7 +19005,7 @@
             "primary_dev_end": null,
             "mde_person_name": "王开发",
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [
               {
@@ -18862,9 +19020,10 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "NO_LOC_ESTIMATE",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -18891,6 +19050,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013994,
             "updated_at": "2026-09-29 15:00:14",
@@ -18956,8 +19116,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -18984,6 +19145,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014019,
             "updated_at": "2026-09-29 15:00:14",
@@ -19049,8 +19211,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -19077,6 +19240,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014039,
             "updated_at": "2026-09-29 15:00:14",
@@ -19148,7 +19312,8 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -19175,6 +19340,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014063,
             "updated_at": "2026-09-29 15:00:14",
@@ -19229,7 +19395,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -19256,9 +19423,10 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014087,
-            "updated_at": "2026-09-29 15:00:14",
+            "updated_at": "2026-11-24 15:24:07",
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -19321,7 +19489,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -19348,6 +19517,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014107,
             "updated_at": "2026-09-29 15:00:14",
@@ -19389,8 +19559,8 @@
               "id": "spa-3778a26f-4e5e-4859-8a03-9f3282de3b5e",
               "person_name": "王开发",
               "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-12-31"
+              "start_date": "2027-02-01",
+              "end_date": "2027-03-31"
             },
             "iter_start_date": null,
             "iter_end_date": null,
@@ -19402,7 +19572,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -19429,6 +19600,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014151,
             "updated_at": "2026-09-29 15:00:14",
@@ -19493,6 +19665,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014167,
             "updated_at": "2026-09-29 15:00:14",
@@ -19561,6 +19734,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014201,
             "updated_at": 1790696301051,
@@ -19660,6 +19834,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014225,
             "updated_at": "2026-09-29 15:00:14",
@@ -19730,6 +19905,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014249,
             "updated_at": "2026-09-29 15:00:14",
@@ -19800,6 +19976,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014270,
             "updated_at": "2026-09-29 15:00:14",
@@ -19870,6 +20047,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014298,
             "updated_at": 1790694014303,
@@ -19934,6 +20112,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014312,
             "updated_at": 1790694014318,
@@ -19998,6 +20177,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014326,
             "updated_at": 1790694014331,
@@ -20068,6 +20248,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014340,
             "updated_at": 1790694014346,
@@ -20132,6 +20313,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014355,
             "updated_at": "2026-09-29 15:00:14",
@@ -20196,6 +20378,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014369,
             "updated_at": "2026-09-29 15:00:14",
@@ -20266,6 +20449,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014383,
             "updated_at": "2026-09-29 15:00:14",
@@ -20330,6 +20514,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014411,
             "updated_at": "2026-09-29 15:00:14",
@@ -20400,6 +20585,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014425,
             "updated_at": "2026-09-29 15:00:14",
@@ -20464,6 +20650,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014439,
             "updated_at": "2026-09-29 15:00:14",
@@ -20507,7 +20694,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -20534,6 +20722,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014488,
             "updated_at": 1790695145615,
@@ -20581,7 +20770,8 @@
             "tags": [],
             "lifecycle_warnings": [
               "NO_DEV_DEMAND",
-              "DESIGN_NOT_BACKFILLED"
+              "DESIGN_NOT_BACKFILLED",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -20608,6 +20798,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014508,
             "updated_at": "2026-09-29 15:00:14",
@@ -20651,7 +20842,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -20678,6 +20870,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014527,
             "updated_at": "2026-09-29 15:00:14",
@@ -20721,7 +20914,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -20748,6 +20942,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1790694014546,
             "updated_at": "2026-09-29 15:00:14",
@@ -20762,9 +20957,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0,
@@ -20779,7 +20979,13 @@
             },
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-b3f51263-10c3-415a-9495-90dc190acd29",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": "2026-11-07",
+              "end_date": "2026-11-28"
+            },
             "mde_assignment": null,
             "iter_start_date": null,
             "iter_end_date": null,
@@ -20787,7 +20993,7 @@
             "primary_dev_end": null,
             "mde_person_name": null,
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
@@ -20818,6 +21024,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014565,
             "updated_at": 1791699033368,
@@ -20888,6 +21095,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014585,
             "updated_at": 1791699033368,
@@ -20958,6 +21166,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 1,
             "iteration_label": null,
             "created_at": 1790694014599,
             "updated_at": "2026-09-29 15:00:14",
@@ -21022,6 +21231,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": "project-1790694014598-97qz29gjk",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014613,
             "updated_at": "2026-09-29 15:00:14",
@@ -21090,6 +21300,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014631,
             "updated_at": "2026-09-29 15:00:14",
@@ -21139,8 +21350,9 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -21167,6 +21379,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014653,
             "updated_at": 1790694424723,
@@ -21213,9 +21426,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -21242,6 +21456,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014671,
             "updated_at": 1790695649277,
@@ -21299,9 +21514,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -21328,6 +21544,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014690,
             "updated_at": 1790695134398,
@@ -21374,21 +21591,88 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
+          },
+          {
+            "id": "project-1794533827866-69sdhrcrp",
+            "seq_number": 51,
+            "iteration_id": null,
+            "name": "用户登录改造",
+            "description": "SR123456 用户登录改造",
+            "priority": 3,
+            "project_type_id": "0a1bb90f-62dc-4779-b78a-eb686789b79e",
+            "project_sub_type_id": "30f5e4a9-be36-489d-ab25-8dec2194dd89",
+            "location_id": null,
+            "owner_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+            "current_phase_id": null,
+            "aspiration_start": null,
+            "aspiration_finish": null,
+            "include_in_demand": 1,
+            "data_restrictions": null,
+            "external_id": null,
+            "lifecycle_state": "pending_rat",
+            "external_number": "SR123456",
+            "product_version": null,
+            "release_version": null,
+            "component": null,
+            "component_id": null,
+            "parent_id": null,
+            "child_count": 0,
+            "iteration_label": null,
+            "created_at": "2026-11-13T01:37:07.866Z",
+            "updated_at": "2026-11-13T01:37:07.866Z",
+            "location_name": null,
+            "project_type_name": "需求交付",
+            "project_type_color_code": "#000000",
+            "project_sub_type_name": "标准需求",
+            "owner_name": "李后端",
+            "current_phase_name": null,
+            "start_date": null,
+            "end_date": null,
+            "design_deadline": null,
+            "staffing_summary": {
+              "design": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              },
+              "dev": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              }
+            },
+            "estimation_summary": null,
+            "iteration": null,
+            "design_estimates": null,
+            "se_assignment": null,
+            "mde_assignment": null,
+            "iter_start_date": null,
+            "iter_end_date": null,
+            "primary_dev_name": null,
+            "primary_dev_end": null,
+            "mde_person_name": null,
+            "se_estimate_pm": null,
+            "se_pct": null,
+            "primary_dev": null,
+            "tags": [],
+            "lifecycle_warnings": []
           }
         ],
         "pagination": {
           "page": 1,
           "limit": 2000,
-          "total": 47,
+          "total": 48,
           "totalPages": 1,
           "hasNextPage": false,
-          "hasPrevPage": false
+          "hasPrevPage": false,
+          "has_more": false
         },
-        "requestId": "2ed3fb3f-509f-4ddb-84f0-d01706575e6a"
+        "requestId": "c2b45030-85f0-4b71-af89-9ca7105defaf"
       }
     },
     "/api/project-phases?project_id=project-1789912193028-uo604tadh": {
@@ -23726,6 +24010,7 @@
           "component": "HCCL_驱动组",
           "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
           "parent_id": null,
+          "child_count": 2,
           "iteration_label": null,
           "created_at": 1789912193111,
           "updated_at": 1790756869767,
@@ -23851,6 +24136,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "沈设计",
               "role_name": "SE"
             },
@@ -23874,6 +24160,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "王开发",
               "role_name": "开发"
             },
@@ -23897,6 +24184,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "李后端",
               "role_name": "开发"
             }
@@ -23904,10 +24192,11 @@
           "pool_demands": [],
           "planners": [],
           "lifecycle_warnings": [
-            "NO_ITERATION_NUMBER"
+            "NO_ITERATION_NUMBER",
+            "NO_ITERATION"
           ]
         },
-        "requestId": "bed2dd59-ea27-44be-b479-1f2ed98234b9"
+        "requestId": "e6bdb4f0-a899-40ca-bbe9-1de62cf7865d"
       }
     },
     "/api/demands/project/project-1789912193111-zikdnz8c5": {
@@ -24240,6 +24529,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1789912193111,
             "updated_at": 1790756869767,
@@ -24303,13 +24593,14 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
             "id": "project-1789912193228-89aoh4wyx",
             "seq_number": 5,
-            "iteration_id": null,
+            "iteration_id": "iter-2026-11",
             "name": "移动端改版",
             "description": "虚拟低优需求:暂不排产",
             "priority": 3,
@@ -24330,9 +24621,10 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193228,
-            "updated_at": 1791862163360,
+            "updated_at": 1792052866699,
             "location_name": "总部",
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -24355,15 +24647,20 @@
               }
             },
             "estimation_summary": null,
-            "iteration": null,
+            "iteration": {
+              "id": "iter-2026-11",
+              "name": "门户项目11月迭代",
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30"
+            },
             "design_estimates": {
               "se": 0.2,
               "mde": 0.2
             },
             "se_assignment": null,
             "mde_assignment": null,
-            "iter_start_date": null,
-            "iter_end_date": null,
+            "iter_start_date": "2026-11-01",
+            "iter_end_date": "2026-11-30",
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": null,
@@ -24382,7 +24679,7 @@
           {
             "id": "project-1790060477097-ukqzb62ls",
             "seq_number": 7,
-            "iteration_id": "iter-2026-11",
+            "iteration_id": null,
             "name": "门户首页改版",
             "description": null,
             "priority": 2,
@@ -24403,9 +24700,10 @@
             "component": null,
             "component_id": null,
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477097,
-            "updated_at": 1790160277699,
+            "updated_at": 1792332321944,
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -24417,22 +24715,22 @@
             "design_deadline": "2026-10-22",
             "staffing_summary": {
               "design": {
-                "named": 0.27,
+                "named": 0.3,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.27
+                    "fte": 0.3
                   }
                 ]
               },
               "dev": {
-                "named": 1.3,
+                "named": 0.9,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "王开发",
-                    "fte": 1
+                    "fte": 0.6
                   },
                   {
                     "name": "赵设计",
@@ -24446,12 +24744,7 @@
               "pm": 0.6,
               "pm_overridden": false
             },
-            "iteration": {
-              "id": "iter-2026-11",
-              "name": "门户项目11月迭代",
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "iteration": null,
             "design_estimates": {
               "se": 0.3,
               "mde": 0.3
@@ -24459,9 +24752,9 @@
             "se_assignment": {
               "id": "spa-3ac71370-660f-486d-9147-916177151eb2",
               "person_name": "沈设计",
-              "allocation_pct": 27,
+              "allocation_pct": 30,
               "start_date": "2026-09-29",
-              "end_date": "2026-11-01"
+              "end_date": "2026-11-03"
             },
             "mde_assignment": {
               "id": "spa-f7daead9-b230-40f7-99c8-3309a9c485a4",
@@ -24470,13 +24763,13 @@
               "start_date": "2026-11-01",
               "end_date": "2026-11-30"
             },
-            "iter_start_date": "2026-11-01",
-            "iter_end_date": "2026-11-30",
+            "iter_start_date": null,
+            "iter_end_date": null,
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.3,
-            "se_pct": 27,
+            "se_pct": 30,
             "primary_dev": null,
             "tags": [
               {
@@ -24513,6 +24806,7 @@
             "component": "调度组",
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193169,
             "updated_at": 1790693163416,
@@ -24625,6 +24919,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477017,
             "updated_at": 1790478863442,
@@ -24649,65 +24944,9 @@
                 ]
               },
               "dev": {
-                "named": 9.4,
+                "named": 1,
                 "pool": 0.5,
                 "named_detail": [
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
                   {
                     "name": "孙前端",
                     "fte": 0.6
@@ -24750,19 +24989,12 @@
             },
             "iter_start_date": "2026-11-01",
             "iter_end_date": "2026-11-30",
-            "primary_dev_name": "孙前端",
-            "primary_dev_end": "2026-11-30",
+            "primary_dev_name": null,
+            "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.2,
             "se_pct": 18,
-            "primary_dev": {
-              "id": "31643bce-2c8b-4ee4-b25f-dd5cd839e928",
-              "person_name": "孙前端",
-              "role_name": "开发",
-              "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "primary_dev": null,
             "tags": [
               {
                 "id": 1,
@@ -24798,6 +25030,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013842,
             "updated_at": "2026-09-29 15:00:13",
@@ -24874,6 +25107,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013868,
             "updated_at": "2026-09-29 15:00:13",
@@ -24944,6 +25178,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013889,
             "updated_at": "2026-09-29 15:00:13",
@@ -25020,6 +25255,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013929,
             "updated_at": "2026-09-29 15:00:13",
@@ -25030,8 +25266,8 @@
             "owner_name": null,
             "current_phase_name": null,
             "start_date": "2026-09-29",
-            "end_date": "2026-11-28",
-            "design_deadline": "2026-10-29",
+            "end_date": "2026-12-24",
+            "design_deadline": "2026-12-24",
             "staffing_summary": {
               "design": {
                 "named": 0,
@@ -25090,6 +25326,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013954,
             "updated_at": "2026-09-29 15:00:13",
@@ -25104,22 +25341,22 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0.25,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "陈主管",
-                    "fte": 0.25
+                    "fte": 0.35
                   }
                 ]
               },
               "dev": {
-                "named": 0.4,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.4
+                    "fte": 0.35
                   }
                 ]
               }
@@ -25134,14 +25371,14 @@
             "se_assignment": {
               "id": "spa-74a919e4-094e-46e6-ac7b-a08759205891",
               "person_name": "陈主管",
-              "allocation_pct": 25,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
             "mde_assignment": {
               "id": "spa-35b3aa88-378e-47e8-9b45-39d656efda3a",
               "person_name": "沈设计",
-              "allocation_pct": 40,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
@@ -25151,12 +25388,13 @@
             "primary_dev_end": null,
             "mde_person_name": "沈设计",
             "se_estimate_pm": null,
-            "se_pct": 25,
+            "se_pct": 35,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -25183,6 +25421,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013979,
             "updated_at": "2026-09-29 15:00:13",
@@ -25197,9 +25436,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0.5,
@@ -25215,7 +25459,13 @@
             "estimation_summary": null,
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-fbed59eb-d2a3-4498-beca-826d14d15208",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": null,
+              "end_date": null
+            },
             "mde_assignment": {
               "id": "spa-fea05c14-1800-4c61-aad1-212b5fb8f332",
               "person_name": "王开发",
@@ -25229,7 +25479,7 @@
             "primary_dev_end": null,
             "mde_person_name": "王开发",
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [
               {
@@ -25244,9 +25494,10 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "NO_LOC_ESTIMATE",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -25273,6 +25524,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013994,
             "updated_at": "2026-09-29 15:00:14",
@@ -25338,8 +25590,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -25366,6 +25619,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014019,
             "updated_at": "2026-09-29 15:00:14",
@@ -25431,8 +25685,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -25459,6 +25714,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014039,
             "updated_at": "2026-09-29 15:00:14",
@@ -25530,7 +25786,8 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -25557,6 +25814,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014063,
             "updated_at": "2026-09-29 15:00:14",
@@ -25611,19 +25869,21 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           }
         ],
         "pagination": {
           "page": 1,
           "limit": 15,
-          "total": 45,
-          "totalPages": 3,
+          "total": 46,
+          "totalPages": 4,
           "hasNextPage": true,
-          "hasPrevPage": false
+          "hasPrevPage": false,
+          "has_more": true
         },
-        "requestId": "291020a2-649e-446d-b7cb-7f7edeefc232"
+        "requestId": "149f3463-2097-492b-b1fd-751ef35f0632"
       }
     },
     "/api/import/settings": {
@@ -25830,6 +26090,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193028,
             "updated_at": 1789923020489,
@@ -25853,15 +26114,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.3
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.3
                   },
                   {
@@ -25873,11 +26130,15 @@
                     "fte": 0.3
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.3
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.3
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.3
                   },
                   {
@@ -25933,6 +26194,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193067,
             "updated_at": 1789912193067,
@@ -25961,15 +26223,11 @@
                 "pool": 0,
                 "named_detail": [
                   {
-                    "name": "孙前端",
+                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
                     "name": "李后端",
-                    "fte": 0.25
-                  },
-                  {
-                    "name": "王开发",
                     "fte": 0.25
                   },
                   {
@@ -25981,11 +26239,15 @@
                     "fte": 0.25
                   },
                   {
-                    "name": "周开发",
+                    "name": "钱后端",
                     "fte": 0.25
                   },
                   {
-                    "name": "钱后端",
+                    "name": "孙前端",
+                    "fte": 0.25
+                  },
+                  {
+                    "name": "周开发",
                     "fte": 0.25
                   },
                   {
@@ -26047,6 +26309,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1789912193111,
             "updated_at": 1790756869767,
@@ -26110,13 +26373,14 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
             "id": "project-1789912193228-89aoh4wyx",
             "seq_number": 5,
-            "iteration_id": null,
+            "iteration_id": "iter-2026-11",
             "name": "移动端改版",
             "description": "虚拟低优需求:暂不排产",
             "priority": 3,
@@ -26137,9 +26401,10 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193228,
-            "updated_at": 1791862163360,
+            "updated_at": 1792052866699,
             "location_name": "总部",
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -26162,15 +26427,20 @@
               }
             },
             "estimation_summary": null,
-            "iteration": null,
+            "iteration": {
+              "id": "iter-2026-11",
+              "name": "门户项目11月迭代",
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30"
+            },
             "design_estimates": {
               "se": 0.2,
               "mde": 0.2
             },
             "se_assignment": null,
             "mde_assignment": null,
-            "iter_start_date": null,
-            "iter_end_date": null,
+            "iter_start_date": "2026-11-01",
+            "iter_end_date": "2026-11-30",
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": null,
@@ -26189,7 +26459,7 @@
           {
             "id": "project-1790060477097-ukqzb62ls",
             "seq_number": 7,
-            "iteration_id": "iter-2026-11",
+            "iteration_id": null,
             "name": "门户首页改版",
             "description": null,
             "priority": 2,
@@ -26210,9 +26480,10 @@
             "component": null,
             "component_id": null,
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477097,
-            "updated_at": 1790160277699,
+            "updated_at": 1792332321944,
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -26224,22 +26495,22 @@
             "design_deadline": "2026-10-22",
             "staffing_summary": {
               "design": {
-                "named": 0.27,
+                "named": 0.3,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.27
+                    "fte": 0.3
                   }
                 ]
               },
               "dev": {
-                "named": 1.3,
+                "named": 0.9,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "王开发",
-                    "fte": 1
+                    "fte": 0.6
                   },
                   {
                     "name": "赵设计",
@@ -26253,12 +26524,7 @@
               "pm": 0.6,
               "pm_overridden": false
             },
-            "iteration": {
-              "id": "iter-2026-11",
-              "name": "门户项目11月迭代",
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "iteration": null,
             "design_estimates": {
               "se": 0.3,
               "mde": 0.3
@@ -26266,9 +26532,9 @@
             "se_assignment": {
               "id": "spa-3ac71370-660f-486d-9147-916177151eb2",
               "person_name": "沈设计",
-              "allocation_pct": 27,
+              "allocation_pct": 30,
               "start_date": "2026-09-29",
-              "end_date": "2026-11-01"
+              "end_date": "2026-11-03"
             },
             "mde_assignment": {
               "id": "spa-f7daead9-b230-40f7-99c8-3309a9c485a4",
@@ -26277,13 +26543,13 @@
               "start_date": "2026-11-01",
               "end_date": "2026-11-30"
             },
-            "iter_start_date": "2026-11-01",
-            "iter_end_date": "2026-11-30",
+            "iter_start_date": null,
+            "iter_end_date": null,
             "primary_dev_name": null,
             "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.3,
-            "se_pct": 27,
+            "se_pct": 30,
             "primary_dev": null,
             "tags": [
               {
@@ -26320,6 +26586,7 @@
             "component": "调度组",
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1789912193169,
             "updated_at": 1790693163416,
@@ -26432,6 +26699,7 @@
             "component": "HCCL_驱动组",
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": "project-1789912193111-zikdnz8c5",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790060477017,
             "updated_at": 1790478863442,
@@ -26456,65 +26724,9 @@
                 ]
               },
               "dev": {
-                "named": 9.4,
+                "named": 1,
                 "pool": 0.5,
                 "named_detail": [
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
-                  {
-                    "name": "孙前端",
-                    "fte": 0.6
-                  },
                   {
                     "name": "孙前端",
                     "fte": 0.6
@@ -26557,19 +26769,12 @@
             },
             "iter_start_date": "2026-11-01",
             "iter_end_date": "2026-11-30",
-            "primary_dev_name": "孙前端",
-            "primary_dev_end": "2026-11-30",
+            "primary_dev_name": null,
+            "primary_dev_end": null,
             "mde_person_name": "赵设计",
             "se_estimate_pm": 0.2,
             "se_pct": 18,
-            "primary_dev": {
-              "id": "31643bce-2c8b-4ee4-b25f-dd5cd839e928",
-              "person_name": "孙前端",
-              "role_name": "开发",
-              "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-11-30"
-            },
+            "primary_dev": null,
             "tags": [
               {
                 "id": 1,
@@ -26605,6 +26810,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013842,
             "updated_at": "2026-09-29 15:00:13",
@@ -26681,6 +26887,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013868,
             "updated_at": "2026-09-29 15:00:13",
@@ -26751,6 +26958,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013889,
             "updated_at": "2026-09-29 15:00:13",
@@ -26827,6 +27035,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013929,
             "updated_at": "2026-09-29 15:00:13",
@@ -26837,8 +27046,8 @@
             "owner_name": null,
             "current_phase_name": null,
             "start_date": "2026-09-29",
-            "end_date": "2026-11-28",
-            "design_deadline": "2026-10-29",
+            "end_date": "2026-12-24",
+            "design_deadline": "2026-12-24",
             "staffing_summary": {
               "design": {
                 "named": 0,
@@ -26897,6 +27106,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013954,
             "updated_at": "2026-09-29 15:00:13",
@@ -26911,22 +27121,22 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0.25,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "陈主管",
-                    "fte": 0.25
+                    "fte": 0.35
                   }
                 ]
               },
               "dev": {
-                "named": 0.4,
+                "named": 0.35,
                 "pool": 0,
                 "named_detail": [
                   {
                     "name": "沈设计",
-                    "fte": 0.4
+                    "fte": 0.35
                   }
                 ]
               }
@@ -26941,14 +27151,14 @@
             "se_assignment": {
               "id": "spa-74a919e4-094e-46e6-ac7b-a08759205891",
               "person_name": "陈主管",
-              "allocation_pct": 25,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
             "mde_assignment": {
               "id": "spa-35b3aa88-378e-47e8-9b45-39d656efda3a",
               "person_name": "沈设计",
-              "allocation_pct": 40,
+              "allocation_pct": 35,
               "start_date": "2026-11-01",
               "end_date": "2026-12-31"
             },
@@ -26958,12 +27168,13 @@
             "primary_dev_end": null,
             "mde_person_name": "沈设计",
             "se_estimate_pm": null,
-            "se_pct": 25,
+            "se_pct": 35,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -26990,6 +27201,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013979,
             "updated_at": "2026-09-29 15:00:13",
@@ -27004,9 +27216,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0.5,
@@ -27022,7 +27239,13 @@
             "estimation_summary": null,
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-fbed59eb-d2a3-4498-beca-826d14d15208",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": null,
+              "end_date": null
+            },
             "mde_assignment": {
               "id": "spa-fea05c14-1800-4c61-aad1-212b5fb8f332",
               "person_name": "王开发",
@@ -27036,7 +27259,7 @@
             "primary_dev_end": null,
             "mde_person_name": "王开发",
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [
               {
@@ -27051,9 +27274,10 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "NO_LOC_ESTIMATE",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -27080,6 +27304,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694013994,
             "updated_at": "2026-09-29 15:00:14",
@@ -27145,8 +27370,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -27173,6 +27399,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014019,
             "updated_at": "2026-09-29 15:00:14",
@@ -27238,8 +27465,9 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -27266,6 +27494,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014039,
             "updated_at": "2026-09-29 15:00:14",
@@ -27337,7 +27566,8 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -27364,6 +27594,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014063,
             "updated_at": "2026-09-29 15:00:14",
@@ -27418,7 +27649,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -27445,9 +27677,10 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014087,
-            "updated_at": "2026-09-29 15:00:14",
+            "updated_at": "2026-11-24 15:24:07",
             "location_name": null,
             "project_type_name": "需求交付",
             "project_type_color_code": "#000000",
@@ -27510,7 +27743,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -27537,6 +27771,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014107,
             "updated_at": "2026-09-29 15:00:14",
@@ -27578,8 +27813,8 @@
               "id": "spa-3778a26f-4e5e-4859-8a03-9f3282de3b5e",
               "person_name": "王开发",
               "allocation_pct": 60,
-              "start_date": "2026-11-01",
-              "end_date": "2026-12-31"
+              "start_date": "2027-02-01",
+              "end_date": "2027-03-31"
             },
             "iter_start_date": null,
             "iter_end_date": null,
@@ -27591,7 +27826,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -27618,6 +27854,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014151,
             "updated_at": "2026-09-29 15:00:14",
@@ -27682,6 +27919,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014167,
             "updated_at": "2026-09-29 15:00:14",
@@ -27750,6 +27988,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014201,
             "updated_at": 1790696301051,
@@ -27849,6 +28088,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014225,
             "updated_at": "2026-09-29 15:00:14",
@@ -27919,6 +28159,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014249,
             "updated_at": "2026-09-29 15:00:14",
@@ -27989,6 +28230,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014270,
             "updated_at": "2026-09-29 15:00:14",
@@ -28059,6 +28301,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014298,
             "updated_at": 1790694014303,
@@ -28123,6 +28366,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014312,
             "updated_at": 1790694014318,
@@ -28187,6 +28431,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014326,
             "updated_at": 1790694014331,
@@ -28257,6 +28502,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014340,
             "updated_at": 1790694014346,
@@ -28321,6 +28567,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014355,
             "updated_at": "2026-09-29 15:00:14",
@@ -28385,6 +28632,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014369,
             "updated_at": "2026-09-29 15:00:14",
@@ -28455,6 +28703,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014383,
             "updated_at": "2026-09-29 15:00:14",
@@ -28519,6 +28768,7 @@
             "component": null,
             "component_id": "4f36a5b7-dcd2-4916-8532-eb53bf654b74",
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014411,
             "updated_at": "2026-09-29 15:00:14",
@@ -28589,6 +28839,7 @@
             "component": null,
             "component_id": null,
             "parent_id": null,
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014425,
             "updated_at": "2026-09-29 15:00:14",
@@ -28653,6 +28904,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014439,
             "updated_at": "2026-09-29 15:00:14",
@@ -28696,7 +28948,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -28723,6 +28976,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014488,
             "updated_at": 1790695145615,
@@ -28770,7 +29024,8 @@
             "tags": [],
             "lifecycle_warnings": [
               "NO_DEV_DEMAND",
-              "DESIGN_NOT_BACKFILLED"
+              "DESIGN_NOT_BACKFILLED",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -28797,6 +29052,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014508,
             "updated_at": "2026-09-29 15:00:14",
@@ -28840,7 +29096,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -28867,6 +29124,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014439-n8yeqkxqo",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014527,
             "updated_at": "2026-09-29 15:00:14",
@@ -28910,7 +29168,8 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND"
+              "NO_DEV_DEMAND",
+              "NO_ITERATION_NUMBER"
             ]
           },
           {
@@ -28937,6 +29196,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": null,
+            "child_count": 2,
             "iteration_label": null,
             "created_at": 1790694014546,
             "updated_at": "2026-09-29 15:00:14",
@@ -28951,9 +29211,14 @@
             "design_deadline": "2026-10-29",
             "staffing_summary": {
               "design": {
-                "named": 0,
+                "named": 0.2,
                 "pool": 0,
-                "named_detail": []
+                "named_detail": [
+                  {
+                    "name": "韩架构",
+                    "fte": 0.2
+                  }
+                ]
               },
               "dev": {
                 "named": 0,
@@ -28968,7 +29233,13 @@
             },
             "iteration": null,
             "design_estimates": null,
-            "se_assignment": null,
+            "se_assignment": {
+              "id": "spa-b3f51263-10c3-415a-9495-90dc190acd29",
+              "person_name": "韩架构",
+              "allocation_pct": 20,
+              "start_date": "2026-11-07",
+              "end_date": "2026-11-28"
+            },
             "mde_assignment": null,
             "iter_start_date": null,
             "iter_end_date": null,
@@ -28976,7 +29247,7 @@
             "primary_dev_end": null,
             "mde_person_name": null,
             "se_estimate_pm": null,
-            "se_pct": null,
+            "se_pct": 20,
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
@@ -29007,6 +29278,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014565,
             "updated_at": 1791699033368,
@@ -29077,6 +29349,7 @@
             "component": null,
             "component_id": "4ed07acb-9075-436e-a909-ec9ffdb875b8",
             "parent_id": "project-1790694014546-a372ew3tb",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014585,
             "updated_at": 1791699033368,
@@ -29147,6 +29420,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": null,
+            "child_count": 1,
             "iteration_label": null,
             "created_at": 1790694014599,
             "updated_at": "2026-09-29 15:00:14",
@@ -29211,6 +29485,7 @@
             "component": null,
             "component_id": "cbfe9fb9-1898-4d65-b08c-72aaddb91f62",
             "parent_id": "project-1790694014598-97qz29gjk",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014613,
             "updated_at": "2026-09-29 15:00:14",
@@ -29279,6 +29554,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": null,
+            "child_count": 3,
             "iteration_label": null,
             "created_at": 1790694014631,
             "updated_at": "2026-09-29 15:00:14",
@@ -29328,8 +29604,9 @@
               }
             ],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
-              "NO_ITERATION_NUMBER"
+              "NO_NAMED_DEV",
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -29356,6 +29633,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014653,
             "updated_at": 1790694424723,
@@ -29402,9 +29680,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -29431,6 +29710,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014671,
             "updated_at": 1790695649277,
@@ -29488,9 +29768,10 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
           },
           {
@@ -29517,6 +29798,7 @@
             "component": null,
             "component_id": "19ebb042-90cb-4283-8ab2-e9bcb2c9b476",
             "parent_id": "project-1790694014631-fs9ly50bv",
+            "child_count": 0,
             "iteration_label": null,
             "created_at": 1790694014690,
             "updated_at": 1790695134398,
@@ -29563,21 +29845,88 @@
             "primary_dev": null,
             "tags": [],
             "lifecycle_warnings": [
-              "NO_DEV_DEMAND",
+              "NO_NAMED_DEV",
               "DESIGN_NOT_BACKFILLED",
-              "NO_ITERATION_NUMBER"
+              "NO_ITERATION_NUMBER",
+              "NO_ITERATION"
             ]
+          },
+          {
+            "id": "project-1794533827866-69sdhrcrp",
+            "seq_number": 51,
+            "iteration_id": null,
+            "name": "用户登录改造",
+            "description": "SR123456 用户登录改造",
+            "priority": 3,
+            "project_type_id": "0a1bb90f-62dc-4779-b78a-eb686789b79e",
+            "project_sub_type_id": "30f5e4a9-be36-489d-ab25-8dec2194dd89",
+            "location_id": null,
+            "owner_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+            "current_phase_id": null,
+            "aspiration_start": null,
+            "aspiration_finish": null,
+            "include_in_demand": 1,
+            "data_restrictions": null,
+            "external_id": null,
+            "lifecycle_state": "pending_rat",
+            "external_number": "SR123456",
+            "product_version": null,
+            "release_version": null,
+            "component": null,
+            "component_id": null,
+            "parent_id": null,
+            "child_count": 0,
+            "iteration_label": null,
+            "created_at": "2026-11-13T01:37:07.866Z",
+            "updated_at": "2026-11-13T01:37:07.866Z",
+            "location_name": null,
+            "project_type_name": "需求交付",
+            "project_type_color_code": "#000000",
+            "project_sub_type_name": "标准需求",
+            "owner_name": "李后端",
+            "current_phase_name": null,
+            "start_date": null,
+            "end_date": null,
+            "design_deadline": null,
+            "staffing_summary": {
+              "design": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              },
+              "dev": {
+                "named": 0,
+                "pool": 0,
+                "named_detail": []
+              }
+            },
+            "estimation_summary": null,
+            "iteration": null,
+            "design_estimates": null,
+            "se_assignment": null,
+            "mde_assignment": null,
+            "iter_start_date": null,
+            "iter_end_date": null,
+            "primary_dev_name": null,
+            "primary_dev_end": null,
+            "mde_person_name": null,
+            "se_estimate_pm": null,
+            "se_pct": null,
+            "primary_dev": null,
+            "tags": [],
+            "lifecycle_warnings": []
           }
         ],
         "pagination": {
           "page": 1,
           "limit": 500,
-          "total": 47,
+          "total": 48,
           "totalPages": 1,
           "hasNextPage": false,
-          "hasPrevPage": false
+          "hasPrevPage": false,
+          "has_more": false
         },
-        "requestId": "46233836-d8ea-4ec7-b849-ee76dd04c431"
+        "requestId": "895becf4-dc1c-4b18-96f5-1e2123c0fe98"
       }
     },
     "/api/reporting/demand?startDate=2023-01-01&endDate=2027-09-30": {
@@ -36435,6 +36784,7 @@
           "component": null,
           "component_id": null,
           "parent_id": null,
+          "child_count": 0,
           "iteration_label": null,
           "created_at": 1789912193028,
           "updated_at": 1789923020489,
@@ -36526,7 +36876,7 @@
               "end_date": "2026-12-31",
               "notes": "问题单预留(占位 30%,按月校准)",
               "created_at": 1789912193288,
-              "updated_at": 1789912193288,
+              "updated_at": 1792197614697,
               "computed_start_date": "2026-10-01",
               "computed_end_date": "2026-12-31",
               "assignment_type": "scenario",
@@ -36534,6 +36884,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "王开发",
               "role_name": "开发"
             },
@@ -36557,6 +36908,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "李后端",
               "role_name": "开发"
             },
@@ -36580,6 +36932,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "张前端",
               "role_name": "开发"
             },
@@ -36603,6 +36956,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "赵全栈",
               "role_name": "开发"
             },
@@ -36626,6 +36980,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "钱后端",
               "role_name": "开发"
             },
@@ -36649,6 +37004,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "孙前端",
               "role_name": "开发"
             },
@@ -36672,6 +37028,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "周开发",
               "role_name": "开发"
             },
@@ -36695,6 +37052,7 @@
               "scenario_name": "基线",
               "scenario_type": "baseline",
               "status": "active",
+              "version": 1,
               "person_name": "吴开发",
               "role_name": "开发"
             }
@@ -36703,7 +37061,7 @@
           "planners": [],
           "lifecycle_warnings": []
         },
-        "requestId": "862d4c70-831a-4fce-91c0-04b4d59dd57c"
+        "requestId": "09f9cc07-7dbf-47ee-a22e-f8574e87b52c"
       }
     },
     "/api/demands/project/project-1789912193028-uo604tadh": {

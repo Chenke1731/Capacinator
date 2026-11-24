@@ -8,11 +8,11 @@
  * 分属两个文件、无编译期关联——本守卫把耦合变成断言。
  *
  * 批 2C 泛化：name def 从 186 提到 236(内容地板)，单条深梯(≤190)不再覆盖
- * 默认档；但挤压梯是两级——≤240 浅梯管 chip/SR 注记收缩(默认 236 恒命中)，
- * ≤190 深梯管 name-text 70 底与 +AR 存活(用户收窄时接管)。不变量从
- * "单梯触发线 ≥ 轨宽"泛化为"族内最大触发线 ≥ 最大默认轨宽"；
- * 基础层 `.requirements-name-text { min-width: 70px }` 是无条件地板,
- * 一并断言(实测:默认 236/238 下 +AR 恒 24px,chip 由浅梯收 24)。
+ * 默认档；但挤压梯是两级——≤240 浅梯管 SR 注记收缩(默认 236 恒命中；名称格的
+ * 提醒小字 2026-11-25 已移除,不再占名称格),≤190 深梯管 name-text 70 底与 +AR
+ * 存活(用户收窄时接管)。不变量从"单梯触发线 ≥ 轨宽"泛化为"族内最大触发线 ≥
+ * 最大默认轨宽"；基础层 `.requirements-name-text { min-width: 70px }` 是无条件
+ * 地板,一并断言(实测:默认 236/238 下 +AR 恒 24px)。
  *
  * 变异自证：删浅梯(240 档)或把触发线降到 <max(def) → 必红;
  * 摘掉 name-text 基础 min-width → 必红。
@@ -29,7 +29,6 @@ const appCss = readFileSync(path.resolve('client/src/App.css'), 'utf8');
 const LADDER_FAMILY = [
   '.requirements-name-text',
   '.req-tags-inline',
-  '.lifecycle-warn-chip',
   '.req-sr-note'
 ];
 
@@ -68,6 +67,6 @@ describe('name squeeze-ladder × default track width coupling (EXP-NEW)', () => 
   test('守卫锚点自检：两个源文件仍含被解析的标记（防重构后静默失效）', () => {
     expect(columnsSrc).toMatch(/key:\s*'name',\s*def:\s*\[\d+,\s*\d+,\s*\d+\]/);
     expect(appCss).toMatch(/@container[^{]*\{[\s\S]*?\.requirements-name-text/);
-    expect(appCss).toMatch(/@container[^{]*\{[\s\S]*?\.lifecycle-warn-chip/);
+    expect(appCss).toMatch(/@container[^{]*\{[\s\S]*?\.req-sr-note/);
   });
 });

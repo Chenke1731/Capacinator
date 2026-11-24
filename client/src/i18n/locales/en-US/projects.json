@@ -333,23 +333,6 @@
       "ASSIGN_AFTER_DELIVERY": "Primary dev window ends after the iteration window",
       "SE_WONT_MAKE_IT": "SE effort exceeds available capacity before iteration start"
     },
-    "warningShort": {
-      "NO_DEV_DEMAND": "no pool",
-      "NO_NAMED_DEV": "no named dev",
-      "NO_LOC_ESTIMATE": "unest.",
-      "NO_DESIGN_ESTIMATE": "no rough est.",
-      "DESIGN_NOT_BACKFILLED": "design unbackfilled",
-      "DELIVERED_NOT_BACKFILLED": "unbackfilled",
-      "GENERIC": "warn",
-      "NO_ITERATION_NUMBER": "Missing No.",
-      "NO_ITERATION": "no iteration",
-      "ITER_RHYTHM_MISMATCH": "Rhythm",
-      "ITER_OVER_DEADLINE": "Overdue",
-      "ITER_ENDED_UNDONE": "Stale iter",
-      "DEV_NO_MDE": "No MDE",
-      "ASSIGN_AFTER_DELIVERY": "Late staffing",
-      "SE_WONT_MAKE_IT": "SE too late"
-    },
     "numberLabel": "Number",
     "advanceHint": "Advance to {{to}}",
     "warningImpact": {
@@ -465,7 +448,7 @@
     "arCount": "{{count}} AR",
     "decompose": "Decompose into AR",
     "decomposeInto": "Will be created as an AR of \"{{name}}\"",
-    "colNumber": "External No.",
+    "colNumber": "Requirement No.",
     "filterSubtype": "Subtype",
     "srToggleHint": "Expand/collapse decomposed ARs",
     "emptyFiltered": "No matching items — adjust or clear the filters",
@@ -477,7 +460,7 @@
     "colMde": "MDE",
     "colPrimary": "Lead dev",
     "colHints": {
-      "number": "External number (SR/AR, for reconciliation); CAP-# is an internal id",
+      "number": "Requirement number (SR/AR, produced after SE analysis and decomposition; a requirement cannot start without it); CAP-# is an internal id",
       "kloc": "Code size (KLOC). Σ=sum of children; !=own estimate differs from child total — see row details",
       "effort": "Effort in person-months (PM). Σ/! as in KLOC",
       "se": "SE effort (person-months); Σ=sum of children",
@@ -486,6 +469,12 @@
       "iter": "Iteration window (start~end); SR rows show the child span",
       "priority": "P1–P5 priority; ·N=rank within the same P group",
       "primary": "Named developer staffing with allocation percentage; window in the row details"
+    },
+    "gaps": {
+      "decompose": "To decompose",
+      "staffing": "To staff",
+      "estimate": "To estimate",
+      "iteration": "To schedule"
     },
     "arCountNote": "({{count}} AR)",
     "colIteration": "Iteration",
@@ -540,8 +529,8 @@
   "version": {
     "productTitle": "Product version, click to edit (e.g. B)",
     "releaseTitle": "Release version, click to edit (e.g. 26.RP4)",
-    "productPlaceholder": "unset",
-    "releasePlaceholder": "—"
+    "productPlaceholder": "e.g. B",
+    "releasePlaceholder": "e.g. 26.RP4"
   },
   "cellSave": {
     "failed": "{{field}} was not saved: {{reason}}"
@@ -585,7 +574,6 @@
     "hint": "Click to set component",
     "title": "Component",
     "searchPlaceholder": "Type or pick a component…",
-    "none": "—",
     "empty": "No components yet — type to create",
     "clear": "Clear component",
     "fieldLabel": "Component"
@@ -619,8 +607,9 @@
     }
   },
   "number": {
-    "placeholder": "SR/AR No.",
-    "hint": "Click to fill the number (SR-26-012 / AR-2026-101; annotation, not a gate)"
+    "placeholder": "Requirement No.",
+    "hint": "Click to fill the requirement number (e.g. SR-26-012 / AR-2026-101; a requirement cannot start without it)",
+    "keepWhenStarted": "A started requirement must keep its requirement number: change it instead of clearing it"
   },
   "refCode": {
     "hint": "Reference code — click to copy; paste into the board search to locate"
@@ -673,7 +662,7 @@
     "riskOverdueHint": "Planned completion is past the reference date and the item is not delivered/cancelled",
     "primaryHeadcount": "{{count}} primary dev(s)",
     "fieldName": {
-      "number": "Number",
+      "number": "Requirement No.",
       "component": "Component",
       "kloc": "KLOC",
       "effort": "Effort (PM)",
@@ -695,7 +684,7 @@
     "pendingEstimate": "To estimate",
     "pendingEstimateHint": "Missing LOC or design estimate for the current state (server warnings)",
     "pendingStaffing": "To staff",
-    "pendingStaffingHint": "SE/MDE estimate without an assignment, dev side without primary staff, or no open pool demand",
+    "pendingStaffingHint": "SE/MDE estimate without an assignment, scheduled without a headcount placeholder, or started without a named developer",
     "hasConflict": "Has conflicts",
     "hasConflictHint": "An assignee is over-allocated (server calculation, relative to availability)",
     "overdue": "Schedule overdue",
@@ -716,7 +705,6 @@
     "pickHint": "Assign {{role}}",
     "srTooltip": "{{role}} staffing comes from child rows: {{persons}}",
     "titleSuffix": " staffing",
-    "unassigned": "Unassigned",
     "pmLabel": "Effort",
     "pmUnit": "pm",
     "seWindow": "Window: today → {{end}} (iteration start), {{days}} workdays left",

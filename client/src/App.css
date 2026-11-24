@@ -1586,12 +1586,8 @@ input[type="checkbox"] {
 /* 人员名保全;时间窗口段允许收缩省略——flex:none 会让内容直溢出按钮盒
    搭到操作列(2026-09-23 接手验收: verify:site 碰撞×2 的真溢出项) */
 .req-primary-person, .req-role-person, .req-role-pm { flex: none; }
-/* I21a/F-01: 未派人但有估算时，值后面跟"未派"标记（不再是 —） */
-.req-role-unassigned {
-  font-size: var(--b-fs-meta);
-  color: var(--text-tertiary);
-  flex: none;
-}
+/* I21a/F-01: 未派人但有估算时，值后面跟一条短横线（2026-11-25 空格记号统一，原"未派"二字；
+   短横线本体见 .req-empty-dash） */
 .req-primary-window {
   flex: 0 1 auto;
   min-width: 0;
@@ -2405,16 +2401,15 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 .requirements-row:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent)); }
-.requirements-row--warned { box-shadow: inset 3px 0 0 var(--status-warning-border); }
-.requirements-row--warned:hover { background: color-mix(in srgb, var(--status-warning-border) 7.000000000000001%, transparent); }
+/* 行左侧的警示竖条（.requirements-row--warned）已删（2026-11-25 用户裁决）：它和名称格的
+   提醒小字同源，是一行里同一件事的第二次出现；现在缺什么标在缺的那一格（.req-gap），
+   有问题标在状态旁（.req-risk-icon）。 */
 /* 打开就地编辑气泡的那一行（2026-11-22，用户选"高亮所属行"）：气泡约 180×209，
    会压住相邻 5 行的同类单元格——给所属行描一圈内描边，任何位置都能看出"这个列表
    是哪一行的"。特异性 (0,3,0)：压过 plain / SR / child 各行的 :hover（同为行类
-   +一个类，源序在后）——打开期间这个状态不随指针或行族变化。底色很淡，不占 warned 行
-   左侧色条用的 box-shadow。
-   I33（2026-11-24）描边改画在 ::after 的边框上：outline 画在 box-shadow 之上，在带左侧
-   警示色条的行里会压住色条的外半边（紫色细线骑在橙色色条上）。::after 在 warned 行上让开
-   色条（left = 3px 色条 + 1.5px 间距）。::after 绝对定位，所以所属行要 position: relative
+   +一个类，源序在后）——打开期间这个状态不随指针或行族变化。底色很淡。
+   I33（2026-11-24）描边画在 ::after 的边框上而不是 outline：outline 会盖住行里的
+   其它绘制。::after 绝对定位，所以所属行要 position: relative
    （行内没有绝对定位的后代、气泡走 portal，不受影响）。 */
 .requirements-row.requirements-row[data-popover-owner] {
   position: relative;
@@ -2427,7 +2422,6 @@ input[type="checkbox"] {
   border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent);
   pointer-events: none;
 }
-.requirements-row.requirements-row[data-popover-owner].requirements-row--warned::after { left: 4.5px; }
 /* 深色行底与主色更接近：55% 只有约 2:1，提高到 85%（约 3:1）；浅色保持克制。 */
 [data-theme='dark'] .requirements-row.requirements-row[data-popover-owner]::after {
   border-color: color-mix(in srgb, var(--primary) 85%, transparent);
@@ -2848,8 +2842,6 @@ body.req-col-dragging * {
    240 阈值维持,不放宽。 */
 @container (max-width: 240px) {
   .req-sr-note { display: none; }
-  /* 22→24(2026-10-21): U17 后是 button,命中档 ≥24 接管;title 保全文不变 */
-  .lifecycle-warn-chip { max-width: 24px; overflow: hidden; }
 }
 /* 挤压阶梯第二级(2026-10-11 跨列裁切族·名称列;2026-11-15 复审修正:
    触发线保持 ≤190——它守护的是 +AR 分解钮 24px 存活(裁切=0px 即门禁红,
@@ -3223,7 +3215,6 @@ body.req-col-dragging * {
   flex: none;
 }
 .projects-board .lifecycle-cell-badges > * { flex: none; }
-.projects-board .requirements-name .lifecycle-warn-chip { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none; margin: 0 2px; }
 /* 死线内联可让位: 状态列极限组合下截断(有 tooltip 全文),不再溢出压人力列 */
 .lifecycle-deadline--inline {
   font-size: var(--b-fs-meta);
@@ -3234,29 +3225,43 @@ body.req-col-dragging * {
   text-overflow: ellipsis;
 }
 .lifecycle-deadline--inline.lifecycle-deadline--overdue { color: var(--status-warning-text); font-weight: 500; }
-.projects-board .lifecycle-warn-chip {
-  border: none;
-  background: none; /* 2026-09-23 名称格降噪: 去底色块,琥珀文字+前缀点 */
+/* 空格子的两种样子（2026-11-25 用户裁决）——取代"— / 未投入 / 未排迭代 / 未排 / 未派"
+   五种写法,也取代名称格的提醒小字与行左侧竖条(提醒各归其位: 缺什么标在缺的那一格)。
+   - .req-empty-dash 空着: 一条淡短横线,不写字(现在还不要求填)。
+   - .req-gap 这一步该有、却还没有: 橙色空位写明待办(待分解/待安排/待估算/待挂迭代)。
+   两者都画在格子原来的按钮里,点空位 = 点这个格子,打开原来的编辑入口。
+   命中档位: 空位本体高 24(≥24 档);短横线本身只有 14×2,命中与可见性靠两条规则:
+   (a) 只有短横线的按钮至少 24×24;(b) 它的文字色就是短横线的颜色(currentColor),
+   统一取 --text-muted(浅色 4.5:1、深色 7.2:1)——更淡的混色过不了 3:1,按钮在
+   页面状态检查里会被判成"看不见的控件"。 */
+.req-empty-dash {
+  flex: none;
+  align-self: center;
+  display: block;
+}
+.req-empty-dash--after { margin-left: 6px; }
+.requirements-row button:has(> .req-empty-dash:only-child) {
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--text-muted);
+}
+.req-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  min-height: 24px;
+  padding: 0 6px 0 7px;
+  border-radius: var(--b-r-sm);
+  border: 1px dashed color-mix(in srgb, var(--status-warning-border) 78%, transparent);
+  background: color-mix(in srgb, var(--status-warning-border) 13%, transparent);
   color: var(--status-warning-text);
   font-size: var(--b-fs-meta);
-  font-weight: 400;
-  padding: 0;
-  margin-left: 2px;
-  /* U17(2026-10-18): span→button(点击打开问题面板,键盘可达)——补控件复位。
-     命中档(2026-10-21): 板级 button reset(0,1,1) 压掉默认尺寸,文字行高
-     只剩 17px——补 min-height 24(同行 req-kloc/req-tag 均已 24,行高已兜底;
-     不设 min-width,防反杀 @container 窄列 22px 截断降级梯子) */
-  min-height: 24px;
-  font-family: inherit;
-  cursor: pointer;
-  text-align: left;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
 }
-[data-theme='dark'] .projects-board .lifecycle-warn-chip { color: var(--status-warning-text); }
-.projects-board .lifecycle-warn-chip::before {
-  content: '·';
-  font-weight: 700;
-  margin-right: 1px;
-}
+.req-gap svg { flex: none; }
 
 /* ============================================================
    问题单台 / 事项台
@@ -3353,7 +3358,6 @@ body.req-col-dragging * {
 [data-theme='light'] .projects-board .lifecycle-state-badge--in_iteration { color: var(--status-success-text); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--delivered { color: var(--text-secondary); }
 [data-theme='light'] .projects-board .lifecycle-state-badge--cancelled { color: var(--status-danger-text); }
-[data-theme='light'] .projects-board .lifecycle-warn-chip { color: var(--status-warning-text); }
 [data-theme='light'] .projects-board .lifecycle-deadline--inline.lifecycle-deadline--overdue { color: var(--status-warning-text); }
 [data-theme='light'] .projects-board .lifecycle-quick-btn { color: var(--status-info-text); background: var(--status-info-soft); }
 [data-theme='light'] .projects-board .lifecycle-quick-btn:hover { background: var(--status-info-soft); }

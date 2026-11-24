@@ -21,11 +21,6 @@ export const TASK_VIEW_IDS = [
 
 export type TaskViewId = (typeof TASK_VIEW_IDS)[number];
 
-/** 开发侧"该有人"状态: scheduled/in_iteration(配人义务随排期发生——
- *  backlog 是已知排队,不因没派主投入立案;与 LifecycleService 的
- *  NO_DEV_DEMAND 告警门(scheduled||in_iteration)同集,口径一致) */
-const DEV_SIDE_STATES = ['scheduled', 'in_iteration'];
-
 export function taskViewPredicate(view: TaskViewId, p: unknown): boolean {
   const row = (p ?? {}) as Record<string, any>;
   const warnings: string[] = Array.isArray(row.lifecycle_warnings) ? row.lifecycle_warnings : [];
@@ -36,10 +31,12 @@ export function taskViewPredicate(view: TaskViewId, p: unknown): boolean {
     case 'pendingEstimate':
       return warnings.includes('NO_LOC_ESTIMATE') || warnings.includes('NO_DESIGN_ESTIMATE');
     case 'pendingStaffing': {
+      // 与服务端提醒、与行内"待安排"橙色空位同一口径(2026-11-25 用户裁决):
+      // 已排序缺人数占位(NO_DEV_DEMAND)、已启动缺实名投入(NO_NAMED_DEV)、SE/MDE 有估算没派人。
+      // 已排序不因"没有实名投入"立案——已排序只是开发节奏已定,人可以晚一步落实。
       const de = row.design_estimates ?? {};
       const designGap = (Number(de.se) > 0 && !row.se_assignment) || (Number(de.mde) > 0 && !row.mde_assignment);
-      const devGap = DEV_SIDE_STATES.includes(row.lifecycle_state) && !row.primary_dev;
-      return designGap || devGap || warnings.includes('NO_DEV_DEMAND');
+      return designGap || warnings.includes('NO_DEV_DEMAND') || warnings.includes('NO_NAMED_DEV');
     }
     case 'hasConflict':
       // 只认服务端统一计算结果(相对可用率超载档);标志缺失≠无冲突成立

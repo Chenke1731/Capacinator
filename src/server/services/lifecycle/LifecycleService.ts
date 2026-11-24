@@ -217,6 +217,15 @@ export class LifecycleService {
         }
 
         case 'in_iteration': {
+          // 需求编号门禁(2026-11-25 用户裁决:"没有这个需求编号禁止进入迭代开发阶段")。
+          // 这是"人掌握流程、系统只提醒"之下唯一的硬门槛: 需求编号由 SE 分析、分解后产生,
+          // 是落地开发的前提。页面在编号缺失时把"已启动"置灰, 这里是不依赖页面的兜底。
+          if (!String(project.external_number ?? '').trim()) {
+            throw new LifecycleError(
+              'requirement number is missing: decompose the requirement before it can start',
+              409
+            );
+          }
           if (input.iteration_id != null && String(input.iteration_id).trim() !== '') {
             // 迭代结构化选择(吸收 iteration_label 手填,设计 §9): 写挂接+注记事件。
             // 不存在的迭代显式 400(四口径统一 3/4,2026-10-13 全库审计: 原先
@@ -321,9 +330,14 @@ export class LifecycleService {
 
     const update: Record<string, any> = { updated_at: this.db.fn.now() };
     if (fields.external_number !== undefined) {
-      update.external_number = fields.external_number != null && String(fields.external_number).trim() !== ''
+      const nextNumber = fields.external_number != null && String(fields.external_number).trim() !== ''
         ? String(fields.external_number).trim()
         : null;
+      // 已启动的需求必须保留需求编号(2026-11-25 用户裁决): 可以改成别的编号,不能清空
+      if (nextNumber === null && project.lifecycle_state === 'in_iteration') {
+        throw new LifecycleError('a started requirement must keep its requirement number', 409);
+      }
+      update.external_number = nextNumber;
     }
     if (fields.iteration_label !== undefined) {
       update.iteration_label = fields.iteration_label != null && String(fields.iteration_label).trim() !== ''
@@ -350,8 +364,13 @@ export class LifecycleService {
    * Returns machine codes; the client maps them to localized text.
    *
    * Codes:
-   *  - NO_DEV_DEMAND     scheduled/in_iteration without open dev pool or
-   *                      active dev assignment — capacity not locked
+   *  - NO_DEV_DEMAND     scheduled without an open dev pool or an active dev
+   *                      assignment — capacity not locked. 已排序只要求"有人数
+   *                      占位或实名投入"(2026-11-25 用户裁决: 已排序 = 开发节奏已定,
+   *                      可能还没落实到具体开发人员)
+   *  - NO_NAMED_DEV      in_iteration without an active dev-side assignment — a
+   *                      started item must name who does the work; a pool
+   *                      placeholder alone does not count (2026-11-25 用户裁决)
    *  - NO_LOC_ESTIMATE   scheduled/in_iteration without an LOC estimation
    *  - NO_DESIGN_ESTIMATE designing without a rough design estimate
    *  - DESIGN_NOT_BACKFILLED dev-side state, design estimate exists but the
@@ -364,10 +383,12 @@ export class LifecycleService {
    *  - DEV_NO_MDE primary dev assigned but no MDE pairing (B5)
    *  - ASSIGN_AFTER_DELIVERY primary dev window ends after iteration (B5 遗留)
    *  - SE_WONT_MAKE_IT SE estimate exceeds capacity before iteration start (B5 遗留)
-   *  - NO_ITERATION_NUMBER in_iteration without an external number — the
-   *                      item entered iteration but its SR/AR number was
-   *                      never filled (2026-09-22 混排裁决: 告警盯编号非空,
-   *                      不区分 SR/AR — 前缀自述粒度)
+   *  - NO_ITERATION_NUMBER scheduled/in_iteration without a requirement number.
+   *                      前缀自述粒度(SR/AR 同待,2026-09-22 混排裁决)。需求编号是 SE
+   *                      分析、分解后才有的,所以从已排序起就提醒(2026-11-25 用户裁决);
+   *                      进入已启动时它是硬门槛,见 transition
+   *  - NO_ITERATION      in_iteration without an attached iteration (2026-11-25
+   *                      用户裁决: 这种情况一般不该存在,提醒即可)
    */
   async computeWarnings(projectId: string): Promise<string[]> {
     const project = await this.db('projects').where('id', projectId).first();
@@ -382,6 +403,7 @@ export class LifecycleService {
     for (const id of projectIds) {
       inputs.set(id, {
         hasOpenDevDemand: false,
+        hasNamedDev: false,
         hasDesignEstimate: false,
         designBackfilled: false,
         hasLocEstimate: false,
@@ -412,8 +434,13 @@ export class LifecycleService {
       const withDemand = new Set(
         [...poolRows, ...spaRows, ...paRows].map((r: any) => r.project_id)
       );
+      // 实名投入 = 开发侧有"在职的分配"(池占位不算)
+      const withNamed = new Set(
+        [...spaRows, ...paRows].map((r: any) => r.project_id)
+      );
       for (const id of projectIds) {
         if (withDemand.has(id)) inputs.get(id).hasOpenDevDemand = true;
+        if (withNamed.has(id)) inputs.get(id).hasNamedDev = true;
       }
     }
 
@@ -458,8 +485,12 @@ export class LifecycleService {
     const warnings: string[] = [];
     const devSide = ['backlog', 'scheduled', 'in_iteration'].includes(state);
 
-    if ((state === 'scheduled' || state === 'in_iteration') && !i.hasOpenDevDemand) {
+    // 已排序只要求"有人数占位或实名投入"; 已启动必须落实到具体的人(2026-11-25 用户裁决)
+    if (state === 'scheduled' && !i.hasOpenDevDemand) {
       warnings.push('NO_DEV_DEMAND');
+    }
+    if (state === 'in_iteration' && !i.hasNamedDev) {
+      warnings.push('NO_NAMED_DEV');
     }
     if ((state === 'scheduled' || state === 'in_iteration') && !i.hasLocEstimate) {
       warnings.push('NO_LOC_ESTIMATE');
@@ -473,8 +504,17 @@ export class LifecycleService {
     if (state === 'delivered' && i.hasLocEstimate && !i.locBackfilled) {
       warnings.push('DELIVERED_NOT_BACKFILLED');
     }
-    if (state === 'in_iteration' && !String(project.external_number ?? '').trim()) {
+    // 需求编号是 SE 分析、分解后才有的: 从已排序起就提醒(进入已启动是硬门槛,见 transition)
+    if ((state === 'scheduled' || state === 'in_iteration') && !String(project.external_number ?? '').trim()) {
       warnings.push('NO_ITERATION_NUMBER');
+    }
+    // 已启动必须挂在迭代上。只看需求自身的字段(挂接 id / 旧文本 / 已 join 的窗口):
+    // 列表与详情路径上,窗口由控制器在算告警之后才挂到行上,不能只依赖它
+    const attached = project.iteration_id
+      || String(project.iteration_label ?? '').trim()
+      || (project.iter_start_date && project.iter_end_date);
+    if (state === 'in_iteration' && !attached) {
+      warnings.push('NO_ITERATION');
     }
     // ── 迭代域告警(B5,设计 §8;迭代窗口由控制器 join 到行上,无则跳过) ──
     const iterStart = project.iter_start_date ?? null;

@@ -1149,6 +1149,19 @@ export class ProjectsController extends BaseController {
         }
         sanitizedData.iteration_id = iterId;
       }
+      // 需求编号(2026-11-25 用户裁决): 去空白,空白即清空。已启动的需求可以改成别的编号、
+      // 不能清空——与 LifecycleService.updateFields 同一口径(两个写入口不得一个放行一个拒绝)
+      if ('external_number' in sanitizedData) {
+        const nextNumber = String(sanitizedData.external_number ?? '').trim() || null;
+        if (nextNumber === null && currentProject.lifecycle_state === 'in_iteration') {
+          res.status(409).json({
+            error: 'Conflict',
+            message: 'a started requirement must keep its requirement number: change it instead of clearing it'
+          });
+          return null;
+        }
+        sanitizedData.external_number = nextNumber;
+      }
       // se/mde 粗估分量: 看板就地编辑走 update 端点,服务端映射到最新设计
       // 粗估记录(无则创建,总量=分量和;实施日志 D3/D5)——非列载荷,从原始
       // body 读(白名单 pick 已自然丢弃,不再需要 delete)

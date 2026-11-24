@@ -17,6 +17,8 @@
     "notFoundShort": "Not Found",
     "iterationNotFound": "Iteration not found",
     "iterationAggregateReadOnly": "Iteration cannot be set on a requirement with child items (aggregate is read-only)",
+    "requirementNumberMissing": "requirement number is missing: decompose the requirement before it can start",
+    "startedRequirementKeepsNumber": "a started requirement must keep its requirement number",
     "noFileUploaded": "No file uploaded",
     "selectExcelFile": "Please select an Excel file to upload",
     "excelFileType": "File must be an Excel file (.xlsx or .xls)",

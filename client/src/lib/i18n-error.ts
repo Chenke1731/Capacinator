@@ -62,6 +62,15 @@ const EXACT_ENTRIES: ExactEntry[] = [
     en: 'Iteration cannot be set on a requirement with child items (aggregate is read-only)',
     key: 'errors:messages.iterationAggregateReadOnly',
   },
+  // 需求编号门禁(2026-11-25): LifecycleService.transition / updateFields 的两条拒绝
+  {
+    en: 'requirement number is missing: decompose the requirement before it can start',
+    key: 'errors:messages.requirementNumberMissing',
+  },
+  {
+    en: 'a started requirement must keep its requirement number',
+    key: 'errors:messages.startedRequirementKeepsNumber',
+  },
 ];
 
 /** Server resource names appearing in "<Resource> not found" messages. */

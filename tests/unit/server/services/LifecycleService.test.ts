@@ -80,6 +80,8 @@ describe('LifecycleService (in-memory SQLite)', () => {
 
   test('in_iteration with unknown iteration_id is rejected, not silently swallowed (2026-10-13 四口径统一)', async () => {
     await seedProject('p-iter-bad', 'scheduled');
+    // 需求编号门禁(2026-11-25): 没有编号进不了已启动——先给编号,才轮到迭代校验
+    await db('projects').where('id', 'p-iter-bad').update({ external_number: 'SR-1' });
     await expect(
       service.transition({ projectId: 'p-iter-bad', to: 'in_iteration', iteration_id: 'no-such-iteration' } as any)
     ).rejects.toThrow(/iteration .* not found/);
@@ -90,6 +92,7 @@ describe('LifecycleService (in-memory SQLite)', () => {
   test('in_iteration with a real iteration attaches it', async () => {
     await db('iterations').insert({ id: 'iter-ok', name: 'ITER-OK', start_date: '2026-11-01', end_date: '2026-11-30' });
     await seedProject('p-iter-ok', 'scheduled');
+    await db('projects').where('id', 'p-iter-ok').update({ external_number: 'SR-2' }); // 需求编号门禁
     const r = await service.transition({ projectId: 'p-iter-ok', to: 'in_iteration', iteration_id: 'iter-ok' } as any);
     expect(r.project.iteration_id).toBe('iter-ok');
     expect((await db('projects').where('id', 'p-iter-ok').first()).lifecycle_state).toBe('in_iteration');
@@ -150,6 +153,74 @@ describe('LifecycleService (in-memory SQLite)', () => {
   test('non-iteration states never warn NO_ITERATION_NUMBER', async () => {
     await seedProject('p1', 'backlog');
     expect(await service.computeWarnings('p1')).not.toContain('NO_ITERATION_NUMBER');
+  });
+
+  test('需求编号从已排序起就提醒;已启动必须有实名投入、必须挂迭代(2026-11-25 用户裁决)', async () => {
+    // 已排序 + 没有编号: 提醒待分解(进入已启动才是硬门槛)
+    await seedProject('p-sched', 'scheduled');
+    const scheduled = await service.computeWarnings('p-sched');
+    expect(scheduled).toEqual(expect.arrayContaining(['NO_ITERATION_NUMBER', 'NO_DEV_DEMAND']));
+    expect(scheduled).not.toContain('NO_NAMED_DEV');
+
+    // 已启动 + 只有池占位: 没有实名投入(池不算),也没挂迭代、没编号
+    await seedProject('p-started', 'in_iteration');
+    await db('project_pool_demands').insert({ id: 'pool-s', project_id: 'p-started', role_id: DEV_ROLE, headcount: 2, status: 'open' });
+    let started = await service.computeWarnings('p-started');
+    expect(started).toEqual(expect.arrayContaining(['NO_NAMED_DEV', 'NO_ITERATION', 'NO_ITERATION_NUMBER']));
+    // 已启动的缺口由 NO_NAMED_DEV 表达,不与 NO_DEV_DEMAND 重复报
+    expect(started).not.toContain('NO_DEV_DEMAND');
+
+    // 有实名分配、有编号、挂上迭代: 三条都消
+    await db('scenario_project_assignments').insert({ id: 'a-named', project_id: 'p-started', role_id: DEV_ROLE, status: 'active' });
+    await db('projects').where('id', 'p-started').update({ external_number: 'SR-2', iteration_id: 'iter-x' });
+    started = await service.computeWarnings('p-started');
+    expect(started).not.toContain('NO_NAMED_DEV');
+    expect(started).not.toContain('NO_ITERATION');
+    expect(started).not.toContain('NO_ITERATION_NUMBER');
+
+    // 已排序 + 有编号: 不再提醒
+    await db('projects').where('id', 'p-sched').update({ external_number: 'SR-3' });
+    expect(await service.computeWarnings('p-sched')).not.toContain('NO_ITERATION_NUMBER');
+  });
+
+  test('已排序不要求实名投入: 池占位即可(已排序 = 开发节奏已定,可能还没落实到具体开发人员)', async () => {
+    await seedProject('p-sched-pool', 'scheduled');
+    await db('project_pool_demands').insert({ id: 'pool-p', project_id: 'p-sched-pool', role_id: DEV_ROLE, headcount: 1, status: 'open' });
+    const warnings = await service.computeWarnings('p-sched-pool');
+    expect(warnings).not.toContain('NO_DEV_DEMAND');
+    expect(warnings).not.toContain('NO_NAMED_DEV');
+  });
+
+  test('没有需求编号不能进入已启动——"只提醒不拦截"之下唯一的硬门槛;其余流转照旧(2026-11-25 用户裁决)', async () => {
+    await seedProject('p-gate', 'scheduled');
+    await expect(
+      service.transition({ projectId: 'p-gate', to: 'in_iteration' } as any)
+    ).rejects.toMatchObject({ message: expect.stringMatching(/requirement number is missing/), statusCode: 409 });
+    expect((await db('projects').where('id', 'p-gate').first()).lifecycle_state).toBe('scheduled');
+
+    // 没有编号照样能退回设计、再回到已排序: 门禁只守"进入已启动"这一步
+    await service.transition({ projectId: 'p-gate', to: 'designing' });
+    await service.transition({ projectId: 'p-gate', to: 'scheduled' });
+
+    // 有编号后放行
+    await service.updateFields('p-gate', { external_number: 'SR-9' });
+    const started = await service.transition({ projectId: 'p-gate', to: 'in_iteration' });
+    expect(started.project.lifecycle_state).toBe('in_iteration');
+  });
+
+  test('已启动之后需求编号可以改、不能清空(2026-11-25 用户裁决)', async () => {
+    await seedProject('p-num', 'in_iteration');
+    await db('projects').where('id', 'p-num').update({ external_number: 'SR-1' });
+    await service.updateFields('p-num', { external_number: 'SR-2' });
+    expect((await db('projects').where('id', 'p-num').first()).external_number).toBe('SR-2');
+    await expect(service.updateFields('p-num', { external_number: '  ' })).rejects.toMatchObject({ statusCode: 409 });
+    expect((await db('projects').where('id', 'p-num').first()).external_number).toBe('SR-2');
+
+    // 还没启动的需求仍可清空
+    await seedProject('p-num-2', 'scheduled');
+    await db('projects').where('id', 'p-num-2').update({ external_number: 'SR-3' });
+    await service.updateFields('p-num-2', { external_number: null });
+    expect((await db('projects').where('id', 'p-num-2').first()).external_number).toBeNull();
   });
 
   test('rejects projects without a lifecycle (standing items)', async () => {

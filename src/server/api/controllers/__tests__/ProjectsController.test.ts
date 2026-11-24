@@ -567,6 +567,39 @@ describe('ProjectsController', () => {
         })
       );
     });
+
+    // 需求编号(2026-11-25 用户裁决): 已启动的需求可以改编号、不能清空;与 LifecycleService.updateFields 同一口径
+    it('rejects clearing the requirement number of a started requirement with 409', async () => {
+      mockReq.params.id = 'project-1';
+      mockReq.body = { external_number: '   ' };
+
+      mockDb._queueFirstResult({ id: 'project-1', lifecycle_state: 'in_iteration', external_number: 'SR-1' });
+
+      await controller.update(mockReq, mockRes);
+      await flushPromises();
+
+      expect(mockRes.status).toHaveBeenCalledWith(409);
+      expect(mockRes.json).toHaveBeenCalledWith(
+        expect.objectContaining({ error: 'Conflict', message: expect.stringContaining('requirement number') })
+      );
+      expect(mockDb.update).not.toHaveBeenCalled();
+    });
+
+    it('trims the requirement number and stores blank as null when the requirement is not started', async () => {
+      mockReq.params.id = 'project-2';
+      mockReq.body = { external_number: '  SR-2  ' };
+
+      const current = { id: 'project-2', lifecycle_state: 'scheduled', external_number: 'SR-1' };
+      const updated = { ...current, external_number: 'SR-2' };
+      mockDb._queueFirstResult(current);
+      mockDb._queueFirstResult(updated);
+
+      await controller.update(mockReq, mockRes);
+      await flushPromises();
+
+      expect(mockRes.status).not.toHaveBeenCalledWith(409);
+      expect(mockDb.update).toHaveBeenCalledWith(expect.objectContaining({ external_number: 'SR-2' }));
+    });
   });
 
   describe('delete - Delete Project', () => {

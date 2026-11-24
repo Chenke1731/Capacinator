@@ -484,7 +484,7 @@ note: 把一条废弃样式登记进白名单，等于给自己安排了一次"�
 
 ```yaml exp
 id: EXP-040
-source: incident/2026-11-24-native-select-arrow（用户截图：需求工具栏六个筛选下拉的箭头紧贴右边框。实测 Chromium 根字号 20px 下箭头右缘距边框内侧 1px、文字距左边框 10px；同类"浏览器画箭头"的下拉主页面有 52 个。改为全局自绘箭头时，既有规则里的 background / padding 简写把新箭头图和右侧留位清掉；追查发现导入页 .import-container .form-select 的 background 简写早已把 .form-select 自带的箭头清没——该页下拉一直没有箭头，无人发现）
+source: incident/2026-11-24-native-select-arrow（用户截图：需求工具栏六个筛选下拉的箭头紧贴右边框。实测 Chromium 下箭头右缘距边框内侧约 2px（16px 与 20px 根字号下相同，用户截图上约 1.7px），文字距左边框约 10px；同批首轮探针曾报"20px 下 1px、16px 下 3px"，是量法有误（参考点与阈值不一致、未过变异自证），该数字已被带进提交说明，以本条为准；同类"浏览器画箭头"的下拉主页面有 52 个。改为全局自绘箭头时，既有规则里的 background / padding 简写把新箭头图和右侧留位清掉；追查发现导入页 .import-container .form-select 的 background 简写早已把 .form-select 自带的箭头清没——该页下拉一直没有箭头，无人发现）
 class: 下拉规则里的 CSS 简写×清掉别处写好的长写
 mechanism_slice: select-scoped-rule × css-shorthand × longhand-erase（background-image / padding-right）
 disposition: GUARD

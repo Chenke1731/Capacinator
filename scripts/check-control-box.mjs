@@ -9,7 +9,8 @@
  * 断言（每条对应一个故障假设，自证里各有一份"注入必红"）：
  *  C1 文字装得下：可见的原生下拉内容盒 ≥ 字形高度；全部文字录入类控件内容盒 ≥ 行高
  *     （不依赖声明来源：CSS / Tailwind 高度类 / 内联 style 一视同仁——静态规则 14 只扫 .css）。
- *  C2 同排等高：筛选行内 输入框 / 下拉 / 按钮 高度一致（±1px，两档都量）。
+ *  C2 同排等高：筛选行内 输入框 / 下拉 / 按钮 高度一致（±1px，两档都量）；表格操作列
+ *     （同一行单元格内）的直接子按钮高度一致——图标钮不随字号长，会比旁边的文字钮矮一截。
  *  C3 标准字号不回退：16px 档筛选行控件高 40px。
  *  C4 焦点环带不压内容：页签面板左右边缘内侧 1px、沿全高每 6px 做命中测试，栈顶是交互元素
  *     或含直接文字即 FAIL（面板键盘焦点框画在边缘内侧 2px）。下边缘不查（滚动内容在那里被裁是正常的）。
@@ -49,6 +50,8 @@ const INJECT = {
   regress: '.report-filters select { height: 44px !important; min-height: 44px !important; }',
   // C6：面板的键盘焦点框被拿掉
   noKbRing: '.unified-tab-content:focus-visible { outline: none !important; }',
+  // C2（操作列）：人员页的图标钮退回"只有一个 14px 图标"的高度（2026-11-24 评审附带观察的形态）
+  iconShort: '.people-page .btn.quick-action-icon::after { display: none !important; } .people-page .btn.quick-action-icon { font-size: 0.75rem !important; }',
 };
 
 /** 找一个肯定不是交互元素的点（顶栏左侧的时间显示区），用来进入"鼠标操作"模式。 */
@@ -130,6 +133,20 @@ async function measure({ browser, auth, url, root, inject = [] }) {
         if (!hs.length) continue;
         rowHeights.push(...hs);
         if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 1) bad.push(`C2 筛选行控件不等高 [${[...new Set(hs.map((h) => h.toFixed(1)))].join(', ')}]px`);
+      }
+      // C2（操作列）：表格行内同一个容器里的直接子按钮。只看表格行，表头的图标钮 + 文字钮
+      // 组合另有自己的尺寸约定。
+      const actionSeen = new Set();
+      for (const cell of document.querySelectorAll('tr *, [role="row"] *')) {
+        if (!shown(cell) || cell.querySelector('tr, [role="row"]')) continue;
+        const btns = [...cell.children].filter((e) => /^(BUTTON|A)$/.test(e.tagName) && shown(e) && (e.tagName === 'BUTTON' || e.classList.contains('btn')));
+        if (btns.length < 2) continue;
+        const hs = btns.map((e) => e.getBoundingClientRect().height);
+        if (Math.max(...hs) - Math.min(...hs) <= 1) continue;
+        const key = `${cell.tagName.toLowerCase()}.${String(cell.className).split(/\s+/).slice(0, 2).join('.')}`;
+        if (actionSeen.has(key)) continue;
+        actionSeen.add(key);
+        bad.push(`C2 操作列按钮不等高 ${key} [${[...new Set(hs.map((h) => h.toFixed(1)))].join(', ')}]px`);
       }
       return { bad, rowHeights, textControls: seen };
     });
@@ -249,20 +266,26 @@ let failed = 0;
 try {
   if (SELFTEST) {
     const reports = (root, inject) => ({ url: '/reports', root, inject });
+    // 干净样本覆盖每条断言的"负空间"：报表页有筛选行 / 页签面板 / 图表 / 贴边页头，
+    // 人员页有表格操作列（4 颗钮一格）——只放一个页面时，操作列断言里的笔误
+    // （Math.min 漏了展开符，相等也判不等）在自证里是绿的（2026-11-24 实录）。
     const cases = [
-      { name: '干净页面', job: reports(20), mustRed: [], mustGreen: true },
+      { name: '干净页面（报表 + 人员）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }], mustRed: [], mustGreen: true },
       { name: '下拉高度钉回 40px + 页头贴边 + 面板 :focus 画环', job: reports(20, [INJECT.clip, INJECT.flush, INJECT.ring]), mustRed: ['C1', 'C2', 'C4', 'C5'] },
       { name: '标准字号下筛选行 44px', job: reports(16, [INJECT.regress]), mustRed: ['C3'] },
       { name: '面板键盘焦点框被拿掉', job: reports(20, [INJECT.noKbRing]), mustRed: ['C6'] },
+      { name: '操作列图标钮退回 24px', job: { url: '/people', root: 16, inject: [INJECT.iconShort] }, mustRed: ['C2 操作列按钮不等高'] },
     ];
-    const { results } = await runJobs(browser, auth, cases.map((c) => c.job));
-    cases.forEach((c, i) => {
-      const { bad } = results[i];
+    const flat = cases.flatMap((c) => (c.jobs ?? [c.job]).map((job) => ({ case: c, job })));
+    const { results } = await runJobs(browser, auth, flat.map((f) => f.job));
+    cases.forEach((c) => {
+      const mine = flat.filter((f) => f.case === c).map((f) => results[flat.indexOf(f)]);
+      const bad = mine.flatMap((r) => r.bad);
       const missing = c.mustRed.filter((k) => !bad.some((d) => d.startsWith(k)));
       const ok = c.mustGreen ? bad.length === 0 : missing.length === 0;
       if (!ok) failed++;
       console.log(`${ok ? 'PASS' : 'FAIL'} 自证「${c.name}」：${bad.length} 条${missing.length ? `，缺 ${missing.join('、')}` : ''}`);
-      for (const b of bad) console.log(`     ${b}`);
+      for (const b of [...new Set(bad)]) console.log(`     ${b}`);
     });
     console.log(failed ? 'SELF-TEST FAIL: check-control-box 检测器失灵' : 'SELF-TEST PASS: check-control-box（干净 0 条；C1–C6 注入逐条必红）');
   } else {

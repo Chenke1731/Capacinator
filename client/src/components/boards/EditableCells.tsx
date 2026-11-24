@@ -282,7 +282,9 @@ export function TagsCell({
      Q1+Q5 联立: 标签治理(只放正交属性)后常态 1-2 枚全量可见,超出折叠 +N
      (点击 +N 即达全量编辑弹层,不止 title) */
   return (
-    <span ref={pop.anchorRef} className="req-tags-inline" onClick={(e) => e.stopPropagation()}>
+    /* data-fit-min：列宽菜单"自适应列宽"量名称格时，这一块按下限（只留加号钮）计——
+       标签是弹性内容，列越宽露出越多；按全量计会把名称列一路撑到上限 */
+    <span ref={pop.anchorRef} className="req-tags-inline" data-fit-min onClick={(e) => e.stopPropagation()}>
       {/* 裁切下沉(2026-10-11 L2 裁决): chips 子容器吸收收窄压力,+/铅笔为
           直接子项永不入裁切——曾整容器 overflow:hidden 把加号钮裁到可见宽 0 */}
       <span className="req-tags-chips">

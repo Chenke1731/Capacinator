@@ -436,15 +436,11 @@
                   "pool": 0,
                   "named_detail": [
                     {
-                      "name": "孙前端",
+                      "name": "王开发",
                       "fte": 0.3
                     },
                     {
                       "name": "李后端",
-                      "fte": 0.3
-                    },
-                    {
-                      "name": "王开发",
                       "fte": 0.3
                     },
                     {
@@ -456,11 +452,15 @@
                       "fte": 0.3
                     },
                     {
-                      "name": "周开发",
+                      "name": "钱后端",
                       "fte": 0.3
                     },
                     {
-                      "name": "钱后端",
+                      "name": "孙前端",
+                      "fte": 0.3
+                    },
+                    {
+                      "name": "周开发",
                       "fte": 0.3
                     },
                     {
@@ -490,7 +490,59 @@
                   "color": "#f59e0b"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "508cb6ed-28a0-44f5-a175-909d5cf798dd",
+                  "person_name": "王开发",
+                  "role_names": "开发",
+                  "allocation_pct": 30,
+                  "person_total_pct": 265,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "5b734589-1c45-4b20-b380-2af910cd583b",
+                  "person_name": "张前端",
+                  "role_names": "开发",
+                  "allocation_pct": 30,
+                  "person_total_pct": 226,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "0a5ea5e3-5eca-4394-9d07-6ee317d46308",
+                  "person_name": "孙前端",
+                  "role_names": "开发",
+                  "allocation_pct": 30,
+                  "person_total_pct": 195,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+                  "person_name": "李后端",
+                  "role_names": "开发",
+                  "allocation_pct": 30,
+                  "person_total_pct": 155,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "916509a7-3fc3-40ca-9d18-5a7d9ca7fafb",
+                  "person_name": "钱后端",
+                  "role_names": "开发",
+                  "allocation_pct": 30,
+                  "person_total_pct": 135,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "751627bd-825f-4929-be3a-df2222e078c0",
+                  "person_name": "赵全栈",
+                  "role_names": "开发",
+                  "allocation_pct": 30,
+                  "person_total_pct": 115,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1789912193067-yja6vt8ku",
@@ -527,15 +579,11 @@
                   "pool": 0,
                   "named_detail": [
                     {
-                      "name": "孙前端",
+                      "name": "王开发",
                       "fte": 0.25
                     },
                     {
                       "name": "李后端",
-                      "fte": 0.25
-                    },
-                    {
-                      "name": "王开发",
                       "fte": 0.25
                     },
                     {
@@ -547,11 +595,15 @@
                       "fte": 0.25
                     },
                     {
-                      "name": "周开发",
+                      "name": "钱后端",
                       "fte": 0.25
                     },
                     {
-                      "name": "钱后端",
+                      "name": "孙前端",
+                      "fte": 0.25
+                    },
+                    {
+                      "name": "周开发",
                       "fte": 0.25
                     },
                     {
@@ -587,7 +639,67 @@
                   "color": "#f59e0b"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "508cb6ed-28a0-44f5-a175-909d5cf798dd",
+                  "person_name": "王开发",
+                  "role_names": "开发",
+                  "allocation_pct": 25,
+                  "person_total_pct": 265,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "5b734589-1c45-4b20-b380-2af910cd583b",
+                  "person_name": "张前端",
+                  "role_names": "开发",
+                  "allocation_pct": 25,
+                  "person_total_pct": 226,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "0a5ea5e3-5eca-4394-9d07-6ee317d46308",
+                  "person_name": "孙前端",
+                  "role_names": "开发",
+                  "allocation_pct": 25,
+                  "person_total_pct": 195,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+                  "person_name": "李后端",
+                  "role_names": "开发",
+                  "allocation_pct": 25,
+                  "person_total_pct": 155,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "916509a7-3fc3-40ca-9d18-5a7d9ca7fafb",
+                  "person_name": "钱后端",
+                  "role_names": "开发",
+                  "allocation_pct": 25,
+                  "person_total_pct": 135,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "bfce427c-5d2a-4cb2-b532-0005fc834016",
+                  "person_name": "沈设计",
+                  "role_names": "SE",
+                  "allocation_pct": 25,
+                  "person_total_pct": 124,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "751627bd-825f-4929-be3a-df2222e078c0",
+                  "person_name": "赵全栈",
+                  "role_names": "开发",
+                  "allocation_pct": 25,
+                  "person_total_pct": 115,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1789912193111-zikdnz8c5",
@@ -660,7 +772,27 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "508cb6ed-28a0-44f5-a175-909d5cf798dd",
+                  "person_name": "王开发",
+                  "role_names": "开发",
+                  "allocation_pct": 40,
+                  "person_total_pct": 265,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+                  "person_name": "李后端",
+                  "role_names": "开发",
+                  "allocation_pct": 50,
+                  "person_total_pct": 155,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1789912193228-89aoh4wyx",
@@ -678,7 +810,7 @@
               "lifecycle_state": "pending_rat",
               "product_version": null,
               "release_version": null,
-              "iteration_id": null,
+              "iteration_id": "iter-2026-11",
               "owner_id": null,
               "owner_name": null,
               "staffing_summary": {
@@ -694,15 +826,20 @@
                 }
               },
               "estimation_summary": null,
-              "iteration": null,
+              "iteration": {
+                "id": "iter-2026-11",
+                "name": "门户项目11月迭代",
+                "start_date": "2026-11-01",
+                "end_date": "2026-11-30"
+              },
               "design_estimates": {
                 "se": 0.2,
                 "mde": 0.2
               },
               "se_assignment": null,
               "mde_assignment": null,
-              "iter_start_date": null,
-              "iter_end_date": null,
+              "iter_start_date": "2026-11-01",
+              "iter_end_date": "2026-11-30",
               "primary_dev_name": null,
               "primary_dev_end": null,
               "mde_person_name": null,
@@ -716,7 +853,13 @@
                   "color": "#f59e0b"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": true,
+              "planned_finish": "2026-11-19",
+              "overdue_days": 5,
+              "overdue_reference_date": "2026-11-24"
             },
             {
               "id": "project-1790060477097-ukqzb62ls",
@@ -734,27 +877,27 @@
               "lifecycle_state": "backlog",
               "product_version": "B130",
               "release_version": "26.RP4",
-              "iteration_id": "iter-2026-11",
+              "iteration_id": null,
               "owner_id": null,
               "owner_name": null,
               "staffing_summary": {
                 "design": {
-                  "named": 0.27,
+                  "named": 0.3,
                   "pool": 0,
                   "named_detail": [
                     {
                       "name": "沈设计",
-                      "fte": 0.27
+                      "fte": 0.3
                     }
                   ]
                 },
                 "dev": {
-                  "named": 1.3,
+                  "named": 0.9,
                   "pool": 0,
                   "named_detail": [
                     {
                       "name": "王开发",
-                      "fte": 1
+                      "fte": 0.6
                     },
                     {
                       "name": "赵设计",
@@ -768,12 +911,7 @@
                 "pm": 0.6,
                 "pm_overridden": false
               },
-              "iteration": {
-                "id": "iter-2026-11",
-                "name": "门户项目11月迭代",
-                "start_date": "2026-11-01",
-                "end_date": "2026-11-30"
-              },
+              "iteration": null,
               "design_estimates": {
                 "se": 0.3,
                 "mde": 0.3
@@ -781,9 +919,9 @@
               "se_assignment": {
                 "id": "spa-3ac71370-660f-486d-9147-916177151eb2",
                 "person_name": "沈设计",
-                "allocation_pct": 27,
+                "allocation_pct": 30,
                 "start_date": "2026-09-29",
-                "end_date": "2026-11-01"
+                "end_date": "2026-11-03"
               },
               "mde_assignment": {
                 "id": "spa-f7daead9-b230-40f7-99c8-3309a9c485a4",
@@ -792,13 +930,13 @@
                 "start_date": "2026-11-01",
                 "end_date": "2026-11-30"
               },
-              "iter_start_date": "2026-11-01",
-              "iter_end_date": "2026-11-30",
+              "iter_start_date": null,
+              "iter_end_date": null,
               "primary_dev_name": null,
               "primary_dev_end": null,
               "mde_person_name": "赵设计",
               "se_estimate_pm": 0.3,
-              "se_pct": 27,
+              "se_pct": 30,
               "primary_dev": null,
               "tags": [
                 {
@@ -809,7 +947,30 @@
               ],
               "lifecycle_warnings": [
                 "DESIGN_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "508cb6ed-28a0-44f5-a175-909d5cf798dd",
+                  "person_name": "王开发",
+                  "role_names": "开发",
+                  "allocation_pct": 60,
+                  "person_total_pct": 265,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "demo-mde-person-0001",
+                  "person_name": "赵设计",
+                  "role_names": "MDE",
+                  "allocation_pct": 30,
+                  "person_total_pct": 120,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": true,
+              "planned_finish": "2026-11-21",
+              "overdue_days": 3,
+              "overdue_reference_date": "2026-11-24"
             },
             {
               "id": "project-1789912193169-c7bg4iere",
@@ -904,7 +1065,27 @@
               "lifecycle_warnings": [
                 "DESIGN_NOT_BACKFILLED",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "5b734589-1c45-4b20-b380-2af910cd583b",
+                  "person_name": "张前端",
+                  "role_names": "开发",
+                  "allocation_pct": 31,
+                  "person_total_pct": 226,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "demo-mde-person-0001",
+                  "person_name": "赵设计",
+                  "role_names": "MDE",
+                  "allocation_pct": 50,
+                  "person_total_pct": 120,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790060477017-ye4faipsv",
@@ -937,65 +1118,9 @@
                   ]
                 },
                 "dev": {
-                  "named": 9.4,
+                  "named": 1,
                   "pool": 0.5,
                   "named_detail": [
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
-                    {
-                      "name": "孙前端",
-                      "fte": 0.6
-                    },
                     {
                       "name": "孙前端",
                       "fte": 0.6
@@ -1038,19 +1163,12 @@
               },
               "iter_start_date": "2026-11-01",
               "iter_end_date": "2026-11-30",
-              "primary_dev_name": "孙前端",
-              "primary_dev_end": "2026-11-30",
+              "primary_dev_name": null,
+              "primary_dev_end": null,
               "mde_person_name": "赵设计",
               "se_estimate_pm": 0.2,
               "se_pct": 18,
-              "primary_dev": {
-                "id": "31643bce-2c8b-4ee4-b25f-dd5cd839e928",
-                "person_name": "孙前端",
-                "role_name": "开发",
-                "allocation_pct": 60,
-                "start_date": "2026-11-01",
-                "end_date": "2026-11-30"
-              },
+              "primary_dev": null,
               "tags": [
                 {
                   "id": 1,
@@ -1060,7 +1178,30 @@
               ],
               "lifecycle_warnings": [
                 "DESIGN_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "0a5ea5e3-5eca-4394-9d07-6ee317d46308",
+                  "person_name": "孙前端",
+                  "role_names": "开发",
+                  "allocation_pct": 60,
+                  "person_total_pct": 195,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "demo-mde-person-0001",
+                  "person_name": "赵设计",
+                  "role_names": "MDE",
+                  "allocation_pct": 40,
+                  "person_total_pct": 120,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": true,
+              "planned_finish": "2026-11-21",
+              "overdue_days": 3,
+              "overdue_reference_date": "2026-11-24"
             },
             {
               "id": "project-1790694013842-u2z7lkm56",
@@ -1119,7 +1260,10 @@
               ],
               "lifecycle_warnings": [
                 "DELIVERED_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694013868-ymwi17yfl",
@@ -1172,7 +1316,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "DELIVERED_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694013889-psif6rt61",
@@ -1231,7 +1378,10 @@
               ],
               "lifecycle_warnings": [
                 "DELIVERED_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694013929-orrkqmguf",
@@ -1284,7 +1434,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "DELIVERED_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694013954-7ze17jl8m",
@@ -1307,22 +1460,22 @@
               "owner_name": null,
               "staffing_summary": {
                 "design": {
-                  "named": 0.25,
+                  "named": 0.35,
                   "pool": 0,
                   "named_detail": [
                     {
                       "name": "陈主管",
-                      "fte": 0.25
+                      "fte": 0.35
                     }
                   ]
                 },
                 "dev": {
-                  "named": 0.4,
+                  "named": 0.35,
                   "pool": 0,
                   "named_detail": [
                     {
                       "name": "沈设计",
-                      "fte": 0.4
+                      "fte": 0.35
                     }
                   ]
                 }
@@ -1337,14 +1490,14 @@
               "se_assignment": {
                 "id": "spa-74a919e4-094e-46e6-ac7b-a08759205891",
                 "person_name": "陈主管",
-                "allocation_pct": 25,
+                "allocation_pct": 35,
                 "start_date": "2026-11-01",
                 "end_date": "2026-12-31"
               },
               "mde_assignment": {
                 "id": "spa-35b3aa88-378e-47e8-9b45-39d656efda3a",
                 "person_name": "沈设计",
-                "allocation_pct": 40,
+                "allocation_pct": 35,
                 "start_date": "2026-11-01",
                 "end_date": "2026-12-31"
               },
@@ -1354,13 +1507,25 @@
               "primary_dev_end": null,
               "mde_person_name": "沈设计",
               "se_estimate_pm": null,
-              "se_pct": 25,
+              "se_pct": 35,
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "bfce427c-5d2a-4cb2-b532-0005fc834016",
+                  "person_name": "沈设计",
+                  "role_names": "MDE",
+                  "allocation_pct": 35,
+                  "person_total_pct": 124,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694013979-gkpm4by7f",
@@ -1383,9 +1548,14 @@
               "owner_name": null,
               "staffing_summary": {
                 "design": {
-                  "named": 0,
+                  "named": 0.2,
                   "pool": 0,
-                  "named_detail": []
+                  "named_detail": [
+                    {
+                      "name": "韩架构",
+                      "fte": 0.2
+                    }
+                  ]
                 },
                 "dev": {
                   "named": 0.5,
@@ -1401,7 +1571,13 @@
               "estimation_summary": null,
               "iteration": null,
               "design_estimates": null,
-              "se_assignment": null,
+              "se_assignment": {
+                "id": "spa-fbed59eb-d2a3-4498-beca-826d14d15208",
+                "person_name": "韩架构",
+                "allocation_pct": 20,
+                "start_date": null,
+                "end_date": null
+              },
               "mde_assignment": {
                 "id": "spa-fea05c14-1800-4c61-aad1-212b5fb8f332",
                 "person_name": "王开发",
@@ -1415,7 +1591,7 @@
               "primary_dev_end": null,
               "mde_person_name": "王开发",
               "se_estimate_pm": null,
-              "se_pct": null,
+              "se_pct": 20,
               "primary_dev": null,
               "tags": [
                 {
@@ -1433,7 +1609,19 @@
                 "NO_DEV_DEMAND",
                 "NO_LOC_ESTIMATE",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "508cb6ed-28a0-44f5-a175-909d5cf798dd",
+                  "person_name": "王开发",
+                  "role_names": "MDE",
+                  "allocation_pct": 50,
+                  "person_total_pct": 265,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694013993-bb3wwwvkj",
@@ -1509,7 +1697,27 @@
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "5b734589-1c45-4b20-b380-2af910cd583b",
+                  "person_name": "张前端",
+                  "role_names": "MDE",
+                  "allocation_pct": 60,
+                  "person_total_pct": 226,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+                  "person_name": "李后端",
+                  "role_names": "SE",
+                  "allocation_pct": 50,
+                  "person_total_pct": 155,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014019-1y6e4vxci",
@@ -1585,7 +1793,27 @@
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "916509a7-3fc3-40ca-9d18-5a7d9ca7fafb",
+                  "person_name": "钱后端",
+                  "role_names": "MDE",
+                  "allocation_pct": 80,
+                  "person_total_pct": 135,
+                  "availability_pct": 100
+                },
+                {
+                  "person_id": "751627bd-825f-4929-be3a-df2222e078c0",
+                  "person_name": "赵全栈",
+                  "role_names": "SE",
+                  "allocation_pct": 60,
+                  "person_total_pct": 115,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014038-vuhkmral2",
@@ -1666,7 +1894,19 @@
               ],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "0a5ea5e3-5eca-4394-9d07-6ee317d46308",
+                  "person_name": "孙前端",
+                  "role_names": "SE",
+                  "allocation_pct": 80,
+                  "person_total_pct": 195,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014063-an6gkmpqp",
@@ -1730,7 +1970,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014087-fe34n5zua",
@@ -1805,7 +2048,19 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "bfce427c-5d2a-4cb2-b532-0005fc834016",
+                  "person_name": "沈设计",
+                  "role_names": "MDE",
+                  "allocation_pct": 50,
+                  "person_total_pct": 124,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014107-p97skcjpo",
@@ -1855,8 +2110,8 @@
                 "id": "spa-3778a26f-4e5e-4859-8a03-9f3282de3b5e",
                 "person_name": "王开发",
                 "allocation_pct": 60,
-                "start_date": "2026-11-01",
-                "end_date": "2026-12-31"
+                "start_date": "2027-02-01",
+                "end_date": "2027-03-31"
               },
               "iter_start_date": null,
               "iter_end_date": null,
@@ -1869,7 +2124,19 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "508cb6ed-28a0-44f5-a175-909d5cf798dd",
+                  "person_name": "王开发",
+                  "role_names": "MDE",
+                  "allocation_pct": 60,
+                  "person_total_pct": 265,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014151-pude04pdr",
@@ -1916,7 +2183,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014167-6noen19c1",
@@ -1967,7 +2237,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014201-7r1vbzy7c",
@@ -2049,7 +2322,19 @@
                   "color": "#0072B2"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "5b734589-1c45-4b20-b380-2af910cd583b",
+                  "person_name": "张前端",
+                  "role_names": "MDE",
+                  "allocation_pct": 80,
+                  "person_total_pct": 226,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014224-09yef9xmo",
@@ -2102,7 +2387,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DESIGN_ESTIMATE"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014249-gjwmgqpip",
@@ -2155,7 +2443,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DESIGN_ESTIMATE"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014270-rzywrg6q4",
@@ -2208,7 +2499,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DESIGN_ESTIMATE"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014298-bllwjazch",
@@ -2255,7 +2549,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014312-bxkkj4u6i",
@@ -2302,7 +2599,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014326-jkou6ch8b",
@@ -2355,7 +2655,10 @@
                   "color": "#3b82f6"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014340-wo5uqs89z",
@@ -2402,7 +2705,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014354-jp0sk21ms",
@@ -2449,7 +2755,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014368-iad1v7rpk",
@@ -2502,7 +2811,10 @@
                   "color": "#0072B2"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014383-chwk5ng5r",
@@ -2549,7 +2861,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014410-k6oj9f13n",
@@ -2602,7 +2917,10 @@
                   "color": "#3b82f6"
                 }
               ],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014425-pu7v9148a",
@@ -2649,7 +2967,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014439-n8yeqkxqo",
@@ -2702,7 +3023,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014488-vxw9a34j7",
@@ -2759,7 +3083,10 @@
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND",
                 "DESIGN_NOT_BACKFILLED"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014508-m51earbno",
@@ -2812,7 +3139,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014527-u2yz8lpd9",
@@ -2865,7 +3195,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014546-a372ew3tb",
@@ -2888,9 +3221,14 @@
               "owner_name": null,
               "staffing_summary": {
                 "design": {
-                  "named": 0,
+                  "named": 0.2,
                   "pool": 0,
-                  "named_detail": []
+                  "named_detail": [
+                    {
+                      "name": "韩架构",
+                      "fte": 0.2
+                    }
+                  ]
                 },
                 "dev": {
                   "named": 0,
@@ -2905,7 +3243,13 @@
               },
               "iteration": null,
               "design_estimates": null,
-              "se_assignment": null,
+              "se_assignment": {
+                "id": "spa-b3f51263-10c3-415a-9495-90dc190acd29",
+                "person_name": "韩架构",
+                "allocation_pct": 20,
+                "start_date": "2026-11-07",
+                "end_date": "2026-11-28"
+              },
               "mde_assignment": null,
               "iter_start_date": null,
               "iter_end_date": null,
@@ -2913,12 +3257,15 @@
               "primary_dev_end": null,
               "mde_person_name": null,
               "se_estimate_pm": null,
-              "se_pct": null,
+              "se_pct": 20,
               "primary_dev": null,
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DESIGN_ESTIMATE"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014564-hqsgiqgw7",
@@ -2971,7 +3318,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DESIGN_ESTIMATE"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014584-pb105713u",
@@ -3024,7 +3374,10 @@
               "tags": [],
               "lifecycle_warnings": [
                 "NO_DESIGN_ESTIMATE"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014598-97qz29gjk",
@@ -3071,7 +3424,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014612-pubsoy3pm",
@@ -3122,7 +3478,10 @@
               "se_pct": null,
               "primary_dev": null,
               "tags": [],
-              "lifecycle_warnings": []
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014631-fs9ly50bv",
@@ -3182,7 +3541,10 @@
               "lifecycle_warnings": [
                 "NO_DEV_DEMAND",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014652-pgm60a6si",
@@ -3240,7 +3602,10 @@
                 "NO_DEV_DEMAND",
                 "DESIGN_NOT_BACKFILLED",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014671-c6nxtvai0",
@@ -3309,7 +3674,19 @@
                 "NO_DEV_DEMAND",
                 "DESIGN_NOT_BACKFILLED",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": true,
+              "conflict_people": [
+                {
+                  "person_id": "bfce427c-5d2a-4cb2-b532-0005fc834016",
+                  "person_name": "沈设计",
+                  "role_names": "SE",
+                  "allocation_pct": 14,
+                  "person_total_pct": 124,
+                  "availability_pct": 100
+                }
+              ],
+              "is_overdue": false
             },
             {
               "id": "project-1790694014690-jfdsazpkx",
@@ -3367,12 +3744,67 @@
                 "NO_DEV_DEMAND",
                 "DESIGN_NOT_BACKFILLED",
                 "NO_ITERATION_NUMBER"
-              ]
+              ],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
+            },
+            {
+              "id": "project-1794533827866-69sdhrcrp",
+              "name": "用户登录改造",
+              "seq_number": 51,
+              "external_number": "SR123456",
+              "priority": 3,
+              "parent_id": null,
+              "project_type_id": "0a1bb90f-62dc-4779-b78a-eb686789b79e",
+              "project_type_name": "需求交付",
+              "project_type_color_code": "#000000",
+              "project_sub_type_name": "标准需求",
+              "component_id": null,
+              "component": null,
+              "lifecycle_state": "pending_rat",
+              "product_version": null,
+              "release_version": null,
+              "iteration_id": null,
+              "owner_id": "264666e2-469e-433a-ae7d-efee94dedf65",
+              "owner_name": "李后端",
+              "staffing_summary": {
+                "design": {
+                  "named": 0,
+                  "pool": 0,
+                  "named_detail": []
+                },
+                "dev": {
+                  "named": 0,
+                  "pool": 0,
+                  "named_detail": []
+                }
+              },
+              "estimation_summary": null,
+              "iteration": null,
+              "design_estimates": null,
+              "se_assignment": null,
+              "mde_assignment": null,
+              "iter_start_date": null,
+              "iter_end_date": null,
+              "primary_dev_name": null,
+              "primary_dev_end": null,
+              "mde_person_name": null,
+              "se_estimate_pm": null,
+              "se_pct": null,
+              "primary_dev": null,
+              "tags": [],
+              "lifecycle_warnings": [],
+              "has_conflict": false,
+              "conflict_people": [],
+              "is_overdue": false
             }
           ],
-          "total": 47
+          "total": 48,
+          "overdue_total": 3,
+          "overdue_reference_date": "2026-11-24"
         },
-        "requestId": "41bbd8cf-f8b5-49ab-ae68-57948deeff46"
+        "requestId": "06025b30-886a-4964-9a9d-a5b27a8f78c5"
       }
     },
     "/api/phases": {

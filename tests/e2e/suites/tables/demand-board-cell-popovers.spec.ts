@@ -110,8 +110,8 @@ test.describe('Demand board cell popovers', () => {
       // row is marked each time.
       const first = (await openCell(authenticatedPage, cellFor())).popoverBox;
       await expect(rowFor()).toHaveAttribute('data-popover-owner', '');
-      // "Marked" must mean visibly marked: an outline whose colour is
-      // transparent or whose width is zero still reports outline-style: solid.
+      // "Marked" must mean visibly marked: a frame whose colour is transparent or
+      // whose width is zero still reports a solid border style.
       const mark = await rowFor().evaluate((el) => {
         const parse = (value: string) => {
           const rgba = value.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
@@ -140,17 +140,27 @@ test.describe('Demand board cell popovers', () => {
         const paintedPage = over(page, white);
         const rowBg = parse(cs.backgroundColor) ?? { ...white, a: 1 };
         const paintedRow = over(rowBg, paintedPage);
-        const outline = parse(cs.outlineColor);
+        // The mark is a border on the row's ::after (it has to make room for the warning bar
+        // some rows carry on their left edge; an outline would be painted on top of that bar).
+        const frame = getComputedStyle(el, '::after');
+        const outline = parse(frame.borderTopColor);
         const ring = outline ? over(outline, paintedRow) : null;
         return {
-          width: parseFloat(cs.outlineWidth),
+          width: parseFloat(frame.borderTopWidth),
           alpha: outline?.a ?? 0,
           contrast: ring ? ratio(ring, paintedRow) : 0,
+          insets: { left: parseFloat(frame.left), top: parseFloat(frame.top), right: parseFloat(frame.right), bottom: parseFloat(frame.bottom) },
+          warned: el.classList.contains('requirements-row--warned'),
         };
       });
       expect(mark.width).toBeGreaterThanOrEqual(1);
       expect(mark.alpha).toBeGreaterThanOrEqual(0.3);
       expect(mark.contrast).toBeGreaterThanOrEqual(2);
+      // The frame hugs the row; on a warned row it starts after the 3px bar instead of across it.
+      expect(Math.abs(mark.insets.left - (mark.warned ? 4.5 : 1.5))).toBeLessThanOrEqual(0.01);
+      for (const side of ['top', 'right', 'bottom'] as const) {
+        expect(Math.abs(mark.insets[side] - 1.5)).toBeLessThanOrEqual(0.01);
+      }
       await authenticatedPage.keyboard.press('Escape');
       await expect(authenticatedPage.locator(POPOVER)).toBeHidden();
       await expect(rowFor()).not.toHaveAttribute('data-popover-owner');

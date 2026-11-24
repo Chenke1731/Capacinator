@@ -2330,6 +2330,11 @@ input[type="checkbox"] {
   border-radius: var(--b-r-card);
   overflow: hidden;
 }
+/* I33(2026-11-24) 首尾行焦点框的余量：行内按钮 32px 高，键盘焦点框向外伸 4px，行里只留得下
+   3.5–4px。表格已滚到头时滚动边距帮不上——首行按钮的焦点框上沿被吸顶表头压住半像素，
+   末行子行的焦点框贴着表格底边。在滚动内容的首尾各留 3px（与 SR 组头行自带的 3px 行间
+   留白相同）。上边距不能用 padding：行是相对本容器绝对定位的，padding 推不动它们。 */
+.requirements-virtual-body { margin-top: 3px; margin-bottom: 3px; }
 
 /* 批 3I: 表头单行+右侧为拖拽 grip 让位 8px(旧宽度=文字宽,标签贴住手柄);
    选择列豁免——其 24px 勾选框命中盒会被 overflow 裁到 18px(states 实测) */
@@ -2381,17 +2386,30 @@ input[type="checkbox"] {
 /* 打开就地编辑气泡的那一行（2026-11-22，用户选"高亮所属行"）：气泡约 180×209，
    会压住相邻 5 行的同类单元格——给所属行描一圈内描边，任何位置都能看出"这个列表
    是哪一行的"。特异性 (0,3,0)：压过 plain / SR / child 各行的 :hover（同为行类
-   +一个类，源序在后）——打开期间这个状态不随指针或行族变化。用 outline（不参
-   与布局），底色很淡，不占 warned 行左侧色条用的 box-shadow。 */
+   +一个类，源序在后）——打开期间这个状态不随指针或行族变化。底色很淡，不占 warned 行
+   左侧色条用的 box-shadow。
+   I33（2026-11-24）描边改画在 ::after 的边框上：outline 画在 box-shadow 之上，在带左侧
+   警示色条的行里会压住色条的外半边（紫色细线骑在橙色色条上）。::after 在 warned 行上让开
+   色条（left = 3px 色条 + 1.5px 间距）。::after 绝对定位，所以所属行要 position: relative
+   （行内没有绝对定位的后代、气泡走 portal，不受影响）。 */
 .requirements-row.requirements-row[data-popover-owner] {
+  position: relative;
   background: color-mix(in srgb, var(--primary) 7%, transparent);
-  outline: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent);
-  outline-offset: -1.5px;
 }
+.requirements-row.requirements-row[data-popover-owner]::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  pointer-events: none;
+}
+.requirements-row.requirements-row[data-popover-owner].requirements-row--warned::after { left: 4.5px; }
 /* 深色行底与主色更接近：55% 只有约 2:1，提高到 85%（约 3:1）；浅色保持克制。 */
-[data-theme='dark'] .requirements-row.requirements-row[data-popover-owner] {
-  outline-color: color-mix(in srgb, var(--primary) 85%, transparent);
+[data-theme='dark'] .requirements-row.requirements-row[data-popover-owner]::after {
+  border-color: color-mix(in srgb, var(--primary) 85%, transparent);
 }
+/* 筛选期间被弱化的上下文行里，正在编辑的那一行不弱化——它就是要看的那一行 */
+.requirements-row--context[data-popover-owner] { opacity: 1; }
 
 /* I21c 打磨: 数字列右对齐 + 等宽数字（表头 .col-r 已右读，行格跟随） */
 .projects-board .req-kloc,
@@ -2594,6 +2612,13 @@ body.req-col-dragging * {
 }
 .projects-board .req-risk-icon--conflict { background: var(--status-danger-soft); color: var(--status-danger-text); }
 .projects-board .req-risk-icon--overdue { background: var(--status-warning-soft); color: var(--status-warning-text); }
+/* I33(2026-11-24) 状态格放不下"徽标 + 推进钮 + 风险图标"：默认列宽 130px，而徽标最小 84 + 推进钮 26
+   + 图标区 20（一个图标）/ 39（两个）。图标不缩，被挤的是推进钮——浏览器字号 16px 时两个图标
+   盖住它 15px，20px 时一个图标就盖住 6px、两个盖住 26px。列宽不能加：中档列宽预算只剩 2px。
+   ① 有风险图标的行，状态徽标收到内容宽（去掉为对齐留的最小宽度与多余内边距）；
+   ② 两个图标并排时不留间距：整组最多伸进列间 8px 间隙，不碰下一列。 */
+.projects-board .req-col--lifecycle:has(.req-risk-icon) .lifecycle-badge-btn { min-width: 0; padding-inline: 4px; }
+.projects-board .req-col--lifecycle:has(.req-risk-icon ~ .req-risk-icon) .req-risk-icons { gap: 0; margin-left: 0; }
 
 .req-avatar {
   flex: none;

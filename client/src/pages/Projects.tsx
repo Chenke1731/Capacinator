@@ -929,14 +929,72 @@ export function Projects() {
     const table = tableRef.current;
     if (!table) return;
     const next: Partial<Record<ReqColKey, number>> = {};
-    for (const col of REQ_COLUMNS) {
-      const cells = table.querySelectorAll<HTMLElement>(`.requirements-row .req-col--${col.key}`);
-      let max = 0;
-      cells.forEach((cell) => {
-        if (!cell.getClientRects().length) return;
-        max = Math.max(max, cell.scrollWidth);
-      });
-      if (max > 0) next[col.key] = clampWidth(col, max + 8);
+    /* I33: 让浏览器按"内容本来需要多宽"排一次版来量——把这些列的轨道临时改成 max-content。
+       不能量单元格的 scrollWidth：编号、迭代这类格子的内容是在里面的按钮里被省略号截断的，
+       格子自己从不"溢出"，scrollWidth 永远等于当前列宽（旧实现因此对每列只是"再加 8px"，
+       点完还是截断）。
+       量法上的三个要点（实测踩过）：
+       - 每一行是独立的网格，max-content 只给出"这一行"的内容宽，所以要逐行取最大值，
+         不能只读表头格的宽度（那是表头文字自己的宽）；
+       - 名称列与迭代列是 minmax(变量, 上限)：上限也要临时放开，否则有富余空间时轨道会被
+         拉到上限，量出偏大的值；
+       - 名称格是尺寸容器（container-type: inline-size，渐进披露的锚点），浏览器按"没有内容"
+         算它的内在宽度（恒为 0）。这一列改为自己加总：先把它放到上限宽，让格子里的内容
+         全部展开（渐进披露：列越宽露出的越多，窄的时候量到的是被压缩后的宽），再把各子项
+         的宽度 + 外边距 + 间距 + 内边距加起来。
+       只处理当前渲染出来的列（虚拟列表只渲染视口附近的行）。
+       量完必须恢复：React 只在它认得的值变化时才重写内联样式，临时值不恢复会留到
+       下一次列宽变化。 */
+    const rendered = REQ_COLUMNS.filter((col) =>
+      Array.from(table.querySelectorAll<HTMLElement>(`.requirements-row .req-col--${col.key}`)).some((cell) => cell.getClientRects().length)
+    );
+    /** 单行 flex 格子的内容宽（给尺寸容器格子用：浏览器量不出它的内在宽度）。
+     *  带 data-fit-min 的子项是弹性内容（标签列表：列越宽露出越多），按下限计。 */
+    const flexRowContentWidth = (cell: HTMLElement): number => {
+      const style = getComputedStyle(cell);
+      let sum = 0;
+      let count = 0;
+      for (const child of Array.from(cell.children)) {
+        if (!(child instanceof HTMLElement) || child.getClientRects().length === 0) continue;
+        const childStyle = getComputedStyle(child);
+        const min = parseFloat(childStyle.minWidth);
+        const width = child.hasAttribute('data-fit-min') && Number.isFinite(min)
+          ? Math.min(min, child.getBoundingClientRect().width)
+          : child.getBoundingClientRect().width;
+        sum += width + (parseFloat(childStyle.marginLeft) || 0) + (parseFloat(childStyle.marginRight) || 0);
+        count += 1;
+      }
+      const gap = count > 1 ? (count - 1) * ((parseFloat(style.columnGap) || parseFloat(style.gap)) || 0) : 0;
+      // 每个子项再留 1px 给亚像素取整：实测有名字只差 1px，末字仍被省略号截掉
+      return (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0) + sum + gap + count;
+    };
+    const contentWidth = (cell: HTMLElement): number =>
+      getComputedStyle(cell).containerType === 'normal' ? cell.getBoundingClientRect().width : flexRowContentWidth(cell);
+    const saved: Array<{ property: string; previous: string }> = [];
+    const openUp = (property: string, value: string) => {
+      saved.push({ property, previous: table.style.getPropertyValue(property) });
+      table.style.setProperty(property, value);
+    };
+    try {
+      for (const col of rendered) {
+        openUp(`--req-w-${col.key}`, col.key === 'name' ? `${col.max}px` : 'max-content');
+      }
+      // 迭代列是 minmax(变量, 上限)：上限也要临时放开，否则有富余空间时轨道会被拉到上限，量出偏大的值
+      if (rendered.some((col) => col.key === 'iter')) openUp('--req-cap-iter', 'max-content');
+      for (const col of rendered) {
+        const head = table.querySelector<HTMLElement>(`.requirements-thead .req-col--${col.key}`);
+        // 名称列是按固定上限宽打开的，表头格的宽度就是那个上限，不能拿来当初值
+        let natural = col.key === 'name' ? 0 : (head?.getBoundingClientRect().width ?? 0);
+        for (const cell of table.querySelectorAll<HTMLElement>(`.requirements-row .req-col--${col.key}`)) {
+          if (cell.getClientRects().length) natural = Math.max(natural, contentWidth(cell));
+        }
+        if (natural > 0) next[col.key] = clampWidth(col, Math.ceil(natural) + 8);
+      }
+    } finally {
+      for (const { property, previous } of saved) {
+        if (previous) table.style.setProperty(property, previous);
+        else table.style.removeProperty(property);
+      }
     }
     setColWidths(next);
     localStorage.setItem(REQ_WIDTHS_STORE, JSON.stringify(next));
@@ -1761,6 +1819,7 @@ export function Projects() {
 
           return (
             <div
+              className="requirements-virtual-body"
               style={{ height: rowVirtualizer.getTotalSize(), position: 'relative', minWidth: 'var(--req-total, 0)' }}
               data-testid="requirements-virtual-body"
             >

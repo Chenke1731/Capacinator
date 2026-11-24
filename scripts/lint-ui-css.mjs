@@ -361,10 +361,12 @@ export function matchTheadPositionalSelector(source) {
 const CONTROL_BOX_ALLOWLIST = new Map([
   // 格式 "文件 :: 选择器项" → { expiry, note }
   // 2026-11-24 普查：三处紧凑控件的精确 px 高度（路线图表头/时间轴日期框、迭代行挂接下拉）。
-  // 浏览器字号 125% 实测不裁字（行高预算是 px，换算成 rem 要连同行高预算一起调），冻结到期转红。
-  ['client/src/pages/ProjectRoadmap.css :: .header-date-picker', { expiry: '2026-12-31', note: '路线图表头日期框 36px，行高预算 px' }],
-  ['client/src/pages/ProjectRoadmap.css :: .timeline-date-picker', { expiry: '2026-12-31', note: '时间轴日期框 24/28px，行高预算 px' }],
-  ['client/src/pages/Iterations.css :: .it-attach-select', { expiry: '2026-12-31', note: '迭代行挂接下拉 24px，行高预算 px' }],
+  // 内边距都是 0，内容盒 = 高度；浏览器字号实测（根字号 16 / 20 / 24px）内容盒 ≥ 字形墨迹高度，
+  // 不裁字。行高预算是 px，换算成 rem 要连同行高预算一起调，冻结到期转红。到期前复核方法：
+  // 根字号设 20px，量 clientHeight − 上下内边距 是否 ≥ 一行字。
+  ['client/src/pages/ProjectRoadmap.css :: .header-date-picker', { expiry: '2026-12-31', note: '路线图表头日期框 36px：墨迹 12 / 15 / 18px' }],
+  ['client/src/pages/ProjectRoadmap.css :: .timeline-date-picker', { expiry: '2026-12-31', note: '时间轴日期框 24/28px：当前页面状态不渲染，未量到' }],
+  ['client/src/pages/Iterations.css :: .it-attach-select', { expiry: '2026-12-31', note: '迭代行挂接下拉 24px：墨迹 14 / 16 / 19px' }],
 ]);
 const CONTROL_WORDS = new Set(['input', 'select', 'textarea', 'combobox', 'picker', 'editor', 'control']);
 const FORM_CONTROL_CLASS = (cls) => cls.split('-').some((seg) => CONTROL_WORDS.has(seg));
@@ -411,7 +413,8 @@ export function matchControlBoxUnits(source, pxTokens = PX_VALUED_TOKENS_FALLBAC
   return hits;
 }
 
-const controlBoxFiles = [...new Set(['client/src/index.css', 'client/src/App.css', ...listCss('client/src/styles', true), ...listCss('client/src/pages', true), ...listCss('client/src/components', true)])];
+// 扫描口径与 verify-focus-rings 的 cssFiles() 一致：client/src 下全部样式表（含 globals.css / tailwind.css）
+const controlBoxFiles = [...new Set(['client/src/index.css', 'client/src/App.css', 'client/src/globals.css', 'client/src/tailwind.css', ...listCss('client/src/styles', true), ...listCss('client/src/pages', true), ...listCss('client/src/components', true)])];
 const controlBoxTexts = controlBoxFiles.map((rel) => [rel, readFileSync(resolve(root, rel), 'utf8')]);
 const pxValuedTokens = collectPxValuedTokens(controlBoxTexts.map(([, t]) => t));
 const controlBoxSeen = new Set();

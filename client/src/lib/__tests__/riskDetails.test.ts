@@ -19,7 +19,8 @@ import {
   loadText,
   overdueLine,
   personLabel,
-  utilizationPct
+  utilizationPct,
+  utilizationText
 } from '../riskDetails';
 
 const originalLanguage = i18n.language;
@@ -105,6 +106,13 @@ describe('riskDetails', () => {
     it('zh-CN: a person whose availability is not 100% also gets load and availability spelled out', async () => {
       await i18n.changeLanguage('zh-CN');
       expect(loadText(person({ person_total_pct: 235, availability_pct: 87 }))).toBe('利用率 270.1%（分配 235% / 可用率 87%）');
+    });
+
+    it('a person with zero availability has no utilization to show: a dash, not the raw load passed off as a percentage', async () => {
+      await i18n.changeLanguage('zh-CN');
+      expect(loadText(person({ person_total_pct: 40, availability_pct: 0 }))).toBe('利用率 —');
+      expect(utilizationText(person({ person_total_pct: 40, availability_pct: 0 }))).toBe('—');
+      expect(utilizationText(person())).toBe('265%');
     });
 
     it('en-US: the same lines in English', async () => {

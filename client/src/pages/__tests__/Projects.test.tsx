@@ -940,7 +940,7 @@ describe('Requirements Board (需求台)', () => {
 
       const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
       expect(within(row).getByTestId('risk-icon-conflict').getAttribute('title')).toBe(
-        'This row has an allocation conflict; the details are not available yet'
+        'This row has an allocation conflict; refresh the page to load the details'
       );
       expect(within(row).getByTestId('risk-icon-overdue').getAttribute('title')).toBe(
         'Planned completion is past the reference date and the item is not delivered/cancelled'

@@ -2221,7 +2221,7 @@ input[type="checkbox"] {
 /* 利用率：超负荷的人才是红色加粗（语义状态色，一格里只有它是强调） */
 .row-detail-risk-over { color: var(--status-danger-text); font-weight: 600; }
 /* 可用率不是 100% 的人，利用率下面另起两行列出分配与可用率 */
-.row-detail-risk-sub { display: block; color: var(--text-secondary); font-weight: 400; }
+.row-detail-risk-sub { display: block; color: var(--text-secondary); font-weight: 400; white-space: nowrap; }
 /* 名字 / 角色各是一个不可拆的小块：放不下时角色整体换到下一行（不会断在括号中间）；
    单块本身超过格宽时才在块内折行 */
 .row-detail-risk-part { display: inline-block; max-width: 100%; vertical-align: top; overflow-wrap: anywhere; }
@@ -2616,9 +2616,12 @@ body.req-col-dragging * {
    + 图标区 20（一个图标）/ 39（两个）。图标不缩，被挤的是推进钮——浏览器字号 16px 时两个图标
    盖住它 15px，20px 时一个图标就盖住 6px、两个盖住 26px。列宽不能加：中档列宽预算只剩 2px。
    ① 有风险图标的行，状态徽标收到内容宽（去掉为对齐留的最小宽度与多余内边距）；
-   ② 两个图标并排时不留间距：整组最多伸进列间 8px 间隙，不碰下一列。 */
+   ② 两个图标之间、图标与推进钮之间各留 4px（放得下：16px 字号时右余 14px，20px 时 9.5px）。
+      四字状态 + 两个图标 + 20px 字号这一种组合仍然放不下，让徽标与推进钮这一组在自己盒内裁切
+      （推进钮被裁掉一截），不让它压到图标上。 */
 .projects-board .req-col--lifecycle:has(.req-risk-icon) .lifecycle-badge-btn { min-width: 0; padding-inline: 4px; }
-.projects-board .req-col--lifecycle:has(.req-risk-icon ~ .req-risk-icon) .req-risk-icons { gap: 0; margin-left: 0; }
+.projects-board .req-col--lifecycle:has(.req-risk-icon ~ .req-risk-icon) .req-risk-icons { gap: 4px; margin-left: 4px; }
+.projects-board .req-col--lifecycle:has(.req-risk-icon ~ .req-risk-icon) .lifecycle-cell { overflow: hidden; }
 
 .req-avatar {
   flex: none;

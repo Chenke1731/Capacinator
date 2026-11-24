@@ -186,4 +186,42 @@ test.describe('Demand board keyboard walk and column fit @demand @board', () => 
     const notStored = clippedBefore.filter((key) => typeof stored[key] !== 'number');
     expect(notStored, 'columns whose width was not stored').toEqual([]);
   });
+
+  test(`${tags.ui} "Fit to content" leaves the table starting at its left edge`, async ({ authenticatedPage }) => {
+    const page = authenticatedPage;
+    // Narrow enough that the fitted table is wider than its container by more than the last column (the test
+    // starts from the narrowest widths, so the unfitted table still fits) - only then is the column-widths
+    // button out of view at the moment of the fit, and only then can returning focus to it scroll the table.
+    await page.setViewportSize({ width: 1100, height: 720 });
+    await page.addInitScript(({ key, widths }) => localStorage.setItem(key, JSON.stringify(widths)), { key: REQ_WIDTHS_STORE, widths: NARROW_START });
+    await page.goto('/projects');
+    await expect(page.locator('.requirements-row').first()).toBeVisible({ timeout: 30000 });
+
+    await page.getByRole('button', { name: 'Column widths' }).click();
+    await page.getByRole('menuitem', { name: 'Fit to content' }).click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+
+    const view = await page.evaluate(() => {
+      const table = document.querySelector('[data-testid="requirements-table"]')!;
+      const box = table.getBoundingClientRect();
+      const checkbox = table.querySelector('.requirements-row .req-checkbox')?.getBoundingClientRect();
+      const name = table.querySelector('.requirements-row .requirements-name-text')?.getBoundingClientRect();
+      return {
+        overflowed: table.scrollWidth > table.clientWidth + 1,
+        widths: `${table.scrollWidth}/${table.clientWidth}`,
+        scrollLeft: table.scrollLeft,
+        checkboxLeft: checkbox?.left ?? null,
+        nameLeft: name?.left ?? null,
+        left: box.left,
+        focused: document.activeElement?.getAttribute('aria-label'),
+      };
+    });
+    expect(view.overflowed, `the fitted table should be wider than its container in this window (content ${view.widths}px); otherwise this test proves nothing`).toBe(true);
+    // The menu returns focus to its button in the last column; the browser would scroll the table sideways to show it.
+    expect(view.scrollLeft, 'the table is scrolled sideways after the fit').toBe(0);
+    expect(view.checkboxLeft, 'no row checkbox found after the fit').not.toBeNull();
+    expect(view.checkboxLeft! - view.left, 'the checkbox column is not in view after the fit').toBeGreaterThanOrEqual(0);
+    expect(view.nameLeft! - view.left, 'the start of the names is not in view after the fit').toBeGreaterThanOrEqual(0);
+    expect(view.focused, 'focus must return to the column-widths button').toBe('Column widths');
+  });
 });

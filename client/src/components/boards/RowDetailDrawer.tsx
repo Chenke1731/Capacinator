@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { locateFieldOf } from '../../lib/warningActions';
-import { conflictDroppedCount, conflictPeople, formatPct, overdueLine, personRoleLabel, utilizationPct } from '../../lib/riskDetails';
+import { conflictDroppedCount, conflictPeople, formatPct, overdueLine, personRoleLabel, utilizationText } from '../../lib/riskDetails';
 
 /**
  * U16 行详情侧栏(2026-10-18,IP-06d): 列预设/窄视口下隐藏的字段在此完整承接。
@@ -229,7 +229,7 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
                               {roleLabel && <span className="row-detail-risk-part row-detail-risk-role">{roleLabel}</span>}
                             </td>
                             <td className="row-detail-risk-num">
-                              <span className="row-detail-risk-nowrap row-detail-risk-over">{formatPct(utilizationPct(person))}%</span>
+                              <span className="row-detail-risk-nowrap row-detail-risk-over">{utilizationText(person)}</span>
                               {person.availability_pct !== 100 && (
                                 <>
                                   <span className="row-detail-risk-sub">{t('projects:rowDetail.riskConflictAlloc', { total: formatPct(person.person_total_pct) })}</span>

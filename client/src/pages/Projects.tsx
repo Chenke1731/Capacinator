@@ -918,6 +918,9 @@ export function Projects() {
       return {};
     }
   });
+  const colMenuTriggerRef = useRef<HTMLButtonElement>(null);
+  /* "下一次列宽菜单关闭时不滚动地还焦点"——由自适应列宽置位（见菜单上的 onCloseAutoFocus）。 */
+  const stayAtLeftEdge = useRef(false);
 
   /* I21b/F-06: 键盘可达的列宽入口（表头 Radix 菜单）——
      重置=清空持久化；自适应=按当前渲染行的内容宽取每列最大值并夹到 min/max */
@@ -998,6 +1001,7 @@ export function Projects() {
     }
     setColWidths(next);
     localStorage.setItem(REQ_WIDTHS_STORE, JSON.stringify(next));
+    stayAtLeftEdge.current = true;
   };
   /* 三档阈值/档位隐藏集唯一真相在 lib/reqBoardColumns(tierOf/TIER_HIDDEN),
      与 App.css @media 断点同源;对齐守卫从同一模块取期望集,勿在此复制 */
@@ -1426,6 +1430,7 @@ export function Projects() {
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
+                      ref={colMenuTriggerRef}
                       className="req-col-menu-btn"
                       aria-label={t('projects:board.columnMenu')}
                       title={t('projects:board.columnMenuHint')}
@@ -1433,7 +1438,19 @@ export function Projects() {
                       <SlidersHorizontal size={12} />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
+                  {/* 自适应之后表格通常比容器宽。菜单关闭时默认把焦点还给入口钮并把它滚进视野——入口钮在表格
+                      最右端，表格就被横向滚到右边，勾选框列和名称开头不在画面里。自适应之后改为不滚动地
+                      还焦点，并把横向滚动归零。 */}
+                  <DropdownMenuContent
+                    align="end"
+                    onCloseAutoFocus={(event) => {
+                      if (!stayAtLeftEdge.current) return;
+                      stayAtLeftEdge.current = false;
+                      event.preventDefault();
+                      colMenuTriggerRef.current?.focus({ preventScroll: true });
+                      if (tableRef.current) tableRef.current.scrollLeft = 0;
+                    }}
+                  >
                     <DropdownMenuItem onSelect={resetAllWidths}>{t('projects:board.resetWidths')}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={autoFitWidths}>{t('projects:board.autoFitWidths')}</DropdownMenuItem>
                   </DropdownMenuContent>

@@ -75,6 +75,11 @@ export function utilizationPct(person: ConflictPerson): number {
   return person.availability_pct > 0 ? (person.person_total_pct / person.availability_pct) * 100 : person.person_total_pct;
 }
 
+/** 利用率的显示文本："265%"；可用率为 0 时算不出来，显示"—"（不拿分配比例冒充利用率） */
+export function utilizationText(person: ConflictPerson): string {
+  return person.availability_pct > 0 ? `${formatPct(utilizationPct(person))}%` : '—';
+}
+
 /** 角色的附注：" · 开发"；没填角色返回 null。与名字分开给：侧栏里名字和角色各算一块，
  *  放不下时角色整体换到下一行（括号写法在浏览器字号 20px 下每行都断在括号中间） */
 export function personRoleLabel(person: ConflictPerson): string | null {
@@ -91,6 +96,7 @@ export function personLabel(person: ConflictPerson): string {
 
 /** 负荷那段："利用率 265%"；可用率不是 100% 时带上两个原始数："利用率 270%（分配 235% / 可用率 87%）" */
 export function loadText(person: ConflictPerson): string {
+  if (person.availability_pct <= 0) return i18n.t('projects:board.riskConflictUtilUnknown');
   const util = formatPct(utilizationPct(person));
   if (person.availability_pct === 100) return i18n.t('projects:board.riskConflictUtil', { util });
   return i18n.t('projects:board.riskConflictUtilPair', {

@@ -846,7 +846,85 @@ describe('Requirements Board (需求台)', () => {
       expect(screen.getByTestId('reset-filters').getAttribute('aria-label')).toBeTruthy();
     });
 
-    test('I21b/F-04: conflict/overdue rows carry visible badges and a drawer risk section', async () => {
+    test('I21b/F-04 + I33: conflict/overdue rows carry icons whose tooltip lists who is overloaded, and a drawer risk table', async () => {
+      const people = [
+        { person_id: 'p-w', person_name: '王开发', role_names: 'Dev', allocation_pct: 30, person_total_pct: 265, availability_pct: 100 },
+        // 可用率不是 100%：侧栏显示的利用率必须等于人员页那个数（分配 ÷ 可用率），并另列两个原始数
+        { person_id: 'p-z', person_name: '张前端', role_names: 'SE, Dev', allocation_pct: 20, person_total_pct: 226, availability_pct: 80 },
+        // 残缺条目：被丢弃，且丢弃的人数要显示出来
+        { person_id: 'p-x', person_name: '残缺', allocation_pct: null }
+      ];
+      const rows = mockProjects.map((row) => ({
+        has_conflict: false,
+        is_overdue: false,
+        conflict_people: [],
+        ...row,
+        ...(row.id === 'proj-1b'
+          ? { has_conflict: true, is_overdue: true, conflict_people: people, planned_finish: '2026-11-19', overdue_days: 5 }
+          : {})
+      }));
+      (api.projects.boardFeed as jest.Mock).mockResolvedValue({
+        data: { data: { data: rows, total: rows.length } }
+      });
+      (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: rows } });
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
+
+      const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      // 悬停提示：一人一行 —— 谁 / 利用率 / 本需求占多少；逾期 = 计划完成日 + 天数（日历日）
+      expect(within(row).getByTestId('risk-icon-conflict').getAttribute('title')).toBe(
+        '王开发 · Dev: load 265%, this requirement 30%\n张前端 · SE, Dev: load 282.5% (allocated 226% / available 80%), this requirement 20%'
+      );
+      expect(within(row).getByTestId('risk-icon-overdue').getAttribute('title')).toBe('Planned finish 2026-11-19, 5 calendar days overdue');
+
+      // 侧栏风险区：整表
+      fireEvent.click(within(row).getByTestId('row-detail-btn'));
+      const drawer = await screen.findByTestId('row-detail-drawer');
+      const conflictCard = within(drawer).getByTestId('drawer-risk-conflict');
+      expect(conflictCard.textContent).toContain('Allocation conflict: 2 person(s) over capacity');
+      const table = conflictCard.querySelector('table');
+      if (!table) throw new Error('conflict card has no detail table');
+      expect(table.getAttribute('aria-label')).toBe('Allocation conflict: 2 person(s) over capacity');
+      expect(Array.from(table.querySelectorAll('th')).map((th) => th.textContent)).toEqual(['Person', 'Utilization', 'Share']);
+      const body = Array.from(table.querySelectorAll('tbody tr')).map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.textContent));
+      expect(body[0]).toEqual(['王开发 · Dev', '265%', '30%']);
+      expect(body[1][0]).toBe('张前端 · SE, Dev');
+      expect(body[1][1]).toContain('282.5%');
+      expect(body[1][1]).toContain('load 226%');
+      expect(body[1][1]).toContain('available 80%');
+      expect(body[1][2]).toBe('20%');
+      expect(body).toHaveLength(2);
+      // 丢弃的那一个人被说出来，而不是让"2 人"悄悄变小
+      expect(within(conflictCard).getByTestId('drawer-risk-conflict-dropped').textContent).toBe('1 more person(s) have incomplete details and are not listed');
+      // 三列的定义常显（不靠悬停）
+      expect(conflictCard.textContent).toContain('Utilization = load ÷ availability, the same calculation as the People page');
+      expect(within(drawer).getByTestId('drawer-risk-overdue').textContent).toContain('Planned finish 2026-11-19, 5 calendar days overdue');
+    });
+
+    test('I33: an overdue row names the reference date when it is not today', async () => {
+      const rows = mockProjects.map((row) => ({
+        has_conflict: false,
+        is_overdue: false,
+        conflict_people: [],
+        ...row,
+        ...(row.id === 'proj-1b'
+          ? { is_overdue: true, planned_finish: '2026-06-01', overdue_days: 14, overdue_reference_date: '2026-06-15' }
+          : {})
+      }));
+      (api.projects.boardFeed as jest.Mock).mockResolvedValue({
+        data: { data: { data: rows, total: rows.length } }
+      });
+      (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: rows } });
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
+
+      const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
+      expect(within(row).getByTestId('risk-icon-overdue').getAttribute('title')).toBe(
+        'As of 2026-06-15: planned finish 2026-06-01, 14 calendar days overdue'
+      );
+    });
+
+    test('I33: a flagged row without usable detail keeps the icons and falls back to the generic hints (old cache rows)', async () => {
       const rows = mockProjects.map((row) => ({
         has_conflict: false,
         is_overdue: false,
@@ -861,14 +939,21 @@ describe('Requirements Board (需求台)', () => {
       await waitFor(() => expect(screen.getByText('Portal Home Rework')).toBeInTheDocument());
 
       const row = screen.getByText('Portal Home Rework').closest('.requirements-row') as HTMLElement;
-      expect(within(row).getByTestId('risk-icon-conflict')).toBeInTheDocument();
-      expect(within(row).getByTestId('risk-icon-overdue')).toBeInTheDocument();
+      expect(within(row).getByTestId('risk-icon-conflict').getAttribute('title')).toBe(
+        'This row has an allocation conflict; the details are not available yet'
+      );
+      expect(within(row).getByTestId('risk-icon-overdue').getAttribute('title')).toBe(
+        'Planned completion is past the reference date and the item is not delivered/cancelled'
+      );
 
       fireEvent.click(within(row).getByTestId('row-detail-btn'));
       const drawer = await screen.findByTestId('row-detail-drawer');
-      expect(within(drawer).getByTestId('drawer-risk')).toBeInTheDocument();
-      expect(drawer.textContent).toContain('Conflict');
-      expect(drawer.textContent).toContain('Overdue');
+      const conflictCard = within(drawer).getByTestId('drawer-risk-conflict');
+      expect(conflictCard.textContent).toContain('Conflict');
+      expect(conflictCard.querySelector('table')).toBeNull();
+      expect(conflictCard.textContent).not.toContain('undefined');
+      expect(within(conflictCard).queryByTestId('drawer-risk-conflict-dropped')).toBeNull();
+      expect(within(drawer).getByTestId('drawer-risk-overdue').textContent).toContain('Overdue');
     });
 
     test('I21b/F-08: dense person cells use a color dot, not the initial avatar', async () => {

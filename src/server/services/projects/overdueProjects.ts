@@ -72,10 +72,17 @@ export async function overdueProjects(
   }));
 }
 
-export async function overdueProjectIds(
-  db: Knex,
-  referenceDate?: string | null
-): Promise<Set<string>> {
-  const rows = await overdueProjects(db, referenceDate);
-  return new Set(rows.map((row) => row.project_id));
+/**
+ * 逾期天数 = 参考日 − 计划完成日（日历日）。行级明细用（2026-11-24，台账 I33）：
+ * 看板行此前只带"是否逾期"，排产要自己去找计划完成日。
+ * 两个日期都按 YYYY-MM-DD 的年月日直接相减（不经过本地时区，夏令时切换日不多不少一天）；
+ * 任一不是合法日期 → null，界面显示"天数未知"而不是一个假数字。
+ */
+export function overdueDays(plannedFinish: string, referenceDate: string): number | null {
+  const utcDay = (value: string): number => {
+    if (!isValidIsoDate(value)) return NaN;
+    return Date.UTC(Number(value.slice(0, 4)), Number(value.slice(5, 7)) - 1, Number(value.slice(8, 10)));
+  };
+  const days = Math.round((utcDay(referenceDate) - utcDay(plannedFinish)) / 86_400_000);
+  return Number.isFinite(days) ? days : null;
 }

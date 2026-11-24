@@ -2189,6 +2189,43 @@ input[type="checkbox"] {
 .row-detail-warn-ops { display: flex; align-items: center; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
 .row-detail-warn-locate { font-size: 0.75rem; color: var(--text-secondary); }
 .row-detail-warn-ops .board-ghost-btn { min-height: 22px; padding: 0 8px; font-size: 0.75rem; }
+/* I33(2026-11-24) 风险区的冲突明细小表：人员 / 利用率 / 本需求。
+   侧栏内容宽 308px、卡片内约 290px：列宽按比例；名字与角色各自不拆、放不下时整体换行，
+   每个数字不拆。字号随告警卡族 0.75rem（浏览器字号调大时整体跟着放大）——排版只有 5 档，
+   不为次要数字另造小字号，次要信息用次要文字色区分。
+   列宽按浏览器字号 20px 量过：英文表头 "Utilization" 需要约 80px，利用率列内容宽 90px。
+   侧栏挂在 body 下，这些规则不能写进 .projects-board 作用域。 */
+.row-detail-risk-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.75rem; }
+.row-detail-risk-col-person { width: 38%; }
+.row-detail-risk-col-load { width: 34%; }
+.row-detail-risk-col-share { width: 28%; }
+.row-detail-risk-table th {
+  padding: 2px 4px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+/* 表头带补充说明（悬停见 title）；定义本身写在表下常显的说明里，键盘用户读得到 */
+.row-detail-risk-table th[title] { text-decoration: underline dotted; text-underline-offset: 2px; }
+.row-detail-risk-table td {
+  padding: 3px 4px;
+  color: var(--text-primary);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--border-color);
+}
+.row-detail-risk-num { text-align: right; }
+.row-detail-risk-nowrap { white-space: nowrap; }
+.row-detail-risk-share { white-space: nowrap; }
+/* 利用率：超负荷的人才是红色加粗（语义状态色，一格里只有它是强调） */
+.row-detail-risk-over { color: var(--status-danger-text); font-weight: 600; }
+/* 可用率不是 100% 的人，利用率下面另起两行列出分配与可用率 */
+.row-detail-risk-sub { display: block; color: var(--text-secondary); font-weight: 400; }
+/* 名字 / 角色各是一个不可拆的小块：放不下时角色整体换到下一行（不会断在括号中间）；
+   单块本身超过格宽时才在块内折行 */
+.row-detail-risk-part { display: inline-block; max-width: 100%; vertical-align: top; overflow-wrap: anywhere; }
+.row-detail-risk-role { color: var(--text-secondary); font-weight: 400; }
 /* 定位高亮: 告警对应字段卡(建议锚点,非门禁) */
 .row-detail-field--locate { border-left: 2px solid var(--primary); padding-left: 6px; background: color-mix(in srgb, var(--primary) 6%, transparent); }
 /* U17 同类筛选 pill(挂在任务视图行) */

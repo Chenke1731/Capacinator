@@ -9,6 +9,7 @@ import { Plus, Edit2, Trash2, Tag, ChevronDown, ChevronRight, Search, X, GitBran
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
+import { conflictTooltip, overdueLine } from '../lib/riskDetails';
 import { queryKeys } from '../lib/queryKeys';
 import { invalidateSchedulingReads } from '../lib/invalidateSchedulingReads';
 import { PriorityCell, TagsCell, ComponentCell } from '../components/boards/EditableCells';
@@ -49,7 +50,9 @@ import './Projects.css';
 
 /** 优先级/负责人/标签三列由 EditableCells 提供(锚定气泡就地编辑) */
 
-/** I21b/F-04: 冲突/逾期的最小行内信号（布尔先行；原因/超载量在行详情侧栏）。
+/** I21b/F-04: 冲突/逾期的最小行内信号。悬停给明细（I33）：谁超负荷、这个人被分了多少、
+ *  本需求占多少；逾期是计划完成日与天数。行上没有明细（老缓存行）时回落到通用提示；
+ *  整表在行详情侧栏"风险"区。
  *  放在状态格内：图标 16px，不与名称格的标签/AR 按钮抢宽。 */
 function RiskIcons({ row }: { row: Record<string, any> }) {
   const { t } = useTranslation();
@@ -60,13 +63,13 @@ function RiskIcons({ row }: { row: Record<string, any> }) {
     <span className="req-risk-icons">
       {conflict && (
         <span className="req-risk-icon req-risk-icon--conflict" data-testid="risk-icon-conflict"
-              role="img" aria-label={t('projects:board.riskConflict')} title={t('projects:board.riskConflictHint')}>
+              role="img" aria-label={t('projects:board.riskConflict')} title={conflictTooltip(row) ?? t('projects:board.riskConflictHint')}>
           <AlertTriangle size={12} />
         </span>
       )}
       {overdue && (
         <span className="req-risk-icon req-risk-icon--overdue" data-testid="risk-icon-overdue"
-              role="img" aria-label={t('projects:board.riskOverdue')} title={t('projects:board.riskOverdueHint')}>
+              role="img" aria-label={t('projects:board.riskOverdue')} title={overdueLine(row) ?? t('projects:board.riskOverdueHint')}>
           <Clock size={12} />
         </span>
       )}

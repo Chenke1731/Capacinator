@@ -6,8 +6,8 @@ import { CustomPhaseManagementService, type CustomPhaseData, type PhaseUpdateDat
 import { validateProjectSubType } from '../../services/projects/projectTypeValidation.js';
 import { inheritProjectPhases } from '../../services/projects/phaseInheritance.js';
 import { LifecycleService } from '../../services/lifecycle/LifecycleService.js';
-import { computeProjectConflictFlags } from '../../services/board/projectConflictFlags.js';
-import { overdueProjectIds, resolveOverdueReferenceDate } from '../../services/projects/overdueProjects.js';
+import { computeProjectConflicts } from '../../services/board/projectConflictFlags.js';
+import { overdueDays, overdueProjects, resolveOverdueReferenceDate } from '../../services/projects/overdueProjects.js';
 import { AssignmentRecalculationService, type AssignmentDateChange } from '../../services/AssignmentRecalculationService.js';
 import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 import { matchResourceTemplates, type ResourceTemplateLike } from '../../services/projects/resourceTemplateMatch.js';
@@ -774,11 +774,13 @@ export class ProjectsController extends BaseController {
       const projects = await query;
 
       // I02g：排期逾期行级标志（与 Dashboard 共用原语/参考日；iid=0、终态、
-      // NULL 生命周期、无阶段均不命中）
+      // NULL 生命周期、无阶段均不命中）。行上同时带计划完成日与逾期天数（I33）
       const overdueReferenceDate = resolveOverdueReferenceDate(
         req.query.reference_date as string | undefined
       );
-      const overdueIds = await overdueProjectIds(this.db, overdueReferenceDate);
+      const overdueByProject = new Map(
+        (await overdueProjects(this.db, overdueReferenceDate)).map((row) => [row.project_id, row])
+      );
 
       // Same assembly chain as getAll (board cells depend on these)
       const pageIds = projects.map((p: any) => p.id);
@@ -801,18 +803,29 @@ export class ProjectsController extends BaseController {
       await this.attachBoardPlanning(projects);
       // U15 有冲突视图: 消费 person_utilization_view 统一判档(相对可用率),
       // 超载人员的活跃分配所涉项目置位——前端只组织不重算
-      const conflictProjects = await computeProjectConflictFlags(this.db);
+      // I33: 标志与明细出自同一次计算，并跟着请求头里的场景走（与人员页同源同场景）
+      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
+      const conflicts = await computeProjectConflicts(this.db, scenarioId);
       for (const project of projects) {
         project.tags = tagsByProject.get(project.id) ?? [];
         project.lifecycle_warnings = warningsByProject.get(project.id) ?? [];
-        project.has_conflict = conflictProjects.has(String(project.id));
-        project.is_overdue = overdueIds.has(String(project.id));
+        const conflictPeople = conflicts.get(String(project.id));
+        project.has_conflict = conflictPeople !== undefined;
+        project.conflict_people = conflictPeople ?? [];
+        const overdue = overdueByProject.get(String(project.id));
+        project.is_overdue = overdue !== undefined;
+        if (overdue) {
+          project.planned_finish = overdue.planned_finish;
+          project.overdue_days = overdueDays(overdue.planned_finish, overdueReferenceDate);
+          // 参照日随行下发：页面从首页告警带着历史参考日进来时，界面要写出"截至哪天"
+          project.overdue_reference_date = overdueReferenceDate;
+        }
       }
 
       return {
         data: projects,
         total: projects.length,
-        overdue_total: overdueIds.size,
+        overdue_total: overdueByProject.size,
         overdue_reference_date: overdueReferenceDate
       };
     }, req, res, 'Failed to fetch board feed');

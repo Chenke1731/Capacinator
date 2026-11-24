@@ -9,6 +9,7 @@ import { db } from '../setup';
 import { TEST_PROJECT_SUB_TYPE_ID } from '../setup';
 import {
   OVERDUE_LIFECYCLE_STATES,
+  overdueDays,
   overdueProjects,
   resolveOverdueReferenceDate,
 } from '../../../src/server/services/projects/overdueProjects';
@@ -84,6 +85,28 @@ describe('resolveOverdueReferenceDate', () => {
     expect(resolveOverdueReferenceDate('2026-02-30', now)).toBe(now);
     expect(resolveOverdueReferenceDate('2026-01-02', now)).toBe('2026-01-02');
     expect(resolveOverdueReferenceDate('2999-12-31', now)).toBe(now);
+  });
+});
+
+describe('overdueDays（I33 行级逾期天数）', () => {
+  test('日历日差：跨月、跨年、闰日、同年同月', () => {
+    expect(overdueDays('2026-06-01', '2026-06-15')).toBe(14);
+    expect(overdueDays('2026-02-27', '2026-03-02')).toBe(3);
+    expect(overdueDays('2024-02-27', '2024-03-02')).toBe(4); // 闰年 2 月 29 日
+    expect(overdueDays('2025-12-30', '2026-01-02')).toBe(3);
+    expect(overdueDays('2026-11-01', '2026-11-24')).toBe(23);
+  });
+
+  test('同一天是 0 天；计划日在参考日之后是负数（调用方只在逾期行上取它）', () => {
+    expect(overdueDays('2026-06-15', '2026-06-15')).toBe(0);
+    expect(overdueDays('2026-06-20', '2026-06-15')).toBe(-5);
+  });
+
+  test('任一日期不是合法的 YYYY-MM-DD → null（界面显示天数未知，不显示假数字）', () => {
+    expect(overdueDays('not-a-date', '2026-06-15')).toBeNull();
+    expect(overdueDays('2026-06-01', '')).toBeNull();
+    expect(overdueDays('2026-02-30', '2026-06-15')).toBeNull();
+    expect(overdueDays('2026-06-01T00:00:00.000Z', '2026-06-15')).toBeNull();
   });
 });
 

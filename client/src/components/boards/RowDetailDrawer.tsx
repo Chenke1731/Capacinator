@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { locateFieldOf } from '../../lib/warningActions';
+import { conflictDroppedCount, conflictPeople, formatPct, overdueLine, personRoleLabel, utilizationPct } from '../../lib/riskDetails';
 
 /**
  * U16 行详情侧栏(2026-10-18,IP-06d): 列预设/窄视口下隐藏的字段在此完整承接。
@@ -38,6 +39,10 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
   }, [onClose, focusSection]);
 
   const warnings: string[] = Array.isArray(row.lifecycle_warnings) ? row.lifecycle_warnings : [];
+  /* I33 风险明细：直读 board-feed 行；残缺条目由 riskDetails 丢弃并把丢弃的人数报出来，不会显示"undefined%" */
+  const conflictList = conflictPeople(row);
+  const conflictDropped = conflictDroppedCount(row);
+  const overdueText = overdueLine(row);
   const iter = row.iteration;
   const round2 = (n: number) => Math.round(n * 100) / 100;
   /* I21b/③: 组行聚合从既有 childRows 就地算——侧栏与表格同口径 */
@@ -179,19 +184,81 @@ export function RowDetailDrawer({ row, childRows, focusSection, onClose, onFilte
           </div>
         </div>
       )}
+      {/* I33 风险明细：冲突 = 谁 / 利用率（人员页那个数；可用率不是 100% 的人另列分配与可用率）/ 本需求占多少
+          （整表，悬停提示只给前几人）；逾期 = 计划完成日与天数。直读 board-feed 行，无新增请求；
+          行上没有明细时回落到通用提示 */}
       {(row.has_conflict === true || row.is_overdue === true) && (
         <div className="row-detail-warnings" data-testid="drawer-risk">
           <div className="row-detail-warnings-title">{t('projects:rowDetail.riskSection')}</div>
           {row.has_conflict === true && (
-            <div className="row-detail-warn-card">
-              <div className="row-detail-warn-cause">{t('projects:board.riskConflict')}</div>
-              <div className="row-detail-warn-impact">{t('projects:rowDetail.riskConflictHint')}</div>
+            <div className="row-detail-warn-card" data-testid="drawer-risk-conflict">
+              <div className="row-detail-warn-cause">
+                {conflictList.length > 0
+                  ? t('projects:rowDetail.riskConflictTitle', { count: conflictList.length })
+                  : t('projects:board.riskConflict')}
+              </div>
+              {conflictList.length > 0 ? (
+                <>
+                  <table
+                    className="row-detail-risk-table"
+                    aria-label={t('projects:rowDetail.riskConflictTitle', { count: conflictList.length })}
+                  >
+                    <colgroup>
+                      <col className="row-detail-risk-col-person" />
+                      <col className="row-detail-risk-col-load" />
+                      <col className="row-detail-risk-col-share" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('projects:rowDetail.riskConflictPersonCol')}</th>
+                        <th scope="col" className="row-detail-risk-num" title={t('projects:rowDetail.riskConflictLoadTitle')}>
+                          {t('projects:rowDetail.riskConflictLoadCol')}
+                        </th>
+                        <th scope="col" className="row-detail-risk-num" title={t('projects:rowDetail.riskConflictShareTitle')}>
+                          {t('projects:rowDetail.riskConflictShareCol')}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {conflictList.map((person) => {
+                        const roleLabel = personRoleLabel(person);
+                        return (
+                          <tr key={person.person_id}>
+                            <td>
+                              <span className="row-detail-risk-part">{person.person_name}</span>
+                              {roleLabel && <span className="row-detail-risk-part row-detail-risk-role">{roleLabel}</span>}
+                            </td>
+                            <td className="row-detail-risk-num">
+                              <span className="row-detail-risk-nowrap row-detail-risk-over">{formatPct(utilizationPct(person))}%</span>
+                              {person.availability_pct !== 100 && (
+                                <>
+                                  <span className="row-detail-risk-sub">{t('projects:rowDetail.riskConflictAlloc', { total: formatPct(person.person_total_pct) })}</span>
+                                  <span className="row-detail-risk-sub">{t('projects:rowDetail.riskConflictAvail', { available: formatPct(person.availability_pct) })}</span>
+                                </>
+                              )}
+                            </td>
+                            <td className="row-detail-risk-num row-detail-risk-share">{formatPct(person.allocation_pct)}%</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                  {conflictDropped > 0 && (
+                    <div className="row-detail-warn-impact" data-testid="drawer-risk-conflict-dropped">
+                      {t('projects:rowDetail.riskConflictDropped', { count: conflictDropped })}
+                    </div>
+                  )}
+                  <div className="row-detail-warn-impact">{t('projects:rowDetail.riskConflictFootnote')}</div>
+                </>
+              ) : (
+                <div className="row-detail-warn-impact">{t('projects:rowDetail.riskConflictHint')}</div>
+              )}
             </div>
           )}
           {row.is_overdue === true && (
-            <div className="row-detail-warn-card">
+            <div className="row-detail-warn-card" data-testid="drawer-risk-overdue">
               <div className="row-detail-warn-cause">{t('projects:board.riskOverdue')}</div>
-              <div className="row-detail-warn-impact">{t('projects:rowDetail.riskOverdueHint')}</div>
+              <div className="row-detail-warn-impact">{overdueText ?? t('projects:rowDetail.riskOverdueHint')}</div>
             </div>
           )}
         </div>

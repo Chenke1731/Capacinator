@@ -363,12 +363,11 @@ const CONTROL_BOX_ALLOWLIST = new Map([
   // 2026-11-24 普查：两处紧凑控件的精确 px 高度（路线图表头日期框、迭代行挂接下拉）。它们各自
   // 属于一整组按 px 定尺寸的紧凑工具条（旁边的翻页按钮同样是 28px），只把输入框换成随字号
   // 缩放，字号调大时反而与旁边的按钮不齐；实测到 150% 字号（根字号 24px）内容盒仍装得下一行字
-  // （日期框 36px：墨迹 12 / 15 / 18px；挂接下拉 24px：墨迹 14 / 16 / 19px），所以保留 px。
-  // 运行时盯防：scripts/check-control-box.mjs 在 150% 字号档量这两页，装不下即红。
+  // （日期框 36px：墨迹 12 / 15 / 18px），所以保留 px。
+  // 运行时盯防：scripts/check-control-box.mjs 在 150% 字号档量这一页，装不下即红。
   // 冻结到期（2026-12-31）时二选一：整组紧凑工具条一起换成 rem，或把这类控件的 px 高度
-  // 写进契约。第三条 .timeline-date-picker 是无人使用的废弃样式，2026-11-24 已删除。
+  // 写进契约。迭代行挂接下拉已于 I46 换自绘（rem 高度），条目随之移除。
   ['client/src/pages/ProjectRoadmap.css :: .header-date-picker', { expiry: '2026-12-31', note: '路线图表头日期框 36px：墨迹 12 / 15 / 18px' }],
-  ['client/src/pages/Iterations.css :: .it-attach-select', { expiry: '2026-12-31', note: '迭代行挂接下拉 24px：墨迹 14 / 16 / 19px' }],
 ]);
 const CONTROL_WORDS = new Set(['input', 'select', 'textarea', 'combobox', 'picker', 'editor', 'control']);
 const FORM_CONTROL_CLASS = (cls) => cls.split('-').some((seg) => CONTROL_WORDS.has(seg));

@@ -3,12 +3,27 @@
  */
 import React from 'react';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import '@testing-library/jest-dom';
 import { Iterations } from '../Iterations';
 import { api } from '../../lib/api-client';
 import * as toastHook from '../../hooks/use-toast';
+
+// 2026-11-26（I46）：行内挂接下拉开成自绘（Radix Select）——键盘展开后按 data-value 点选
+async function pickAttachIteration(projectId: string, iterationId: string) {
+  const user = userEvent.setup();
+  const trigger = screen.getByTestId(`iter-attach-select-${projectId}`);
+  trigger.focus();
+  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+  const option = await waitFor(() => {
+    const el = document.querySelector<HTMLElement>(`[role="option"][data-value="${iterationId}"]`);
+    if (!el) throw new Error(`option ${iterationId} not found`);
+    return el;
+  });
+  await user.click(option);
+}
 
 jest.mock('../../lib/api-client', () => ({
   api: {
@@ -67,8 +82,8 @@ describe('Iterations 批3（I02h）', () => {
     renderPage();
     await waitFor(() => expect(screen.getByTestId('iter-attach-select-p4')).toBeInTheDocument());
 
-    // 只改 select 不发请求（change 即写会随箭头键误发——F2）
-    fireEvent.change(screen.getByTestId('iter-attach-select-p4'), { target: { value: 'it1' } });
+    // 只改选择不发请求（change 即写会随箭头键误发——F2）
+    await pickAttachIteration('p4', 'it1');
     expect(api.projects.update).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByTestId('iter-attach-confirm-p4'));
@@ -87,21 +102,22 @@ describe('Iterations 批3（I02h）', () => {
     renderPage();
     await waitFor(() => expect(screen.getByTestId('iter-attach-select-p4')).toBeInTheDocument());
 
-    fireEvent.change(screen.getByTestId('iter-attach-select-p4'), { target: { value: 'it1' } });
+    await pickAttachIteration('p4', 'it1');
     fireEvent.click(screen.getByTestId('iter-attach-confirm-p4'));
 
     await waitFor(() => expect(screen.getByTestId('iter-attach-error-p4')).toBeInTheDocument());
     expect(screen.getByTestId('iter-attach-error-p4').textContent).toBe('Iteration not found');
-    expect((screen.getByTestId('iter-attach-select-p4') as HTMLSelectElement).value).toBe('');
+    // 回滚到占位：触发钮不再显示所选迭代（自绘下拉没有 .value 可读）
+    expect(screen.getByTestId('iter-attach-select-p4').textContent).not.toContain('2026 Q1');
   });
 
   test('SR 聚合父行：挂接控件禁用并说明原因；顶部有聚合说明', async () => {
     renderPage();
     await waitFor(() => expect(screen.getByTestId('iter-attach-select-p1')).toBeInTheDocument());
-    expect((screen.getByTestId('iter-attach-select-p1') as HTMLSelectElement).disabled).toBe(true);
+    expect(screen.getByTestId('iter-attach-select-p1')).toBeDisabled();
     expect(screen.getByTestId('iterations-aggregate-note').textContent).toContain('1');
     // 子行 AR 仍可挂接（已挂就无沉底行——这里验证 p4 可用即可）
-    expect((screen.getByTestId('iter-attach-select-p4') as HTMLSelectElement).disabled).toBe(false);
+    expect(screen.getByTestId('iter-attach-select-p4')).toBeEnabled();
   });
 
   test('卡头计数 = 展开清单行数（非生命周期项目不计入，F4）', async () => {

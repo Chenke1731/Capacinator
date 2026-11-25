@@ -76,8 +76,8 @@ const INJECT = {
   noKbRing: '.unified-tab-content:focus-visible { outline: none !important; }',
   // C2（操作列）：人员页的图标钮退回"只有一个 14px 图标"的高度（2026-11-24 评审附带观察的形态）
   iconShort: '.people-page .btn.quick-action-icon::after { display: none !important; } .people-page .btn.quick-action-icon { font-size: 0.75rem !important; }',
-  // 150% 档：紧凑下拉被压到装不下一行字
-  tinySelect: '.it-attach-select { height: 18px !important; min-height: 18px !important; }',
+  // 150% 档：紧凑下拉被压到装不下一行字（I46：挂接下拉开成自绘，靶点跟到触发钮）
+  tinySelect: '.it-attach .ui-select-trigger.ui-select-trigger { height: 18px !important; min-height: 18px !important; }',
   // C2 / C3（需求看板）：搜索框的输入框叠回全局的上下内边距与 40px 下限——它比带边框的外层盒子
   // 还高，搜索框就成了这一行里最高的控件（2026-11-25 之前一直是这样）
   searchTall: '.projects-toolbar .board-search-input { padding: 0.5rem 0.75rem !important; align-self: auto !important; min-height: 40px !important; }',
@@ -124,11 +124,12 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
       if (stable && (!busy || stable >= 6)) break;
     }
     // 准备动作：迭代页的挂接下拉只在展开的迭代卡片里，逐个点开卡片头直到它出现
-    if (prep === 'attach-select' && !(await page.$('.it-attach-select'))) {
+    // （I46：挂接下拉开成自绘，选择器跟到触发钮）
+    if (prep === 'attach-select' && !(await page.$('.it-attach .ui-select-trigger'))) {
       for (const head of await page.$$('.it-card-head')) {
         await head.click();
         await page.waitForTimeout(250);
-        if (await page.$('.it-attach-select')) break;
+        if (await page.$('.it-attach .ui-select-trigger')) break;
       }
     }
     for (const css of inject) await page.addStyleTag({ content: css });
@@ -155,7 +156,14 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
           bad.push(`C1 下拉装不下文字「${(c.options[c.selectedIndex]?.text || '').slice(0, 10)}」 内 ${inner.toFixed(1)}px < 字 ${(m.fontBoundingBoxAscent + m.fontBoundingBoxDescent).toFixed(1)}px`);
         }
       }
-      const lineOf = (cs) => (cs.lineHeight !== 'normal' ? parseFloat(cs.lineHeight) : parseFloat(cs.fontSize) * 1.2);
+      // 2026-11-26（I46）：无单位 line-height（合法 CSS，如 1 / 1.2）此前被 parseFloat 当成 1px，
+      // C1 对这类控件实际失效；无单位值要乘字号。
+      const lineOf = (cs) => {
+        if (cs.lineHeight === 'normal') return parseFloat(cs.fontSize) * 1.2;
+        const raw = cs.lineHeight.trim();
+        const value = parseFloat(raw);
+        return /^\d*\.?\d+$/.test(raw) ? value * parseFloat(cs.fontSize) : value;
+      };
       for (const c of document.querySelectorAll('input, textarea, [role="combobox"]')) {
         if (!shown(c) || c.closest('[hidden], .sr-only')) continue;
         const type = (c.type || 'text').toLowerCase();
@@ -165,7 +173,10 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
         const cs = getComputedStyle(c);
         const box = c.getAttribute('role') === 'combobox' ? (c.querySelector(':scope > span') || c) : c;
         const bs = getComputedStyle(box);
-        const inner = (c.tagName === 'INPUT' ? c.clientHeight : box.clientHeight) - parseFloat(bs.paddingTop) - parseFloat(bs.paddingBottom);
+        // 自绘下拉（按钮触发钮）：文字在内层 span 里，裁不裁由触发钮的内容盒决定——
+        // 只量 span 会把"按钮被压矮、文字溢出"看漏（I46 挂接下拉改成按钮后自证实测漏检）。
+        const available = c.tagName === 'INPUT' ? c.clientHeight : Math.min(c.clientHeight, box.clientHeight);
+        const inner = available - parseFloat(bs.paddingTop) - parseFloat(bs.paddingBottom);
         const need = lineOf(cs);
         if (inner < need - 0.75) bad.push(`C1 文字录入控件装不下一行「${(c.placeholder || c.value || c.textContent || '').trim().slice(0, 10) || c.tagName.toLowerCase()}」 内 ${inner.toFixed(1)}px < 行 ${need.toFixed(1)}px`);
       }
@@ -368,7 +379,7 @@ try {
       { name: '面板键盘焦点框被拿掉', job: reports(20, [INJECT.noKbRing]), mustRed: ['C6'] },
       { name: '操作列图标钮退回 24px', job: { url: '/people', root: 16, inject: [INJECT.iconShort] }, mustRed: ['C2 操作列按钮不等高'] },
       // 这一条同时证明 150% 档不是空转：挂接下拉若没被准备动作点出来，这里就缺 C1
-      { name: '150% 字号下紧凑下拉被压到 18px', job: { url: '/iterations', root: 24, prep: 'attach-select', inject: [INJECT.tinySelect] }, mustRed: ['C1 下拉装不下文字'] },
+      { name: '150% 字号下紧凑下拉被压到 18px', job: { url: '/iterations', root: 24, prep: 'attach-select', inject: [INJECT.tinySelect] }, mustRed: ['C1 文字录入控件装不下一行'] },
     ];
     const flat = cases.flatMap((c) => (c.jobs ?? [c.job]).map((job) => ({ case: c, job })));
     const { results } = await runJobs(browser, auth, flat.map((f) => f.job));

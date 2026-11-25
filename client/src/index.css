@@ -137,7 +137,7 @@ input:focus, select:focus, textarea:focus {
    （Chromium 在根字号 20px 下距边仅 1px，文字距左边框却有 10px），且跨浏览器
    长相不一。全局改为自绘箭头，右侧留白与左侧对称，颜色随主题。
    全站原生 select 共用这一种箭头：板级/行内密度档在各自归属样式里覆写
-   (.board-select 见 App.css，.it-attach-select 见 Iterations.css)。
+   (.board-select 见 App.css；迭代行挂接已是自绘下拉，见 Iterations.css 的 .it-attach .ui-select-trigger)。
    注意：对 select 写 background / padding 简写会清掉这里的箭头与留位——
    各处一律用长写(background-color)或在简写之后补 padding-right。 */
 :root {

@@ -10,6 +10,7 @@ import { useToast } from '../hooks/use-toast';
 import { categoryOfTypeName } from '../lib/projectCategories';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
+import { FormSelect } from '../components/ui/FormSelect';
 import './Iterations.css';
 
 /**
@@ -117,19 +118,15 @@ function ItemRow({
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >
-          <select
-            className="it-attach-select"
+          <FormSelect
+            testId={`iter-attach-select-${project.id}`}
+            ariaLabel={t('iterations:attach.selectAria', { name: project.name })}
             value={selected}
-            onChange={(e) => setSelected(e.target.value)}
+            onChange={setSelected}
             disabled={pending || attach.disabled}
-            aria-label={t('iterations:attach.selectAria', { name: project.name })}
-            data-testid={`iter-attach-select-${project.id}`}
-          >
-            <option value="">{t('iterations:attach.placeholder')}</option>
-            {attach.iterations.map((it) => (
-              <option key={it.id} value={it.id}>{it.name}</option>
-            ))}
-          </select>
+            emptyLabel={t('iterations:attach.placeholder')}
+            options={attach.iterations.map((it) => ({ value: it.id, label: it.name }))}
+          />
           <button
             type="button"
             className="it-btn it-btn--ghost it-attach-confirm"

@@ -79,8 +79,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -91,15 +91,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 772.796875,
           "clipTop": 40,
           "offsetTop": 732.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -127,8 +127,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -139,15 +139,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 804.796875,
           "clipTop": 40,
           "offsetTop": 764.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -175,8 +175,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -187,15 +187,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 836.796875,
           "clipTop": 40,
           "offsetTop": 796.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -223,8 +223,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -235,15 +235,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 868.796875,
           "clipTop": 40,
           "offsetTop": 828.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -271,8 +271,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "60|515|705796338",
+      "domNodes": 736,
+      "signature": "64|539|298650898",
       "scope": ".iterations-page",
       "staticGaps": [],
       "axe": [],
@@ -308,8 +308,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -320,15 +320,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 752.796875,
           "clipTop": 40,
           "offsetTop": 712.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -356,8 +356,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -368,15 +368,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 784.796875,
           "clipTop": 40,
           "offsetTop": 744.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -404,8 +404,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -416,15 +416,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 816.796875,
           "clipTop": 40,
           "offsetTop": 776.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -452,8 +452,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -464,15 +464,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 848.796875,
           "clipTop": 40,
           "offsetTop": 808.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -500,8 +500,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014652-pgm60a6si\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -512,15 +512,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 880.796875,
           "clipTop": 40,
           "offsetTop": 840.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014652-pgm60a6si\"]",
@@ -548,8 +548,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "65|541|1977872583",
+      "domNodes": 736,
+      "signature": "70|571|1769848120",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -632,8 +632,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -644,15 +644,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 772.796875,
           "clipTop": 40,
           "offsetTop": 732.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -680,8 +680,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -692,15 +692,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 804.796875,
           "clipTop": 40,
           "offsetTop": 764.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -728,8 +728,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -740,15 +740,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 836.796875,
           "clipTop": 40,
           "offsetTop": 796.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -776,8 +776,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -788,15 +788,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 868.796875,
           "clipTop": 40,
           "offsetTop": 828.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -824,8 +824,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "60|515|705796338",
+      "domNodes": 736,
+      "signature": "64|539|298650898",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -908,8 +908,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -920,15 +920,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 772.796875,
           "clipTop": 40,
           "offsetTop": 732.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -956,8 +956,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -968,15 +968,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 804.796875,
           "clipTop": 40,
           "offsetTop": 764.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -1004,8 +1004,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1016,15 +1016,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 836.796875,
           "clipTop": 40,
           "offsetTop": 796.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -1052,8 +1052,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1064,15 +1064,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 868.796875,
           "clipTop": 40,
           "offsetTop": 828.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -1100,8 +1100,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "60|515|705796338",
+      "domNodes": 736,
+      "signature": "64|539|298650898",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1136,8 +1136,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1148,15 +1148,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 752.796875,
           "clipTop": 40,
           "offsetTop": 712.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -1184,8 +1184,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1196,15 +1196,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 784.796875,
           "clipTop": 40,
           "offsetTop": 744.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -1232,8 +1232,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1244,15 +1244,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 816.796875,
           "clipTop": 40,
           "offsetTop": 776.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -1280,8 +1280,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1292,15 +1292,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 848.796875,
           "clipTop": 40,
           "offsetTop": 808.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -1328,8 +1328,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014652-pgm60a6si\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1340,15 +1340,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 880.796875,
           "clipTop": 40,
           "offsetTop": 840.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014652-pgm60a6si\"]",
@@ -1376,8 +1376,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "65|541|1977872583",
+      "domNodes": 736,
+      "signature": "70|571|1769848120",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1412,8 +1412,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1424,15 +1424,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 752.796875,
           "clipTop": 40,
           "offsetTop": 712.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -1460,8 +1460,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1472,15 +1472,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 784.796875,
           "clipTop": 40,
           "offsetTop": 744.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -1508,8 +1508,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1520,15 +1520,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 816.796875,
           "clipTop": 40,
           "offsetTop": 776.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -1556,8 +1556,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1568,15 +1568,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 848.796875,
           "clipTop": 40,
           "offsetTop": 808.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -1604,8 +1604,8 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014652-pgm60a6si\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1616,15 +1616,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 880.796875,
           "clipTop": 40,
           "offsetTop": 840.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014652-pgm60a6si\"]",
@@ -1652,8 +1652,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "65|541|1977872583",
+      "domNodes": 736,
+      "signature": "70|571|1769848120",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -1736,27 +1736,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 772.796875,
           "clipTop": 40,
           "offsetTop": 732.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -1784,27 +1784,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 804.796875,
           "clipTop": 40,
           "offsetTop": 764.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -1832,27 +1832,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 836.796875,
           "clipTop": 40,
           "offsetTop": 796.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -1880,27 +1880,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 868.796875,
           "clipTop": 40,
           "offsetTop": 828.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -1928,8 +1928,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "60|515|705796338",
+      "domNodes": 736,
+      "signature": "64|539|298650898",
       "scope": ".iterations-page",
       "staticGaps": [],
       "axe": [],
@@ -1965,27 +1965,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 752.796875,
           "clipTop": 40,
           "offsetTop": 712.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -2013,27 +2013,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 784.796875,
           "clipTop": 40,
           "offsetTop": 744.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -2061,27 +2061,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 816.796875,
           "clipTop": 40,
           "offsetTop": 776.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -2109,27 +2109,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 848.796875,
           "clipTop": 40,
           "offsetTop": 808.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -2157,27 +2157,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014652-pgm60a6si\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 880.796875,
           "clipTop": 40,
           "offsetTop": 840.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014652-pgm60a6si\"]",
@@ -2205,8 +2205,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "65|541|1977872583",
+      "domNodes": 736,
+      "signature": "70|571|1769848120",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2289,27 +2289,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 772.796875,
           "clipTop": 40,
           "offsetTop": 732.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -2337,27 +2337,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 804.796875,
           "clipTop": 40,
           "offsetTop": 764.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -2385,27 +2385,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 836.796875,
           "clipTop": 40,
           "offsetTop": 796.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -2433,27 +2433,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 868.796875,
           "clipTop": 40,
           "offsetTop": 828.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -2481,8 +2481,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "60|515|705796338",
+      "domNodes": 736,
+      "signature": "64|539|298650898",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2565,27 +2565,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 772.796875,
           "clipTop": 40,
           "offsetTop": 732.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -2613,27 +2613,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 804.796875,
           "clipTop": 40,
           "offsetTop": 764.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -2661,27 +2661,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 836.796875,
           "clipTop": 40,
           "offsetTop": 796.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -2709,27 +2709,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 868.796875,
           "clipTop": 40,
           "offsetTop": 828.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -2757,8 +2757,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "60|515|705796338",
+      "domNodes": 736,
+      "signature": "64|539|298650898",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -2793,27 +2793,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 752.796875,
           "clipTop": 40,
           "offsetTop": 712.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -2841,27 +2841,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 784.796875,
           "clipTop": 40,
           "offsetTop": 744.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -2889,27 +2889,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 816.796875,
           "clipTop": 40,
           "offsetTop": 776.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -2937,27 +2937,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 848.796875,
           "clipTop": 40,
           "offsetTop": 808.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -2985,27 +2985,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014652-pgm60a6si\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 880.796875,
           "clipTop": 40,
           "offsetTop": 840.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014652-pgm60a6si\"]",
@@ -3033,8 +3033,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "65|541|1977872583",
+      "domNodes": 736,
+      "signature": "70|571|1769848120",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []
@@ -3069,27 +3069,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014201-7r1vbzy7c\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 752.796875,
           "clipTop": 40,
           "offsetTop": 712.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014201-7r1vbzy7c\"]",
@@ -3117,27 +3117,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014631-fs9ly50bv\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": true,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 784.796875,
           "clipTop": 40,
           "offsetTop": 744.796875,
-          "left": 941.96875,
+          "left": 971.953125,
           "clipLeft": 250,
-          "offsetLeft": 691.96875
+          "offsetLeft": 721.953125
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014631-fs9ly50bv\"]",
@@ -3165,27 +3165,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014671-c6nxtvai0\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 816.796875,
           "clipTop": 40,
           "offsetTop": 776.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014671-c6nxtvai0\"]",
@@ -3213,27 +3213,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014690-jfdsazpkx\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 848.796875,
           "clipTop": 40,
           "offsetTop": 808.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014690-jfdsazpkx\"]",
@@ -3261,27 +3261,27 @@
         },
         {
           "selector": "[data-testid=\"iter-attach-select-project-1790694014652-pgm60a6si\"]",
-          "family": "it-attach-select|",
-          "text": "挂接到迭代…门户项目12月迭代门户项目11月迭代门户项目10",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "挂接到迭代…",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
-          "width": 126,
+          "width": 96.015625,
           "height": 24,
           "font": 12,
           "top": 880.796875,
           "clipTop": 40,
           "offsetTop": 840.796875,
-          "left": 1115.984375,
+          "left": 1145.96875,
           "clipLeft": 250,
-          "offsetLeft": 865.984375
+          "offsetLeft": 895.96875
         },
         {
           "selector": "[data-testid=\"iter-attach-confirm-project-1790694014652-pgm60a6si\"]",
@@ -3309,8 +3309,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 779,
-      "signature": "65|541|1977872583",
+      "domNodes": 736,
+      "signature": "70|571|1769848120",
       "scope": ".iterations-page",
       "axe": [],
       "newIssues": []

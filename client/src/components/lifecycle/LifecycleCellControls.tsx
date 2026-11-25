@@ -34,6 +34,7 @@ export function LifecycleCellControls({ project }: { project: any }) {
   const [error, setError] = useState<string | null>(null);
   const [pos, setPos] = useState({ top: -9999, left: -9999 });
   const anchorRef = useRef<HTMLSpanElement>(null);
+  const badgeRef = useRef<HTMLButtonElement>(null);
   const anchorRectRef = useRef<DOMRect | null>(null);
   const popRef = useRef<HTMLDivElement>(null);
 
@@ -64,13 +65,24 @@ export function LifecycleCellControls({ project }: { project: any }) {
       closePopover();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closePopover();
+      if (e.key !== 'Escape') return;
+      closePopover();
+      // 焦点归还徽章: 弹层里的菜单项随弹层卸载,不还焦点,焦点就掉到页面顶上
+      badgeRef.current?.focus();
+    };
+    // 滚动即关: 位置只在打开那一刻算一次(见下),表格一滚弹层就留在原地、对不上所在的行——
+    // 与单元格气泡(useCellPopover)同一口径。弹层自己的内部滚动不算。
+    const onScroll = (e: Event) => {
+      if (popRef.current?.contains(e.target as Node)) return;
+      closePopover();
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
+    document.addEventListener('scroll', onScroll, true);
     return () => {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('scroll', onScroll, true);
     };
   }, [mode]);
 
@@ -84,6 +96,15 @@ export function LifecycleCellControls({ project }: { project: any }) {
     setError(null);
     setMode(next);
   }
+
+  // 这个弹层声明了菜单角色,就要有菜单的键盘行为(2026-11-25 盲评 F1): 打开即把焦点移到
+  // 第一个可操作项,方向键在项间走(LifecycleStateList),焦点走出弹层就关(见弹层的 onBlur)。
+  // 徽章本身不进 Tab 序——整张看板只有名称是键盘入口(每行 ≤5 个停点),键盘从行详情进状态。
+  // preventScroll: 聚焦若带动滚动,会被上面的"滚动即关"当成表格滚了而立刻关掉
+  useLayoutEffect(() => {
+    if (!mode) return;
+    popRef.current?.querySelector<HTMLElement>('button:not([disabled]), input, select')?.focus({ preventScroll: true });
+  }, [mode]);
 
   // Position the popover against its REAL rendered height (same frame, no
   // flicker). Strategy: below the anchor → above if below doesn't fit → the
@@ -146,6 +167,7 @@ export function LifecycleCellControls({ project }: { project: any }) {
       <span className="lifecycle-cell-badges">
         <span className={`lifecycle-capsule lifecycle-capsule--${state}`}>
           <button
+            ref={badgeRef}
             type="button"
             tabIndex={-1}
             className={`lifecycle-state-badge lifecycle-state-badge--${state} lifecycle-badge-btn`}
@@ -167,7 +189,17 @@ export function LifecycleCellControls({ project }: { project: any }) {
 
       {mode && (
         <PopoverPortal>
-        <div ref={popRef} className={`lc-popover ${mode === 'actions' ? 'lc-state-pop' : ''}`} style={{ top: pos.top, left: pos.left }}>
+        <div
+          ref={popRef}
+          className={`lc-popover ${mode === 'actions' ? 'lc-state-pop' : ''}`}
+          style={{ top: pos.top, left: pos.left }}
+          onBlur={(e) => {
+            // 焦点走到弹层和徽章之外(如 Tab 离开)就关。焦点掉到页面上(点了不可聚焦的地方)
+            // 不在这里处理——那由上面的外点处理,免得弹层内容切换时自己把自己关掉
+            const next = e.relatedTarget as Node | null;
+            if (next && !popRef.current?.contains(next) && !anchorRef.current?.contains(next)) closePopover();
+          }}
+        >
           {/* ---- schedule form (待排序 → 已排序: 顺带填人数占位) ---- */}
           {mode === 'schedule' && (
             <>

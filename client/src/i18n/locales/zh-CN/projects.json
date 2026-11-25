@@ -302,10 +302,6 @@
       "confirm": "确认启动"
     },
     "quick": {
-      "admit": "准入",
-      "schedule": "排序",
-      "start": "启动迭代",
-      "deliver": "交付",
       "more": "全部状态操作",
       "dateAuto": "留空=项目周期",
       "dateAutoHint": "日期留空则默认取项目期望起止；人数占位与实名投入同样参与产能计算。",
@@ -739,7 +735,7 @@
   "iteration": {
     "pickTitle": "选择迭代",
     "pickHint": "点击挂接迭代",
-    "unscheduled": "未排迭代",
+    "unscheduled": "未挂迭代",
     "srHint": "子项迭代汇总：{{range}}（{{names}}）",
     "empty": "暂无迭代——直接在下面新建",
     "detach": "解除挂接",

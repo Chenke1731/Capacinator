@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { queryKeys } from '../../lib/queryKeys';
 import { saveWithRetry } from '../../lib/retryableSave';
+import { translateServerMessage } from '../../lib/i18n-error';
 
 /**
  * 看板单元格"选中即存"的统一出口（2026-11-22）。
@@ -27,9 +28,12 @@ interface CellSave {
   work: () => Promise<unknown>;
 }
 
-/** 失败提示上显示的原因：优先服务端给的（接口层已翻译），其次传输层的。 */
+/** 失败提示上显示的原因：优先服务端给的说明句，其次类别词，最后传输层的。
+ *  控制器的 4xx 是 `{ error: 'Conflict', message: '…' }`——error 只是类别，真正的原因在 message 里。
+ *  接口层只就地翻译了 error，这句在这里翻：认识的原句换成中文，不认识的保留原文。 */
 export function saveFailureReason(error: unknown, fallback: string): string {
-  const data = (error as { response?: { data?: { error?: unknown } } } | null)?.response?.data;
+  const data = (error as { response?: { data?: { error?: unknown; message?: unknown } } } | null)?.response?.data;
+  if (data && typeof data.message === 'string' && data.message.trim()) return translateServerMessage(data.message.trim());
   if (data && typeof data.error === 'string' && data.error.trim()) return data.error.trim();
   const message = (error as { message?: unknown } | null)?.message;
   return typeof message === 'string' && message.trim() ? message.trim() : fallback;

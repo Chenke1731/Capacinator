@@ -15,6 +15,7 @@ import { invalidateSchedulingReads } from '../lib/invalidateSchedulingReads';
 import { PriorityCell, TagsCell, ComponentCell } from '../components/boards/EditableCells';
 import { KlocCell, EffortCell, RoleCell, PrimaryDevCell, VersionPart, ReleaseCell, IterationCell } from '../components/boards/BoardCells';
 import { CellEmpty, titleWithGap } from '../components/boards/CellEmpty';
+import { useCellSave } from '../components/boards/useCellSave';
 import { boardGaps } from '../lib/boardGaps';
 import { ReqCheckbox } from '../components/boards/ReqCheckbox';
 import { RowDetailDrawer } from '../components/boards/RowDetailDrawer';
@@ -89,14 +90,14 @@ function NumberPart({ project, onSaved }: { project: any; onSaved: () => void })
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
-  const [blocked, setBlocked] = useState(false);
-  const updateMutation = useMutation({
-    mutationFn: (patch: Record<string, string | null>) => api.projects.update(project.id, patch),
-    onSuccess: () => { setEditing(false); onSaved(); }
-  });
+  // 保存走单元格的统一出口(2026-11-25 盲评 F6): 失败进看板上方的"保存失败"提示条(带重试),
+  // 不再无声无息——此前只有成功分支,失败时输入框停在没存上的值上
+  const { save } = useCellSave(onSaved);
   const value = (project.external_number ?? '') as string;
   const gap = boardGaps(project).number;
   const started = project.lifecycle_state === 'in_iteration';
+  // 已启动的需求编号可改不可清(2026-11-25 用户裁决): 输入框一清空就在下面说明原因
+  const clearedOnStarted = started && draft.trim() === '' && value.trim() !== '';
   if (editing) {
     return (
       <span className="req-inline-edit">
@@ -105,23 +106,27 @@ function NumberPart({ project, onSaved }: { project: any; onSaved: () => void })
           value={draft}
           style={{ width: `${Math.max(4, draft.length + 2)}ch` }}
           autoFocus
-          aria-invalid={blocked || undefined}
+          aria-invalid={clearedOnStarted || undefined}
           placeholder={t('projects:number.placeholder')}
-          onChange={(e) => { setDraft(e.target.value); setBlocked(false); e.target.size = Math.max(2, e.target.value.length + 1); }}
+          onChange={(e) => { setDraft(e.target.value); e.target.size = Math.max(2, e.target.value.length + 1); }}
           onBlur={() => {
             const trimmed = draft.trim();
-            if (trimmed !== value) {
-              // 已启动的需求编号可改不可清(2026-11-25 用户裁决): 保持编辑面并说明,不发出请求
-              if (!trimmed && started) { setBlocked(true); return; }
-              updateMutation.mutate({ external_number: trimmed || null });
-            } else setEditing(false);
+            // 清空不保存: 关掉编辑面,编号原样保留(原因在输入框清空时已经写在下面)。
+            // 不留一个失焦的编辑面——去点别的格子时会同时出现两个编辑面(盲评 F7)
+            if (trimmed !== value && !clearedOnStarted) {
+              // external_number 不在共享的 Project 类型里(遗留自由文本列),与组件格同法绕过实体类型
+              save(t('projects:board.colNumber'), () =>
+                api.projects.update(project.id, { external_number: trimmed || null } as unknown as Partial<Project>)
+              );
+            }
+            setEditing(false);
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !isImeComposing(e)) (e.target as HTMLInputElement).blur();
-            if (e.key === 'Escape') { setBlocked(false); setEditing(false); }
+            if (e.key === 'Escape') setEditing(false);
           }}
         />
-        {blocked && <span className="req-inline-edit-error" role="alert">{t('projects:number.keepWhenStarted')}</span>}
+        {clearedOnStarted && <span className="req-inline-edit-error" role="alert">{t('projects:number.keepWhenStarted')}</span>}
       </span>
     );
   }
@@ -130,7 +135,7 @@ function NumberPart({ project, onSaved }: { project: any; onSaved: () => void })
       <button type="button" tabIndex={-1} className="req-number-part req-editable"
               data-testid="number-edit-btn"
               title={value ? `${value} · ${t('projects:number.hint')}` : titleWithGap(t('projects:number.hint'), gap, t)}
-              onClick={() => { setDraft(value); setBlocked(false); setEditing(true); }}>
+              onClick={() => { setDraft(value); setEditing(true); }}>
         {/* 还没有编号、也还没到该分解的阶段: 弱化显示内部序号(列表截图永远携带可指代标识) */}
         {value || (gap === 'decompose'
           ? <CellEmpty gap="decompose" />

@@ -304,10 +304,6 @@
       "confirm": "Confirm start"
     },
     "quick": {
-      "admit": "Admit",
-      "schedule": "Schedule",
-      "start": "Start",
-      "deliver": "Deliver",
       "more": "All state actions",
       "dateAuto": "empty = project window",
       "dateAutoHint": "Dates default to the project aspiration window; the headcount placeholder consumes capacity like named staffing.",
@@ -742,7 +738,7 @@
   "iteration": {
     "pickTitle": "Pick iteration",
     "pickHint": "Click to attach",
-    "unscheduled": "unscheduled",
+    "unscheduled": "No iteration yet",
     "srHint": "Child iteration span: {{range}} ({{names}})",
     "empty": "No iterations yet — create below",
     "detach": "Detach",

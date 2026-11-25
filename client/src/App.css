@@ -3326,7 +3326,11 @@ body.req-col-dragging * {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  flex: none;
+  /* 列比空位窄时跟着收缩,文字截成省略号(.req-gap-label),不伸进邻列(2026-11-25 盲评 F4:
+     20px 字号下 1366 的代码规模列 64px、空位 73px;拖到最窄时编号列只剩两个半字) */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   min-height: 24px;
   padding: 0 6px 0 7px;
   border-radius: var(--b-r-sm);
@@ -3339,6 +3343,7 @@ body.req-col-dragging * {
   white-space: nowrap;
 }
 .req-gap svg { flex: none; }
+.req-gap-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* ============================================================
    问题单台 / 事项台

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { locateFieldOf } from '../../lib/warningActions';
+import { boardGaps } from '../../lib/boardGaps';
 import { conflictDroppedCount, conflictPeople, formatPct, overdueLine, personRoleLabel, utilizationText } from '../../lib/riskDetails';
 
 /**
@@ -135,7 +136,11 @@ export function RowDetailDrawer({ row, childRows, onClose, onFilterWarning, prio
       </div>
       <dl className="row-detail-fields">
         <Field fieldKey="number" label={t('projects:board.colNumber')}>
-          {row.external_number || (row.seq_number != null ? `CAP-${row.seq_number}` : '—')}
+          {/* 与表格那一格用同一个词(2026-11-25 盲评 F11): 表格写"待分解"时这里不再退回内部序号 */}
+          {row.external_number
+            || (boardGaps(row).number === 'decompose'
+              ? t('projects:board.gaps.decompose')
+              : row.seq_number != null ? `CAP-${row.seq_number}` : '—')}
         </Field>
         <Field fieldKey="component" label={t('projects:board.filterComponent')}>{row.component || '—'}</Field>
         <Field fieldKey="subtype" label={t('projects:board.filterSubtype')}>{row.project_sub_type_name || '—'}</Field>

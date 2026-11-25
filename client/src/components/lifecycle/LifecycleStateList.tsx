@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronRight } from 'lucide-react';
 import { stateLabelKey } from './LifecycleBanner';
@@ -52,8 +53,24 @@ export function LifecycleStateList({
   const [confirmingCancel, setConfirmingCancel] = useState(false);
   const fromDevSide = !DESIGN_SIDE.has(current);
 
+  // 菜单的键盘行为(2026-11-25 盲评 F1): 声明了 role="menu",方向键就要能在项间走。
+  // 只在可操作的项之间循环; 当前态那一行和锁定的"已启动"不可聚焦,跳过。
+  // Tab 不拦——焦点走出弹层由宿主关闭弹层。preventScroll 见宿主的"滚动即关"。
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])'));
+    if (items.length === 0) return;
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const next = e.key === 'Home' ? 0
+      : e.key === 'End' ? items.length - 1
+        : e.key === 'ArrowDown' ? (index + 1) % items.length
+          : (index - 1 + items.length) % items.length;
+    e.preventDefault();
+    items[next]?.focus({ preventScroll: true });
+  };
+
   return (
-    <div className="lc-state-list" data-testid="lc-state-list" role="menu">
+    <div className="lc-state-list" data-testid="lc-state-list" role="menu" onKeyDown={onKeyDown}>
       <div className="lc-popover-title">{t('projects:lifecycle.selectorTitle')}</div>
       <div className="lc-popover-column">
         {ALL_STATES.map((s) => {
@@ -110,6 +127,7 @@ export function LifecycleStateList({
               <button
                 key={s}
                 type="button"
+                role="menuitem"
                 className={`lifecycle-btn lc-state-row lc-state-row--danger ${confirmingCancel ? 'lifecycle-btn--confirming' : ''}`}
                 disabled={isPending}
                 onClick={() => {

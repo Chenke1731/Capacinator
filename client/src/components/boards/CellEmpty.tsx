@@ -36,8 +36,13 @@ export function CellEmpty({ gap, className = '' }: { gap?: BoardGap; className?:
     );
   }
   return (
-    <span className={cls ? `req-gap ${cls}` : 'req-gap'} data-testid={`cell-gap-${gap}`}>
-      {t(`projects:board.gaps.${gap}`)}
+    <span
+      className={cls ? `req-gap ${cls}` : 'req-gap'}
+      data-testid={`cell-gap-${gap}`}
+      title={t(`projects:board.gaps.${gap}`)}
+    >
+      {/* 文字单独成段: 列比空位窄时(.req-gap-label)截成省略号,不伸进邻列;全文在 title 里 */}
+      <span className="req-gap-label">{t(`projects:board.gaps.${gap}`)}</span>
       <ChevronRight size={11} strokeWidth={2.4} aria-hidden="true" />
     </span>
   );

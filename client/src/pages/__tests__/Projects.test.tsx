@@ -2388,6 +2388,55 @@ describe('Status menu (2026-11-25)', () => {
     fireEvent.click(menu.getByText('Scheduled'));
     await waitFor(() => expect(api.lifecycle.transition).toHaveBeenCalledWith('s-1', { to: 'scheduled' }));
   });
+
+  // 2026-11-25 盲评 F1/F2: 菜单声明了 role="menu",就要有菜单的键盘行为
+  test('keyboard: opening moves focus into the menu, arrow keys walk the items, every item has the menu role', async () => {
+    renderRows([row({ lifecycle_state: 'designing', external_number: 'SR-1', lifecycle_warnings: [] })]);
+    await openMenu();
+    const menu = screen.getByTestId('lc-state-list');
+    const items = Array.from(menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([disabled])'));
+    expect(items.length).toBeGreaterThan(2);
+    // 打开即聚焦第一个可操作项
+    expect(document.activeElement).toBe(items[0]);
+    fireEvent.keyDown(items[0], { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(items[1]);
+    fireEvent.keyDown(items[1], { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(items[0]);
+    // 首尾循环
+    fireEvent.keyDown(items[0], { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(items[items.length - 1]);
+    fireEvent.keyDown(items[items.length - 1], { key: 'Home' });
+    expect(document.activeElement).toBe(items[0]);
+    // 菜单里的每个按钮都是菜单项(「裁决取消」曾漏掉角色)
+    const buttons = Array.from(menu.querySelectorAll('button'));
+    expect(buttons.length).toBeGreaterThan(0);
+    expect(buttons.every((b) => b.getAttribute('role') === 'menuitem')).toBe(true);
+  });
+
+  test('keyboard: Escape closes and gives focus back to the badge; focus leaving or the table scrolling closes too', async () => {
+    renderRows([row({ lifecycle_state: 'designing', external_number: 'SR-1', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Status Item')).toBeInTheDocument());
+    const badge = within(screen.getByText('Status Item').closest('.requirements-row') as HTMLElement).getByTestId('lifecycle-badge-btn');
+
+    fireEvent.click(badge);
+    await screen.findByTestId('lc-state-list');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('lc-state-list')).toBeNull());
+    expect(document.activeElement).toBe(badge);
+
+    // 焦点走出弹层(如 Tab 到别处)就关
+    fireEvent.click(badge);
+    await screen.findByTestId('lc-state-list');
+    const first = screen.getByTestId('lc-state-list').querySelector<HTMLElement>('[role="menuitem"]:not([disabled])')!;
+    fireEvent.focusOut(first, { relatedTarget: document.body });
+    await waitFor(() => expect(screen.queryByTestId('lc-state-list')).toBeNull());
+
+    // 表格滚动就关: 位置只在打开那一刻算一次,滚动后弹层会留在原地(盲评 F3)
+    fireEvent.click(badge);
+    await screen.findByTestId('lc-state-list');
+    fireEvent.scroll(document.querySelector('[data-testid="requirements-table"]')!);
+    await waitFor(() => expect(screen.queryByTestId('lc-state-list')).toBeNull());
+  });
 });
 
 // ── 空格子两级与提醒归位(2026-11-25 用户裁决) ──
@@ -2532,14 +2581,35 @@ describe('Empty cells and gaps (2026-11-25)', () => {
     fireEvent.click(button);
     const input = document.querySelector('.req-number-input') as HTMLInputElement;
     fireEvent.change(input, { target: { value: '' } });
-    fireEvent.blur(input);
-    await waitFor(() => expect(document.querySelector('.req-inline-edit-error')).not.toBeNull());
+    // 一清空就说明原因(不必等到离开输入框),不发请求
     expect(document.querySelector('.req-inline-edit-error')!.textContent).toContain('must keep its requirement number');
     expect(api.projects.update).not.toHaveBeenCalled();
-    // 改成别的编号: 照常保存
-    fireEvent.change(input, { target: { value: 'SR-2' } });
+    // 离开输入框: 编辑面收起、编号原样保留——不留一个失焦的编辑面(2026-11-25 盲评 F7)
     fireEvent.blur(input);
+    expect(document.querySelector('.req-number-input')).toBeNull();
+    expect(rowOf('Gap Item').querySelector('[data-testid="number-edit-btn"]')!.textContent).toBe('SR-1');
+    expect(api.projects.update).not.toHaveBeenCalled();
+    // 改成别的编号: 照常保存
+    fireEvent.click(rowOf('Gap Item').querySelector('[data-testid="number-edit-btn"]')!);
+    const again = document.querySelector('.req-number-input') as HTMLInputElement;
+    fireEvent.change(again, { target: { value: 'SR-2' } });
+    fireEvent.blur(again);
     await waitFor(() => expect(api.projects.update).toHaveBeenCalledWith('g-1', { external_number: 'SR-2' }));
+  });
+
+  test('a number that is not saved is reported with the server\'s reason (2026-11-25 blind review F6/F8)', async () => {
+    renderRows([row({ lifecycle_state: 'scheduled', external_number: 'SR-3', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    (api.projects.update as jest.Mock).mockRejectedValueOnce({
+      response: { status: 409, data: { error: 'Conflict', message: 'a started requirement must keep its requirement number' } }
+    });
+    fireEvent.click(rowOf('Gap Item').querySelector('[data-testid="number-edit-btn"]')!);
+    const input = document.querySelector('.req-number-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    // 说明句胜过类别词"Conflict";字段名跟着原因一起出现
+    await waitFor(() => expect(document.body.textContent).toContain('Req. No. was not saved: a started requirement must keep its requirement number'));
+    expect(document.body.textContent).not.toContain('Req. No. was not saved: Conflict');
   });
 
   test('a requirement that is not started can still clear its number', async () => {

@@ -10,6 +10,7 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { FormSelect } from '../ui/FormSelect';
 import { Alert, AlertDescription } from '../ui/alert';
 import { Textarea } from '../ui/textarea';
 import { Checkbox } from '../ui/checkbox';
@@ -360,17 +361,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
             <div className="space-y-2">
               <Label htmlFor="component-select">{t('projects:component.fieldLabel')}</Label>
-              <select
+              <FormSelect
                 id="component-select"
                 value={formData.component_id ?? ''}
-                onChange={(e) => handleChange('component_id', e.target.value || '')}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              >
-                <option value="">{t('projects:placeholder.selectComponent')}</option>
-                {(components || []).map((comp: any) => (
-                  <option key={comp.id} value={comp.id}>{comp.name}</option>
-                ))}
-              </select>
+                onChange={(value) => handleChange('component_id', value || '')}
+                emptyLabel={t('projects:placeholder.selectComponent')}
+                options={(components || []).map((comp: any) => ({ value: comp.id, label: comp.name }))}
+              />
             </div>
 
             <div className="space-y-2 col-span-2">

@@ -25,6 +25,7 @@ export function FormSelect({
   disabled,
   error,
   testId,
+  id,
   className
 }: {
   value: string;
@@ -35,6 +36,8 @@ export function FormSelect({
   disabled?: boolean;
   error?: boolean;
   testId?: string;
+  /** 触发钮的 id（<label htmlFor> 指向它，与原生输入框一致） */
+  id?: string;
   className?: string;
 }) {
   return (
@@ -43,7 +46,7 @@ export function FormSelect({
       onValueChange={(next) => onChange(next === EMPTY ? '' : next)}
       disabled={disabled}
     >
-      <SelectTrigger data-testid={testId} aria-invalid={error || undefined} className={className}>
+      <SelectTrigger id={id} data-testid={testId} aria-invalid={error || undefined} className={className}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Save } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/dialog';
+import { FormSelect } from '../ui/FormSelect';
 import { DependencyFormData, DependencyType, PhaseDependency } from './types';
 import { TimelineItem } from '../InteractiveTimeline';
 
@@ -57,52 +58,39 @@ export function DependencyModal({
             <label className="form-label">
               {t('phases:dependency.predecessorLabel')}
             </label>
-            <select
+            <FormSelect
+              testId="dependency-predecessor-select"
               value={formData.predecessor_phase_timeline_id}
-              onChange={(e) => onFormChange({ predecessor_phase_timeline_id: e.target.value })}
-              required
-              className="form-select"
-            >
-              <option value="">{t('phases:dependency.selectPredecessor')}</option>
-              {timelineItems.map(item => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
+              onChange={(value) => onFormChange({ predecessor_phase_timeline_id: value })}
+              emptyLabel={t('phases:dependency.selectPredecessor')}
+              options={timelineItems.map(item => ({ value: item.id, label: item.name }))}
+            />
           </div>
 
           <div className="form-group">
             <label className="form-label">
               {t('phases:dependency.successorLabel')}
             </label>
-            <select
+            <FormSelect
+              testId="dependency-successor-select"
               value={formData.successor_phase_timeline_id}
-              onChange={(e) => onFormChange({ successor_phase_timeline_id: e.target.value })}
-              required
-              className="form-select"
-            >
-              <option value="">{t('phases:dependency.selectSuccessor')}</option>
-              {timelineItems.map(item => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
+              onChange={(value) => onFormChange({ successor_phase_timeline_id: value })}
+              emptyLabel={t('phases:dependency.selectSuccessor')}
+              options={timelineItems.map(item => ({ value: item.id, label: item.name }))}
+            />
           </div>
 
           <div className="form-group">
             <label className="form-label">
               {t('phases:dependency.typeLabel')}
             </label>
-            <select
+            <FormSelect
+              testId="dependency-type-select"
               value={formData.dependency_type}
-              onChange={(e) => onFormChange({ dependency_type: e.target.value as DependencyType })}
-              className="form-select"
+              onChange={(value) => onFormChange({ dependency_type: value as DependencyType })}
+              options={[{ value: 'FS', label: t('phases:dependency.finishToStartFS') }]}
               disabled
-            >
-              <option value="FS">{t('phases:dependency.finishToStartFS')}</option>
-            </select>
+            />
             <div style={{ fontSize: '12px', color: 'hsl(var(--muted-foreground))', marginTop: '4px' }}>
               {t('phases:dependency.fsHint')}
             </div>

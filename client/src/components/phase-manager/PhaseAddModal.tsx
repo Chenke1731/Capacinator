@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, Type, Save } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/dialog';
+import { FormSelect } from '../ui/FormSelect';
 import { AddPhaseFormData, PhaseTemplate } from './types';
 import { asList } from '@/lib/apiPayload';
 
@@ -59,19 +60,13 @@ export function PhaseAddModal({
               <Type size={16} />
               {t('phases:modal.phaseType')}
             </label>
-            <select
+            <FormSelect
+              testId="phase-type-select"
               value={formData.phase_id}
-              onChange={(e) => onFormChange({ phase_id: e.target.value })}
-              required
-              className="form-select"
-            >
-              <option value="">{t('phases:modal.selectPhaseType')}</option>
-              {templates.map((template: PhaseTemplate) => (
-                <option key={template.id} value={template.id}>
-                  {template.name}
-                </option>
-              ))}
-            </select>
+              onChange={(value) => onFormChange({ phase_id: value })}
+              emptyLabel={t('phases:modal.selectPhaseType')}
+              options={templates.map((template: PhaseTemplate) => ({ value: template.id, label: template.name }))}
+            />
           </div>
 
           <div className="form-group grid grid-cols-2 gap-4">

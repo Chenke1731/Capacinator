@@ -61,7 +61,7 @@ describe('Radix modal structure (D-04 Stage 2)', () => {
     expect(dialog.querySelector('.dialog-close-btn')).not.toBeNull();
   });
 
-  it('DependencyModal renders selects with owner form-select class inside the dialog', () => {
+  it('DependencyModal renders its three app-drawn selects inside the dialog', () => {
     render(wrap(
       <DependencyModal
         isOpen
@@ -75,7 +75,8 @@ describe('Radix modal structure (D-04 Stage 2)', () => {
     ));
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveAttribute('aria-modal', 'true');
-    expect(dialog.querySelectorAll('select.form-select').length).toBeGreaterThanOrEqual(3);
+    // I41：下拉改成自绘（FormSelect → ui/select 的 combobox 触发钮），盒样式由 .ui-select-trigger 承担
+    expect(dialog.querySelectorAll('[role="combobox"]').length).toBeGreaterThanOrEqual(3);
   });
 });
 

@@ -100,6 +100,7 @@ jest.mock('../../../../client/src/contexts/ThemeContext', () => ({
 // Now import everything else
 import { describe, test, it, expect, beforeAll, afterAll, beforeEach, afterEach, jest } from '@jest/globals';
 import { screen, fireEvent, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '../test-utils';
 import '@testing-library/jest-dom';
 import VisualPhaseManager from '../../../../client/src/components/VisualPhaseManager';
@@ -338,13 +339,16 @@ describe('VisualPhaseManager - Dependencies', () => {
         expect(screen.getByText('Add Phase Dependency')).toBeInTheDocument();
       });
 
-      // Select phases - the selects are right after their label texts
-      const selects = screen.getAllByRole('combobox');
-      const predecessorSelect = selects[0]; // First select is predecessor
-      const successorSelect = selects[1];   // Second select is successor
-      
-      fireEvent.change(predecessorSelect, { target: { value: '1' } });
-      fireEvent.change(successorSelect, { target: { value: '3' } });
+      // 自绘下拉（I41）：键盘打开列表后点选项——原生 select 的 fireEvent.change 不再适用
+      const user = userEvent.setup();
+      const pickDependencyPhase = async (testId: string, optionName: string) => {
+        const trigger = screen.getByTestId(testId);
+        trigger.focus();
+        fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+        await user.click(await screen.findByRole('option', { name: optionName }));
+      };
+      await pickDependencyPhase('dependency-predecessor-select', 'Design');
+      await pickDependencyPhase('dependency-successor-select', 'Testing');
 
       // Submit form
       const createButton = screen.getByRole('button', { name: /Create Dependency/i });
@@ -460,13 +464,16 @@ describe('VisualPhaseManager - Dependencies', () => {
         expect(screen.getByText('Add Phase Dependency')).toBeInTheDocument();
       });
 
-      // Select phases - the selects are right after their label texts
-      const selects = screen.getAllByRole('combobox');
-      const predecessorSelect = selects[0]; // First select is predecessor
-      const successorSelect = selects[1];   // Second select is successor
-      
-      fireEvent.change(predecessorSelect, { target: { value: '1' } });
-      fireEvent.change(successorSelect, { target: { value: '3' } });
+      // 自绘下拉（I41）：键盘打开列表后点选项——原生 select 的 fireEvent.change 不再适用
+      const user = userEvent.setup();
+      const pickDependencyPhase = async (testId: string, optionName: string) => {
+        const trigger = screen.getByTestId(testId);
+        trigger.focus();
+        fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+        await user.click(await screen.findByRole('option', { name: optionName }));
+      };
+      await pickDependencyPhase('dependency-predecessor-select', 'Design');
+      await pickDependencyPhase('dependency-successor-select', 'Testing');
 
       // Submit form
       const createButton = screen.getByRole('button', { name: /Create Dependency/i });

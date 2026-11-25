@@ -45,8 +45,10 @@ export function taskViewPredicate(view: TaskViewId, p: unknown): boolean {
       // I02g：只认服务端 is_overdue（项目级 MAX 结束日 < 参考日）；前端不判日期
       return row.is_overdue === true;
     case 'pendingSchedule':
-      // 域词表: backlog="待排序"——已裁决进池、未挂迭代
-      return row.lifecycle_state === 'backlog';
+      // 域词表: backlog="待排序"——已裁决进池、未挂迭代。
+      // 已启动却没挂迭代(NO_ITERATION)的行,格子里写的也是"待挂迭代"(2026-11-25 用户裁决:
+      // 这种情况算缺)——同一个词,计数与格子同一口径,不能各算各的
+      return row.lifecycle_state === 'backlog' || warnings.includes('NO_ITERATION');
     case 'pendingBackfill':
       return warnings.includes('DESIGN_NOT_BACKFILLED') || warnings.includes('DELIVERED_NOT_BACKFILLED');
   }

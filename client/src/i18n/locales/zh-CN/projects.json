@@ -690,7 +690,7 @@
     "overdue": "排期逾期",
     "overdueHint": "计划完成日（最晚阶段结束日）早于参考日且项目未交付/未取消",
     "pendingSchedule": "待挂迭代",
-    "pendingScheduleHint": "已进待排序池、尚未挂接迭代（原“待排期”，避免与状态“待排序”近形混淆）",
+    "pendingScheduleHint": "已进待排序池、尚未挂接迭代；或已启动却没有挂迭代（原“待排期”，避免与状态“待排序”近形混淆）",
     "pendingBackfill": "交付待回填",
     "pendingBackfillHint": "交付后设计或 LOC 估算未回填",
     "myViews": "我的视图",

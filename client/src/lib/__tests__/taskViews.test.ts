@@ -83,6 +83,21 @@ describe('taskViewPredicate (U15)', () => {
     expect(taskViewPredicate('pendingSchedule', { ...baseRow, lifecycle_state: 'scheduled' })).toBe(false);
   });
 
+  test('待挂迭代: 已启动却没有迭代也算——格子里的橙色空位写的是同一个词(2026-11-25 用户裁决)', () => {
+    const started = { ...baseRow, lifecycle_state: 'in_iteration' };
+    expect(taskViewPredicate('pendingSchedule', { ...started, lifecycle_warnings: ['NO_ITERATION'] })).toBe(true);
+    // 已启动且挂着迭代的不算
+    expect(taskViewPredicate('pendingSchedule', { ...started, lifecycle_warnings: [] })).toBe(false);
+    // 计数与格子同口径: 两条待排序 + 一条已启动没挂迭代 = 3
+    const counts = countByTaskView([
+      { ...baseRow, id: '1', lifecycle_state: 'backlog' },
+      { ...baseRow, id: '2', lifecycle_state: 'backlog' },
+      { ...baseRow, id: '3', lifecycle_state: 'in_iteration', lifecycle_warnings: ['NO_ITERATION'] },
+      { ...baseRow, id: '4', lifecycle_state: 'in_iteration' }
+    ]);
+    expect(counts.pendingSchedule).toBe(3);
+  });
+
   test('交付待回填: DESIGN_NOT_BACKFILLED / DELIVERED_NOT_BACKFILLED 命中', () => {
     expect(taskViewPredicate('pendingBackfill', { ...baseRow, lifecycle_warnings: ['DESIGN_NOT_BACKFILLED'] })).toBe(true);
     expect(taskViewPredicate('pendingBackfill', { ...baseRow, lifecycle_warnings: ['DELIVERED_NOT_BACKFILLED'] })).toBe(true);

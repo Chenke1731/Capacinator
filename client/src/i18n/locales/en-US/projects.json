@@ -693,7 +693,7 @@
     "overdue": "Schedule overdue",
     "overdueHint": "Planned finish (latest phase end) is before the reference date and the item is not delivered/cancelled",
     "pendingSchedule": "Awaiting iteration",
-    "pendingScheduleHint": "In backlog, not yet attached to an iteration",
+    "pendingScheduleHint": "In backlog and not yet attached to an iteration, or started without one",
     "pendingBackfill": "Delivery backfill",
     "pendingBackfillHint": "Design or LOC estimate not backfilled after delivery",
     "myViews": "My views",

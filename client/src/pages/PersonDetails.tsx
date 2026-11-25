@@ -552,26 +552,38 @@ export default function PersonDetails() {
 
     if (isEditing) {
       return (
-        <div className="inline-edit-container">
+        <div
+          className="inline-edit-container"
+          // 下拉走自绘列表（I48），保存时机保持原样：选择只改缓冲值，焦点离开编辑器
+          // （或 Enter）才落库，Esc 取消。列表展开时焦点进的是 portal 到 body 的内容，
+          // 不算"离开"——否则列表一打开就触发保存把编辑器关掉。列表展开时按键归下拉，
+          // 收起后 Enter/Esc 仍是保存/取消。
+          onKeyDownCapture={(e) => {
+            if (document.querySelector('[role="listbox"]')) return;
+            if (e.key === 'Enter' && !isImeComposing(e)) {
+              e.preventDefault();
+              e.stopPropagation();
+              handleSave();
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              e.stopPropagation();
+              handleCancel();
+            }
+          }}
+          onBlur={(e) => {
+            const next = e.relatedTarget as Element | null;
+            if (next && next.closest('[role="listbox"]')) return;
+            handleSave();
+          }}
+        >
           {type === 'select' ? (
-            <select
-              value={editValue || ''}
-              onChange={(e) => setEditValue(e.target.value)}
-              className="form-select"
-              onBlur={handleSave}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !isImeComposing(e)) handleSave();
-                if (e.key === 'Escape') handleCancel();
-              }}
+            <FormSelect
               autoFocus
-            >
-              <option value="">{placeholder || t('people:details.selectPlaceholder')}</option>
-              {options.map(option => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+              value={String(editValue ?? '')}
+              onChange={(next) => setEditValue(next)}
+              options={options.map(option => ({ value: String(option.value), label: option.label }))}
+              emptyLabel={placeholder || t('people:details.selectPlaceholder')}
+            />
           ) : (
             <input
               type={type}

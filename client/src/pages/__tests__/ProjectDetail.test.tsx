@@ -378,8 +378,16 @@ describe('ProjectDetail', () => {
         expect(screen.getByRole('combobox')).toBeInTheDocument();
       });
 
-      // Select different option
-      await user.selectOptions(screen.getByRole('combobox'), 'type-2');
+      // 自绘下拉（I48）：展开列表按 data-value 点选（原生 selectOptions 不再适用）
+      const trigger = screen.getByRole('combobox');
+      trigger.focus();
+      fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+      const option = await waitFor(() => {
+        const el = document.querySelector<HTMLElement>('[role="option"][data-value="type-2"]');
+        if (!el) throw new Error('option type-2 not found');
+        return el;
+      });
+      await user.click(option);
       
       // Click save button
       const saveButton = screen.getByTitle('Save');

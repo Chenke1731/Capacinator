@@ -481,7 +481,8 @@
 }
 
 :where(.person-details) .inline-edit-container input,
-:where(.person-details) .inline-edit-container select {
+:where(.person-details) .inline-edit-container select,
+:where(.person-details) .inline-edit-container .ui-select-trigger.ui-select-trigger {
   width: 100%;
   margin: 0;
 }

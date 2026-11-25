@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
@@ -190,6 +191,20 @@ describe('PersonDetails', () => {
         </MemoryRouter>
       </QueryClientProvider>
     );
+  };
+
+  /** 就地编辑里的自绘下拉（I48）：从触发钮展开列表，按 data-value 点选真实选项 */
+  const pickInlineSelectOption = async (dataValue: string) => {
+    const user = userEvent.setup();
+    const trigger = screen.getByRole('combobox');
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+    const option = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>(`[role="option"][data-value="${dataValue}"]`);
+      if (!el) throw new Error(`option ${dataValue} not found`);
+      return el;
+    });
+    await user.click(option);
   };
 
   describe('Basic Rendering', () => {
@@ -714,14 +729,31 @@ describe('PersonDetails', () => {
         expect(screen.getByText('Worker Type')).toBeInTheDocument();
       });
 
-      const workerTypeValue = screen.getByText('Full-Time Employee');
-      fireEvent.click(workerTypeValue);
+      fireEvent.click(screen.getByText('Full-Time Employee'));
+      await pickInlineSelectOption('CONTRACT');
+      // 列表收起后 Enter 仍是"保存"（与原原生下拉同一约定）
+      fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
 
       await waitFor(() => {
-        const select = screen.getByRole('combobox');
-        fireEvent.change(select, { target: { value: 'CONTRACT' } });
-        fireEvent.keyDown(select, { key: 'Enter' });
+        expect(api.people.update).toHaveBeenCalledWith('person-1', { worker_type: 'CONTRACT' });
       });
+    });
+
+    it('a pick alone does not save; leaving the editor (blur) does', async () => {
+      (api.people.update as jest.Mock).mockResolvedValue({ data: {} });
+
+      renderComponent();
+      await waitFor(() => {
+        expect(screen.getByText('Worker Type')).toBeInTheDocument();
+      });
+
+      fireEvent.click(screen.getByText('Full-Time Employee'));
+      await pickInlineSelectOption('CONTRACT');
+      // 自绘列表的焦点在 portal 内容里，不算离开编辑器——此时还没落库
+      expect(api.people.update).not.toHaveBeenCalled();
+
+      // 焦点离开编辑器才保存（与原生下拉的 onBlur 保存同一语义）
+      fireEvent.blur(screen.getByRole('combobox'), { relatedTarget: document.body });
 
       await waitFor(() => {
         expect(api.people.update).toHaveBeenCalledWith('person-1', { worker_type: 'CONTRACT' });

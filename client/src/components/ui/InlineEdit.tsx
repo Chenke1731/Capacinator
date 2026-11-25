@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { isImeComposing } from '../../lib/ime';
 import { Check, X, Edit2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { FormSelect } from './FormSelect';
 
 interface InlineEditProps {
   value: string | number | boolean;
@@ -123,23 +124,36 @@ export function InlineEdit({
   }
 
   return (
-    <div className="inline-edit-container inline-flex items-center gap-1">
+    <div
+      className="inline-edit-container inline-flex items-center gap-1"
+      // 下拉走自绘列表（I48）：列表展开时按键/焦点归 Radix 自己处理（内容 portal 到
+      // body，事件不会到这里）；列表收起后 Enter 仍是"保存"、Esc 仍是"取消"，
+      // 与原原生下拉的键盘约定一致。本组件一直只认"✓/Enter 才落库"，选完不自动保存。
+      onKeyDownCapture={
+        type === 'select'
+          ? (event) => {
+              if (document.querySelector('[role="listbox"]')) return;
+              if (event.key === 'Enter' && !isImeComposing(event)) {
+                event.preventDefault();
+                event.stopPropagation();
+                handleSave();
+              } else if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                handleCancel();
+              }
+            }
+          : undefined
+      }
+    >
       {type === 'select' && options ? (
-        <select
-          ref={inputRef as React.RefObject<HTMLSelectElement>}
-          value={String(editValue ?? '')}
-          onChange={(e) => setEditValue(e.target.value)}
-          onKeyDown={handleKeyDown}
-          className="form-select px-2 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+        <FormSelect
           autoFocus
-        >
-          {placeholder && <option value="">{placeholder}</option>}
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+          value={String(editValue ?? '')}
+          onChange={(next) => setEditValue(next)}
+          options={options.map((option) => ({ value: String(option.value), label: option.label }))}
+          emptyLabel={placeholder || undefined}
+        />
       ) : type === 'checkbox' ? (
         <input
           ref={inputRef as React.RefObject<HTMLInputElement>}

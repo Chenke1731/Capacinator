@@ -29,6 +29,7 @@ export function FormSelect({
   describedBy,
   ariaRequired,
   ariaLabel,
+  autoFocus,
   className
 }: {
   value: string;
@@ -47,6 +48,8 @@ export function FormSelect({
   ariaRequired?: boolean;
   /** 无可见 label 时的可访问名（aria-label） */
   ariaLabel?: string;
+  /** 挂载即聚焦（就地编辑进入编辑态时用，与原生控件的 autoFocus 一致） */
+  autoFocus?: boolean;
   className?: string;
 }) {
   return (
@@ -62,6 +65,7 @@ export function FormSelect({
         aria-invalid={error || undefined}
         aria-describedby={describedBy}
         aria-required={ariaRequired || undefined}
+        autoFocus={autoFocus}
         className={className}
       >
         <SelectValue />

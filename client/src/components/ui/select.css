@@ -49,3 +49,23 @@
   pointer-events: none;
   cursor: not-allowed;
 }
+
+/* 就地编辑（ui/InlineEdit、人员详情的行内编辑器）里的下拉触发钮：与同格输入框同一个盒
+   ——输入框没有固定高度（index.css input 的内边距 .5rem/.75rem 撑开），这里也按内边距
+   撑开、不占 40px 标准档；内边距用 rem 随浏览器字号缩放，不钉 px（lint:ui 规则 14）。 */
+.inline-edit-container .ui-select-trigger.ui-select-trigger {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  line-height: normal;
+}
+
+.inline-edit-container .ui-select-trigger.ui-select-trigger > svg {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.25rem;
+  opacity: 0.6;
+}

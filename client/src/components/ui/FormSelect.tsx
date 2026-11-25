@@ -30,6 +30,7 @@ export function FormSelect({
   ariaRequired,
   ariaLabel,
   autoFocus,
+  triggerRef,
   className
 }: {
   value: string;
@@ -50,6 +51,8 @@ export function FormSelect({
   ariaLabel?: string;
   /** 挂载即聚焦（就地编辑进入编辑态时用，与原生控件的 autoFocus 一致） */
   autoFocus?: boolean;
+  /** 触发钮引用（打开面板即聚焦、校验失败回焦等原来的 select ref 用法） */
+  triggerRef?: React.Ref<HTMLButtonElement>;
   className?: string;
 }) {
   return (
@@ -59,6 +62,7 @@ export function FormSelect({
       disabled={disabled}
     >
       <SelectTrigger
+        ref={triggerRef}
         id={id}
         data-testid={testId}
         aria-label={ariaLabel}

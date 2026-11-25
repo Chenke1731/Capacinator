@@ -449,6 +449,26 @@
   padding-right: 2.25rem;
 }
 
+/* 2026-11-26（I49）：交接受让人下拉改自绘（FormSelect）——与同格输入框同一个紧凑盒
+   （旧 select 的 .3rem/.4rem 内边距），高度随内容与字号，不占 40px 标准档 */
+.person-workload-page .pw-handover-form .ui-select-trigger.ui-select-trigger {
+  height: auto;
+  min-height: 0;
+  padding: 0.3rem 0.4rem;
+  font: inherit;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.person-workload-page .pw-handover-form .ui-select-trigger.ui-select-trigger > svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0.25rem;
+  opacity: 0.6;
+}
+
 .person-workload-page .pw-handover-actions {
   display: flex;
   gap: 0.35rem;
@@ -1006,6 +1026,24 @@
 
 .person-workload-page .pw-composer-field--num {
   min-width: 90px;
+}
+
+/* 2026-11-26（I49）：统一参数栏的两处下拉改自绘（FormSelect）——与同排的数字框/日期框
+   同一个盒（没有 40px 标准档规则），高度随内容与字号；箭头等尺寸跟上 */
+.person-workload-page .pw-composer-field .ui-select-trigger.ui-select-trigger {
+  height: auto;
+  min-height: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  line-height: normal;
+}
+
+.person-workload-page .pw-composer-field .ui-select-trigger.ui-select-trigger > svg {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.25rem;
+  opacity: 0.6;
 }
 
 .person-workload-page .pw-composer-hint {

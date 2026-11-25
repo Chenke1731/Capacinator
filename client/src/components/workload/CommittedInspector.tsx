@@ -14,6 +14,7 @@ import { InspectorImpact, InspectorShell } from './AssignmentInspector';
 import { isImeComposing } from '../../lib/ime';
 import { api } from '../../lib/api-client';
 import { IsoDateInput, isIsoCalendarDate } from '../ui/iso-date-input';
+import { FormSelect } from '../ui/FormSelect';
 import { queryKeys } from '../../lib/queryKeys';
 import type { AvailabilityOverrideInput } from '../../lib/workloadTimeline';
 import type { WorkloadAssignment } from '../../lib/personWorkload';
@@ -122,7 +123,7 @@ export function CommittedInspector({
   const [convertValidationError, setConvertValidationError] = useState<string | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const errorRef = useRef<HTMLDivElement | null>(null);
-  const roleSelectRef = useRef<HTMLSelectElement | null>(null);
+  const roleSelectRef = useRef<HTMLButtonElement | null>(null);
 
   // G-10：打开面板/进入转换时把焦点带入面板并把面板滚入视口
   useEffect(() => {
@@ -343,50 +344,45 @@ export function CommittedInspector({
           <>
             <label>
               <span>{t('assignments:workload.picker.role')}</span>
-              <select
-                ref={roleSelectRef}
+              <FormSelect
+                testId="pw-committed-convert-role"
+                triggerRef={roleSelectRef}
                 value={convertRoleId}
                 disabled={locked}
-                aria-label={t('assignments:workbench.committed.convertEntry')}
-                aria-invalid={Boolean(convertValidationError || error)}
-                onChange={(event) => setConvertRoleId(event.target.value)}
-                data-testid="pw-committed-convert-role"
-              >
-                {roleChoices.map((option) => (
-                  <option key={option.role_id} value={option.role_id}>
-                    {option.role_name}
-                  </option>
-                ))}
-              </select>
+                error={Boolean(convertValidationError || error)}
+                ariaLabel={t('assignments:workbench.committed.convertEntry')}
+                onChange={(next) => setConvertRoleId(next)}
+                options={roleChoices.map((option) => ({
+                  value: option.role_id,
+                  label: option.role_name
+                }))}
+              />
             </label>
             <label>
               <span>{t('assignments:workload.columns.phase')}</span>
-              <select
+              <FormSelect
+                testId="pw-committed-convert-phase"
                 value={convertPhaseId}
                 disabled={locked || phasesQuery.isLoading || phasesQuery.isError}
-                aria-label={t('assignments:workload.columns.phase')}
-                aria-invalid={Boolean(convertValidationError || error)}
-                onChange={(event) => setConvertPhaseId(event.target.value)}
-                data-testid="pw-committed-convert-phase"
-              >
-                {phasesQuery.isLoading ? (
-                  <option value="">{t('assignments:workbench.staffing.loading')}</option>
-                ) : null}
-                {phasesQuery.isError ? (
-                  <option value="">{t('assignments:workbench.staffing.error')}</option>
-                ) : null}
-                {mode !== 'phase' ? (
-                  <option value="">{t('assignments:workbench.committed.convertPhaseNone')}</option>
-                ) : null}
-                {phaseOptions.map((phase) => (
-                  <option key={phase.id} value={phase.id}>
-                    {phase.name}
-                  </option>
-                ))}
-                {row.phaseId && !phaseOptions.some((phase) => phase.id === row.phaseId) ? (
-                  <option value={row.phaseId}>{row.phaseName ?? row.phaseId}</option>
-                ) : null}
-              </select>
+                error={Boolean(convertValidationError || error)}
+                ariaLabel={t('assignments:workload.columns.phase')}
+                onChange={(next) => setConvertPhaseId(next)}
+                emptyLabel={
+                  phasesQuery.isLoading
+                    ? t('assignments:workbench.staffing.loading')
+                    : phasesQuery.isError
+                      ? t('assignments:workbench.staffing.error')
+                      : mode !== 'phase'
+                        ? t('assignments:workbench.committed.convertPhaseNone')
+                        : t('assignments:workload.picker.selectPhase')
+                }
+                options={[
+                  ...phaseOptions.map((phase) => ({ value: phase.id, label: phase.name })),
+                  ...(row.phaseId && !phaseOptions.some((phase) => phase.id === row.phaseId)
+                    ? [{ value: row.phaseId, label: row.phaseName ?? row.phaseId }]
+                    : [])
+                ]}
+              />
             </label>
           </>
         ) : (

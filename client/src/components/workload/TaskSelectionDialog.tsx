@@ -145,9 +145,14 @@ export function TaskSelectionDialog(props: TaskSelectionDialogProps) {
     if (!open) return undefined;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        // N-05：原生 select 下拉展开时 ESC 先收起下拉，不关闭整个弹窗
-        const target = event.target as HTMLElement | null;
-        if (target && (target.tagName === 'SELECT' || target.tagName === 'OPTION')) return;
+        // N-05：下拉展开时 ESC 先收起下拉，不关闭整个弹窗。
+        // I49：下拉已是自绘列表（触发钮是 button，选项 portal 到 body），按"有没有
+        // 展开的列表/菜单"判断，而不是按原生 SELECT 标签——否则第一次 ESC 会连带
+        // 关掉整个弹窗、丢掉已选任务。
+        const target = event.target;
+        if (target instanceof HTMLElement && (target.tagName === 'SELECT' || target.tagName === 'OPTION')) return;
+        if (target instanceof Element && target.closest('[role="listbox"], [role="menu"]')) return;
+        if (document.querySelector('[role="listbox"]')) return;
         event.stopPropagation();
         onCloseRef.current();
         return;

@@ -130,9 +130,9 @@ test.describe('Person workbench v2 (dialog selection → ghost → commit)', () 
     await taskACheckbox.check();
     await dialog.getByTestId(`pw-select-task-${ownedTaskB.id}`).check();
 
-    // 统一 fixed 日期，保证草稿可提交（此处仍是 SelectionComposer 的原生下拉，
-    // 随工作负荷簇批次一并改自绘；届时同步改这里）
-    await dialog.getByLabel('Unified date mode').selectOption('fixed');
+    // 统一 fixed 日期，保证草稿可提交（自绘下拉 I49：展开后按 data-value 选）
+    await dialog.getByLabel('Unified date mode').click();
+    await authenticatedPage.locator('[role="option"][data-value="fixed"]').click();
     const now = Date.now();
     const iso = (offsetDays: number) => new Date(now + offsetDays * 86400000).toISOString().slice(0, 10);
     await dialog.getByLabel('Start date').fill(iso(7));

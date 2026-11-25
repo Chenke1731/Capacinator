@@ -17,6 +17,7 @@ import type { AssignmentDraft } from '../../lib/assignmentDrafts';
 import type { AvailabilityOverrideInput } from '../../lib/workloadTimeline';
 import type { WorkloadAssignment } from '../../lib/personWorkload';
 import { InspectorImpact, InspectorShell } from './AssignmentInspector';
+import { FormSelect } from '../ui/FormSelect';
 
 interface PhaseOption {
   id: string;
@@ -53,7 +54,7 @@ export function GhostInspector({
   disabled = false,
 }: GhostInspectorProps) {
   const { t } = useTranslation(['assignments']);
-  const firstControlRef = useRef<HTMLSelectElement | null>(null);
+  const firstControlRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     firstControlRef.current?.focus();
@@ -164,27 +165,22 @@ export function GhostInspector({
       <div className="pw-inspector-grid">
         <label>
           <span>{t('assignments:workload.picker.role')}</span>
-          <select
-            ref={firstControlRef}
+          <FormSelect
+            testId="pw-ghost-role"
+            triggerRef={firstControlRef}
             value={draft.roleId ?? ''}
             disabled={disabled}
-            aria-label={t('assignments:workload.picker.role')}
-            onChange={(event) => {
-              const roleId = event.target.value || null;
+            ariaLabel={t('assignments:workload.picker.role')}
+            onChange={(roleId) => {
               const roleName = draft.roleOptions.find((option) => option.role_id === roleId)?.role_name ?? null;
-              onUpdate(draft.draftId, { roleId, roleName });
+              onUpdate(draft.draftId, { roleId: roleId || null, roleName });
             }}
-          >
-            {draft.roleOptions.length === 0 ? (
-              <option value="">{t('assignments:workbench.inspector.noRoles')}</option>
-            ) : null}
-            {draft.roleOptions.map((option) => (
-              <option key={option.role_id} value={option.role_id}>
-                {option.role_name}
-                {option.required_headcount !== null ? ` ×${option.required_headcount}` : ''}
-              </option>
-            ))}
-          </select>
+            emptyLabel={draft.roleOptions.length === 0 ? t('assignments:workbench.inspector.noRoles') : undefined}
+            options={draft.roleOptions.map((option) => ({
+              value: option.role_id,
+              label: `${option.role_name}${option.required_headcount !== null ? ` ×${option.required_headcount}` : ''}`
+            }))}
+          />
         </label>
 
         <label>
@@ -204,24 +200,26 @@ export function GhostInspector({
 
         <label>
           <span>{t('assignments:workload.picker.dateMode')}</span>
-          <select
+          <FormSelect
+            testId="pw-ghost-date-mode"
             value={draft.assignmentDateMode}
             disabled={disabled}
-            aria-label={t('assignments:workload.picker.dateMode')}
-            onChange={(event) =>
+            ariaLabel={t('assignments:workload.picker.dateMode')}
+            onChange={(next) =>
               onUpdate(draft.draftId, {
-                assignmentDateMode: event.target.value as AssignmentDraft['assignmentDateMode'],
+                assignmentDateMode: next as AssignmentDraft['assignmentDateMode'],
                 // 切模式时重置派生窗口；fixed/project 的 phase 必须为 null
                 startDate: null,
                 endDate: null,
-                phaseId: event.target.value === 'phase' ? draft.phaseId : null,
+                phaseId: next === 'phase' ? draft.phaseId : null,
               })
             }
-          >
-            <option value="phase">{t('assignments:workload.dateMode.phase')}</option>
-            <option value="project">{t('assignments:workload.dateMode.project')}</option>
-            <option value="fixed">{t('assignments:workload.dateMode.fixed')}</option>
-          </select>
+            options={[
+              { value: 'phase', label: t('assignments:workload.dateMode.phase') },
+              { value: 'project', label: t('assignments:workload.dateMode.project') },
+              { value: 'fixed', label: t('assignments:workload.dateMode.fixed') }
+            ]}
+          />
         </label>
 
         {draft.assignmentDateMode === 'fixed' ? (
@@ -262,26 +260,22 @@ export function GhostInspector({
         ) : draft.assignmentDateMode === 'phase' ? (
           <label>
             <span>{t('assignments:workload.picker.selectPhase')}</span>
-            <select
+            <FormSelect
+              testId="pw-ghost-phase"
               value={draft.phaseId ?? ''}
               disabled={disabled || phasesQuery.isLoading}
-              aria-label={t('assignments:workload.picker.selectPhase')}
-              onChange={(event) => {
-                const phase = phaseOptions.find((option) => option.id === event.target.value);
+              ariaLabel={t('assignments:workload.picker.selectPhase')}
+              onChange={(phaseId) => {
+                const phase = phaseOptions.find((option) => option.id === phaseId);
                 onUpdate(draft.draftId, {
-                  phaseId: event.target.value || null,
+                  phaseId: phaseId || null,
                   startDate: phase?.start_date ?? null,
                   endDate: phase?.end_date ?? null,
                 });
               }}
-            >
-              <option value="">{t('assignments:workload.picker.selectPhase')}</option>
-              {phaseOptions.map((phase) => (
-                <option key={phase.id} value={phase.id}>
-                  {phase.name}
-                </option>
-              ))}
-            </select>
+              emptyLabel={t('assignments:workload.picker.selectPhase')}
+              options={phaseOptions.map((phase) => ({ value: phase.id, label: phase.name }))}
+            />
             {selectedPhase ? (
               <span className="pw-inspector-derived">
                 {selectedPhase.start_date ?? '—'} → {selectedPhase.end_date ?? '—'}

@@ -6,6 +6,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import type { SelectionTask } from '../../lib/assignmentDrafts';
+import { FormSelect } from '../ui/FormSelect';
 
 export interface ComposerValue {
   roleId: string | null;
@@ -34,20 +35,18 @@ export function SelectionComposer({ value, onChange, roleOptions, selectedTasks,
     <div className="pw-composer" data-testid="pw-selection-composer">
       <label className="pw-composer-field">
         <span>{t('assignments:workbench.composer.role')}</span>
-        <select
+        <FormSelect
+          testId="pw-composer-role"
           value={value.roleId ?? ''}
           disabled={disabled || !hasSelection}
-          aria-label={t('assignments:workbench.composer.role')}
-          onChange={(event) => onChange({ ...value, roleId: event.target.value || null })}
-        >
-          <option value="">{t('assignments:workbench.composer.rolePerTask')}</option>
-          {roleOptions.map((option) => (
-            <option key={option.role_id} value={option.role_id}>
-              {option.role_name}
-              {option.required_headcount !== null ? ` ×${option.required_headcount}` : ''}
-            </option>
-          ))}
-        </select>
+          ariaLabel={t('assignments:workbench.composer.role')}
+          onChange={(roleId) => onChange({ ...value, roleId: roleId || null })}
+          emptyLabel={t('assignments:workbench.composer.rolePerTask')}
+          options={roleOptions.map((option) => ({
+            value: option.role_id,
+            label: `${option.role_name}${option.required_headcount !== null ? ` ×${option.required_headcount}` : ''}`
+          }))}
+        />
       </label>
       <label className="pw-composer-field pw-composer-field--num">
         <span>{t('assignments:workbench.composer.allocation')}</span>
@@ -63,19 +62,19 @@ export function SelectionComposer({ value, onChange, roleOptions, selectedTasks,
       </label>
       <label className="pw-composer-field">
         <span>{t('assignments:workbench.composer.dateMode')}</span>
-        <select
+        <FormSelect
+          testId="pw-composer-date-mode"
           value={value.dateMode}
           disabled={disabled || !hasSelection}
-          aria-label={t('assignments:workbench.composer.dateMode')}
-          onChange={(event) =>
-            onChange({ ...value, dateMode: event.target.value as ComposerValue['dateMode'] })
-          }
-        >
-          <option value="">{t('assignments:workbench.composer.modePerTask')}</option>
-          <option value="phase">{t('assignments:workload.dateMode.phase')}</option>
-          <option value="project">{t('assignments:workload.dateMode.project')}</option>
-          <option value="fixed">{t('assignments:workload.dateMode.fixed')}</option>
-        </select>
+          ariaLabel={t('assignments:workbench.composer.dateMode')}
+          onChange={(next) => onChange({ ...value, dateMode: next as ComposerValue['dateMode'] })}
+          emptyLabel={t('assignments:workbench.composer.modePerTask')}
+          options={[
+            { value: 'phase', label: t('assignments:workload.dateMode.phase') },
+            { value: 'project', label: t('assignments:workload.dateMode.project') },
+            { value: 'fixed', label: t('assignments:workload.dateMode.fixed') }
+          ]}
+        />
       </label>
       {value.dateMode === 'fixed' ? (
         <>

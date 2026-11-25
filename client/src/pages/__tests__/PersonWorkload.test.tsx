@@ -538,6 +538,30 @@ test('dialog: parent/terminal rows locked, leaf selectable; scope=demand by defa
   });
 });
 
+test('dialog: 第一次 ESC 只收起自绘下拉，再按一次才关弹窗（不丢已选任务）', async () => {
+  mockBoard();
+  renderPage();
+  await openDialog();
+
+  fireEvent.click(screen.getByTestId('pw-select-task-task-leaf'));
+  expect(screen.getByTestId('pw-dialog-count')).toHaveTextContent('1');
+
+  const trigger = screen.getByTestId('pw-composer-date-mode');
+  trigger.focus();
+  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+  await waitFor(() => expect(document.querySelector('[role="listbox"]')).toBeInTheDocument());
+
+  // 列表展开时 ESC 归列表：弹窗与已选任务都还在
+  fireEvent.keyDown(document.activeElement ?? trigger, { key: 'Escape' });
+  await waitFor(() => expect(document.querySelector('[role="listbox"]')).not.toBeInTheDocument());
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(screen.getByTestId('pw-dialog-count')).toHaveTextContent('1');
+
+  // 列表收起后，ESC 才关闭弹窗
+  fireEvent.keyDown(document.activeElement ?? trigger, { key: 'Escape' });
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+});
+
 test('multi-select → 加入泳道 → ghosts in gantt + commit bar', async () => {
   mockBoard();
   renderPage();
@@ -565,9 +589,9 @@ test('ghost inspector: fixed dates + allocation edit, then sequential create per
   renderPage();
   await openDialog();
 
-  // 统一 fixed 模式并给日期（§6.5 统一参数）
+  // 统一 fixed 模式并给日期（§6.5 统一参数；自绘下拉按 data-value 点选）
   fireEvent.click(screen.getByTestId('pw-select-task-task-fixed'));
-  fireEvent.change(screen.getByLabelText('Unified date mode'), { target: { value: 'fixed' } });
+  await pickSelectOption('pw-composer-date-mode', 'fixed');
   fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2026-04-01' } });
   fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2026-04-30' } });
   fireEvent.click(screen.getByTestId('pw-add-to-lane'));
@@ -1649,7 +1673,7 @@ test('S3: 提前平移触及下限的行标失败、其余继续；参数变更�
   await enterBatch();
 
   fireEvent.click(screen.getByTestId('pw-batch-shift-toggle'));
-  fireEvent.change(screen.getByLabelText('Direction'), { target: { value: 'earlier' } });
+  await pickSelectOption('pw-batch-shift-direction', 'earlier');
   fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '30' } });
   fireEvent.click(screen.getByTestId('pw-batch-shift-preview'));
 
@@ -1876,9 +1900,7 @@ test('S4: scenario 行可转换角色；成功关闭面板并提示，转换请�
   fireEvent.click(findGanttBarFor('Alpha'));
   const panel = await screen.findByTestId('pw-committed-inspector');
   fireEvent.click(screen.getByTestId('pw-committed-convert-entry'));
-  fireEvent.change(screen.getByTestId('pw-committed-convert-role'), {
-    target: { value: 'role-mde' },
-  });
+  await pickSelectOption('pw-committed-convert-role', 'role-mde');
   fireEvent.click(screen.getByTestId('pw-committed-convert-submit'));
 
   await waitFor(() => {
@@ -1932,18 +1954,15 @@ test('S4: 目标键已占 409 保留面板与用户值，并给出可操作提�
   fireEvent.click(findGanttBarFor('Alpha'));
   await screen.findByTestId('pw-committed-inspector');
   fireEvent.click(screen.getByTestId('pw-committed-convert-entry'));
-  fireEvent.change(screen.getByTestId('pw-committed-convert-role'), {
-    target: { value: 'role-mde' },
-  });
+  await pickSelectOption('pw-committed-convert-role', 'role-mde');
   fireEvent.click(screen.getByTestId('pw-committed-convert-submit'));
 
   await waitFor(() => {
     expect(screen.getByTestId('pw-committed-error')).toHaveTextContent(/already exists/i);
   });
   expect(screen.getByTestId('pw-committed-inspector')).toBeInTheDocument();
-  expect((screen.getByTestId('pw-committed-convert-role') as HTMLSelectElement).value).toBe(
-    'role-mde'
-  );
+  // 自绘下拉：触发钮上回显的是角色名
+  expect(screen.getByTestId('pw-committed-convert-role')).toHaveTextContent('MDE');
 });
 
 /* ===================== Phase C：S7/S8 ===================== */
@@ -2381,9 +2400,7 @@ test('G-03: 转换提交复用字段校验——空比例/倒置日期不发送�
   fireEvent.click(findGanttBarFor('Alpha'));
   const panel = await screen.findByTestId('pw-committed-inspector');
   fireEvent.click(screen.getByTestId('pw-committed-convert-entry'));
-  fireEvent.change(screen.getByTestId('pw-committed-convert-role'), {
-    target: { value: 'role-mde' },
-  });
+  await pickSelectOption('pw-committed-convert-role', 'role-mde');
 
   const allocation = within(panel).getByLabelText('Allocation %');
   fireEvent.change(allocation, { target: { value: '' } });
@@ -2452,16 +2469,9 @@ test('G-05: phase 转换选择目标阶段后，派生窗口切到目标阶段',
   const panel = await screen.findByTestId('pw-committed-inspector');
   fireEvent.click(screen.getByTestId('pw-committed-convert-entry'));
 
-  await waitFor(() => {
-    expect(
-      within(panel)
-        .getByTestId('pw-committed-convert-phase')
-        .querySelector('option[value="phase-build"]')
-    ).toBeTruthy();
-  });
-  fireEvent.change(within(panel).getByTestId('pw-committed-convert-phase'), {
-    target: { value: 'phase-build' },
-  });
+  // 阶段选项到齐（加载中触发钮是禁用的）后展开自绘列表点选
+  await waitFor(() => expect(screen.getByTestId('pw-committed-convert-phase')).not.toBeDisabled());
+  await pickSelectOption('pw-committed-convert-phase', 'phase-build');
 
   expect(panel).toHaveTextContent('2026-07-01 → 2026-07-31');
   expect(panel).toHaveTextContent(/After conversion this phase window is used/i);
@@ -2525,9 +2535,7 @@ test('G-07: 转换在途时点击另一条 bar 不替换面板', async () => {
   fireEvent.click(findGanttBarFor('Alpha'));
   const panel = await screen.findByTestId('pw-committed-inspector');
   fireEvent.click(screen.getByTestId('pw-committed-convert-entry'));
-  fireEvent.change(screen.getByTestId('pw-committed-convert-role'), {
-    target: { value: 'role-mde' },
-  });
+  await pickSelectOption('pw-committed-convert-role', 'role-mde');
   fireEvent.click(screen.getByTestId('pw-committed-convert-submit'));
   await waitFor(() => {
     expect(api.assignments.convert).toHaveBeenCalledTimes(1);
@@ -2724,6 +2732,40 @@ test('W-21/W-22: 接手人加载失败给出错误与重试；交接时不允许
   fireEvent.click(screen.getAllByRole('button', { name: 'Edit' })[0]);
   expect(await screen.findByText(/Finish or cancel the current handover/i)).toBeInTheDocument();
   expect(screen.getByText('Hand over assignment')).toBeInTheDocument();
+});
+
+test('W-21b: 接手人下拉是自绘列表——预选第一位候选，改选后按所选提交', async () => {
+  (api.people.list as jest.Mock).mockResolvedValue({
+    data: {
+      data: [
+        { id: 'person-1', name: 'Jane Doe' },
+        { id: 'person-2', name: 'John Smith' },
+        { id: 'person-3', name: 'Alice Chen' },
+      ],
+    },
+  });
+  renderPage();
+  await waitFor(() => {
+    expect(screen.getAllByRole('button', { name: 'Hand over' }).length).toBeGreaterThan(0);
+  });
+  fireEvent.click(screen.getAllByRole('button', { name: 'Hand over' })[0]);
+  await screen.findByText('Hand over assignment');
+
+  // 打开表单时预选第一位候选（当前人员自己除外）
+  const successor = screen.getByTestId('pw-handover-successor');
+  await waitFor(() => expect(successor).toHaveTextContent('John Smith'));
+
+  await pickSelectOption('pw-handover-successor', 'person-3');
+  expect(screen.getByTestId('pw-handover-successor')).toHaveTextContent('Alice Chen');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm handover' }));
+  await waitFor(() => {
+    expect(api.assignments.handover).toHaveBeenCalledWith(
+      'a1',
+      expect.objectContaining({ successor_person_id: 'person-3' }),
+      { scenarioId: 'baseline-0000-0000-0000-000000000000' }
+    );
+  });
 });
 
 test('W-27: 已结束行不再提供暂停/交接等无效动作', async () => {

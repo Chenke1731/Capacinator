@@ -51,6 +51,7 @@ import { useDraftAssignments } from '../hooks/useDraftAssignments';
 import { toISODateString } from '../utils/dateUtils';
 import { Badge } from '../components/ui/badge';
 import { IsoDateInput, isIsoCalendarDate } from '../components/ui/iso-date-input';
+import { FormSelect } from '../components/ui/FormSelect';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { ToastAction } from '../components/ui/toast';
 import { useToast } from '../hooks/use-toast';
@@ -2522,22 +2523,18 @@ export default function PersonWorkload() {
                         <strong>{t('assignments:workload.handover.title')}</strong>
                         <label>
                           {t('assignments:workload.handover.successor')}
-                          <select
-                            aria-label={t('assignments:workload.handover.successor')}
+                          <FormSelect
+                            testId="pw-handover-successor"
+                            ariaLabel={t('assignments:workload.handover.successor')}
                             value={handoverDraft.successorId}
-                            onChange={(event) =>
-                              setHandoverDraft((prev) => ({ ...prev, successorId: event.target.value }))
+                            onChange={(successorId) =>
+                              setHandoverDraft((prev) => ({ ...prev, successorId }))
                             }
-                          >
-                            <option value="">{t('assignments:workload.handover.selectSuccessor')}</option>
-                            {(peopleQuery.data ?? [])
+                            emptyLabel={t('assignments:workload.handover.selectSuccessor')}
+                            options={(peopleQuery.data ?? [])
                               .filter((candidate) => candidate.id !== id)
-                              .map((candidate) => (
-                                <option key={candidate.id} value={candidate.id}>
-                                  {candidate.name}
-                                </option>
-                              ))}
-                          </select>
+                              .map((candidate) => ({ value: candidate.id, label: candidate.name }))}
+                          />
                         </label>
                         {peopleQuery.isError ? (
                           <div className="pw-handover-error" role="alert">
@@ -3230,18 +3227,18 @@ export default function PersonWorkload() {
               >
                 <label>
                   <span>{t('assignments:workload.batch.shiftDirection')}</span>
-                  <select
+                  <FormSelect
+                    testId="pw-batch-shift-direction"
                     value={batchShiftForm.direction}
-                    aria-label={t('assignments:workload.batch.shiftDirection')}
-                    onChange={(event) =>
-                      updateBatchShiftForm({
-                        direction: event.target.value as 'earlier' | 'later',
-                      })
+                    ariaLabel={t('assignments:workload.batch.shiftDirection')}
+                    onChange={(direction) =>
+                      updateBatchShiftForm({ direction: direction as 'earlier' | 'later' })
                     }
-                  >
-                    <option value="later">{t('assignments:workload.batch.shiftLater')}</option>
-                    <option value="earlier">{t('assignments:workload.batch.shiftEarlier')}</option>
-                  </select>
+                    options={[
+                      { value: 'later', label: t('assignments:workload.batch.shiftLater') },
+                      { value: 'earlier', label: t('assignments:workload.batch.shiftEarlier') }
+                    ]}
+                  />
                 </label>
                 <label>
                   <span>{t('assignments:workload.batch.shiftAmount')}</span>
@@ -3256,17 +3253,17 @@ export default function PersonWorkload() {
                 </label>
                 <label>
                   <span>{t('assignments:workload.batch.shiftUnit')}</span>
-                  <select
+                  <FormSelect
+                    testId="pw-batch-shift-unit"
                     value={batchShiftForm.unit}
-                    aria-label={t('assignments:workload.batch.shiftUnit')}
-                    onChange={(event) =>
-                      updateBatchShiftForm({ unit: event.target.value as BatchShiftUnit })
-                    }
-                  >
-                    <option value="day">{t('assignments:workload.batch.shiftUnitDay')}</option>
-                    <option value="week">{t('assignments:workload.batch.shiftUnitWeek')}</option>
-                    <option value="month">{t('assignments:workload.batch.shiftUnitMonth')}</option>
-                  </select>
+                    ariaLabel={t('assignments:workload.batch.shiftUnit')}
+                    onChange={(unit) => updateBatchShiftForm({ unit: unit as BatchShiftUnit })}
+                    options={[
+                      { value: 'day', label: t('assignments:workload.batch.shiftUnitDay') },
+                      { value: 'week', label: t('assignments:workload.batch.shiftUnitWeek') },
+                      { value: 'month', label: t('assignments:workload.batch.shiftUnitMonth') }
+                    ]}
+                  />
                 </label>
                 <button
                   type="button"

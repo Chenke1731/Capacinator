@@ -108,15 +108,15 @@ interface DemandByProject {
 /**
  * U04: 服务端 byProject 行 → 页面模型。id/name 必须全量保留——
  * 旧变换只留 {project: name, demand},图表/表格/详情三处同时失聪。
+ * I35 补：不再截前 10——卡片写"有需求项目数 16"而图/表只有 10 个，
+ * 同页两个数对不上；横向条形图按行数定高（封顶 480px），全部列出即可。
  */
 export function toDemandByProject(
-  rows: Array<{ id: string; name: string; demand: number }>,
-  limit = 10
+  rows: Array<{ id: string; name: string; demand: number }>
 ): DemandByProject[] {
   return (rows || [])
     .map((p) => ({ id: p.id, name: p.name, project: p.name, demand: p.demand }))
-    .sort((a, b) => b.demand - a.demand)
-    .slice(0, limit);
+    .sort((a, b) => b.demand - a.demand);
 }
 
 /**

@@ -15,7 +15,7 @@ jest.mock('../../contexts/ScenarioContext', () => ({
 }));
 
 describe('toDemandByProject (U04)', () => {
-  test('id/name/demand 全量保留并按需求降序取前 10', () => {
+  test('id/name/demand 全量保留并按需求降序', () => {
     const rows = [
       { id: 'p1', name: '事项A', demand: 30 },
       { id: 'p2', name: '事项B', demand: 80 },
@@ -28,9 +28,10 @@ describe('toDemandByProject (U04)', () => {
     expect(out.length).toBe(3);
   });
 
-  test('超过 10 条只取前 10', () => {
-    const rows = Array.from({ length: 15 }, (_, i) => ({ id: `p${i}`, name: `P${i}`, demand: i }));
-    expect(toDemandByProject(rows).length).toBe(10);
+  test('I35：不再截前 10——卡片数与图/表的行数必须一致', () => {
+    const rows = Array.from({ length: 16 }, (_, i) => ({ id: `p${i}`, name: `P${i}`, demand: i }));
+    expect(toDemandByProject(rows)).toHaveLength(16);
+    expect(toDemandByProject(rows)[0].id).toBe('p15');
   });
 });
 

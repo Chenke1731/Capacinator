@@ -180,7 +180,7 @@ export const GapsReport: React.FC<GapsReportProps> = ({
           <p className="chart-subtitle">{t('reports:gaps.charts.byRoleHint')}</p>
         </div>
 
-        <div className="chart-container">
+        <div className="chart-container chart-trend">
           <h3>{t('reports:gaps.charts.trend')}</h3>
           {/* I27：三条真实月度线（需求 / 产能 / 缺口），零线之上 = 需求超过产能。
               此前是拿当前总缺口乘 0.8 / 0.5 编的两个点；没有时间数据时明确不可生成。 */}

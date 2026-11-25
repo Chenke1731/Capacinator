@@ -82,7 +82,7 @@ const PAGES = [
   { name: 'project-detail-tagged', widths: [1600,1366] },
   { name: 'phase-template', widths: [1600,1366], states:['default','template-add'] },
   { name: 'person-workload', widths: [1600,1366] },
-  ...['import','import-export','project-types','project-types-hierarchy','iterations','reports','reports-capacity','reports-utilization','reports-gaps','locations','audit-log','person-detail','role-detail'].map(name=>({name,widths:[1600,1366],...(name==='import'?{states:['default','import-advanced','import-file','import-success','import-error','import-running']}: {})})),
+  ...['import','import-export','project-types','project-types-hierarchy','iterations','reports','reports-capacity','reports-utilization','reports-gaps','reports-demand-trend','reports-capacity-trend','reports-gaps-trend','locations','audit-log','person-detail','role-detail'].map(name=>({name,widths:[1600,1366],...(name==='import'?{states:['default','import-advanced','import-file','import-success','import-error','import-running']}: {})})),
 ];
 const ALL_COMBOS = [];
 const selected=FILTER?[{name:FILTER.name,path:FILTER.path,widths:[1600,1366],states:[requestedState??'default']}]:PAGES;

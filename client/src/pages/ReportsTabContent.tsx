@@ -995,7 +995,7 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
             <p className="chart-subtitle">{t('reports:capacity.charts.byRoleHint')}</p>
           </div>
 
-          <div className="chart-container">
+          <div className="chart-container chart-trend">
             <h3>{t('reports:capacity.charts.trend')}</h3>
             {/* I25：同 U10——无时间数据明确不可生成，不用编出来的点冒充趋势 */}
             {(!capacityReport.capacityOverTime || capacityReport.capacityOverTime.length === 0) ? (

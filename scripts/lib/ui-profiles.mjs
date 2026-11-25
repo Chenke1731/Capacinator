@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {execSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import { resolveChromium } from './browser.mjs';
 
@@ -72,6 +73,11 @@ export const profiles = {
   'reports-capacity': {path:'/reports?tab=capacity',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   'reports-utilization': {path:'/reports?tab=utilization',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   'reports-gaps': {path:'/reports?tab=gaps',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
+  // I29（2026-11-25）：三张趋势图都在首屏以下，原来的对照档只截首屏、拍不到它们；这三个档
+  // 滚动到 .chart-trend（趋势图卡片上的标记类）再截图，面板上的数变了像素就会红
+  'reports-demand-trend': {path:'/reports?tab=demand',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,scrollInto:'.chart-trend'},
+  'reports-capacity-trend': {path:'/reports?tab=capacity',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,scrollInto:'.chart-trend'},
+  'reports-gaps-trend': {path:'/reports?tab=gaps',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,scrollInto:'.chart-trend'},
   locations: {path:'/locations',root:'.page-container',ready:'table',minElements:2},
   'audit-log': {path:'/audit-log',root:'.page-container',ready:'.audit-stats',minElements:3},
   'person-detail': {path:'/people/eb8ecaf7-44a3-4384-a74b-2c18e9e894b1',root:'.person-details',ready:'.person-details-content',minElements:3},
@@ -155,6 +161,40 @@ export const auditEnvironment = {
   api:process.env.UI_AUDIT_API??'http://127.0.0.1:3110',
   get chrome(){ return resolveChromium(); }
 };
+// I29（2026-11-25）：录制数据落后于后端计算代码时给一句提示（不拦门）。页面检查回放的是
+// 录制里的接口返回；后端改了数、录制没重刷，检查会把旧数据下的页面当成"通过"（I27/I28
+// 两次空转全绿）。比较的是 git 提交时间：录制文件最后一次提交 vs 影响这些接口的代码。
+const REPORT_FIXTURE_KEY = /^\/api\/reporting\/(demand|gaps|capacity|dashboard)\b/;
+const REPORT_CALC_SOURCES = [
+  'src/server/services/reports/ReportDataService.ts',
+  'src/server/services/calc/demandHours.ts',
+  'src/server/services/calc/roleGaps.ts',
+  'src/server/services/calc/workCalendar.ts',
+  'src/server/services/calc/capacitySegments.ts',
+  'src/server/services/calc/availabilityOverrides.ts',
+  'src/server/services/calc/effectiveAssignments.ts',
+];
+let reportFixtureStalenessChecked = false;
+function warnIfReportFixturesStale() {
+  if (reportFixtureStalenessChecked || captureFixtures) return;
+  reportFixtureStalenessChecked = true;
+  if (!fixtureSet?.responses) return;
+  const keys = Object.keys(fixtureSet.responses).filter((key) => REPORT_FIXTURE_KEY.test(key));
+  if (!keys.length) return;
+  try {
+    const committedAt = (files) => Number(execSync(
+      `git log -1 --format=%ct -- ${files.map((file) => `'${file}'`).join(' ')}`,
+      { cwd: repository, stdio: ['ignore', 'pipe', 'ignore'] }
+    ).toString().trim() || 0);
+    const fixtureAt = committedAt([path.relative(repository, fixtureFile)]);
+    const sourcesAt = committedAt(REPORT_CALC_SOURCES);
+    if (fixtureAt && sourcesAt && fixtureAt < sourcesAt) {
+      console.warn(`⚠ 报告的录制数据比计算代码旧（${keys.length} 个接口键，例如 ${keys[0]}）：页面检查回放的是旧数据，先按接口重刷这些键再看结果（I29）`);
+    }
+  } catch {
+    // git 不可用时不打扰：这是提示，不是门禁
+  }
+}
 export async function authenticate() {
   const res=await fetch(`${auditEnvironment.api}/api/people?limit=1`);
   if(!res.ok) throw new Error(`People identity read failed (${res.status})`);
@@ -167,6 +207,7 @@ export async function authenticate() {
   return {...auth,user:auth.user??person};
 }
 export async function setupReadOnlyPage(context,auth,theme,{language='zh-CN'}={}) {
+  warnIfReportFixturesStale();
   const page=await context.newPage(),writes=[],errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(({auth,theme,language})=>{

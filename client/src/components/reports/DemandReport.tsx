@@ -169,7 +169,7 @@ export const DemandReport: React.FC<DemandReportProps> = ({
           </ResponsiveContainer>
         </div>
 
-        <div className="chart-container">
+        <div className="chart-container chart-trend">
           <h3>{t('reports:demand.charts.trend')}</h3>
           {/* U10: 无时间数据明确不可生成——不用视觉补齐冒充预测 */}
           {(!data.trendOverTime || data.trendOverTime.length === 0) ? (

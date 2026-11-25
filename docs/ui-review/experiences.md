@@ -581,9 +581,9 @@ source: review/2026-11-24-i33-board（台账 I33，看板整页盲评；浏览�
 class: 表格列宽px×字号rem×浏览器默认字号
 mechanism_slice: px-column-width × rem-font × browser-default-font-size
 disposition: DECISION
-decision: D33（2026-11-25，待用户裁决）——默认列宽要不要随浏览器字号放大；代价是窗口不变时列更挤：隐藏更多列或横向滚动（列宽预算的决定）。裁决前维持 px 定值；"自适应列宽"已修好可用（79ad844d、b877d67a）
-status: candidate
-note: 与 EXP-035 同机制，换的是宽度这个属性面：lint:ui 规则 14 只管表单控件高度，check-control-box 只量控件盒，都量不到表格列
+decision: D33（2026-11-25，用户裁决：维持现状）——默认列宽保持 px 定值，不随浏览器字号放大；被截的文字用列宽菜单的"自适应列宽"解决（79ad844d、b877d67a）。实现侧推荐的"文字类列随字号放大 + 收起组件 / 版本 / 代码规模"未被采纳，量测数字与理由留档在 I33 详卡 §6。别再向用户提这件事
+status: enforced
+note: 与 EXP-035 同机制，换的是宽度这个属性面：lint:ui 规则 14 只管表单控件高度，check-control-box 只量控件盒，都量不到表格列。给用户出选择题时先量再劝（同 EXP-B22）：把每个做法在用户自己的窗口和字号下的列数、横向滚动、被截行数列成表，用户一眼能判断值不值；推荐被否也是结论——记下理由，下次别重新提
 ```
 
 ```yaml exp

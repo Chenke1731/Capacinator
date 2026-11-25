@@ -23,9 +23,13 @@ import type { Page } from '@playwright/test';
 import { REQ_COLUMNS, REQ_WIDTHS_STORE } from '../../../../client/src/lib/reqBoardColumns';
 
 const LIMIT_OF = Object.fromEntries(REQ_COLUMNS.map((col) => [col.key, col.max]));
-/** Columns that start at their minimum width so that something is clipped before the fit. */
+/** Columns that start at their minimum width so that something is clipped before the fit.
+ *  The name column carries that precondition: the seeded names are 18-20 characters and do not fit
+ *  in 120px. The status column used to be the one that was cut (badge plus the separate "advance"
+ *  button); since the advance button became a caret inside the badge (2026-11-25) it fits, and the
+ *  other cells of the seeded rows are empty (a dash has no text to cut). */
 const NARROW_START: Record<string, number> = Object.fromEntries(
-  REQ_COLUMNS.filter((col) => ['number', 'lifecycle', 'release', 'iter', 'primary', 'effort', 'version', 'kloc'].includes(col.key))
+  REQ_COLUMNS.filter((col) => ['name', 'number', 'lifecycle', 'release', 'iter', 'primary', 'effort', 'version', 'kloc'].includes(col.key))
     .map((col) => [col.key, col.min])
 );
 

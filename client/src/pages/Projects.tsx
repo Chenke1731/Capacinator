@@ -6,7 +6,7 @@ import { flattenTrees, type FlatRow } from '../lib/demandTree';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Plus, Edit2, Trash2, Tag, ChevronDown, ChevronRight, Search, X, GitBranch, CornerDownRight, Info, MoreHorizontal, SlidersHorizontal, AlertTriangle, Clock } from 'lucide-react';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '../components/ui/dropdown-menu';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
 import { conflictTooltip, overdueLine } from '../lib/riskDetails';
@@ -34,8 +34,9 @@ import { TASK_VIEW_IDS, countByTaskView, taskViewPredicate, type TaskViewId } fr
 import { categoryOfTypeName } from '../lib/projectCategories';
 import {
   REQ_COLUMNS, REQ_WIDTHS_STORE, clampWidth, sanitizeColWidths,
-  COL_PRESET_IDS, COL_PRESET_HIDDEN, COL_PRESET_STORE,
-  TIER_HIDDEN, tierOf, presetTierHidden,
+  COL_PRESET_IDS, COL_PRESET_STORE,
+  TIER_HIDDEN, tierOf,
+  REQ_USER_TOGGLEABLE, REQ_HIDDEN_STORE, sanitizeColHidden, resolveHiddenCols,
   type ReqColKey, type ColPresetId
 } from '../lib/reqBoardColumns';
 import type { Project } from '../types';
@@ -148,6 +149,23 @@ const VERSION_NONE = '__none__';
    禁 nth-child(预设缩短表头 DOM 后位置选择器命中错列,E1 事故;lint:ui 规则 13 拦截)。 */
 /** U20 返回上下文键: { scrollTop, selected[] } — sessionStorage(会话内有效) */
 const REQ_BOARD_CTX = 'req-board-ctx-v1';
+/** 表头文字的键,按列顺序。表头和列开关菜单共用这一份——两处各写一遍就会漂移。 */
+const REQ_COL_HEAD: ReadonlyArray<readonly [string, ReqColKey]> = [
+  ['projects:board.colName', 'name'],
+  ['projects:board.colNumber', 'number'],
+  ['projects:board.colComponent', 'component'],
+  ['projects:lifecycleColumn', 'lifecycle'],
+  ['projects:board.colKloc', 'kloc'],
+  ['projects:board.colEffort', 'effort'],
+  ['projects:board.colSe', 'se'],
+  ['projects:board.colMde', 'mde'],
+  ['projects:board.colVersion', 'version'],
+  ['projects:board.colRelease', 'release'],
+  ['projects:board.colIteration', 'iter'],
+  ['projects:board.colPriority', 'priority'],
+  ['projects:board.colPrimary', 'primary'],
+  ['common:actions', 'actions']
+];
 /** 批量端点单次上限(与服务端 ProjectsController batch-* 校验同步;
  *  超限走本地报错而非服务端 400——用户看到的必须是本地化文案) */
 const BATCH_LIMIT = 2000;
@@ -371,6 +389,21 @@ export function Projects() {
     setColPreset(v);
     localStorage.setItem(COL_PRESET_STORE, JSON.stringify(v));
   };
+  /** 列开关(2026-11-25 用户裁决): 默认档下用户自己藏掉的列,自动记住。算"现在隐藏哪些列"
+   *  只在 lib/reqBoardColumns.resolveHiddenCols 一处(预设 > 用户开关 > 档位)。 */
+  const [colHidden, setColHidden] = useState<ReqColKey[]>(() => {
+    try {
+      return sanitizeColHidden(JSON.parse(localStorage.getItem(REQ_HIDDEN_STORE) ?? '[]'));
+    } catch {
+      return [];
+    }
+  });
+  const applyColHidden = (next: ReqColKey[]) => {
+    setColHidden(next);
+    localStorage.setItem(REQ_HIDDEN_STORE, JSON.stringify(next));
+  };
+  const toggleCol = (key: ReqColKey) =>
+    applyColHidden(colHidden.includes(key) ? colHidden.filter((k) => k !== key) : [...colHidden, key]);
   /** U16 行详情侧栏: 承接被预设/窄视口隐藏的字段 */
   const [detailRow, setDetailRow] = useState<Record<string, any> | null>(null);
   /** U17 只看同类: 按告警码过滤——接入属性管线(chips 计数随筛选联动) */
@@ -397,7 +430,7 @@ export function Projects() {
   /** U15 个人视图: 任务视图+属性筛选快照,localStorage 按 profile 分键(保存/恢复/删除) */
   const { currentUser } = useUser();
   const personalViewsKey = `capacinator-req-personal-views:${currentUser?.id ?? 'default'}`;
-  const [personalViews, setPersonalViews] = useState<{ name: string; taskView: TaskViewId | ''; colPreset?: ColPresetId; filters: Record<string, string> }[]>([]);
+  const [personalViews, setPersonalViews] = useState<{ name: string; taskView: TaskViewId | ''; colPreset?: ColPresetId; colHidden?: ReqColKey[]; filters: Record<string, string> }[]>([]);
   const [appliedPersonalView, setAppliedPersonalView] = useState('');
   const [namingView, setNamingView] = useState(false);
   const [viewName, setViewName] = useState('');
@@ -714,6 +747,8 @@ export function Projects() {
       name,
       taskView,
       colPreset,
+      // 2026-11-25: 自己藏掉的列也是这张表的一部分,随视图一起存
+      colHidden,
       filters: { ...filters, search: searchInput }
     };
     persistPersonalViews([...personalViews.filter((v) => v.name !== name), snapshot]);
@@ -737,6 +772,8 @@ export function Projects() {
     });
     setTaskView(v.taskView ?? '');
     applyColPreset((v as { colPreset?: ColPresetId }).colPreset ?? 'default');
+    // 旧视图没有记列开关: 沿用现在的开关,不清空
+    if (v.colHidden !== undefined) applyColHidden(sanitizeColHidden(v.colHidden));
   };
   const deletePersonalView = () => {
     if (!appliedPersonalView) return;
@@ -1027,11 +1064,13 @@ export function Projects() {
   const compact = tier === 'compact';
   /** U16 预设隐藏集 = 预设集 ∪ 紧凑档集(批 2C: 中档不并——预设是列精选,
    *  评估@中档必须能显示代码规模,预算 1104+24+11×8=1216≤1298 ✓);
-   *  null=默认档,渲染全列,由 CSS 类隐藏(:not(--preset) 作用域)按视口档管。 */
-  const hiddenCols: Set<ReqColKey> | null = useMemo(() => {
-    if (colPreset === 'default') return null;
-    return new Set<ReqColKey>([...COL_PRESET_HIDDEN[colPreset], ...presetTierHidden(tier)]);
-  }, [colPreset, tier]);
+   *  null=默认档且用户没藏列,渲染全列,由 CSS 类隐藏(:not(--preset) 作用域)按视口档管。
+   *  默认档 + 用户藏了列(2026-11-25 列开关): 档位隐藏 ∪ 用户隐藏,模板改由 JS 生成。
+   *  规则在 lib/reqBoardColumns.resolveHiddenCols,守卫与页面同源。 */
+  const hiddenCols: Set<ReqColKey> | null = useMemo(
+    () => resolveHiddenCols({ preset: colPreset, tier, userHidden: colHidden }),
+    [colPreset, tier, colHidden]
+  );
   const colVisible = (key: ReqColKey) => !hiddenCols?.has(key);
   const colVars = useMemo(() => {
     const vars: Record<string, string> = {};
@@ -1391,7 +1430,7 @@ export function Projects() {
 
       <div
         ref={tableRef}
-        className={`requirements-table ${selectedIds.size > 0 ? 'requirements-table--bulk' : ''} ${colPreset !== 'default' ? 'requirements-table--preset' : ''}`}
+        className={`requirements-table ${selectedIds.size > 0 ? 'requirements-table--bulk' : ''} ${hiddenCols ? 'requirements-table--preset' : ''}`}
         data-testid="requirements-table"
         style={colVars}
         onScroll={(e) => {
@@ -1408,22 +1447,7 @@ export function Projects() {
               disabled={viewRowIds.length === 0}
             />
           </span>
-          {([
-            ['projects:board.colName', 'name'],
-            ['projects:board.colNumber', 'number'],
-            ['projects:board.colComponent', 'component'],
-            ['projects:lifecycleColumn', 'lifecycle'],
-            ['projects:board.colKloc', 'kloc'],
-            ['projects:board.colEffort', 'effort'],
-            ['projects:board.colSe', 'se'],
-            ['projects:board.colMde', 'mde'],
-            ['projects:board.colVersion', 'version'],
-            ['projects:board.colRelease', 'release'],
-            ['projects:board.colIteration', 'iter'],
-            ['projects:board.colPriority', 'priority'],
-            ['projects:board.colPrimary', 'primary'],
-            ['common:actions', 'actions']
-          ] as const).filter(([, colKey]) => colVisible(colKey)).map(([key, colKey]) => (
+          {REQ_COL_HEAD.filter(([, colKey]) => colVisible(colKey)).map(([key, colKey]) => (
             <span key={colKey} data-col={colKey} className={`req-col--${colKey}${['lifecycle', 'priority', 'actions'].includes(colKey) ? ' col-c' : ['kloc', 'effort'].includes(colKey) ? ' col-r' : ''}`}
                   title={t(`projects:board.colHints.${colKey}`, { defaultValue: t(key) })}>
               {t(key)}
@@ -1453,6 +1477,35 @@ export function Projects() {
                       if (tableRef.current) tableRef.current.scrollLeft = 0;
                     }}
                   >
+                    {/* 列开关(2026-11-25 用户裁决): 逐列勾选显示或隐藏,勾完不关菜单。
+                        选择/名称/状态/操作不在列表里(没有它们表格不成表)。
+                        预设下由预设决定;窗口窄时按档位隐藏的列不在这里强行显示(宽度预算)。 */}
+                    <DropdownMenuLabel className="req-col-menu-label">{t('projects:board.columnsToShow')}</DropdownMenuLabel>
+                    {REQ_USER_TOGGLEABLE.map((toggleKey) => {
+                      const [labelKey] = REQ_COL_HEAD.find(([, k]) => k === toggleKey) ?? [''];
+                      const byPreset = colPreset !== 'default';
+                      const byTier = TIER_HIDDEN[tier].includes(toggleKey);
+                      return (
+                        <DropdownMenuCheckboxItem
+                          key={toggleKey}
+                          // 勾选状态 = 这一列现在实际显不显示。默认档且用户没藏列时渲染不拦任何列
+                          // (由 CSS 按档位藏),所以这里要看档位,否则窄窗口下被藏的列会显示成已勾选
+                          checked={hiddenCols ? colVisible(toggleKey) : !byTier}
+                          disabled={byPreset || byTier}
+                          onCheckedChange={() => toggleCol(toggleKey)}
+                          onSelect={(event) => event.preventDefault()}
+                          data-testid={`col-toggle-${toggleKey}`}
+                          title={
+                            byPreset ? t('projects:board.colTogglePreset')
+                              : byTier ? t('projects:board.colToggleNarrow')
+                              : t(`projects:board.colHints.${toggleKey}`, { defaultValue: t(labelKey) })
+                          }
+                        >
+                          {t(labelKey)}
+                        </DropdownMenuCheckboxItem>
+                      );
+                    })}
+                    <DropdownMenuSeparator />
                     <DropdownMenuItem onSelect={resetAllWidths}>{t('projects:board.resetWidths')}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={autoFitWidths}>{t('projects:board.autoFitWidths')}</DropdownMenuItem>
                   </DropdownMenuContent>

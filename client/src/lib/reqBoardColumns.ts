@@ -97,3 +97,30 @@ export const COL_PRESET_HIDDEN: Record<Exclude<ColPresetId, 'default'>, readonly
   delivery: ['number', 'component', 'kloc', 'effort', 'se', 'mde']
 };
 export const COL_PRESET_STORE = 'req-col-preset-v1';
+
+/** 列开关(2026-11-25 用户裁决): 默认档下每一列都能单独显示或隐藏,选择自动记住,
+ *  也能随"我的视图"保存。选择/名称/状态/操作不参与——没有它们表格不成表。
+ *  只管"藏":窗口窄时按档位隐藏的列(TIER_HIDDEN)不在这里强行显示,窄窗口的宽度
+ *  预算不破;非默认预设下由预设决定,用户的开关只在"默认"里生效。 */
+export const REQ_USER_TOGGLEABLE: readonly ReqColKey[] = [
+  'number', 'component', 'kloc', 'effort', 'se', 'mde', 'version', 'release', 'iter', 'priority', 'primary'
+];
+export const REQ_HIDDEN_STORE = 'req-col-hidden-v1';
+/** 持久化消毒: 只认可开关的列,去重并恢复列序;坏数据回空。 */
+export function sanitizeColHidden(raw: unknown): ReqColKey[] {
+  if (!Array.isArray(raw)) return [];
+  const wanted = new Set(raw.filter((k) => (REQ_USER_TOGGLEABLE as readonly string[]).includes(String(k))));
+  return REQ_USER_TOGGLEABLE.filter((k) => wanted.has(k));
+}
+/** 一处算清"现在隐藏哪些列": 预设 > 用户开关 > 档位。
+ *  返回 null = 没有任何 JS 驱动的隐藏,仍由默认档的 CSS 按视口档隐藏(原路径)。 */
+export function resolveHiddenCols(opts: {
+  preset: ColPresetId; tier: ReqTier; userHidden: readonly ReqColKey[];
+}): Set<ReqColKey> | null {
+  if (opts.preset !== 'default') {
+    return new Set<ReqColKey>([...COL_PRESET_HIDDEN[opts.preset], ...presetTierHidden(opts.tier)]);
+  }
+  if (opts.userHidden.length === 0) return null;
+  // 用户一藏列,模板就改由 JS 生成:档位隐藏也要并进来,CSS 那一路同时让位(表格加 --preset 类)
+  return new Set<ReqColKey>([...TIER_HIDDEN[opts.tier], ...opts.userHidden]);
+}

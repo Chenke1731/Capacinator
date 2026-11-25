@@ -168,7 +168,7 @@ test.describe('Demand board keyboard walk and column fit @demand @board', () => 
     const clippedBefore = Object.entries(before).filter(([, col]) => col.clipped > 0).map(([key]) => key);
     expect(clippedBefore.length, `no column cuts its content short at its minimum width: ${JSON.stringify(before)}`).toBeGreaterThan(0);
 
-    await page.getByRole('button', { name: 'Column widths' }).click();
+    await page.getByRole('button', { name: 'Columns' }).click();
     await page.getByRole('menuitem', { name: 'Fit to content' }).click();
     await expect(page.getByRole('menu')).toHaveCount(0);
 
@@ -197,7 +197,7 @@ test.describe('Demand board keyboard walk and column fit @demand @board', () => 
     await page.goto('/projects');
     await expect(page.locator('.requirements-row').first()).toBeVisible({ timeout: 30000 });
 
-    await page.getByRole('button', { name: 'Column widths' }).click();
+    await page.getByRole('button', { name: 'Columns' }).click();
     await page.getByRole('menuitem', { name: 'Fit to content' }).click();
     await expect(page.getByRole('menu')).toHaveCount(0);
 
@@ -222,6 +222,6 @@ test.describe('Demand board keyboard walk and column fit @demand @board', () => 
     expect(view.checkboxLeft, 'no row checkbox found after the fit').not.toBeNull();
     expect(view.checkboxLeft! - view.left, 'the checkbox column is not in view after the fit').toBeGreaterThanOrEqual(0);
     expect(view.nameLeft! - view.left, 'the start of the names is not in view after the fit').toBeGreaterThanOrEqual(0);
-    expect(view.focused, 'focus must return to the column-widths button').toBe('Column widths');
+    expect(view.focused, 'focus must return to the column-widths button').toBe('Columns');
   });
 });

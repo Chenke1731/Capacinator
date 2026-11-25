@@ -326,7 +326,7 @@ describe('Requirements Board (需求台)', () => {
       // 其后 B3a 14 列: 名称|编号|组件|状态|代码规模|人力人月|SE|MDE|
       // 版本规划|交付计划|迭代|优先级|实名投入|操作(标签已并入名称格)
       expect(headers).toEqual([
-        '', 'Name', 'Requirement No.', 'Component', 'Lifecycle', 'KLOC', 'Effort (PM)',
+        '', 'Name', 'Req. No.', 'Component', 'Lifecycle', 'KLOC', 'Effort (PM)',
         'SE', 'MDE', 'Version', 'Release', 'Iteration', 'Priority', 'Lead dev', 'Actions'
       ]);
     });
@@ -2081,7 +2081,7 @@ describe('Column presets & row detail (U16)', () => {
   });
 
   const HEADER_LABELS: Record<string, string> = {
-    name: 'Name', number: 'Requirement No.', component: 'Component', lifecycle: 'Lifecycle',
+    name: 'Name', number: 'Req. No.', component: 'Component', lifecycle: 'Lifecycle',
     kloc: 'KLOC', effort: 'Effort (PM)', se: 'SE', mde: 'MDE',
     version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Lead dev'
   };
@@ -2107,7 +2107,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(headText()).not.toContain('Lead dev');
     expect(headText()).not.toContain('Iteration');
     // 非预设列仍在(1700 档无联合隐藏;批 2C 后 1700=中档,预设不吃档位隐藏)
-    expect(headText()).toContain('Requirement No.');
+    expect(headText()).toContain('Req. No.');
     expect(headText()).toContain('Release');
     // 受保护三列 + 评估域列仍在
     expect(headText()).toContain('Name');
@@ -2124,7 +2124,7 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
     setPreset('staffing');
     await waitFor(() => expect(headText()).not.toContain('Version'));
-    expect(headText()).not.toContain('Requirement No.');
+    expect(headText()).not.toContain('Req. No.');
     expect(headText()).not.toContain('Release');
     expect(headText()).not.toContain('Iteration');
     expect(headText()).toContain('Lead dev'); // 配人域列(1700 档无联合隐藏)
@@ -2142,7 +2142,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(headText()).not.toContain('Effort (PM)');
     expect(headText()).not.toContain('SE');
     expect(headText()).not.toContain('MDE');
-    expect(headText()).not.toContain('Requirement No.');
+    expect(headText()).not.toContain('Req. No.');
     expect(headText()).not.toContain('Component');
     expect(headText()).toContain('Version');
     expect(headText()).toContain('Lifecycle');
@@ -2167,9 +2167,109 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
 
     const user = userEvent.setup();
-    await user.click(screen.getByLabelText('Column widths'));
+    await user.click(screen.getByLabelText('Columns'));
     fireEvent.click(await screen.findByText('Reset column widths'));
     await waitFor(() => expect(window.localStorage.getItem('req-col-widths-v5')).toBeNull());
+  });
+
+  // ── 列开关(2026-11-25 用户裁决): 默认档下逐列勾选显示或隐藏,自动记住,随"我的视图"保存 ──
+  const openColumnMenu = async () => {
+    const user = userEvent.setup();
+    await user.click(screen.getByLabelText('Columns'));
+    return within(await screen.findByRole('menu'));
+  };
+  const closeMenus = async () => {
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+  };
+  const storedHidden = () => JSON.parse(window.localStorage.getItem('req-col-hidden-v1') ?? 'null');
+
+  test('列开关: 取消勾选一列 → 表头和行里都不再有它; 记住; 重开页面仍在; 勾回来恢复', async () => {
+    const first = renderBoard();
+    await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
+    expect(headText()).toContain('Release');
+
+    let menu = await openColumnMenu();
+    fireEvent.click(menu.getByTestId('col-toggle-release'));
+    await waitFor(() => expect(headText()).not.toContain('Release'));
+    // 行里的格子也消失,不是只藏了表头
+    expect(document.querySelectorAll('.requirements-row .req-col--release')).toHaveLength(0);
+    // 勾完不关菜单,可以接着勾别的
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    expect(storedHidden()).toEqual(['release']);
+    await closeMenus();
+    first.unmount();
+
+    // 重开页面: 记住的开关生效
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
+    expect(headText()).not.toContain('Release');
+
+    menu = await openColumnMenu();
+    expect(menu.getByTestId('col-toggle-release')).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(menu.getByTestId('col-toggle-release'));
+    await waitFor(() => expect(headText()).toContain('Release'));
+    expect(storedHidden()).toEqual([]);
+  });
+
+  test('列开关: 选择/名称/状态/操作不在开关里; 预设下由预设决定(全部置灰)', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
+    let menu = await openColumnMenu();
+    for (const kept of ['select', 'name', 'lifecycle', 'actions']) {
+      expect(menu.queryByTestId(`col-toggle-${kept}`)).toBeNull();
+    }
+    expect(menu.getAllByTestId(/^col-toggle-/)).toHaveLength(11);
+    await closeMenus();
+
+    setPreset('estimate');
+    await waitFor(() => expect(headText()).not.toContain('Component'));
+    menu = await openColumnMenu();
+    menu.getAllByTestId(/^col-toggle-/).forEach((item) => expect(item).toHaveAttribute('data-disabled'));
+    // 评估视图自己藏了实名投入: 菜单如实显示未勾选,但不允许在这里改
+    expect(menu.getByTestId('col-toggle-primary')).toHaveAttribute('aria-checked', 'false');
+    expect(menu.getByTestId('col-toggle-release')).toHaveAttribute('aria-checked', 'true');
+  });
+
+  test('列开关: 窗口窄时按档位隐藏的列不在这里强行显示(置灰且未勾选)', async () => {
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1500 });
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
+    const menu = await openColumnMenu();
+    expect(menu.getByTestId('col-toggle-number')).toHaveAttribute('data-disabled');
+    expect(menu.getByTestId('col-toggle-number')).toHaveAttribute('aria-checked', 'false');
+    expect(menu.getByTestId('col-toggle-kloc')).not.toHaveAttribute('data-disabled');
+    expect(menu.getByTestId('col-toggle-kloc')).toHaveAttribute('aria-checked', 'true');
+    // 不写进"记住的开关": 换宽窗口后它自己会回来
+    expect(storedHidden()).toBeNull();
+  });
+
+  test('个人视图连同列开关一起保存和恢复', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
+
+    let menu = await openColumnMenu();
+    fireEvent.click(menu.getByTestId('col-toggle-release'));
+    await waitFor(() => expect(headText()).not.toContain('Release'));
+    await closeMenus();
+
+    fireEvent.click(screen.getByTestId('personal-view-save'));
+    fireEvent.change(screen.getByTestId('personal-view-name'), { target: { value: 'no-release' } });
+    fireEvent.click(screen.getByTestId('personal-view-confirm'));
+    await waitFor(() => {
+      const sel = screen.getByTestId('personal-view-select') as HTMLSelectElement;
+      expect([...sel.options].some((o) => o.value === 'no-release')).toBe(true);
+    });
+
+    // 把列勾回来,再恢复视图: 视图记住的是"藏了交付计划"
+    menu = await openColumnMenu();
+    fireEvent.click(menu.getByTestId('col-toggle-release'));
+    await waitFor(() => expect(headText()).toContain('Release'));
+    await closeMenus();
+
+    fireEvent.change(screen.getByTestId('personal-view-select'), { target: { value: 'no-release' } });
+    await waitFor(() => expect(headText()).not.toContain('Release'));
+    expect(storedHidden()).toEqual(['release']);
   });
 
   test('行详情:按钮打开侧栏,隐藏字段(编号/组件/完整告警)可见,Esc 关闭', async () => {

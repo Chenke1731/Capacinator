@@ -6,14 +6,14 @@ import {
   Download, RefreshCw, AlertTriangle, ChevronDown,
   User, ClipboardList, Boxes
 } from 'lucide-react';
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
 import { queryKeys, type ReportFilters } from '../lib/queryKeys';
 import { useScenario } from '../contexts/ScenarioContext';
 import { getDefaultReportDateRange } from '../utils/date';
 import { getLocale } from '../i18n';
-import { capacityHealthLabel } from '../lib/enum-labels';
+import { allocationStatusLabel, capacityHealthLabel } from '../lib/enum-labels';
 import {
   ReportSummaryCard,
   ReportEmptyState,
@@ -23,6 +23,7 @@ import {
   DemandReport,
   GapsReport,
   getChartColor,
+  CHART_AXIS_CONFIG,
   type Column,
   type ActionButton
 } from '../components/reports';
@@ -858,7 +859,8 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
           const variant = value === 'AVAILABLE' ? 'success' :
                          value === 'FULLY_ALLOCATED' ? 'warning' :
                          value === 'OVER_ALLOCATED' ? 'danger' : 'default';
-          return <ReportStatusBadge status={value.replace(/_/g, ' ')} variant={variant} />;
+          // I35：走枚举标签（中文界面显示"满负荷 / 超负荷"，不再露英文枚举）
+          return <ReportStatusBadge status={allocationStatusLabel(value)} variant={variant} />;
         }
       }
     ];
@@ -967,31 +969,26 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
         )}
 
         <div className="charts-grid">
-          <div className="chart-container">
-            <h3>{t('reports:capacity.charts.byPerson')}</h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={capacityReport.personUtilization?.slice(0, 10) || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
-                <XAxis dataKey="person_name" />
-                <YAxis />
-                <Tooltip content={<CustomTooltip />} />
-                <Bar dataKey="default_hours_per_day" name={t('reports:series.default_hours_per_day')} fill={getChartColor('capacity', 0)} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          {/* I35：删掉"人员日工时"图——全员 8 小时时图是一排等高柱，且只画前 10 人；
+              每人的每日工时与可用性在下表"人员产能总览"里全员都有 */}
 
           <div className="chart-container">
             <h3>{t('reports:capacity.charts.byRole')}</h3>
+            {/* I35：原来只有产能一根柱，看不出供需关系——并排画产能与需求（柱序、图例与表格列序
+                一致）。缺口 / 富余按角色、按月分别算（不抵消），所以合计里 demand ≤ capacity 的
+                角色仍可能某个月缺人 */}
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={capacityReport.byRole || []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
-                <XAxis dataKey="role" />
+                <XAxis dataKey="role" {...CHART_AXIS_CONFIG.angled} />
                 <YAxis />
                 <Tooltip content={<CustomTooltip />} />
+                <Legend />
                 <Bar dataKey="capacity" name={t('reports:series.capacity')} fill={getChartColor('capacity', 1)} />
+                <Bar dataKey="utilized" name={t('reports:series.demand')} fill={getChartColor('capacity', 0)} />
               </BarChart>
             </ResponsiveContainer>
-            {/* I28：数值是所选日期内的工时（此前是"小时 / 天"） */}
+            {/* I28：数值是所选日期内的工时（此前是"小时 / 天"）；I35：两根柱的读法见文案 */}
             <p className="chart-subtitle">{t('reports:capacity.charts.byRoleHint')}</p>
           </div>
 
@@ -1007,7 +1004,8 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
                 <XAxis dataKey="period" />
                 <YAxis />
                 <Tooltip content={<CustomTooltip />} />
-                <Line type="monotone" dataKey="capacity" name={t('reports:series.capacity')} stroke={getChartColor('capacity', 2)} strokeWidth={2} />
+                {/* I35：与角色图的产能柱同色（绿色），同页同名系列不换色 */}
+                <Line type="monotone" dataKey="capacity" name={t('reports:series.capacity')} stroke={getChartColor('capacity', 1)} strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
             )}

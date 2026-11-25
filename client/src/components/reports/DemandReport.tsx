@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ExternalLink, Users, AlertTriangle, GitBranch } from 'lucide-react';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { ReportSummaryCard, ReportEmptyState, ReportTable } from './index';
-import { getChartColor } from './chartConfig';
+import { getChartColor, CHART_AXIS_CONFIG, horizontalBarHeight, truncateCategory } from './chartConfig';
 import { useScenario } from '../../contexts/ScenarioContext';
 import type { Column, ActionButton } from './ReportTable';
 
@@ -142,31 +142,42 @@ export const DemandReport: React.FC<DemandReportProps> = ({
         />
       )}
 
-      <div className="charts-grid">
+      <div className="charts-grid charts-grid--trend-row">
         <div className="chart-container">
           <h3>{t('reports:demand.charts.byProject')}</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data.byProject || []}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
-              <XAxis dataKey="name" />
-              <YAxis />
+          {/* I35：项目多时竖排名字被抽稀（1366 下 9 个项目只显示 4 个名字）——改为横向条形图，
+              每个项目一行、名字在左侧；行数多时封顶 480px，长名字截断、全名在提示框里。
+              没有项目时给图内空态，不画一个空坐标系（与缺口页同款） */}
+          {(!data.byProject || data.byProject.length === 0) ? (
+            <div className="requirements-empty" role="note">{t('reports:demand.tables.emptyProjects')}</div>
+          ) : (
+          <ResponsiveContainer width="100%" height={horizontalBarHeight(data.byProject.length)}>
+            <BarChart data={data.byProject} layout="vertical" margin={{ top: 4, right: 24, bottom: 0, left: 8 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" horizontal={false} />
+              <XAxis type="number" />
+              <YAxis type="category" dataKey="name" width={180} tick={{ fontSize: 12 }} tickFormatter={(value) => truncateCategory(value)} />
               <Tooltip content={<CustomTooltip />} />
               <Bar dataKey="demand" name={t('reports:series.demand')} fill={getChartColor('demand', 0)} />
             </BarChart>
           </ResponsiveContainer>
+          )}
         </div>
 
         <div className="chart-container">
           <h3>{t('reports:demand.charts.byRole')}</h3>
+          {(!data.by_role || data.by_role.length === 0) ? (
+            <div className="requirements-empty" role="note">{t('reports:demand.tables.emptyRoles')}</div>
+          ) : (
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data.by_role || []}>
+            <BarChart data={data.by_role}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
-              <XAxis dataKey="role_name" />
+              <XAxis dataKey="role_name" {...CHART_AXIS_CONFIG.angled} />
               <YAxis />
               <Tooltip content={<CustomTooltip />} />
               <Bar dataKey="total_hours" name={t('reports:series.total_hours')} fill={getChartColor('demand', 1)} />
             </BarChart>
           </ResponsiveContainer>
+          )}
         </div>
 
         <div className="chart-container chart-trend">

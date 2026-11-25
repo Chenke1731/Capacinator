@@ -8,7 +8,7 @@
  * A blank tab and a 500 both passed.
  *
  * The tab is built from ONE response (GET /api/reporting/capacity):
- *   4 summary cards · 3 charts · "People Capacity Overview" · "Role Capacity Analysis"
+ *   4 summary cards · 2 charts · "People Capacity Overview" · "Role Capacity Analysis"
  * These tests assert that structure against test-owned data and check that the
  * cards summarise the same response (2026-11-23 I25: total capacity = Σ monthly
  * timeline, peak month = its highest month; people / roles = table rows; read in
@@ -100,15 +100,15 @@ test.describe('Capacity Report Accuracy', () => {
 
   test(`${tags.reports} should display capacity charts with data`, async ({ authenticatedPage }) => {
     // 2026-11-23（I25）：柱状图带单位。2026-11-24（I28）：角色图从"每天"改成"所选日期内"
-    for (const title of ['Daily Hours by Person', 'Capacity by Role (Selected Range)', 'Capacity Trend Over Time']) {
+    // 2026-11-25（I35）：删掉"人员日工时"图（每人每日工时在下面的表里），角色图改成产能 vs 需求两根柱
+    for (const title of ['Capacity and Demand by Role (Selected Range)', 'Capacity Trend Over Time']) {
       await expect(chart(authenticatedPage, title)).toBeVisible({ timeout: 20000 });
-      await expect(chart(authenticatedPage, title).locator('.recharts-surface')).toBeVisible();
+      // 图例项里的小图标也带 .recharts-surface 类；画布取 role="application" 的那个（I35 图例）
+      await expect(chart(authenticatedPage, title).locator('svg.recharts-surface[role="application"]')).toBeVisible();
     }
-    // Two bar charts have a series each; a rendered frame with no bars means the
+    // The role chart draws two series; a rendered frame with no bars means the
     // response never reached the chart (Recharts animates, so poll).
-    for (const title of ['Daily Hours by Person', 'Capacity by Role (Selected Range)']) {
-      await expect(chart(authenticatedPage, title).locator('.recharts-bar-rectangle')).not.toHaveCount(0, { timeout: 15000 });
-    }
+    await expect(chart(authenticatedPage, 'Capacity and Demand by Role (Selected Range)').locator('.recharts-bar-rectangle')).not.toHaveCount(0, { timeout: 15000 });
   });
 
   test(`${tags.reports} should display capacity tables with realistic data`, async ({ authenticatedPage }) => {
@@ -122,7 +122,9 @@ test.describe('Capacity Report Accuracy', () => {
     for (const row of await peopleRows.all()) {
       await expect(row.locator('td').nth(1)).toHaveText(/\d+(\.\d+)?\s*hrs\/day/);
       await expect(row.locator('td').nth(2)).toHaveText(/\d+%/);
-      await expect(row.locator('td').nth(3)).toHaveText(/ALLOCATED|AVAILABLE|UTILIZED/);
+      // 2026-11-25（I35）：状态是本地化标签（英文端句首大写），不允许露出原始枚举（全大写）；
+      // 服务端会产生的五种值都要有词条，否则会掉回原始枚举
+      await expect(row.locator('td').nth(3)).toHaveText(/^(Available|Unavailable|Fully allocated|Partially allocated|Over-allocated|Under-allocated)$/);
     }
 
     const roleRows = authenticatedPage.locator(`${ROLE_TABLE} tbody tr`);

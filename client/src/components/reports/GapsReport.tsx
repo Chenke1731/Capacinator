@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { UserPlus, ExternalLink, Users, Briefcase, ClipboardList, AlertTriangle } from 'lucide-react';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine, ResponsiveContainer } from 'recharts';
 import { ReportSummaryCard, ReportEmptyState } from './index';
-import { getChartColor, CHART_AXIS_CONFIG } from './chartConfig';
+import { getChartColor, CHART_AXIS_CONFIG, horizontalBarHeight, truncateCategory } from './chartConfig';
 
 /** I28：所选日期内的工时；缺口 / 富余按 角色 × 月 分别取、不抵消（算法在服务端 calc/roleGaps.ts） */
 interface RoleGap {
@@ -140,7 +140,7 @@ export const GapsReport: React.FC<GapsReportProps> = ({
         />
       )}
 
-      <div className="charts-grid">
+      <div className="charts-grid charts-grid--trend-row">
         <div className="chart-container">
           <h3>{t('reports:gaps.charts.byProject')}</h3>
           {/* I28：这张图原来画的是"所有项目的投入比例合计"——不看日期，项目名挤成一团，
@@ -149,11 +149,11 @@ export const GapsReport: React.FC<GapsReportProps> = ({
           {projectsWithGaps.length === 0 ? (
             <div className="requirements-empty" role="note">{t('reports:gaps.charts.noProjectGaps')}</div>
           ) : (
-          <ResponsiveContainer width="100%" height={Math.min(480, Math.max(220, projectsWithGaps.length * 44))}>
+          <ResponsiveContainer width="100%" height={horizontalBarHeight(projectsWithGaps.length)}>
             <BarChart data={projectsWithGaps} layout="vertical" margin={{ top: 4, right: 24, bottom: 0, left: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" horizontal={false} />
               <XAxis type="number" />
-              <YAxis type="category" dataKey="project_name" width={180} tick={{ fontSize: 12 }} />
+              <YAxis type="category" dataKey="project_name" width={180} tick={{ fontSize: 12 }} tickFormatter={(value) => truncateCategory(value)} />
               <Tooltip content={<CustomTooltip />} />
               <Bar dataKey="unassigned_fte" name={t('reports:gaps.series.unassigned')} fill={getChartColor('gaps', 0)} />
             </BarChart>

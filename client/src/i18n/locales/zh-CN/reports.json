@@ -41,7 +41,6 @@
     "hrsPerDay": "{{value}} 小时/天"
   },
   "series": {
-    "default_hours_per_day": "每日工时",
     "capacity": "产能",
     "demand": "需求",
     "total_hours": "总工时",
@@ -50,14 +49,6 @@
     "utilization": "利用率",
     "avgUtilization": "平均利用率",
     "count": "人数"
-  },
-  "status": {
-    "available": "可用",
-    "fully_allocated": "满负荷",
-    "over_allocated": "超负荷",
-    "critical": "严重",
-    "high": "偏高",
-    "moderate": "中等"
   },
   "noRole": "无角色",
   "actions": {
@@ -102,9 +93,8 @@
     },
     "unscheduledNote": "另有 {{value}} FTE 的需求还没填写时间，未计入本页的工时。",
     "charts": {
-      "byPerson": "人员日工时",
-      "byRole": "角色产能（所选日期内）",
-      "byRoleHint": "数值为所选日期内各角色的产能合计（小时）。",
+      "byRole": "角色产能与需求（所选日期内）",
+      "byRoleHint": "缺口 / 富余按角色、按月分别计算（合计里需求不超过产能的角色仍可能在某个月缺人，见下表）；两根柱是所选日期内各角色的产能与需求合计（小时）。",
       "trend": "产能趋势",
       "noTrend": "无时间数据——无法生成趋势"
     },

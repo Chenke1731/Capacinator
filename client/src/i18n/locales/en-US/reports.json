@@ -41,7 +41,6 @@
     "hrsPerDay": "{{value}} hrs/day"
   },
   "series": {
-    "default_hours_per_day": "default_hours_per_day",
     "capacity": "capacity",
     "demand": "demand",
     "total_hours": "total_hours",
@@ -50,14 +49,6 @@
     "utilization": "utilization",
     "avgUtilization": "avgUtilization",
     "count": "count"
-  },
-  "status": {
-    "available": "AVAILABLE",
-    "fully_allocated": "FULLY ALLOCATED",
-    "over_allocated": "OVER ALLOCATED",
-    "critical": "CRITICAL",
-    "high": "HIGH",
-    "moderate": "MODERATE"
   },
   "noRole": "No Role",
   "actions": {
@@ -102,9 +93,8 @@
     },
     "unscheduledNote": "{{value}} FTE of demand has no start or end date and is not included in the hours on this tab.",
     "charts": {
-      "byPerson": "Daily Hours by Person",
-      "byRole": "Capacity by Role (Selected Range)",
-      "byRoleHint": "Capacity per role within the selected date range, in hours.",
+      "byRole": "Capacity and Demand by Role (Selected Range)",
+      "byRoleHint": "Shortages and surpluses are counted per role and per month, so a role whose demand fits within its total capacity can still be short in an individual month (see the table below). Both bars are the capacity and demand totals per role within the selected date range, in hours.",
       "trend": "Capacity Trend Over Time",
       "noTrend": "No timeline data — trend cannot be generated"
     },

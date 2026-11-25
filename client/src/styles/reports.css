@@ -86,6 +86,15 @@
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
+  /* 卡片各自贴顶（I35）：横向条形图高于同排 300px 的竖图时，不让矮卡片被拉高、底部留白 */
+  align-items: start;
+}
+
+/* 趋势图单独占满一行（I35）：需求 / 缺口两个页签各有两张分类图，网格带 charts-grid--trend-row
+   标记，趋势图此前在 1366 下只占左半幅、右侧空着；产能页删掉"人员日工时"后只剩一张分类图，
+   不加标记，趋势与它并排正好铺满一行 */
+:where(.reports-tab-content) .charts-grid--trend-row > .chart-trend {
+  grid-column: 1 / -1;
 }
 
 /* Chart cards: reports-local variant (adds shadow + h3 typography), scoped

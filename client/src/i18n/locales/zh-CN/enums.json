@@ -20,7 +20,9 @@
     "OVER_ALLOCATED": "超负荷",
     "FULLY_ALLOCATED": "满负荷",
     "PARTIALLY_ALLOCATED": "部分分配",
-    "UNDER_ALLOCATED": "分配不足"
+    "UNDER_ALLOCATED": "分配不足",
+    "AVAILABLE": "可用",
+    "UNAVAILABLE": "不可用"
   },
   "capacityHealth": {
     "GAP": "缺口",

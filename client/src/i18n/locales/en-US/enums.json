@@ -20,7 +20,9 @@
     "OVER_ALLOCATED": "Over-allocated",
     "FULLY_ALLOCATED": "Fully allocated",
     "PARTIALLY_ALLOCATED": "Partially allocated",
-    "UNDER_ALLOCATED": "Under-allocated"
+    "UNDER_ALLOCATED": "Under-allocated",
+    "AVAILABLE": "Available",
+    "UNAVAILABLE": "Unavailable"
   },
   "capacityHealth": {
     "GAP": "Gap",

@@ -258,7 +258,11 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
       const r=await setupReadOnlyPage(context,auth,theme),page=r.page;
       await page.goto(`${auditEnvironment.base}${profile.path}`,{waitUntil:'domcontentloaded'});
       await assertProfileReady(page,profile,auditEnvironment.base);
-      await prepareProfile(page,profile);
+      // 状态检查只枚举视口内的可交互元素；趋势档的 scrollInto 是给像素截图定位用的
+      // （滚到图表卡），照做会把筛选栏等控件移出视口、只剩 2 个按钮或链接（I35 实测，
+      // 低于下限 5）。状态档保持页首采样——与已提交的状态报告（筛选栏 + 卡片链接
+      // 共 7 个）一致；像素档仍按 scrollInto 截图。
+      await prepareProfile(page, profile.scrollInto ? { ...profile, scrollInto: undefined } : profile);
       // 动画冻结（与 projects 自带管线 / visual 管线同款）：主题切换与悬停走
       // transition，三 profile 并行时 axe 会在插值中间帧测得过渡色 → 按钮对比
       // 度批量假红（T2 2026-11-22 #4：people-availability|dark|default 38 条

@@ -74,7 +74,8 @@ export const profiles = {
   'reports-utilization': {path:'/reports?tab=utilization',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   'reports-gaps': {path:'/reports?tab=gaps',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   // I29（2026-11-25）：三张趋势图都在首屏以下，原来的对照档只截首屏、拍不到它们；这三个档
-  // 滚动到 .chart-trend（趋势图卡片上的标记类）再截图，面板上的数变了像素就会红
+  // 滚动到 .chart-trend（趋势图卡片上的标记类）再截图，面板上的数变了像素就会红。
+  // scrollInto 只服务像素截图；状态检查在页首采样（见 ui-state-audit.mjs，I35）
   'reports-demand-trend': {path:'/reports?tab=demand',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,scrollInto:'.chart-trend'},
   'reports-capacity-trend': {path:'/reports?tab=capacity',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,scrollInto:'.chart-trend'},
   'reports-gaps-trend': {path:'/reports?tab=gaps',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,scrollInto:'.chart-trend'},

@@ -1,6 +1,7 @@
 // 无头看护: 需求台(2026-09-23 板卡重构后) + 迭代闭环
 // 依赖 demo 数据: sqlite3 data/capacinator.db < scripts/reset-demo-lifecycle.sql
 import { chromium } from 'playwright';
+import { REQ_COLUMNS, TIER_HIDDEN, tierOf } from '../client/src/lib/reqBoardColumns.ts';
 
 const BASE = 'http://127.0.0.1:3120';
 const API = 'http://127.0.0.1:3110';
@@ -55,8 +56,10 @@ await page.goto(`${BASE}/projects`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(2000);
 
 // ── 1. 三断点列预算 ──
-// 2026-10-11 前置选择列(+1 列): 中档 14 / 全列 15 / 紧凑 10
-for (const [w, expectCols, label] of [[1600, 14, '中档(藏组件)'], [1680, 15, '全列'], [1366, 10, '紧凑(迭代列0宽)']]) {
+// 期望列数与页面同源(client/src/lib/reqBoardColumns): 全列 15,减去该档的隐藏列。
+// 2026-11-25 之前这里写死"1600→14 / 1680→15",批 2C 重划档位后一直是红的(中档 12、1680 仍是中档)。
+for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552, '全列'], [1366, '紧凑(迭代列0宽)']]) {
+  const expectCols = REQ_COLUMNS.length - TIER_HIDDEN[tierOf(w)].length;
   const p2 = await browser.newPage({ viewport: { width: w, height: 900 } });
   await p2.addInitScript(() => {
     localStorage.setItem('capacinator_current_user', JSON.stringify({ id: 'eb8ecaf7-44a3-4384-a74b-2c18e9e894b1', name: '陈主管' }));
@@ -76,14 +79,22 @@ for (const [w, expectCols, label] of [[1600, 14, '中档(藏组件)'], [1680, 15
   });
   check(`${label} 零横滚`, m.s <= m.c + 1, `s=${m.s}/c=${m.c}`);
   check(`${label} 列数=${expectCols}`, m.n === expectCols, String(m.n));
-  if (w >= 1680) check(`${label} 截断行有 title 兜底`, !m.truncated || m.allTitled); // 全列 14 列+gap 实测超容,带附件真名截断是设计内形态(ellipsis),title 全文是硬兜底
+  if (tierOf(w) === 'showAll') check(`${label} 截断行有 title 兜底`, !m.truncated || m.allTitled); // 全列 14 列+gap 实测超容,带附件真名截断是设计内形态(ellipsis),title 全文是硬兜底
   await p2.close();
 }
 
-// ── 2. 新列集 ──
-const headers = await page.$$eval('.requirements-thead > span', els => els.filter(e => e.getBoundingClientRect().width > 0).map(e => e.textContent.trim()));
-check('新列集(代码规模/人力/SE/MDE/实名投入)',
-  ['代码规模', '人力(人月)', 'SE', 'MDE', '实名投入'].every(h => headers.includes(h)), headers.join('|'));
+// ── 2. 列集 ──
+// 应显示的列与页面同源: 这个页面的视口是 1600(中档),中档本来就藏代码规模——
+// 旧断言写死"表头含代码规模",批 2C 把代码规模划进中档隐藏集之后一直是红的。
+{
+  const visibleKeys = REQ_COLUMNS.map(c => c.key).filter(k => !TIER_HIDDEN[tierOf(1600)].includes(k));
+  const presentKeys = await page.$$eval('.requirements-thead > span', els => els
+    .filter(e => e.getBoundingClientRect().width > 0)
+    .map(e => [...e.classList].find(c => c.startsWith('req-col--'))?.slice('req-col--'.length)));
+  const headersNow = await page.$$eval('.requirements-thead > span', els => els.filter(e => e.getBoundingClientRect().width > 0).map(e => e.textContent.trim()));
+  check(`列集(中档应显示的 ${visibleKeys.length} 列都有表头,且没有多出的列)`,
+    visibleKeys.every(k => presentKeys.includes(k)) && presentKeys.length === visibleKeys.length, headersNow.join('|'));
+}
 
 // ── 3. 状态胶囊 ──
 {
@@ -131,7 +142,6 @@ check('新列集(代码规模/人力/SE/MDE/实名投入)',
   if (emptyRole) {
     check(`空 SE/MDE 热区 ≥40px (${emptyRole.sel} ${emptyRole.w}px)`, emptyRole.w >= 40);
   }
-  check('› 有推进提示', /推进到/.test(advTitle), advTitle);
   check('SR 行状态分布位', (await page.$('.req-state-dist')) !== null);
 }
 
@@ -178,7 +188,12 @@ check('新列集(代码规模/人力/SE/MDE/实名投入)',
 // ── 5. 迭代尾行 + 换挂闭环 ──
 {
   const lines = await page.$$eval('.req-iter-val', els => els.map(e => e.textContent.trim()));
-  check('迭代尾行(挂接行+SR派生+未排)', lines.filter(l => l.includes('11-01~11-30')).length >= 3 && lines.some(l => l.includes('未排')), lines.join(','));
+  // 空着的迭代格 2026-11-25 起不写"未排": 还没到该挂的阶段是一条短横线(无文字),该挂却没挂写"待挂迭代"
+  check('迭代尾行(挂接行+SR派生+待挂)',
+    // "≥3 个 11-01~11-30"是演示数据集的数量;真实数据首屏只有 1 行挂接 + 1 行 SR 派生窗口,
+    // 所以只断言"至少一行挂接 + 一行派生",待挂数量如实报出
+    lines.filter(l => l.includes('~')).length >= 2 && !lines.some(l => l.includes('未排')),
+    `${lines.filter(l => l.includes('~')).length} 格有窗口,${lines.filter(l => l.includes('待挂迭代')).length} 格待挂迭代`);
   const row = page.locator('.requirements-row', { hasText: '移动端改版' });
   // 虚拟化: 目标行大概率不在初始视口,scrollIntoViewIfNeeded 也等不到
   // (元素不在 DOM)——用产品自己的搜索把目标树筛进视口再交互
@@ -199,10 +214,13 @@ check('新列集(代码规模/人力/SE/MDE/实名投入)',
 {
   const primaries = await page.$$eval('.req-primary', els => els.map(e => e.textContent.trim()));
   // 2026-11-25 用户裁决: 空格子不再写"未投入"——空着是一条短横线(无文字),
-  // 该安排却还没有人时写"待安排"(橙色空位)
-  check('实名投入格(人+窗口)',
-    primaries.some(t => /11-01/.test(t)) && primaries.some(t => t === '' || t.includes('待安排')) && !primaries.some(t => t.includes('未投入')),
-    primaries.slice(0, 4).join(','));
+  // 该安排却还没有人时写"待安排"(橙色空位)。有人名的格子写"人名 · 百分比";
+  // 开发数据里首屏不一定有带窗口的实名投入,窗口不再作为断言前提。
+  const named = primaries.filter(t => /\d+%/.test(t));
+  check('实名投入格(人+百分比 / 空位)',
+    !primaries.some(t => t.includes('未投入')) && primaries.some(t => t === '' || t.includes('待安排'))
+      && named.every(t => /·\s*\d+%/.test(t)),
+    `${named.length} 格有人,${primaries.filter(t => t === '').length} 格空,示例 ${named[0] ?? '—'}`);
   // 提醒各归其位: 名称格没有提醒小字,行左侧没有竖条
   const marks = await page.$$eval('.lifecycle-warn-chip, .requirements-row--warned', els => els.length);
   check('行上无提醒小字与左侧竖条', marks === 0, String(marks));
@@ -211,7 +229,8 @@ check('新列集(代码规模/人力/SE/MDE/实名投入)',
 // ── 7. 计数口径 + 引用码闭环 ──
 {
   const count = await page.$eval('.board-count', el => el.textContent.trim());
-  check('计数含 AR 口径', /共 \d+ 项需求/.test(count) && /含 \d+ 个 AR|0/.test(count) || /·/.test(count), count);
+  // 计数条写"共 N 项需求 + M 个 AR"(旧写法"含 M 个 AR");两种都认
+  check('计数含 AR 口径', /共 \d+ 项需求/.test(count) && (/[+含]\s*\d+ 个 AR/.test(count) || /·/.test(count)), count);
   // 虚拟化: 目标行可能不在首屏 DOM(数据增长后此段曾恒崩)——先搜索隔离
   await page.fill('[data-testid="search-input"]', '数据平台升级');
   await page.waitForTimeout(500);

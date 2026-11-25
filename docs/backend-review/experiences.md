@@ -300,3 +300,15 @@ expires: 2026-12-31
 status: candidate
 note: 给评审员（或自己）写测试命令时，核对结果里的 Test Suites: N 与入口文件数；退出 0 不等于都跑了。与 EXP-B06（管道掩码）是相邻的两类：那边是输出被吞，这边是输入被过滤
 ```
+
+```yaml exp
+id: EXP-B26
+source: i34/2026-11-25-board-denoise（第 1 步加"已启动没挂迭代"告警时发现：列表路径上迭代域告警不会触发）
+class: 读路径计算顺序×告警早于派生字段
+mechanism_slice: warning-compute × derived-fields × call-order
+disposition: GUARD
+guard: proposed — 集成测试：GET /api/projects 与 /api/projects/board-feed 上一行"已启动、挂着迭代、迭代季度 ≠ 交付计划"的需求，返回的 lifecycle_warnings 应含 ITER_RHYTHM_MISMATCH。按代码读现在不成立（未写用例实测）：ProjectsController 两处列表路径都先 computeWarningsForProjects、后 attachBoardPlanning（提交 a63be84b 的 659-662、800-803 行），而 SE_WONT_MAKE_IT 与五条迭代域告警读的正是后挂上的窗口/人员字段。修法是调换两步顺序；因为列表上会新出现六类提醒（可见行为变化），排在用户验收 I34 之后单独做
+verification: pending — 调换顺序后该用例绿；把顺序改回去必红
+status: candidate
+note: 告警/标志类计算若读"稍后才挂到行上"的字段，在单条详情路径上验证通过不代表列表路径也对——两条路径的调用顺序各自写了一遍。加新告警码时先查它读的字段在每条读路径上是何时就位的
+```

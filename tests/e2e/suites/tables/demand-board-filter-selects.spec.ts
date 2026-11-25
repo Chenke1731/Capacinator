@@ -175,15 +175,18 @@ test.describe('Demand board filter lists @demand @board', () => {
     const box = page.getByTestId('product-filter');
 
     await openList(page, 'product-filter');
+    // How many entries there are depends on the data. Two is the least there can be ("All …" and
+    // the entry for "no version"), and two are enough for everything this test does.
+    expect(await entries(page).count(), 'entries in the version list').toBeGreaterThanOrEqual(2);
     const outlineOfEntries = () => entries(page).evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).outlineStyle));
-    await entries(page).nth(1).hover();
-    await expect(entries(page).nth(1)).toHaveAttribute('data-highlighted', '');
+    await entries(page).first().hover();
+    await expect(entries(page).first()).toHaveAttribute('data-highlighted', '');
     expect(await outlineOfEntries(), 'an entry draws a focus ring while the mouse drives').not.toContain('solid');
 
     // Arrow keys from an open list switch to the keyboard: the highlighted entry gets its ring...
     await page.keyboard.press('ArrowDown');
-    await expect(entries(page).nth(2)).toHaveAttribute('data-highlighted', '');
-    expect((await focusLook(entries(page).nth(2))).outlineWidth, 'no ring on the entry the arrow key moved to').toBeGreaterThanOrEqual(2);
+    await expect(entries(page).nth(1)).toHaveAttribute('data-highlighted', '');
+    expect((await focusLook(entries(page).nth(1))).outlineWidth, 'no ring on the entry the arrow key moved to').toBeGreaterThanOrEqual(2);
     // ...and moving the mouse takes it away again.
     await entries(page).last().hover();
     expect((await focusLook(entries(page).last())).outlineWidth, 'the ring stays after the mouse took over').toBe(0);
@@ -208,15 +211,21 @@ test.describe('Demand board filter lists @demand @board', () => {
     await openBoard(page, { width: 1600, height: 900 });
     for (const testId of FILTERS) {
       const box = page.getByTestId(testId);
+      // With nothing filtered the name of the box is the name of the filter.
+      const filterName = (await box.getAttribute('aria-label')) ?? '';
+      expect(filterName, `${testId}: the box has no name`).not.toBe('');
       await box.click();
       const last = entries(page).last();
       await expect(last).toBeInViewport();
       const label = (await last.innerText()).trim();
+      // A list with a single entry has "All …" as its last entry: choosing it filters nothing,
+      // and the box shows the name of the filter again.
+      const expected = (await last.getAttribute('data-value')) === '' ? filterName : label;
       await last.click();
       await expect(list(page)).toHaveCount(0);
-      await expect(shownValue(page, testId)).toHaveText(label);
-      // Back to an unfiltered board, so the next list starts from the same place. A list with a
-      // single entry has "All …" as its last entry, which filters nothing and offers no reset.
+      await expect(shownValue(page, testId)).toHaveText(expected);
+      // Back to an unfiltered board, so the next list starts from the same place (a list whose
+      // last entry was "All …" offers no reset because nothing is filtered).
       const reset = page.getByTestId('reset-filters');
       if (await reset.isVisible()) await reset.click();
       await expect(page.getByTestId(testId)).toBeVisible();

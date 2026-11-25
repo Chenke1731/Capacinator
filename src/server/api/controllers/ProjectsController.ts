@@ -1156,7 +1156,8 @@ export class ProjectsController extends BaseController {
         if (nextNumber === null && currentProject.lifecycle_state === 'in_iteration') {
           res.status(409).json({
             error: 'Conflict',
-            message: 'a started requirement must keep its requirement number: change it instead of clearing it'
+            // 与 LifecycleService.updateFields 的拒绝句一字不差: 客户端按整句精确匹配翻译
+            message: 'a started requirement must keep its requirement number'
           });
           return null;
         }

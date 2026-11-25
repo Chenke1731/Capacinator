@@ -585,7 +585,7 @@ describe('ProjectsController', () => {
       expect(mockDb.update).not.toHaveBeenCalled();
     });
 
-    it('trims the requirement number and stores blank as null when the requirement is not started', async () => {
+    it('trims the requirement number when the requirement is not started', async () => {
       mockReq.params.id = 'project-2';
       mockReq.body = { external_number: '  SR-2  ' };
 
@@ -599,6 +599,36 @@ describe('ProjectsController', () => {
 
       expect(mockRes.status).not.toHaveBeenCalledWith(409);
       expect(mockDb.update).toHaveBeenCalledWith(expect.objectContaining({ external_number: 'SR-2' }));
+    });
+
+    it('lets a started requirement change its number to another one (only clearing is refused)', async () => {
+      mockReq.params.id = 'project-3';
+      mockReq.body = { external_number: ' SR-9 ' };
+
+      const current = { id: 'project-3', lifecycle_state: 'in_iteration', external_number: 'SR-1' };
+      mockDb._queueFirstResult(current);
+      mockDb._queueFirstResult({ ...current, external_number: 'SR-9' });
+
+      await controller.update(mockReq, mockRes);
+      await flushPromises();
+
+      expect(mockRes.status).not.toHaveBeenCalledWith(409);
+      expect(mockDb.update).toHaveBeenCalledWith(expect.objectContaining({ external_number: 'SR-9' }));
+    });
+
+    it('stores a cleared number as null when the requirement is not started', async () => {
+      mockReq.params.id = 'project-4';
+      mockReq.body = { external_number: '   ' };
+
+      const current = { id: 'project-4', lifecycle_state: 'scheduled', external_number: 'SR-4' };
+      mockDb._queueFirstResult(current);
+      mockDb._queueFirstResult({ ...current, external_number: null });
+
+      await controller.update(mockReq, mockRes);
+      await flushPromises();
+
+      expect(mockRes.status).not.toHaveBeenCalledWith(409);
+      expect(mockDb.update).toHaveBeenCalledWith(expect.objectContaining({ external_number: null }));
     });
   });
 

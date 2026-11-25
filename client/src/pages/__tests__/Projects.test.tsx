@@ -18,6 +18,17 @@ jest.mock('@tanstack/react-virtual', () => ({
 /** ① 提速: waitFor 轮询间隔 50ms→0(条件已满足时省一个轮询周期,49 测试省 ~2.5s) */
 const waitFor = <T = void,>(cb: () => T | Promise<T>) => rtlWaitFor(cb, { interval: 10 }) as Promise<T>; /* 10ms 仍比默认 50 省 40ms;0 会错过 react-query 宏任务窗口 */
 
+/** 工具栏筛选框是应用自绘的菜单(2026-11-24):方向键打开 → 点选项;原生下拉的 change 事件不再适用 */
+async function pickFilter(testId: string, value: string) {
+  fireEvent.keyDown(screen.getByTestId(testId), { key: 'ArrowDown' });
+  const option = await waitFor(() => {
+    const node = document.querySelector<HTMLElement>(`[role="menuitemradio"][data-value="${value}"]`);
+    if (!node) throw new Error(`filter option "${value}" of ${testId} is not rendered`);
+    return node;
+  });
+  fireEvent.click(option);
+}
+
 // ── 2026-09-23 夜间重构对齐(看板 B3a-B3e 列模型, BOARD_REDESIGN) ──
 // 13 列: 名称(标签内联+＋AR hover 钮)/编号/组件/状态单胶囊/代码规模(KlocCell)/
 // 人力人月(EffortCell)/SE/MDE(RoleCell)/版本规划/交付计划(ReleaseCell: RP+迭代
@@ -347,13 +358,13 @@ describe('Requirements Board (需求台)', () => {
         expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       });
 
-      fireEvent.change(screen.getByTestId('product-filter'), { target: { value: 'A' } });
+      await pickFilter('product-filter', 'A');
       expect(screen.getByText('Project Beta')).toBeInTheDocument();
       expect(screen.queryByText('Project Alpha')).not.toBeInTheDocument();
       expect(screen.queryByText('Portal Login Rework')).not.toBeInTheDocument();
 
       // "未排"哨兵: 筛出无版本事项(fixture 里没有 → 空态)
-      fireEvent.change(screen.getByTestId('product-filter'), { target: { value: '__none__' } });
+      await pickFilter('product-filter', '__none__');
       expect(screen.queryByText('Project Beta')).not.toBeInTheDocument();
       expect(screen.getByText(/No matching items/)).toBeInTheDocument();
     });
@@ -365,7 +376,7 @@ describe('Requirements Board (需求台)', () => {
         expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       });
 
-      fireEvent.change(screen.getByTestId('release-filter'), { target: { value: '26.RP3' } });
+      await pickFilter('release-filter', '26.RP3');
       expect(screen.getByText('Project Beta')).toBeInTheDocument();
       expect(screen.queryByText('Project Alpha')).not.toBeInTheDocument();
     });
@@ -823,26 +834,27 @@ describe('Requirements Board (需求台)', () => {
         expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       });
 
-      fireEvent.change(screen.getByTestId('component-filter'), { target: { value: 'HCCL_驱动组' } });
+      await pickFilter('component-filter', 'HCCL_驱动组');
       expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       expect(screen.queryByText('Project Beta')).not.toBeInTheDocument();
     });
 
-    test('I21a/F-02: every toolbar select has an accessible name', async () => {
+    test('I21a/F-02: every toolbar filter control has an accessible name', async () => {
       const { container } = renderComponent();
       await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
 
-      const selects = Array.from(container.querySelectorAll('.projects-toolbar select'));
-      expect(selects.length).toBe(6);
-      for (const select of selects) {
-        const name = select.getAttribute('aria-label')?.trim();
-        if (!name) throw new Error(`select without accessible name: ${select.outerHTML}`);
+      // 2026-11-24 起工具栏筛选框是应用自绘的菜单触发钮(不再是 select),同样必须有名
+      const triggers = Array.from(container.querySelectorAll('.projects-toolbar .board-filter-trigger'));
+      expect(triggers.length).toBe(6);
+      for (const trigger of triggers) {
+        const name = trigger.getAttribute('aria-label')?.trim();
+        if (!name) throw new Error(`filter control without accessible name: ${trigger.outerHTML}`);
       }
       // 任务视图行里的个人视图选择器同样要有名（不在 .projects-toolbar 内）
       expect(screen.getByTestId('personal-view-select').getAttribute('aria-label')).toBeTruthy();
 
       // 重置按钮在筛选激活后出现，也必须有名
-      fireEvent.change(screen.getByTestId('component-filter'), { target: { value: 'HCCL_驱动组' } });
+      await pickFilter('component-filter', 'HCCL_驱动组');
       expect(screen.getByTestId('reset-filters').getAttribute('aria-label')).toBeTruthy();
     });
 
@@ -1255,11 +1267,11 @@ describe('Requirements Board (需求台)', () => {
       // 2026-09-22 裁决: 子类型撤内联(常量重复零信息),分类走筛选
       expect(document.querySelectorAll('.requirements-subtype').length).toBe(0);
 
-      fireEvent.change(screen.getByTestId('subtype-filter'), { target: { value: '标准需求' } });
+      await pickFilter('subtype-filter', '标准需求');
       expect(screen.getByText('Project Alpha')).toBeInTheDocument();
       expect(screen.queryByText('Project Beta')).not.toBeInTheDocument();
 
-      fireEvent.change(screen.getByTestId('subtype-filter'), { target: { value: '定制需求' } });
+      await pickFilter('subtype-filter', '定制需求');
       expect(screen.getByText('Project Beta')).toBeInTheDocument();
       expect(screen.queryByText('Project Alpha')).not.toBeInTheDocument();
     });
@@ -1544,7 +1556,7 @@ describe('Requirements Board (需求台)', () => {
         expect(screen.getByTestId('lifecycle-filter')).toBeInTheDocument();
       });
 
-      fireEvent.change(screen.getByTestId('lifecycle-filter'), { target: { value: 'designing' } });
+      await pickFilter('lifecycle-filter', 'designing');
 
       await waitFor(() => {
         // the board fetches from board-feed (P7 single-request source)
@@ -1944,7 +1956,7 @@ describe('Task views (U15)', () => {
     // 组合一个上下文:任务视图 pendingBackfill + 生命周期筛选
     fireEvent.click(screen.getByTestId('task-view-pendingBackfill'));
     await waitFor(() => expect(screen.queryByText('Rat SR')).not.toBeInTheDocument());
-    fireEvent.change(screen.getByTestId('lifecycle-filter'), { target: { value: 'delivered' } });
+    await pickFilter('lifecycle-filter', 'delivered');
     // lifecycle 键换→重取→骨架屏一瞬: 等"筛后内容"而非"目标消失"(消失在骨架态假真)
     await waitFor(() => expect(screen.getByText('Backfill SR')).toBeInTheDocument());
     await waitFor(() => expect(screen.queryByText('Clean SR')).not.toBeInTheDocument());
@@ -1966,7 +1978,8 @@ describe('Task views (U15)', () => {
     fireEvent.change(screen.getByTestId('personal-view-select'), { target: { value: 'my-queue' } });
     await waitFor(() => expect(screen.getByText('Backfill SR')).toBeInTheDocument());
     await waitFor(() => expect(screen.queryByText('Rat SR')).not.toBeInTheDocument());
-    expect((screen.getByTestId('lifecycle-filter') as HTMLSelectElement).value).toBe('delivered');
+    // 筛选框全文里还有撑宽度的隐藏候选文字，当前值只看这一格
+    expect(document.querySelector('[data-testid="lifecycle-filter"] .board-filter-trigger-current')).toHaveTextContent('Delivered');
 
     // 删除
     fireEvent.click(screen.getByTestId('personal-view-delete'));

@@ -607,3 +607,51 @@ expires: 2026-12-31
 status: candidate
 note: 改根字号的截图先等布局稳定（至少两帧）再截；交给评审的证据被自己的取证方式污染，评审会把它当产品问题追一轮
 ```
+
+```yaml exp
+id: EXP-051
+source: incident/2026-11-25-demand-board-filter-lists（需求页筛选栏六个原生下拉换成基于 Radix 下拉菜单原语的自绘列表。实测 1366 宽度下最右一个列表右缘伸出窗口 0–16px，原语的避让纹丝不动，也不报错）
+class: 固定定位面板类×原语定位容器×零尺寸
+mechanism_slice: popover-position × primitive-wrapper-size × collision-avoidance
+disposition: GUARD
+guard: enabled — tests/unit/meta/board-filter-select-contracts.test.ts「list takes part in sizing the positioning wrapper」：.lc-popover.board-filter-pop 必须声明 position 为 relative（.lc-popover 自身是 fixed，被这条有意覆盖；复合选择器让这次覆盖不依赖样式表的加载顺序）
+verification: done 2026-11-25 — 变异：把该条改回 position 为 fixed 并去掉高度上限 → 契约测试恰好 2 条红（本条与 EXP-053 那条），其余 10 条绿；恢复后 12 条全绿。真实页面：改前 1366 / 1360 / 1350 宽度下列表右缘伸出窗口 0–16px，改后稳定留 8px
+status: enforced
+note: 定位原语（Radix 的 popper）量的不是浮层元素本身，而是它外面那层定位容器。把一个靠 fixed 贴屏的面板类挂到原语的内容元素上，面板脱离文档流，容器量出来是 0×0——原语从此永远认为"放得下"，不避让、不翻转、不报错。复用既有面板类做原语的内容前先看它的 position，是 fixed 或 absolute 就在复合选择器里改回占位。排查时的陷阱：列表已经摆好之后手工调用定位库能正确避让，那证明不了接入是对的（那时容器已经被内容撑开或坐标已经是相对的）
+```
+
+```yaml exp
+id: EXP-052
+source: incident/2026-11-25-demand-board-filter-lists（同一批。先实测到鼠标点选后框上留一圈键盘焦点环；为压住它拦掉了焦点归还，盲评又查出之后按 Tab 会跳回页头）
+class: 脚本焦点×操作方式×焦点环与Tab起点
+mechanism_slice: primitive-focus-return × input-modality × ring-and-tab-start
+disposition: GUARD
+guard: enabled — 组件单测「after choosing with the pointer the box takes the focus back…」（鼠标点选后框必须拿回焦点，且 data-modality 为 pointer）；契约测试「focus that came from the pointer draws no ring…」与「row ring is drawn only while the keyboard is driving…」
+verification: done 2026-11-25 — 变异：在 onCloseAutoFocus 开头加回"鼠标操作时不归还焦点" → 单测恰好 1 条红，其余 10 条绿；恢复后 11 条全绿。真实页面：鼠标点选后框有焦点、box-shadow 为 none，按 Tab 到下一个筛选框（改前跳到页头的主题切换钮）
+status: enforced
+note: 菜单原语打开列表时把焦点交给行（鼠标悬停也会），关闭时把焦点送回触发器，浏览器对这种脚本焦点按"键盘焦点"画环。为了"鼠标不留环"而拦掉焦点归还，是把一个看得见的问题换成一个更隐蔽的问题——焦点落到 body，下一次 Tab 从文档开头走。让焦点照常归还，用组件自己记录的操作方式（pointer / keyboard）决定画不画环。切换操作方式时，框和列表内容上都要监听指针按下：只在指针移动或框的 pointerdown 上切，键盘打开后鼠标原地点击一行（没有 pointermove）就会留环
+```
+
+```yaml exp
+id: EXP-053
+source: review/2026-11-25-demand-board-filter-lists（盲评 G-3。录制数据里每个列表最多 9 项，开发时看不出来；让接口返回 40 个标签后复现）
+class: 浮层高度上限×视口与下方可用高度
+mechanism_slice: popover-max-height × available-room-below × entry-count
+disposition: GUARD
+guard: enabled — 契约测试「list opens under the box … never taller than the room below the box」：.lc-popover.board-filter-pop 的 max-height 必须取 var(--radix-dropdown-menu-content-available-height)
+verification: done 2026-11-25 — 变异：去掉这条 max-height → 契约测试红（与 EXP-051 同一次变异里 2 条红）；恢复后绿。真实页面（接口返回 40 个标签，1907×892 与 1366×768）：列表高 700.5 / 576.5px，下缘距窗口 7.5px，内部可滚动；End 键滚到并选中最后一项，鼠标在列表内滚动不带动页面
+status: enforced
+note: 通用弹层类的 max-height 多半写成按整个视口算，那是给贴屏用的。同一个类挂到从页面中部打开的下拉列表上，条目一多（这里约 22 项起）就伸出窗口下沿，而列表自己的滚动要到视口高度才触发——够不着的条目永远够不着。造长列表要造"真数据"（让接口多返回）：直接在页面里克隆行，原语不认识克隆出来的行，键盘、滚动都验证不到
+```
+
+```yaml exp
+id: EXP-054
+source: review/2026-11-25-demand-board-filter-lists（盲评 G-5。汇报里写了"控件盒检查三档字号通过"，但那份日志的 9 组全是带参数的 /projects?tab=…，没有不带参数的 /projects——需求看板本身没被量过）
+class: 检查页面名单×未含承载改动的页面
+mechanism_slice: check-job-list × changed-page × log-read-as-coverage
+disposition: GUARD
+guard: proposed — scripts/check-control-box.mjs 的页面名单加入 /projects（需求看板）。现在加进去 20px 档就会红：同一行里搜索框 42.5px、筛选框 40px（差 2.5px，超出 2px 容差；24px 档 51 对 40）。原生下拉时代就是这样，不是换成菜单后引入的。先定同排等高的修法（这一排钉 40px，还是都随字号长高——会改变这一排的高度，属可见行为，待用户定），再加名单
+verification: pending — 加名单后：20px 档干净样本（等高修好之后）必绿；把搜索框行高改大必红
+status: candidate
+note: 一份 PASS 日志只能替它真正量过的页面作证。拿检查结果当覆盖证据之前，先看日志里的页面路径是不是承载改动的那一个。按关键字过滤更容易漏：ONLY=projects 匹配到的是七个页签加收件箱，恰好漏掉不带参数的 /projects
+```

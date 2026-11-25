@@ -17,6 +17,7 @@ import { KlocCell, EffortCell, RoleCell, PrimaryDevCell, VersionPart, ReleaseCel
 import { ReqCheckbox } from '../components/boards/ReqCheckbox';
 import { RowDetailDrawer } from '../components/boards/RowDetailDrawer';
 import { BulkActionBar } from '../components/boards/BulkActionBar';
+import { BoardFilterSelect } from '../components/boards/BoardFilterSelect';
 import { BoardNotifications } from '../components/boards/BoardNotifications';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
 import ProjectModal from '../components/modals/ProjectModal';
@@ -1154,71 +1155,57 @@ export function Projects() {
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <select
-          data-testid="lifecycle-filter"
-          className="board-select"
-          aria-label={t('projects:lifecycle.filterLabel')}
+        <BoardFilterSelect
+          testId="lifecycle-filter"
+          label={t('projects:lifecycle.filterLabel')}
           value={filters.lifecycle_state}
-          onChange={(e) => setFilters((prev) => ({ ...prev, lifecycle_state: e.target.value }))}
-        >
-          <option value="">{t('projects:lifecycle.filterLabel')}</option>
-          {['pending_rat', 'nok', 'designing', 'backlog', 'scheduled', 'in_iteration', 'delivered', 'cancelled'].map(
-            (s) => <option key={s} value={s}>{t(`projects:lifecycle.state.${s}`)}</option>
+          onChange={(v) => setFilters((prev) => ({ ...prev, lifecycle_state: v }))}
+          options={['pending_rat', 'nok', 'designing', 'backlog', 'scheduled', 'in_iteration', 'delivered', 'cancelled'].map(
+            (s) => ({ value: s, label: t(`projects:lifecycle.state.${s}`) })
           )}
-        </select>
-        <select
-          data-testid="tag-filter"
-          className="board-select"
-          aria-label={t('projects:tags.filterLabel')}
+        />
+        <BoardFilterSelect
+          testId="tag-filter"
+          label={t('projects:tags.filterLabel')}
           value={filters.tag_id}
-          onChange={(e) => setFilters((prev) => ({ ...prev, tag_id: e.target.value }))}
-        >
-          <option value="">{t('projects:tags.filterLabel')}</option>
-          {tags.map((tag) => <option key={String(tag.id)} value={String(tag.id)}>{tag.name}</option>)}
-        </select>
-        <select
-          data-testid="component-filter"
-          className="board-select"
-          aria-label={t('projects:board.filterComponent')}
+          onChange={(v) => setFilters((prev) => ({ ...prev, tag_id: v }))}
+          options={tags.map((tag) => ({ value: String(tag.id), label: tag.name }))}
+        />
+        <BoardFilterSelect
+          testId="component-filter"
+          label={t('projects:board.filterComponent')}
           value={filters.component}
-          onChange={(e) => setFilters((prev) => ({ ...prev, component: e.target.value }))}
-        >
-          <option value="">{t('projects:board.filterComponent')}</option>
-          {componentOptions.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
-        <select
-          data-testid="subtype-filter"
-          className="board-select"
-          aria-label={t('projects:board.filterSubtype')}
+          onChange={(v) => setFilters((prev) => ({ ...prev, component: v }))}
+          options={componentOptions.map((c) => ({ value: c, label: c }))}
+        />
+        <BoardFilterSelect
+          testId="subtype-filter"
+          label={t('projects:board.filterSubtype')}
           value={filters.subtype}
-          onChange={(e) => setFilters((prev) => ({ ...prev, subtype: e.target.value }))}
-        >
-          <option value="">{t('projects:board.filterSubtype')}</option>
-          {subtypeOptions.map((v) => <option key={v} value={v}>{v}</option>)}
-        </select>
+          onChange={(v) => setFilters((prev) => ({ ...prev, subtype: v }))}
+          options={subtypeOptions.map((v) => ({ value: v, label: v }))}
+        />
         {/* 版本维度以筛选表达(2026-09-22 裁决: 不做分组头,两列已携带信息) */}
-        <select
-          data-testid="product-filter"
-          className="board-select"
-          aria-label={t('projects:board.colVersion')}
+        <BoardFilterSelect
+          testId="product-filter"
+          label={t('projects:board.colVersion')}
           value={filters.product_version}
-          onChange={(e) => setFilters((prev) => ({ ...prev, product_version: e.target.value }))}
-        >
-          <option value="">{t('projects:board.colVersion')}</option>
-          {productOptions.map((v) => <option key={v} value={v}>{v}</option>)}
-          <option value={VERSION_NONE}>{t('projects:version.productPlaceholder')}</option>
-        </select>
-        <select
-          data-testid="release-filter"
-          className="board-select"
-          aria-label={t('projects:board.colRelease')}
+          onChange={(v) => setFilters((prev) => ({ ...prev, product_version: v }))}
+          options={[
+            ...productOptions.map((v) => ({ value: v, label: v })),
+            { value: VERSION_NONE, label: t('projects:version.productPlaceholder') }
+          ]}
+        />
+        <BoardFilterSelect
+          testId="release-filter"
+          label={t('projects:board.colRelease')}
           value={filters.release_version}
-          onChange={(e) => setFilters((prev) => ({ ...prev, release_version: e.target.value }))}
-        >
-          <option value="">{t('projects:board.colRelease')}</option>
-          {releaseOptions.map((v) => <option key={v} value={v}>{v}</option>)}
-          <option value={VERSION_NONE}>{t('projects:version.releasePlaceholder')}</option>
-        </select>
+          onChange={(v) => setFilters((prev) => ({ ...prev, release_version: v }))}
+          options={[
+            ...releaseOptions.map((v) => ({ value: v, label: v })),
+            { value: VERSION_NONE, label: t('projects:version.releasePlaceholder') }
+          ]}
+        />
         {(filters.search || filters.lifecycle_state || filters.tag_id || filters.component || filters.subtype
           || filters.product_version || filters.release_version || taskView || warningFilter) && (
           <button

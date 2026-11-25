@@ -1,0 +1,106 @@
+/* BoardFilterSelect — 需求页筛选栏的单选筛选框（2026-11-24 用户裁决：展开后的列表由应用绘制）。
+   触发框沿用 .board-select 的盒、密度与箭头位置，列表沿用表格内弹层的样式
+   （.lc-popover 面板 / .cell-pop-item 行 / .cell-pop-check 勾，都在 App.css）。
+   这里只写原生 <select> 用不着的两类规则：
+   1. 按钮拿不到或要多复位的全局规则：箭头图与不重复来自 index.css 的 select 元素规则；
+      index.css / design-system.css 的 button 元素规则带字重、悬停与按下阴影、文字居中，
+      原生框没有这些，逐一复位，六个框才与其余原生下拉同排一致；
+   2. 列表的密度、高度上限、层级与高亮。
+   同特异度的规则靠书写顺序分先后，所以带环的三条写在复位之后。 */
+
+.board-filter-trigger {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr); /* 轨道钉在框内：当前值超过 max-width 时省略号截断 */
+  align-content: center;
+  justify-items: start;
+  overflow: hidden;
+  text-align: start;
+  font-weight: 400;
+  white-space: nowrap;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+}
+/* 板级规则 .projects-board button { min-height: 0; min-width: 0 }（App.css，(0,1,1)）压过
+   .board-select 的两个下限（(0,1,0)）——原生下拉不是按钮所以从没受影响。这里重新声明回来，
+   数值与 .board-select 相同（tests/unit/meta/board-filter-select-contracts.test.ts 钉住） */
+button.board-select.board-filter-trigger {
+  min-height: 40px;
+  min-width: 84px;
+}
+/* ① design-system.css 给每个按钮的悬停 / 按下阴影，原生框没有 */
+.board-filter-trigger:hover,
+.board-filter-trigger:active {
+  box-shadow: none;
+}
+/* ② 键盘焦点环：与 .board-select:focus-visible 同值，在这里重申一次，①才不会在鼠标恰好
+   停在同一个框上时把环抹掉 */
+.board-filter-trigger:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+/* ③ 列表打开期间，框带同一圈环 */
+.board-filter-trigger[data-state='open'] {
+  border-color: var(--primary-text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+/* ④ 鼠标操作带来的焦点不画环（列表收起后焦点回到框上，Tab 从这里继续走；
+   浏览器对脚本送的焦点按键盘焦点画环，所以要用操作方式把它压掉） */
+.board-filter-trigger[data-modality='pointer']:focus-visible:not([data-state='open']) {
+  box-shadow: none;
+}
+/* 框宽取最长的选项（与原生下拉一致）：选中长选项时框不变宽，后面的框不挪位。
+   做法是把全部候选文字叠在同一格里，只有当前值可见 */
+.board-filter-trigger-label {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.board-filter-trigger-current {
+  grid-area: 1 / 1;
+  visibility: visible;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 列表：.lc-popover 已给面板底色、边框、圆角、阴影、层级 950 与自适应宽度。
+   - position 必须改回占位：.lc-popover 靠固定定位贴屏，但原语是先量它外面那层定位容器的尺寸，
+     再判断会不会伸出窗口、该不该翻转；固定定位的元素不占容器空间，容器量出来是 0×0，
+     原语就永远认为列表放得下，贴边时既不避让也不翻转（2026-11-24 实测：1366 宽度下
+     最右一个列表伸出窗口而纹丝不动）。位置由原语的容器负责，这里只参与撑开它。
+   - 高度上限取"框下方的可用高度"（原语注入），不是整个视口：列表在页面中部打开，
+     条目多时（约 22 项起）按视口封顶会伸出窗口下沿，末尾条目够不着。
+   复合选择器把特异度抬到 (0,2,0)：对 .lc-popover 的两处覆盖不依赖样式表的加载顺序 */
+.lc-popover.board-filter-pop {
+  position: relative;
+  min-width: var(--radix-dropdown-menu-trigger-width); /* 至少与框等宽 */
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  padding: 6px;
+  gap: 0;
+}
+.board-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* 行是按钮，会吃到 design-system.css 的悬停 / 按下阴影；原生列表的行没有 */
+.board-filter-item:hover,
+.board-filter-item:active {
+  box-shadow: none;
+}
+/* 鼠标停在行上、键盘上下键移到行上，是同一个高亮（原语把该行标为 data-highlighted）。
+   指针停过的行在键盘接管后不再单独留底色——同一时刻只有一行是"当前行" */
+.board-filter-item:hover:not([data-highlighted]) {
+  background: none;
+}
+.board-filter-item[data-highlighted] {
+  background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 14.000000000000002%, transparent));
+}
+/* 行上的焦点环只给键盘操作。原语把焦点交给行（鼠标悬停也会），浏览器对这种脚本焦点按键盘
+   焦点画环；组件在列表上标明当前是鼠标还是键盘（data-modality），只有键盘时行才带环，
+   用的是全站键盘焦点环的画法（与 index.css 的 button:focus-visible 相同） */
+.board-filter-item:focus-visible {
+  outline: none;
+}
+.board-filter-pop[data-modality='keyboard'] .board-filter-item[data-highlighted] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

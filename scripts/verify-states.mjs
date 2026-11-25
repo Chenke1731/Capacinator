@@ -30,8 +30,10 @@ const SELFTEST = process.argv.includes('--selftest');
 const DEBUG = process.argv.includes('--debug');
 const QUICK = process.argv.includes('--quick'); // 迭代用: 单主题/跳滚动位/族上限 25(交付必全量)
 // 触发器族上限: 只兜运行时间;全量超出即红(discovery 里报),不静默丢弃。
-// 需求看板首屏 2026-11-22 实测 75 族(1600/zh),100 留约三成余量。
-const TRIGGER_CAP = 100;
+// 需求看板首屏 2026-11-22 实测 75 族(1600/zh)。
+// 2026-11-25 实测 103 族: 筛选栏六个原生下拉换成按钮触发的菜单(原生 select 不在触发器
+// 选择器里,按钮在),族数 +6 越过了 100。上限提到 140,仍留约三成余量。
+const TRIGGER_CAP = 140;
 const TRIGGER_CAP_QUICK = 25;
 if(INJECT&&cli.includes('--record-existing'))throw new Error('--inject-test-violation must not record exceptions');
 if(INJECT&&PROFILE.name==='projects')throw new Error('--inject-test-violation is implemented for the profile pipeline; projects uses the discovery pipeline');

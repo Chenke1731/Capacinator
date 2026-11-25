@@ -650,8 +650,21 @@ source: review/2026-11-25-demand-board-filter-lists（盲评 G-5。汇报里写�
 class: 检查页面名单×未含承载改动的页面
 mechanism_slice: check-job-list × changed-page × log-read-as-coverage
 disposition: GUARD
-guard: proposed — scripts/check-control-box.mjs 的页面名单加入 /projects（需求看板）。现在加进去 20px 档就会红：同一行里搜索框 42.5px、筛选框 40px（差 2.5px，超出 2px 容差；24px 档 51 对 40）。原生下拉时代就是这样，不是换成菜单后引入的。先定同排等高的修法（这一排钉 40px，还是都随字号长高——会改变这一排的高度，属可见行为，待用户定），再加名单
-verification: pending — 加名单后：20px 档干净样本（等高修好之后）必绿；把搜索框行高改大必红
-status: candidate
-note: 一份 PASS 日志只能替它真正量过的页面作证。拿检查结果当覆盖证据之前，先看日志里的页面路径是不是承载改动的那一个。按关键字过滤更容易漏：ONLY=projects 匹配到的是七个页签加收件箱，恰好漏掉不带参数的 /projects
+decision: 2026-11-25 我定，没有问用户——需求看板工具栏保持 40px 一档，不随字号长到 50px。理由：这一排的搜索框、筛选框、按钮本来就都是 40px，只有搜索框因为内边距泄漏而变高，修的是泄漏，不是改密度；契约"同排等高，字号调大时仍然同高"的目标已经满足（16 / 20 / 24 / 28 / 32px 下整排 40px，再往上搜索框与筛选框被同一个字号撑到同样高）；使用者字号下整排长到 50px，与他"看板太挤"的反馈相反；这件事不需要他改变任何用法，所以不是他的决策（用户 2026-11-25：不要增加他的决策成本，拿不准就评审后自己定）
+guard: enabled — scripts/check-control-box.mjs：页面名单加入 /projects（16 / 20 / 24px 三档）；C2 的行选择器加入 .projects-toolbar；搜索框是"外壳式输入框"（输入框四边无边框、透明，直接父元素带边框），量外层盒子，且只在输入框撑满盒子内腔时才这样量；这一行带文字的按钮也查"装得下一行"；这一行至少量到 8 个控件（ROW_FLOORS），量不到即 C0 红。样式由 tests/unit/meta/req-board-css-contracts.test.ts F-07 钉住
+verification: done 2026-11-25 — 加名单、还没修时：/projects 在 16 / 20 / 24px 三档都红（42 / 44.5 / 53 对 40）。修后 34 组全过。自证里四条注入各自恰好在对口的断言上变红：输入框叠回全局内边距 → C2 不等高 [44.5, 40]；工具栏整行隐藏 → C0 没量到登记过的行；输入框缩到 20px 贴底 → C2 没有撑满外层盒子；筛选框压到 18px → C1 按钮装不下一行
+status: enforced
+note: 一份 PASS 日志只能替它真正量过的页面作证。拿检查结果当覆盖证据之前，先看日志里的页面路径是不是承载改动的那一个；按关键字过滤更容易漏（ONLY=projects 匹配到七个页签加收件箱，恰好漏掉不带参数的 /projects）。给名单加成员时同步加两样，否则新成员是空转的（三方评审 2026-11-25 指出，其中一条是我自己写宽了、误报 31 处之后才改对的）：这一行至少量到几个控件的数量下限，并且只对登记了这一行的页面生效；换了量测对象（从输入框改量外层盒子）之后，被让开的那部分几何——输入框有没有撑满盒子——要另有一条断言看着。"守卫空转 / 把日志当覆盖"这一族已有 EXP-038、EXP-047，本条是第三次命中
+```
+
+```yaml exp
+id: EXP-055
+source: incident/2026-11-25-demand-board-search-box-height（需求看板工具栏的搜索框在根字号 16 / 20 / 24px 下是 42 / 44.5 / 53px，同排其余控件都是 40px；原生下拉时代就这样，因为检查名单里没有这一页，一直没人量到）
+class: 全局输入框内边距×外壳里的无边框输入框×浏览器字号
+mechanism_slice: global-element-padding × borderless-nested-input × browser-default-font-size
+disposition: GUARD
+guard: enabled — tests/unit/meta/req-board-css-contracts.test.ts F-07：.board-search 的下限明确是 40px 且与 .board-select 相等；.board-search-input 只保留左右内边距（padding: 0 0.75rem）、min-height 为 0、align-self 为 stretch。运行期由 scripts/check-control-box.mjs 在 /projects 三档字号下量（见 EXP-054）
+verification: done 2026-11-25 — 修前 / 修后在 16 / 20 / 24px 下实测：搜索框 42 / 44.5 / 53 → 40 / 40 / 40，同排控件全程 40；贴上沿 2px 点击，焦点落在输入框里；32px 下整排仍 40，36px 下搜索框与筛选框同为 42.5。变异：把输入框的全局内边距加回去 → 自证 C2 红 [44.5, 40]。三方评审（本机两个模型 + 只读子代理，同一份材料）结论一致：修在根因上，无 P0 / P1
+status: enforced
+note: "带边框的盒子 + 里面一个无边框的输入框"这种外壳结构里，输入框会吃到全局 input 规则的内边距（0.5rem，随字号长），叠在盒子自己的内边距上。16px 下只多 2px，落在等高类检查的容差边上，字号一调大才拉开——使用者的字号是 20px，看到的正是拉开之后的样子。浏览器里普查了 26 个页面、21 个无边框文字输入框，这种外壳结构只有三处：需求页搜索框（本条）、表格气泡里的搜索框与分配页的 20 个表格内编辑框（后两处都自己声明了内边距，不受影响）——清单即范围。修法只去掉造成问题的那一部分（上下内边距），左右照旧：一次把四边内边距都去掉，文字就向图标靠近了 15px，那是没有必要的可见变化（评审指出后改回）
 ```

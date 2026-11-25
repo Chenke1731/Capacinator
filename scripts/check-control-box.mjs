@@ -11,6 +11,11 @@
  *     （不依赖声明来源：CSS / Tailwind 高度类 / 内联 style 一视同仁——静态规则 14 只扫 .css）。
  *  C2 同排等高：筛选行内 输入框 / 下拉 / 按钮 高度一致（±1px，两档都量）；表格操作列
  *     （同一行单元格内）的直接子按钮高度一致——图标钮不随字号长，会比旁边的文字钮矮一截。
+ *     需求看板的工具栏（.projects-toolbar，2026-11-25 补进名单）里搜索框是"外层盒子带边框、
+ *     里面的输入框没有边框和底色"的结构，看得见的控件是外层盒子，量外层盒子——前提是
+ *     输入框仍然四边无边框、透明、并且撑满盒子内腔（输入框一旦有了底色或边框，就按它自己量，
+ *     会报 38 对 40：看得见的控件变了，量法要跟着改）。这一行里带文字的按钮也查"装得下一行"；
+ *     这一行至少要量到 8 个控件，量不到即红。
  *  C3 标准字号不回退：16px 档筛选行控件高 40px。
  *  C4 焦点环带不压内容：页签面板左右边缘内侧 1px、沿全高每 6px 做命中测试，栈顶是交互元素
  *     或含直接文字即 FAIL（面板键盘焦点框画在边缘内侧 2px）。下边缘不查（滚动内容在那里被裁是正常的）。
@@ -31,7 +36,12 @@ import { auditEnvironment, authenticate, setupReadOnlyPage } from './lib/ui-prof
 const SELFTEST = process.argv.includes('--selftest');
 const WORKERS = Number(process.env.WORKERS || 3);
 const VIEWPORT = { width: 1912, height: 936 };
-const ROW_PAGES = ['/reports', '/assignments', '/audit-log', '/people', '/projects?tab=intake', '/projects?tab=types'];
+// /projects（不带参数）是需求看板：此前名单里只有它的七个页签加收件箱，看板本身的工具栏
+// 从没被量过——使用者字号 20px 下搜索框（连边框）44.5px、筛选框 40px 就这样漏到了 2026-11-25
+// （16px 下也有 42 对 40）。
+const ROW_PAGES = ['/projects', '/reports', '/assignments', '/audit-log', '/people', '/projects?tab=intake', '/projects?tab=types'];
+/** 哪些页面上、哪一行至少要量到几个可见控件；量不到就是这一行没渲染或类名改了，不能空过。 */
+const ROW_FLOORS = { '/projects': { 'projects-toolbar': 8 } };
 const TAB_PAGES = [
   ...['tickets', 'affairs', 'roadmap', 'components'].map((t) => `/projects?tab=${t}`),
   ...['roles', 'availability'].map((t) => `/people?tab=${t}`),
@@ -44,6 +54,7 @@ const JOBS = [
   ...ROW_PAGES.map((url) => [url, 16]),
   ...TAB_PAGES.map((url) => [url, 20]),
   // 150% 字号档：[url, 根字号, 准备动作]
+  ['/projects', 24],
   ['/projects?tab=roadmap', 24],
   ['/iterations', 24, 'attach-select'],
 ];
@@ -63,6 +74,15 @@ const INJECT = {
   iconShort: '.people-page .btn.quick-action-icon::after { display: none !important; } .people-page .btn.quick-action-icon { font-size: 0.75rem !important; }',
   // 150% 档：紧凑下拉被压到装不下一行字
   tinySelect: '.it-attach-select { height: 18px !important; min-height: 18px !important; }',
+  // C2 / C3（需求看板）：搜索框的输入框叠回全局的上下内边距与 40px 下限——它比带边框的外层盒子
+  // 还高，搜索框就成了这一行里最高的控件（2026-11-25 之前一直是这样）
+  searchTall: '.projects-toolbar .board-search-input { padding: 0.5rem 0.75rem !important; align-self: auto !important; min-height: 40px !important; }',
+  // C0：需求看板的工具栏整行不在（没渲染或类名改了）——别的控件还在，只凭"量到了控件"会空过
+  noToolbar: '.projects-toolbar { display: none !important; }',
+  // C2：外壳式输入框不再撑满外层盒子（变矮、贴底），文字装得下但上下留白点不到
+  inputShort: '.projects-toolbar .board-search-input { align-self: flex-end !important; height: 20px !important; }',
+  // C1：工具栏里带文字的按钮被压到装不下一行
+  buttonShort: '.projects-toolbar .board-filter-trigger { height: 18px !important; min-height: 18px !important; }',
 };
 
 /** 找一个肯定不是交互元素的点（顶栏左侧的时间显示区），用来进入"鼠标操作"模式。 */
@@ -146,13 +166,49 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
         if (inner < need - 0.75) bad.push(`C1 文字录入控件装不下一行「${(c.placeholder || c.value || c.textContent || '').trim().slice(0, 10) || c.tagName.toLowerCase()}」 内 ${inner.toFixed(1)}px < 行 ${need.toFixed(1)}px`);
       }
       const rowHeights = [];
-      for (const row of document.querySelectorAll('.report-filters, .filter-bar, .intake-filters')) {
+      const rowCounts = {};
+      const SIDES = ['Top', 'Right', 'Bottom', 'Left'];
+      for (const row of document.querySelectorAll('.report-filters, .filter-bar, .intake-filters, .projects-toolbar')) {
         if (!shown(row)) continue;
+        // 需求看板的搜索框是"外壳式输入框"：输入框自己四边无边框、没有底色，带边框的是外层盒子。
+        // 看得见的控件是外层盒子，所以量外层盒子——但只在输入框确实撑满盒子内腔时才这样量：
+        // 输入框变矮或错位时按输入框自己量（它比同排矮，会报不等高），并单独说明。
+        // 只在 .projects-toolbar 里这样映射：别处的输入框多半自己就是看得见的控件。
+        const shellLike = (e) => {
+          if (e.tagName !== 'INPUT' || !e.closest('.projects-toolbar') || !e.parentElement) return false;
+          const own = getComputedStyle(e);
+          if (SIDES.some((s) => parseFloat(own[`border${s}Width`]) > 0) || own.backgroundColor !== 'rgba(0, 0, 0, 0)') return false;
+          const pc = getComputedStyle(e.parentElement);
+          return SIDES.every((s) => parseFloat(pc[`border${s}Width`]) > 0);
+        };
+        const visual = (e) => {
+          if (!shellLike(e)) return e;
+          const er = e.getBoundingClientRect();
+          const pr = e.parentElement.getBoundingClientRect();
+          const pc = getComputedStyle(e.parentElement);
+          const innerTop = pr.top + parseFloat(pc.borderTopWidth);
+          const innerBottom = pr.bottom - parseFloat(pc.borderBottomWidth);
+          const fills = Math.abs(er.top - innerTop) <= 1 && Math.abs(er.bottom - innerBottom) <= 1 && er.left >= pr.left - 1 && er.right <= pr.right + 1;
+          if (!fills) bad.push(`C2 外壳式输入框没有撑满外层盒子（输入框 ${er.height.toFixed(1)}px，盒子内腔 ${(innerBottom - innerTop).toFixed(1)}px）`);
+          return e.parentElement;
+        };
         const cs = [...row.querySelectorAll('input, select, button')].filter((e) => shown(e) && !/^(checkbox|radio|hidden|file)$/.test(e.type || ''));
-        const hs = cs.map((e) => e.getBoundingClientRect().height);
+        const hs = cs.map((e) => visual(e).getBoundingClientRect().height);
+        const key = [...row.classList].find((c) => ['report-filters', 'filter-bar', 'intake-filters', 'projects-toolbar'].includes(c)) || row.className;
+        rowCounts[key] = (rowCounts[key] || 0) + hs.length;
         if (!hs.length) continue;
         rowHeights.push(...hs);
         if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 1) bad.push(`C2 筛选行控件不等高 [${[...new Set(hs.map((h) => h.toFixed(1)))].join(', ')}]px`);
+        // C1（需求看板的工具栏）：这一行的六个筛选框是按钮，不是下拉——带文字的按钮，内容盒也要装得下一行
+        if (row.classList.contains('projects-toolbar')) {
+          for (const b of cs) {
+            if (b.tagName !== 'BUTTON' || !(b.textContent || '').trim()) continue;
+            const bs = getComputedStyle(b);
+            const inner = b.clientHeight - parseFloat(bs.paddingTop) - parseFloat(bs.paddingBottom);
+            const need = lineOf(bs);
+            if (inner < need - 0.75) bad.push(`C1 按钮装不下一行「${(b.textContent || '').trim().slice(0, 10)}」 内 ${inner.toFixed(1)}px < 行 ${need.toFixed(1)}px`);
+          }
+        }
       }
       // C2（操作列）：表格行内同一个容器里的直接子按钮。只看表格行，表头的图标钮 + 文字钮
       // 组合另有自己的尺寸约定。
@@ -168,7 +224,7 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
         actionSeen.add(key);
         bad.push(`C2 操作列按钮不等高 ${key} [${[...new Set(hs.map((h) => h.toFixed(1)))].join(', ')}]px`);
       }
-      return { bad, rowHeights, textControls: seen };
+      return { bad, rowHeights, textControls: seen, rowCounts };
     });
     bad.push(...ctl.bad);
     // C3（只在 16px 档）：筛选行控件 40px
@@ -252,6 +308,11 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
     }
     // 自证"看到了东西"：每页至少量到页签面板
     if (!ctl.rowHeights.length && !ctl.textControls && !await page.$('.unified-tab-content')) bad.push(`C0 页面上没量到任何控件（没加载完或选择器失效）：${url}`);
+    // 登记过的行必须真的量到东西：只凭"页面上有别的控件"，一行没渲染或类名改了时这一页会空过
+    for (const [name, floor] of Object.entries(ROW_FLOORS[url] || {})) {
+      const n = ctl.rowCounts[name] || 0;
+      if (n < floor) bad.push(`C0 没量到登记过的行（${url} 的 .${name} 里应有至少 ${floor} 个可见控件，量到 ${n} 个）`);
+    }
     if (!neutral) bad.push(`C0 没找到非交互区域来进入鼠标模式（顶栏布局变了？）：${url}`);
     return bad;
   } finally {
@@ -289,8 +350,14 @@ try {
     // 干净样本覆盖每条断言的"负空间"：报表页有筛选行 / 页签面板 / 图表 / 贴边页头，
     // 人员页有表格操作列（4 颗钮一格）——只放一个页面时，操作列断言里的笔误
     // （Math.min 漏了展开符，相等也判不等）在自证里是绿的（2026-11-24 实录）。
+    // 需求看板（/projects，使用者字号）是"输入框量外层盒子"那条映射的负空间：搜索框里的
+    // 输入框比盒子矮 2px，按输入框自己量就会误报不等高。
     const cases = [
-      { name: '干净页面（报表 + 人员 + 150% 档的迭代页）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }, { url: '/iterations', root: 24, prep: 'attach-select', inject: [] }], mustRed: [], mustGreen: true },
+      { name: '干净页面（报表 + 人员 + 需求看板 + 150% 档的迭代页）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }, { url: '/projects', root: 20, inject: [] }, { url: '/iterations', root: 24, prep: 'attach-select', inject: [] }], mustRed: [], mustGreen: true },
+      { name: '需求看板搜索框叠回全局内边距，比同排控件高', job: { url: '/projects', root: 20, inject: [INJECT.searchTall] }, mustRed: ['C2 筛选行控件不等高'] },
+      { name: '需求看板工具栏整行不在', job: { url: '/projects', root: 20, inject: [INJECT.noToolbar] }, mustRed: ['C0 没量到登记过的行'] },
+      { name: '需求看板搜索框的输入框不再撑满外层盒子', job: { url: '/projects', root: 20, inject: [INJECT.inputShort] }, mustRed: ['C2 外壳式输入框没有撑满外层盒子'] },
+      { name: '需求看板筛选框被压到装不下一行', job: { url: '/projects', root: 20, inject: [INJECT.buttonShort] }, mustRed: ['C1 按钮装不下一行'] },
       { name: '下拉高度钉回 40px + 页头贴边 + 面板 :focus 画环', job: reports(20, [INJECT.clip, INJECT.flush, INJECT.ring]), mustRed: ['C1', 'C2', 'C4', 'C5'] },
       { name: '标准字号下筛选行 44px', job: reports(16, [INJECT.regress]), mustRed: ['C3'] },
       { name: '面板键盘焦点框被拿掉', job: reports(20, [INJECT.noKbRing]), mustRed: ['C6'] },

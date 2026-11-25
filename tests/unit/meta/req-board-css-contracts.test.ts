@@ -44,11 +44,22 @@ describe('I21a static CSS contracts', () => {
     expect(definitions.length).toBeGreaterThanOrEqual(2);
   });
 
-  test('F-07 personal-view row and toolbar search share one height', () => {
+  test('F-07 the toolbar search is one 40px box like the filters next to it; the personal-view row keeps its 32px boxes', () => {
     const personal = ruleBody(appCss, '.personal-views .board-select,');
     expect(personal).toContain('min-height: 32px');
-    const search = ruleBody(appCss, '.board-search-input {');
-    expect(search).toMatch(/min-height:\s*40px/);
+    // 2026-11-25: the 40px floor lives on the bordered box (.board-search). The input inside fills
+    // that box and adds no padding of its own: the global input rule's 0.5rem padding grows with
+    // the browser font size and made the search box taller than every other control in the row
+    // (42 / 44.5 / 53px at a 16 / 20 / 24px root) - measured by scripts/check-control-box.mjs.
+    const box = ruleBody(appCss, '.board-search {');
+    const input = ruleBody(appCss, '.board-search-input {');
+    // the floor itself, not only "equal to the filters": two nulls or two 44s must not pass
+    expect(px(box, 'min-height')).toBe(40);
+    expect(px(box, 'min-height')).toBe(px(ruleBody(appCss, '.board-select {'), 'min-height'));
+    // only the left and right padding stays - a top and bottom one would grow with the font size
+    expect(input).toMatch(/(?:^|[;\n])\s*padding\s*:\s*0\s+0\.75rem\s*;/);
+    expect(input).toMatch(/(?:^|[;\n])\s*min-height\s*:\s*0\s*;/);
+    expect(input).toMatch(/align-self:\s*stretch/);
   });
 
   test('F-08 dense person marker is a 6px dot', () => {

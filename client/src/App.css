@@ -2036,6 +2036,7 @@ input[type="checkbox"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  /* 搜索框的高度由这个盒子定：与同排的筛选框、按钮同一个 40px 下限（见下面输入框的说明） */
   min-height: 40px;
   padding: 0 10px;
   border: 1px solid var(--border-color);
@@ -2051,7 +2052,17 @@ input[type="checkbox"] {
   color: var(--text-primary);
   font-size: var(--b-fs-body);
   width: 100%;
-  min-height: 40px;
+  /* 撑满外层盒子，上下不再叠加全局输入框规则（index.css）的 0.5rem 内边距——那份内边距
+     随字号长，叠在盒子里面会让搜索框比同排 40px 的控件高出一截：根字号 16px 下 42px、
+     20px（使用者的字号）下 44.5px、24px 下 53px（2026-11-25 check-control-box 量到；
+     筛选框还是原生下拉时就这样）。左右内边距照旧，文字的起点不动。
+     盒子的 40px 下限保证点得到、文字装得下：实测到根字号 32px（标准的 200%）整排仍是
+     40px；再往上，输入框的一行文字超过盒子的内腔，把盒子撑高，同排的筛选框用同一个
+     字号、也被文字撑到同样的高度（36px 下都是 42.5px，40px 下都是 47px）——两者各随
+     内容长高，不是谁向谁看齐 */
+  align-self: stretch;
+  min-height: 0;
+  padding: 0 0.75rem;
   border-radius: var(--b-r-sm);
 }
 .board-select {

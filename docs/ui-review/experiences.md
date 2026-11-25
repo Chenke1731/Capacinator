@@ -670,7 +670,7 @@ note: "带边框的盒子 + 里面一个无边框的输入框"这种外壳结构
 ```
 
 ```yaml exp
-id: EXP-055
+id: EXP-056
 source: i34/2026-11-25-board-denoise（第 5 步"悬停编辑提示"。第一版把铅笔放在格子右缘、带衬底盖住文字尾巴；量测发现 SE/MDE 格"人名 + 投入"正好填满 78px 的默认列宽，悬停时最后一个数字被盖掉一半）
 class: 悬停提示×内容争位
 mechanism_slice: hover-affordance × content-fit × overlay-covers-content
@@ -681,12 +681,12 @@ note: 量法：对每个可见格用 Range 取文字墨迹盒，与按钮盒比�
 ```
 
 ```yaml exp
-id: EXP-056
+id: EXP-057
 source: i34/2026-11-25-board-denoise（同上。想用"与悬停底同色"的衬底盖住被截断的文字尾巴；三种写法逐像素量下来都与悬停底差 1–2 级）
 class: 同色衬底×逐像素同色假设
 mechanism_slice: overlay-backdrop × color-mix × surface-variant
 disposition: DECISION
-decision: I34 详卡 §6——不用"同色衬底"盖内容，改结构让内容不进入提示的位置（见 EXP-055）。实测：悬停底写作 `background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent)` 时，Chrome 把计算值给成 oklab（约 #797979 / 0.1），渲染结果比 `color-mix(同一式子, 行面)` 合成的算术值深 1 级（浅色）/ 2 级（深色）；改成"不透明行面 + 同一 10% 渐变层"仍然浅 1–2 级，并带抖动图案。衬底要跟着普通行/SR 行/子行/命中行和两个主题变，每一处都是一次合成路径的差异
+decision: I34 详卡 §6——不用"同色衬底"盖内容，改结构让内容不进入提示的位置（见 EXP-056）。实测：悬停底写作 `background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent)` 时，Chrome 把计算值给成 oklab（约 #797979 / 0.1），渲染结果比 `color-mix(同一式子, 行面)` 合成的算术值深 1 级（浅色）/ 2 级（深色）；改成"不透明行面 + 同一 10% 渐变层"仍然浅 1–2 级，并带抖动图案。衬底要跟着普通行/SR 行/子行/命中行和两个主题变，每一处都是一次合成路径的差异
 status: enforced
 note: 需要看起来是同一个颜色的两块，尽量让它们出自同一条 CSS 声明、同一个合成路径；做不到就别用遮盖，改结构。量同色用截图解码后的像素扫描线（一行里逐像素比对），computed color 相等不算数
 ```

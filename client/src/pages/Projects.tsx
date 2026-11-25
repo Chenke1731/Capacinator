@@ -20,7 +20,7 @@ import { boardGaps } from '../lib/boardGaps';
 import { ReqCheckbox } from '../components/boards/ReqCheckbox';
 import { RowDetailDrawer } from '../components/boards/RowDetailDrawer';
 import { BulkActionBar } from '../components/boards/BulkActionBar';
-import { BoardFilterSelect } from '../components/boards/BoardFilterSelect';
+import { FilterSelect } from '../components/ui/FilterSelect';
 import { BoardNotifications } from '../components/boards/BoardNotifications';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
 import ProjectModal from '../components/modals/ProjectModal';
@@ -1214,7 +1214,7 @@ export function Projects() {
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <BoardFilterSelect
+        <FilterSelect
           testId="lifecycle-filter"
           label={t('projects:lifecycle.filterLabel')}
           value={filters.lifecycle_state}
@@ -1223,21 +1223,21 @@ export function Projects() {
             (s) => ({ value: s, label: t(`projects:lifecycle.state.${s}`) })
           )}
         />
-        <BoardFilterSelect
+        <FilterSelect
           testId="tag-filter"
           label={t('projects:tags.filterLabel')}
           value={filters.tag_id}
           onChange={(v) => setFilters((prev) => ({ ...prev, tag_id: v }))}
           options={tags.map((tag) => ({ value: String(tag.id), label: tag.name }))}
         />
-        <BoardFilterSelect
+        <FilterSelect
           testId="component-filter"
           label={t('projects:board.filterComponent')}
           value={filters.component}
           onChange={(v) => setFilters((prev) => ({ ...prev, component: v }))}
           options={componentOptions.map((c) => ({ value: c, label: c }))}
         />
-        <BoardFilterSelect
+        <FilterSelect
           testId="subtype-filter"
           label={t('projects:board.filterSubtype')}
           value={filters.subtype}
@@ -1245,7 +1245,7 @@ export function Projects() {
           options={subtypeOptions.map((v) => ({ value: v, label: v }))}
         />
         {/* 版本维度以筛选表达(2026-09-22 裁决: 不做分组头,两列已携带信息) */}
-        <BoardFilterSelect
+        <FilterSelect
           testId="product-filter"
           label={t('projects:board.colVersion')}
           value={filters.product_version}
@@ -1256,7 +1256,7 @@ export function Projects() {
             { value: VERSION_NONE, label: t('projects:version.filterNoneProduct') }
           ]}
         />
-        <BoardFilterSelect
+        <FilterSelect
           testId="release-filter"
           label={t('projects:board.colRelease')}
           value={filters.release_version}

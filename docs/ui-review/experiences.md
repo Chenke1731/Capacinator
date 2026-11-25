@@ -614,7 +614,7 @@ source: incident/2026-11-25-demand-board-filter-lists（需求页筛选栏六个
 class: 固定定位面板类×原语定位容器×零尺寸
 mechanism_slice: popover-position × primitive-wrapper-size × collision-avoidance
 disposition: GUARD
-guard: enabled — tests/unit/meta/board-filter-select-contracts.test.ts「list takes part in sizing the positioning wrapper」：.lc-popover.board-filter-pop 必须声明 position 为 relative（.lc-popover 自身是 fixed，被这条有意覆盖；复合选择器让这次覆盖不依赖样式表的加载顺序）
+guard: enabled — tests/unit/meta/filter-select-contracts.test.ts「list takes part in sizing the positioning wrapper」：.lc-popover.board-filter-pop 必须声明 position 为 relative（.lc-popover 自身是 fixed，被这条有意覆盖；复合选择器让这次覆盖不依赖样式表的加载顺序）
 verification: done 2026-11-25 — 变异：把该条改回 position 为 fixed 并去掉高度上限 → 契约测试恰好 2 条红（本条与 EXP-053 那条），其余 10 条绿；恢复后 12 条全绿。真实页面：改前 1366 / 1360 / 1350 宽度下列表右缘伸出窗口 0–16px，改后稳定留 8px
 status: enforced
 note: 定位原语（Radix 的 popper）量的不是浮层元素本身，而是它外面那层定位容器。把一个靠 fixed 贴屏的面板类挂到原语的内容元素上，面板脱离文档流，容器量出来是 0×0——原语从此永远认为"放得下"，不避让、不翻转、不报错。复用既有面板类做原语的内容前先看它的 position，是 fixed 或 absolute 就在复合选择器里改回占位。排查时的陷阱：列表已经摆好之后手工调用定位库能正确避让，那证明不了接入是对的（那时容器已经被内容撑开或坐标已经是相对的）

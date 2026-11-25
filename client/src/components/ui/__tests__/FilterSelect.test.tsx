@@ -1,15 +1,15 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BoardFilterSelect, type BoardFilterOption } from '../BoardFilterSelect';
+import { FilterSelect, type FilterOption } from '../FilterSelect';
 
 /**
- * BoardFilterSelect — 需求页筛选栏的单选筛选框。
+ * FilterSelect — 应用自绘的单选下拉（需求页筛选栏与报表页筛选栏共用）。
  * 每个用例对应一条故障假设（会红的原因写在用例名里）。列表的位置、层级、焦点环、高度上限
  * 这些几何与绘制上的假设 jsdom 量不了，由 tests/e2e/suites/tables/demand-board-filter-selects.spec.ts
- * 与 tests/unit/meta/board-filter-select-contracts.test.ts 覆盖。
+ * 与 tests/unit/meta/filter-select-contracts.test.ts 覆盖。
  */
 
-const options: BoardFilterOption[] = [
+const options: FilterOption[] = [
   { value: 'designing', label: 'Designing' },
   { value: 'delivered', label: 'Delivered' }
 ];
@@ -19,13 +19,14 @@ type Props = {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  options: BoardFilterOption[];
+  options: FilterOption[];
+  allText?: string;
 };
 
 function setup(props: Partial<Props> = {}, neighbours = false) {
   const onChange = jest.fn();
   const merged: Props = { testId: 'lifecycle-filter', label: 'Status', value: '', options, onChange, ...props };
-  const control = (next: Partial<Props> = {}) => <BoardFilterSelect {...merged} {...next} />;
+  const control = (next: Partial<Props> = {}) => <FilterSelect {...merged} {...next} />;
   const view = render(
     neighbours ? (
       <>
@@ -49,7 +50,7 @@ async function open(trigger: HTMLElement) {
 const entry = (value: string) =>
   document.querySelector<HTMLElement>(`[role="menuitemradio"][data-value="${value}"]`);
 
-describe('BoardFilterSelect', () => {
+describe('FilterSelect', () => {
   test('first entry says "All Status" — the filter name alone with a check reads like a title', async () => {
     setup();
     await open(screen.getByTestId('lifecycle-filter'));
@@ -58,6 +59,13 @@ describe('BoardFilterSelect', () => {
     expect(entries.map((item) => item.textContent)).toEqual(['All Status', 'Designing', 'Delivered']);
     expect(entries[0]).toHaveAttribute('aria-checked', 'true');
     expect(entries[1]).toHaveAttribute('aria-checked', 'false');
+  });
+
+  test('the first entry can carry its own wording ("All Types") instead of "All {label}"', async () => {
+    setup({ allText: 'All Types' });
+    await open(screen.getByTestId('lifecycle-filter'));
+
+    expect(screen.getAllByRole('menuitemradio')[0]).toHaveTextContent(/^All Types$/);
   });
 
   test('box shows the name of the filter while nothing is filtered, the chosen value afterwards', () => {

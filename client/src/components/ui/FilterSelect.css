@@ -1,6 +1,6 @@
-/* BoardFilterSelect — 需求页筛选栏的单选筛选框（2026-11-24 用户裁决：展开后的列表由应用绘制）。
-   触发框沿用 .board-select 的盒、密度与箭头位置，列表沿用表格内弹层的样式
-   （.lc-popover 面板 / .cell-pop-item 行 / .cell-pop-check 勾，都在 App.css）。
+/* FilterSelect — 应用自绘的单选下拉（共用：需求页筛选栏、报表页筛选栏）。
+   触发框沿用 .board-select 的盒、密度与箭头位置（类名保留：盒样式在 App.css，改名另开批次），
+   列表沿用表格内弹层的样式（.lc-popover 面板 / .cell-pop-item 行 / .cell-pop-check 勾，都在 App.css）。
    这里只写原生 <select> 用不着的两类规则：
    1. 按钮拿不到或要多复位的全局规则：箭头图与不重复来自 index.css 的 select 元素规则；
       index.css / design-system.css 的 button 元素规则带字重、悬停与按下阴影、文字居中，
@@ -22,7 +22,7 @@
 }
 /* 板级规则 .projects-board button { min-height: 0; min-width: 0 }（App.css，(0,1,1)）压过
    .board-select 的两个下限（(0,1,0)）——原生下拉不是按钮所以从没受影响。这里重新声明回来，
-   数值与 .board-select 相同（tests/unit/meta/board-filter-select-contracts.test.ts 钉住） */
+   数值与 .board-select 相同（tests/unit/meta/filter-select-contracts.test.ts 钉住） */
 button.board-select.board-filter-trigger {
   min-height: 40px;
   min-width: 84px;

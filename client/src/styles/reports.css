@@ -474,6 +474,7 @@
    （约 25px）加上下内边距（各 10px）装不进框，"所有类型/所有地点"上下被裁。 */
 :where(.reports-tab-content) .report-filters .filter-group input,
 :where(.reports-tab-content) .report-filters .filter-group select,
+:where(.reports-tab-content) .report-filters .filter-group .board-filter-trigger,
 :where(.reports-tab-content) .report-filters .btn {
   height: var(--input-min-height, 2.5rem);
   min-height: var(--input-min-height, 2.5rem);
@@ -511,6 +512,17 @@
   color: var(--text-primary);
   font-size: 0.875rem;
   transition: border-color 0.2s ease;
+}
+
+/* 2026-11-26（I37）：报表筛选栏的按钮式下拉沿用原生下拉的白底。
+   触发框默认透明、箭头是背景图（.board-select 的透明底 + FilterSelect 的箭头图），
+   底色无法解析、对比度检查只能报 unknown-background；给不透明底色后与同排日期框一致。
+   hover 用不透明的 --bg-secondary：保留原语"边框 + 底色"两段反馈，同时仍可被解析。 */
+:where(.reports-tab-content) .report-filters .filter-group .board-filter-trigger {
+  background-color: var(--bg-primary);
+}
+:where(.reports-tab-content) .report-filters .filter-group .board-filter-trigger:hover {
+  background-color: var(--bg-secondary);
 }
 
 /* 2026-11-24 全局 select 自绘箭头：右侧给箭头留位（日期输入不受影响） */

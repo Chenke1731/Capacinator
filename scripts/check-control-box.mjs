@@ -41,7 +41,7 @@ const VIEWPORT = { width: 1912, height: 936 };
 // （16px 下也有 42 对 40）。
 const ROW_PAGES = ['/projects', '/reports', '/assignments', '/audit-log', '/people', '/projects?tab=intake', '/projects?tab=types'];
 /** 哪些页面上、哪一行至少要量到几个可见控件；量不到就是这一行没渲染或类名改了，不能空过。 */
-const ROW_FLOORS = { '/projects': { 'projects-toolbar': 8 } };
+const ROW_FLOORS = { '/projects': { 'projects-toolbar': 8 }, '/reports': { 'report-filters': 5 } };
 const TAB_PAGES = [
   ...['tickets', 'affairs', 'roadmap', 'components'].map((t) => `/projects?tab=${t}`),
   ...['roles', 'availability'].map((t) => `/people?tab=${t}`),
@@ -60,14 +60,18 @@ const JOBS = [
 ];
 /** 自证用注入：每一份对应一条断言的"原缺陷形态"。 */
 const INJECT = {
-  // C1 / C2：下拉高度钉回 40px（令牌曾是 px），字号 20px 时装不下一行
-  clip: '.report-filters select { height: 40px !important; min-height: 40px !important; }',
+  // C1 / C2：下拉高度钉回 40px（令牌曾是 px），字号 20px 时装不下一行。
+  // 2026-11-26（I37）：报表页的原生下拉换成了按钮式下拉，注入靶改用同一行的日期框——
+  // 它与原来的下拉共用同一套输入框盒规则（内边距 0.5rem + 0.875rem 字），失效形态不变
+  clip: '.report-filters .filter-group input[type="date"] { height: 40px !important; min-height: 40px !important; }',
   // C4：报表页头贴边
   flush: '.reports-tab-content .page-header { padding-inline: 0 !important; }',
   // C5：面板用 :focus 画环
   ring: '.unified-tab-content:focus { outline: 2px solid red !important; }',
   // C3：标准字号下筛选行不再是 40px
-  regress: '.report-filters select { height: 44px !important; min-height: 44px !important; }',
+  regress: '.report-filters .filter-group input[type="date"] { height: 44px !important; min-height: 44px !important; }',
+  // C2（筛选行）：按钮式下拉不跟输入框高度令牌——20px 字号下日期框 50px、它还是 40px
+  triggerFixed: '.report-filters .board-filter-trigger { height: 40px !important; min-height: 40px !important; }',
   // C6：面板的键盘焦点框被拿掉
   noKbRing: '.unified-tab-content:focus-visible { outline: none !important; }',
   // C2（操作列）：人员页的图标钮退回"只有一个 14px 图标"的高度（2026-11-24 评审附带观察的形态）
@@ -359,6 +363,7 @@ try {
       { name: '需求看板搜索框的输入框不再撑满外层盒子', job: { url: '/projects', root: 20, inject: [INJECT.inputShort] }, mustRed: ['C2 外壳式输入框没有撑满外层盒子'] },
       { name: '需求看板筛选框被压到装不下一行', job: { url: '/projects', root: 20, inject: [INJECT.buttonShort] }, mustRed: ['C1 按钮装不下一行'] },
       { name: '下拉高度钉回 40px + 页头贴边 + 面板 :focus 画环', job: reports(20, [INJECT.clip, INJECT.flush, INJECT.ring]), mustRed: ['C1', 'C2', 'C4', 'C5'] },
+      { name: '报表筛选框不跟输入框高度令牌（20px 下 40 对 50）', job: reports(20, [INJECT.triggerFixed]), mustRed: ['C2 筛选行控件不等高'] },
       { name: '标准字号下筛选行 44px', job: reports(16, [INJECT.regress]), mustRed: ['C3'] },
       { name: '面板键盘焦点框被拿掉', job: reports(20, [INJECT.noKbRing]), mustRed: ['C6'] },
       { name: '操作列图标钮退回 24px', job: { url: '/people', root: 16, inject: [INJECT.iconShort] }, mustRed: ['C2 操作列按钮不等高'] },

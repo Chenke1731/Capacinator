@@ -1,5 +1,5 @@
 /**
- * BoardFilterSelect 的源码契约（不开浏览器）。
+ * FilterSelect 的源码契约（不开浏览器）。
  *
  * 需求页筛选栏的六个框从原生下拉换成按钮触发的菜单（2026-11-24）。实测踩到并修掉的几件事，
  * 从源码上看都只是"一行多余/多余的声明"，最容易被当成冗余删掉：
@@ -19,8 +19,8 @@ import { describe, test, expect } from '@jest/globals';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-const css = readFileSync(join(process.cwd(), 'client/src/components/boards/BoardFilterSelect.css'), 'utf8');
-const tsx = readFileSync(join(process.cwd(), 'client/src/components/boards/BoardFilterSelect.tsx'), 'utf8');
+const css = readFileSync(join(process.cwd(), 'client/src/components/ui/FilterSelect.css'), 'utf8');
+const tsx = readFileSync(join(process.cwd(), 'client/src/components/ui/FilterSelect.tsx'), 'utf8');
 const appCss = readFileSync(join(process.cwd(), 'client/src/App.css'), 'utf8');
 
 function ruleBody(source: string, selector: string): string {
@@ -44,7 +44,7 @@ const positionOf = (selector: string) => {
   return at;
 };
 
-describe('BoardFilterSelect source contracts', () => {
+describe('FilterSelect source contracts', () => {
   test('trigger undoes the global button rules the native box never had', () => {
     const trigger = ruleBody(css, '.board-filter-trigger {');
     expect(valueOf(trigger, 'font-weight')).toBe('400');

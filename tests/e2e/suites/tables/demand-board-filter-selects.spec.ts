@@ -11,7 +11,7 @@
  *   box, while the mouse leaves no ring anywhere;
  * - the last entry of every list can be reached and applies.
  * The wording of the entries and the value reported by a pick are covered by
- * client/src/components/boards/__tests__/BoardFilterSelect.test.tsx.
+ * client/src/components/ui/__tests__/FilterSelect.test.tsx.
  */
 import { test, expect, tags } from '../../fixtures';
 import type { Locator, Page } from '@playwright/test';

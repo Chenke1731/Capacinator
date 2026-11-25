@@ -6,8 +6,8 @@
       "state": "default",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(249, 250, 251)",
@@ -78,9 +78,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -93,7 +93,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -102,9 +102,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -117,7 +117,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -199,8 +199,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "staticGaps": [],
       "axe": [],
@@ -211,8 +211,8 @@
       "state": "hover-0",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgba(0, 0, 0, 0.03)",
@@ -283,9 +283,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -298,7 +298,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -307,9 +307,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -322,7 +322,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -404,8 +404,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -415,8 +415,8 @@
       "state": "hover-1",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(249, 250, 251)",
@@ -487,9 +487,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -502,7 +502,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -511,9 +511,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -526,7 +526,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -608,8 +608,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -619,8 +619,8 @@
       "state": "hover-2",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(249, 250, 251)",
@@ -691,22 +691,22 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(255, 255, 255)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            249,
+            250,
+            251
           ],
-          "contrast": 17.73971700407407,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -715,9 +715,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -730,7 +730,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -812,8 +812,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -823,8 +823,8 @@
       "state": "hover-3",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(249, 250, 251)",
@@ -895,9 +895,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -910,7 +910,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -919,9 +919,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -934,7 +934,211 @@
           "disabled": false,
           "width": 150,
           "height": 40,
+          "font": 12,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 781,
+          "clipLeft": 250,
+          "offsetLeft": 531
+        },
+        {
+          "selector": "div:nth-of-type(2) > button:nth-of-type(1)",
+          "family": "btn btn-primary|",
+          "text": "刷新",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
+          "effectiveBackground": [
+            79,
+            70,
+            229
+          ],
+          "contrast": 6.287528596095884,
+          "textual": true,
+          "disabled": false,
+          "width": 82,
+          "height": 40,
           "font": 14,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 947,
+          "clipLeft": 250,
+          "offsetLeft": 697
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "family": "card-action-link|",
+          "text": "管理分配",
+          "foreground": "rgb(79, 70, 229)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBackground": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 6.287528596095884,
+          "textual": true,
+          "disabled": false,
+          "width": 66.015625,
+          "height": 24,
+          "font": 12,
+          "top": 429.796875,
+          "clipTop": 100,
+          "offsetTop": 329.796875,
+          "left": 729.234375,
+          "clipLeft": 250,
+          "offsetLeft": 479.234375
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+          "family": "card-action-link|",
+          "text": "查找项目",
+          "foreground": "rgb(79, 70, 229)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBackground": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 6.287528596095884,
+          "textual": true,
+          "disabled": false,
+          "width": 66.015625,
+          "height": 24,
+          "font": 12,
+          "top": 429.796875,
+          "clipTop": 100,
+          "offsetTop": 329.796875,
+          "left": 1054.734375,
+          "clipLeft": 250,
+          "offsetLeft": 804.734375
+        }
+      ],
+      "issues": [],
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
+      "scope": ".reports-tab-content",
+      "axe": [],
+      "newIssues": []
+    },
+    {
+      "theme": "light",
+      "state": "hover-4",
+      "rows": [
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
+          "text": "导出",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(249, 250, 251)",
+          "effectiveBackground": [
+            249,
+            250,
+            251
+          ],
+          "contrast": 16.97538624440406,
+          "textual": true,
+          "disabled": false,
+          "width": 102,
+          "height": 40,
+          "font": 14,
+          "top": 108,
+          "clipTop": 100,
+          "offsetTop": 8,
+          "left": 267,
+          "clipLeft": 250,
+          "offsetLeft": 17
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
+          "family": "|",
+          "text": "",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "effectiveBackground": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 17.73971700407407,
+          "textual": true,
+          "disabled": false,
+          "width": 158,
+          "height": 40,
+          "font": 14,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 267,
+          "clipLeft": 250,
+          "offsetLeft": 17
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > input:nth-of-type(1)",
+          "family": "|",
+          "text": "",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "effectiveBackground": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 17.73971700407407,
+          "textual": true,
+          "disabled": false,
+          "width": 158,
+          "height": 40,
+          "font": 14,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 441,
+          "clipLeft": 250,
+          "offsetLeft": 191
+        },
+        {
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "effectiveBackground": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 17.73971700407407,
+          "textual": true,
+          "disabled": false,
+          "width": 150,
+          "height": 40,
+          "font": 12,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 615,
+          "clipLeft": 250,
+          "offsetLeft": 365
+        },
+        {
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
+          "foreground": "rgb(17, 24, 39)",
+          "background": "rgb(255, 255, 255)",
+          "effectiveBackground": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 17.73971700407407,
+          "textual": true,
+          "disabled": false,
+          "width": 150,
+          "height": 40,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1016,8 +1220,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1027,8 +1231,8 @@
       "state": "keyboard-focus",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(249, 250, 251)",
@@ -1099,9 +1303,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1114,7 +1318,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1123,9 +1327,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1138,7 +1342,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1220,8 +1424,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1231,8 +1435,8 @@
       "state": "default",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
@@ -1303,9 +1507,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1318,7 +1522,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1327,9 +1531,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1342,7 +1546,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1424,8 +1628,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "staticGaps": [],
       "axe": [],
@@ -1436,8 +1640,8 @@
       "state": "hover-0",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgba(255, 255, 255, 0.05)",
@@ -1508,9 +1712,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1523,7 +1727,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1532,9 +1736,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1547,7 +1751,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1629,8 +1833,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1640,8 +1844,8 @@
       "state": "hover-1",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
@@ -1712,9 +1916,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1727,7 +1931,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1736,9 +1940,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1751,7 +1955,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1833,8 +2037,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -1844,8 +2048,8 @@
       "state": "hover-2",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
@@ -1916,22 +2120,22 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -1940,9 +2144,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -1955,7 +2159,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -2037,8 +2241,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -2048,8 +2252,8 @@
       "state": "hover-3",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
@@ -2120,9 +2324,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -2135,7 +2339,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -2144,9 +2348,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -2159,7 +2363,211 @@
           "disabled": false,
           "width": 150,
           "height": 40,
+          "font": 12,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 781,
+          "clipLeft": 250,
+          "offsetLeft": 531
+        },
+        {
+          "selector": "div:nth-of-type(2) > button:nth-of-type(1)",
+          "family": "btn btn-primary|",
+          "text": "刷新",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(79, 70, 229)",
+          "effectiveBackground": [
+            79,
+            70,
+            229
+          ],
+          "contrast": 6.287528596095884,
+          "textual": true,
+          "disabled": false,
+          "width": 82,
+          "height": 40,
           "font": 14,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 947,
+          "clipLeft": 250,
+          "offsetLeft": 697
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "family": "card-action-link|",
+          "text": "管理分配",
+          "foreground": "rgb(165, 180, 252)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBackground": [
+            17,
+            24,
+            39
+          ],
+          "contrast": 8.898600916846645,
+          "textual": true,
+          "disabled": false,
+          "width": 66.015625,
+          "height": 24,
+          "font": 12,
+          "top": 429.796875,
+          "clipTop": 100,
+          "offsetTop": 329.796875,
+          "left": 729.234375,
+          "clipLeft": 250,
+          "offsetLeft": 479.234375
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > a:nth-of-type(1)",
+          "family": "card-action-link|",
+          "text": "查找项目",
+          "foreground": "rgb(165, 180, 252)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBackground": [
+            17,
+            24,
+            39
+          ],
+          "contrast": 8.898600916846645,
+          "textual": true,
+          "disabled": false,
+          "width": 66.015625,
+          "height": 24,
+          "font": 12,
+          "top": 429.796875,
+          "clipTop": 100,
+          "offsetTop": 329.796875,
+          "left": 1054.734375,
+          "clipLeft": 250,
+          "offsetLeft": 804.734375
+        }
+      ],
+      "issues": [],
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
+      "scope": ".reports-tab-content",
+      "axe": [],
+      "newIssues": []
+    },
+    {
+      "theme": "dark",
+      "state": "hover-4",
+      "rows": [
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
+          "text": "导出",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(31, 41, 55)",
+          "effectiveBackground": [
+            31,
+            41,
+            55
+          ],
+          "contrast": 14.046656202460271,
+          "textual": true,
+          "disabled": false,
+          "width": 102,
+          "height": 40,
+          "font": 14,
+          "top": 108,
+          "clipTop": 100,
+          "offsetTop": 8,
+          "left": 267,
+          "clipLeft": 250,
+          "offsetLeft": 17
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
+          "family": "|",
+          "text": "",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(17, 24, 39)",
+          "effectiveBackground": [
+            17,
+            24,
+            39
+          ],
+          "contrast": 16.97538624440406,
+          "textual": true,
+          "disabled": false,
+          "width": 158,
+          "height": 40,
+          "font": 14,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 267,
+          "clipLeft": 250,
+          "offsetLeft": 17
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > input:nth-of-type(1)",
+          "family": "|",
+          "text": "",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(17, 24, 39)",
+          "effectiveBackground": [
+            17,
+            24,
+            39
+          ],
+          "contrast": 16.97538624440406,
+          "textual": true,
+          "disabled": false,
+          "width": 158,
+          "height": 40,
+          "font": 14,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 441,
+          "clipLeft": 250,
+          "offsetLeft": 191
+        },
+        {
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(17, 24, 39)",
+          "effectiveBackground": [
+            17,
+            24,
+            39
+          ],
+          "contrast": 16.97538624440406,
+          "textual": true,
+          "disabled": false,
+          "width": 150,
+          "height": 40,
+          "font": 12,
+          "top": 227,
+          "clipTop": 100,
+          "offsetTop": 127,
+          "left": 615,
+          "clipLeft": 250,
+          "offsetLeft": 365
+        },
+        {
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(17, 24, 39)",
+          "effectiveBackground": [
+            17,
+            24,
+            39
+          ],
+          "contrast": 16.97538624440406,
+          "textual": true,
+          "disabled": false,
+          "width": 150,
+          "height": 40,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -2241,8 +2649,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []
@@ -2252,8 +2660,8 @@
       "state": "keyboard-focus",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
-          "family": "btn btn-secondary|",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "family": "btn btn-secondary|closed",
           "text": "导出",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
@@ -2324,9 +2732,9 @@
           "offsetLeft": 191
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有类型问题单支持零星事项需求交付项目事务",
+          "selector": "[data-testid=\"report-project-type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目类型问题单支持零星事项需求交付项目事务项目类型",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -2339,7 +2747,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -2348,9 +2756,9 @@
           "offsetLeft": 365
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "|",
-          "text": "所有地点总部",
+          "selector": "[data-testid=\"report-location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
@@ -2363,7 +2771,7 @@
           "disabled": false,
           "width": 150,
           "height": 40,
-          "font": 14,
+          "font": 12,
           "top": 227,
           "clipTop": 100,
           "offsetTop": 127,
@@ -2445,8 +2853,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 818,
-      "signature": "47|155|3546291756",
+      "domNodes": 820,
+      "signature": "49|161|2603656706",
       "scope": ".reports-tab-content",
       "axe": [],
       "newIssues": []

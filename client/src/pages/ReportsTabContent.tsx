@@ -28,6 +28,8 @@ import {
   type ActionButton
 } from '../components/reports';
 import { Alert, AlertDescription, AlertTitle } from '../components/ui/alert';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
+import { FilterSelect } from '../components/ui/FilterSelect';
 import '../styles/reports.css';
 import type { Location, ProjectType, Role, ProjectAssignment, Project, AllocationStatus } from '../types';
 /* ReportFilters 用 queryKeys 导出版(2026-10-13 批清: 本地重复定义与查询键版
@@ -283,7 +285,6 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
   const { t } = useTranslation();
   const { currentScenario } = useScenario();
   const [filters, setFilters] = useState<ReportFilters>(getDefaultReportDateRange());
-  const [showExportDropdown, setShowExportDropdown] = useState(false);
   const [showReduceLoadModal, setShowReduceLoadModal] = useState(false);
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState<SelectedPerson | null>(null);
@@ -763,8 +764,6 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
-      setShowExportDropdown(false);
-      
     } catch (error) {
       console.error('Export error:', error);
       setModalNotification({
@@ -1059,23 +1058,21 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
       <div className="page-header">
         <h1>{t('reports:title')}</h1>
         <div className="header-actions">
-          <div className="dropdown">
-            <button
-              className="btn btn-secondary"
-              onClick={() => setShowExportDropdown(!showExportDropdown)}
-            >
-              <Download size={16} />
-              {t('common:export')}
-              <ChevronDown size={16} />
-            </button>
-            {showExportDropdown && (
-              <div className="dropdown-menu">
-                <button onClick={() => handleExport('csv')}>{t('reports:export.csv')}</button>
-                <button onClick={() => handleExport('xlsx')}>{t('reports:export.excel')}</button>
-                <button onClick={() => handleExport('json')}>{t('reports:export.json')}</button>
-              </div>
-            )}
-          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="btn btn-secondary">
+                <Download size={16} />
+                {t('common:export')}
+                <ChevronDown size={16} />
+              </button>
+            </DropdownMenuTrigger>
+            {/* 菜单交给已装的下拉原语：外点 / Esc / 键盘都能关，不再手写开关状态 */}
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => handleExport('csv')}>{t('reports:export.csv')}</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => handleExport('xlsx')}>{t('reports:export.excel')}</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => handleExport('json')}>{t('reports:export.json')}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
@@ -1098,27 +1095,25 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
         </div>
         <div className="filter-group">
           <label>{t('reports:filters.projectType')}</label>
-          <select
+          <FilterSelect
+            testId="report-project-type-filter"
+            label={t('reports:filters.projectType')}
             value={filters.projectTypeId || ''}
-            onChange={(e) => handleFilterChange('projectTypeId', e.target.value)}
-          >
-            <option value="">{t('reports:filters.allTypes')}</option>
-            {filterOptions.projectTypes?.map((type) => (
-              <option key={type.id} value={type.id}>{type.name}</option>
-            ))}
-          </select>
+            onChange={(value) => handleFilterChange('projectTypeId', value)}
+            options={(filterOptions.projectTypes || []).map((type) => ({ value: type.id, label: type.name }))}
+            allText={t('reports:filters.allTypes')}
+          />
         </div>
         <div className="filter-group">
           <label>{t('reports:filters.location')}</label>
-          <select
+          <FilterSelect
+            testId="report-location-filter"
+            label={t('reports:filters.location')}
             value={filters.locationId || ''}
-            onChange={(e) => handleFilterChange('locationId', e.target.value)}
-          >
-            <option value="">{t('reports:filters.allLocations')}</option>
-            {filterOptions.locations?.map((loc) => (
-              <option key={loc.id} value={loc.id}>{loc.name}</option>
-            ))}
-          </select>
+            onChange={(value) => handleFilterChange('locationId', value)}
+            options={(filterOptions.locations || []).map((location) => ({ value: location.id, label: location.name }))}
+            allText={t('reports:filters.allLocations')}
+          />
         </div>
         <button
           className="btn btn-primary"

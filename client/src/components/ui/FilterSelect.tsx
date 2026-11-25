@@ -2,9 +2,9 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import * as Menu from '@radix-ui/react-dropdown-menu';
-import './BoardFilterSelect.css';
+import './FilterSelect.css';
 
-export type BoardFilterOption = { value: string; label: string };
+export type FilterOption = { value: string; label: string };
 
 /**
  * 把焦点移到 Tab 本来会去的那个控件上（文档顺序里 from 之后 / 之前的第一个可聚焦元素）。
@@ -24,7 +24,8 @@ function focusNeighbour(from: HTMLElement | null, backwards: boolean) {
 }
 
 /**
- * BoardFilterSelect — 需求页筛选栏的单选筛选框（2026-11-24 用户裁决：展开后的列表由应用绘制）。
+ * FilterSelect — 应用自绘的单选下拉（2026-11-24 需求页裁决：展开后的列表由应用绘制；
+ * 2026-11-26 起报表页筛选栏共用，故从 components/boards 移到 components/ui）。
  *
  * 浏览器给原生 <select> 画的列表应用管不到：长相随浏览器变，位置不受控（使用者的机器上
  * 压在下拉框自己身上），首项与筛选框同名、带勾时像一行标题。这里换成已装的下拉菜单原语：
@@ -35,13 +36,16 @@ function focusNeighbour(from: HTMLElement | null, backwards: boolean) {
  *  - 列表收起后焦点回到框上，鼠标操作时框不画环；
  *  - 列表打开时按 Tab：收起列表并把焦点移到下一个（Shift：上一个）控件。
  * 列表经 Portal 挂到 body，不受表格滚动容器裁剪。
+ * 类名仍用 .board-select / .board-filter-*：触发框的盒与箭头样式在 App.css 的 .board-select，
+ * 改名会牵动看板（单独一批做）。
  */
-export function BoardFilterSelect({
+export function FilterSelect({
   testId,
   label,
   value,
   onChange,
-  options
+  options,
+  allText
 }: {
   testId: string;
   /** 筛选项名称：未筛选时框里显示的文字，也是"全部××"里的×× */
@@ -49,7 +53,9 @@ export function BoardFilterSelect({
   value: string;
   /** 空串 = 全部 */
   onChange: (value: string) => void;
-  options: BoardFilterOption[];
+  options: FilterOption[];
+  /** 列表首项"全部"的完整文案；缺省为「全部{{label}}」（报表页可传「所有类型」这类既有说法） */
+  allText?: string;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -61,8 +67,9 @@ export function BoardFilterSelect({
   const tabbedOut = useRef<{ backwards: boolean } | null>(null);
   const current = options.find((option) => option.value === value);
   const modality = keyboard ? 'keyboard' : 'pointer';
+  const allEntry: FilterOption = { value: '', label: allText ?? t('common:filterAll', { label }) };
 
-  const item = (option: BoardFilterOption) => {
+  const item = (option: FilterOption) => {
     const checked = option.value === value;
     return (
       <Menu.RadioItem asChild key={option.value} value={option.value}>
@@ -71,9 +78,7 @@ export function BoardFilterSelect({
           data-value={option.value}
           className={`cell-pop-item board-filter-item${checked ? ' cell-pop-item--active' : ''}`}
         >
-          <span className="cell-pop-item-label">
-            {option.value === '' ? t('common:filterAll', { label }) : option.label}
-          </span>
+          <span className="cell-pop-item-label">{option.label}</span>
           {checked && <Check size={13} className="cell-pop-check" />}
         </button>
       </Menu.RadioItem>
@@ -133,7 +138,7 @@ export function BoardFilterSelect({
           }}
         >
           <Menu.RadioGroup className="board-filter-group" value={value} onValueChange={onChange}>
-            {item({ value: '', label })}
+            {item(allEntry)}
             {options.map(item)}
           </Menu.RadioGroup>
         </Menu.Content>

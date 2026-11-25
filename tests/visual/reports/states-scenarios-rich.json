@@ -7839,11 +7839,11 @@
           "height": 40,
           "font": 14,
           "top": 341.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -7863,11 +7863,11 @@
           "height": 80,
           "font": 14,
           "top": 421.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
@@ -7887,11 +7887,11 @@
           "height": 40,
           "font": 14,
           "top": 541.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 312.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -7911,11 +7911,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -7935,11 +7935,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -7959,11 +7959,11 @@
           "height": 44,
           "font": 16,
           "top": 242.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -8636,11 +8636,11 @@
           "height": 40,
           "font": 14,
           "top": 385.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -8660,11 +8660,11 @@
           "height": 80,
           "font": 14,
           "top": 465.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -8684,11 +8684,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -8708,11 +8708,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -8732,11 +8732,11 @@
           "height": 44,
           "font": 16,
           "top": 286.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -8764,15 +8764,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 194.078125,
-          "height": 44,
+          "width": 199.90625,
+          "height": 47,
           "font": 14,
-          "top": 379.796875,
+          "top": 378.296875,
           "clipTop": 260.703125,
-          "offsetTop": 119.09375,
-          "left": 887.28125,
+          "offsetTop": 117.59375,
+          "left": 886.15625,
           "clipLeft": 352,
-          "offsetLeft": 535.28125
+          "offsetLeft": 534.15625
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -8971,9 +8971,9 @@
           "width": 62,
           "height": 40,
           "font": 14,
-          "top": 789.28125,
+          "top": 767.5,
           "clipTop": 67.5,
-          "offsetTop": 721.78125,
+          "offsetTop": 700,
           "left": 951,
           "clipLeft": 464,
           "offsetLeft": 487
@@ -8995,9 +8995,9 @@
           "width": 90,
           "height": 40,
           "font": 14,
-          "top": 789.28125,
+          "top": 767.5,
           "clipTop": 67.5,
-          "offsetTop": 721.78125,
+          "offsetTop": 700,
           "left": 1021,
           "clipLeft": 464,
           "offsetLeft": 557
@@ -16872,11 +16872,11 @@
           "height": 40,
           "font": 14,
           "top": 341.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -16896,11 +16896,11 @@
           "height": 80,
           "font": 14,
           "top": 421.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
@@ -16920,11 +16920,11 @@
           "height": 40,
           "font": 14,
           "top": 541.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 312.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -16944,11 +16944,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -16968,11 +16968,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -16992,11 +16992,11 @@
           "height": 44,
           "font": 16,
           "top": 242.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -17669,11 +17669,11 @@
           "height": 40,
           "font": 14,
           "top": 385.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -17693,11 +17693,11 @@
           "height": 80,
           "font": 14,
           "top": 465.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -17717,11 +17717,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -17741,11 +17741,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -17765,11 +17765,11 @@
           "height": 44,
           "font": 16,
           "top": 286.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -17797,15 +17797,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 194.078125,
-          "height": 44,
+          "width": 199.90625,
+          "height": 47,
           "font": 14,
-          "top": 379.796875,
+          "top": 378.296875,
           "clipTop": 260.703125,
-          "offsetTop": 119.09375,
-          "left": 887.28125,
+          "offsetTop": 117.59375,
+          "left": 886.15625,
           "clipLeft": 352,
-          "offsetLeft": 535.28125
+          "offsetLeft": 534.15625
         },
         {
           "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -18004,9 +18004,9 @@
           "width": 62,
           "height": 40,
           "font": 14,
-          "top": 789.28125,
+          "top": 767.5,
           "clipTop": 67.5,
-          "offsetTop": 721.78125,
+          "offsetTop": 700,
           "left": 951,
           "clipLeft": 464,
           "offsetLeft": 487
@@ -18028,9 +18028,9 @@
           "width": 90,
           "height": 40,
           "font": 14,
-          "top": 789.28125,
+          "top": 767.5,
           "clipTop": 67.5,
-          "offsetTop": 721.78125,
+          "offsetTop": 700,
           "left": 1021,
           "clipLeft": 464,
           "offsetLeft": 557

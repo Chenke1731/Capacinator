@@ -2064,11 +2064,11 @@
           "height": 40,
           "font": 14,
           "top": 341.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -2088,11 +2088,11 @@
           "height": 80,
           "font": 14,
           "top": 421.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
@@ -2112,11 +2112,11 @@
           "height": 40,
           "font": 14,
           "top": 541.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 312.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -2136,11 +2136,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -2160,11 +2160,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -2184,11 +2184,11 @@
           "height": 44,
           "font": 16,
           "top": 242.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -2496,11 +2496,11 @@
           "height": 40,
           "font": 14,
           "top": 385.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -2520,11 +2520,11 @@
           "height": 80,
           "font": 14,
           "top": 465.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -2544,11 +2544,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -2568,11 +2568,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -2592,11 +2592,11 @@
           "height": 44,
           "font": 16,
           "top": 286.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -4669,11 +4669,11 @@
           "height": 40,
           "font": 14,
           "top": 341.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -4693,11 +4693,11 @@
           "height": 80,
           "font": 14,
           "top": 421.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)",
@@ -4717,11 +4717,11 @@
           "height": 40,
           "font": 14,
           "top": 541.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 312.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -4741,11 +4741,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -4765,11 +4765,11 @@
           "height": 40,
           "font": 14,
           "top": 605.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 376.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -4789,11 +4789,11 @@
           "height": 44,
           "font": 16,
           "top": 242.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 229.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],
@@ -5101,11 +5101,11 @@
           "height": 40,
           "font": 14,
           "top": 385.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 112.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > textarea:nth-of-type(1)",
@@ -5125,11 +5125,11 @@
           "height": 80,
           "font": 14,
           "top": 465.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 192.59375,
           "left": 601,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 25
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
@@ -5149,11 +5149,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 839,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 263
         },
         {
           "selector": "form:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
@@ -5173,11 +5173,11 @@
           "height": 40,
           "font": 14,
           "top": 561.796875,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 288.59375,
           "left": 909,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 333
         },
         {
           "selector": "button:nth-of-type(1)",
@@ -5197,11 +5197,11 @@
           "height": 44,
           "font": 16,
           "top": 286.203125,
-          "clipTop": null,
-          "offsetTop": null,
+          "clipTop": 273.203125,
+          "offsetTop": 13,
           "left": 967,
-          "clipLeft": null,
-          "offsetLeft": null
+          "clipLeft": 576,
+          "offsetLeft": 391
         }
       ],
       "issues": [],

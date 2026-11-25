@@ -5,7 +5,7 @@
       "width": 1600,
       "profile": "roadmap",
       "artifact": "tests/visual/reports/timeline-roadmap-light-1600.png",
-      "actualTimelineCount": 47
+      "actualTimelineCount": 48
     },
     {
       "theme": "light",
@@ -368,7 +368,7 @@
       "width": 1366,
       "profile": "roadmap",
       "artifact": "tests/visual/reports/timeline-roadmap-light-1366.png",
-      "actualTimelineCount": 47
+      "actualTimelineCount": 48
     },
     {
       "theme": "light",
@@ -731,7 +731,7 @@
       "width": 1600,
       "profile": "roadmap",
       "artifact": "tests/visual/reports/timeline-roadmap-dark-1600.png",
-      "actualTimelineCount": 47
+      "actualTimelineCount": 48
     },
     {
       "theme": "dark",
@@ -1094,7 +1094,7 @@
       "width": 1366,
       "profile": "roadmap",
       "artifact": "tests/visual/reports/timeline-roadmap-dark-1366.png",
-      "actualTimelineCount": 47
+      "actualTimelineCount": 48
     },
     {
       "theme": "dark",

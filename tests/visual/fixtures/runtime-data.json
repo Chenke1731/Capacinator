@@ -42038,6 +42038,12 @@
           "totalPages": 0
         }
       }
+    },
+    "/api/project-phases?project_id=project-1794533827866-69sdhrcrp": {
+      "status": 200,
+      "body": {
+        "data": []
+      }
     }
   },
   "entities": {

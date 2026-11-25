@@ -416,9 +416,9 @@ source: incident/2026-11-24-i27-blind-green（台账 I27 / I29；缺口趋势换
 class: 检查回放录制数据×被测返回已变
 mechanism_slice: recorded-fixture-replay × backend-response-change × stale-fixture-blind-pass
 disposition: GUARD
-guard: proposed — ① 报表页加带滚动的对照档（需求趋势 / 缺口趋势各一，用 ui-profiles 的 scrollInto），让首屏以下的关键图表进画面；② 录制数据登记"对应后端文件的最后改动提交"，录制早于它时显示 / 画面对照输出一行提示（不拦门）。两条都登记在台账 I29
-verification: pending — 落地后自证：① 把趋势图容器高度改掉 → 像素对比红；② 用改动前的录制文件跑 → 提示行出现
-status: candidate
+guard: enforced（2026-11-25，I29）— ① 三张趋势图加了 `.chart-trend` 标记，三个滚动对照档（`reports-demand-trend` / `-capacity-trend` / `-gaps-trend`）先用 `scrollInto` 滚到趋势卡片再截图；12 张基准逐张打开确认图在画面里；矩阵 40 → 43 档，页面映射与显示检查同步登记。② `scripts/lib/ui-profiles.mjs` 的 `warnIfReportFixturesStale()`：回放前比较"录制文件最后一次提交"与"报表计算代码（ReportDataService / demandHours / roleGaps / workCalendar / capacitySegments / availabilityOverrides / effectiveAssignments）最后一次提交"的 git 时间戳，录制更旧时在运行开头打一行提示并点名过期的接口键（不拦门，git 不可用时安静跳过）
+verification: done 2026-11-25 — 变异：需求趋势图高度 300 → 240，`reports-demand-trend` 的 1366 两档像素红（3.42% / 3.75%），1600 两档 0.23~0.32% 仍在阈值内（三栏并排、变化占比小）——1366 是敏感档，任一档红即整轮失败；回滚后 0.00%。② 的 git 时间戳比较用一次实跑核对（当前录制比报表代码新 → 不提示）；提示分支未在现场触发（需要一次"改了后端但没刷录制"的提交才会出现）
+status: enforced
 note: 回放录制的检查回答的是"页面在一份固定数据下有没有变样"，不回答"数据对不对"，也不自动覆盖"后端返回变了"这种改动。改了某个接口的返回再去跑这类检查，先把该接口的录制键从真实接口重刷一遍，否则全绿只说明旧数据下页面没变。判断有没有被覆盖，看被改的元素是否真在截图里——首屏以下的元素不在。本批的替代做法：直接对真实接口实拍并量数（三条线各四个点、图注对比度浅色 4.83 / 深色 8.91、两种宽度无横向溢出）
 ```
 

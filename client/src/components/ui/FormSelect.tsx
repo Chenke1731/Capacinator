@@ -1,0 +1,59 @@
+import * as React from 'react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
+
+export interface FormSelectOption {
+  value: string;
+  label: string;
+}
+
+/** Radix Select 不允许空串作为选项值：未选用内部哨兵表示，交给调用方前再换回 '' */
+const EMPTY = '__empty__';
+
+/**
+ * FormSelect — 表单里的单选用下拉（I39）：在 ui/select（Radix Select）上包一层。
+ *
+ * - value 传 '' 表示未选；列表与触发钮都显示 emptyLabel（必填项的"请选择××"、
+ *   可选项的"无负责人/无上级"），与原来的原生下拉一致；
+ * - error 为真时标 aria-invalid（错误文案仍由调用方在下方显示）；
+ * - 触发钮样式完全交给 ui/select.css（与原生输入框同令牌、高度随浏览器字号缩放）。
+ */
+export function FormSelect({
+  value,
+  onChange,
+  options,
+  emptyLabel,
+  disabled,
+  error,
+  testId,
+  className
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: FormSelectOption[];
+  /** 空值项文案；不传则没有"未选"这一档（如优先级/用工类型这类总有值的字段） */
+  emptyLabel?: string;
+  disabled?: boolean;
+  error?: boolean;
+  testId?: string;
+  className?: string;
+}) {
+  return (
+    <Select
+      value={value || EMPTY}
+      onValueChange={(next) => onChange(next === EMPTY ? '' : next)}
+      disabled={disabled}
+    >
+      <SelectTrigger data-testid={testId} aria-invalid={error || undefined} className={className}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {emptyLabel !== undefined && <SelectItem value={EMPTY}>{emptyLabel}</SelectItem>}
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}

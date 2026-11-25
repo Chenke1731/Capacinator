@@ -1,4 +1,5 @@
 import { ImeSafeForm } from '../components/ui/ime-safe-form';
+import { FormSelect } from '../components/ui/FormSelect';
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -239,21 +240,18 @@ export function ProjectNew() {
 
                 <div className="info-item">
                   <label>{t('projects:projectType')} *</label>
-                  <select
-                    name="project_type_id"
+                  <FormSelect
+                    testId="project-type-select"
                     value={formData.project_type_id}
-                    onChange={(e) => {
-                      handleChange('project_type_id', e.target.value);
+                    onChange={(value) => {
+                      handleChange('project_type_id', value);
                       // pairing rule: sub-types belong to one type — reset on type change
                       handleChange('project_sub_type_id', '');
                     }}
-                    className={`form-select ${errors.project_type_id ? 'error' : ''}`}
-                  >
-                    <option value="">{t('projects:placeholder.selectProjectType')}</option>
-                    {filteredProjectTypes?.map((type: any) => (
-                      <option key={type.id} value={type.id}>{type.name}</option>
-                    ))}
-                  </select>
+                    emptyLabel={t('projects:placeholder.selectProjectType')}
+                    error={Boolean(errors.project_type_id)}
+                    options={(filteredProjectTypes ?? []).map((type: any) => ({ value: type.id, label: type.name }))}
+                  />
                   {errors.project_type_id && <span className="error-text">{errors.project_type_id}</span>}
                   {formData.location_id && filteredProjectTypes.length === 0 && (
                     <span className="warning-text">{t('projects:noTypesForLocation')}</span>
@@ -262,18 +260,15 @@ export function ProjectNew() {
 
                 <div className="info-item">
                   <label>{t('projects:projectTypes.subType')} *</label>
-                  <select
-                    name="project_sub_type_id"
+                  <FormSelect
+                    testId="project-sub-type-select"
                     value={formData.project_sub_type_id}
-                    onChange={(e) => handleChange('project_sub_type_id', e.target.value)}
+                    onChange={(value) => handleChange('project_sub_type_id', value)}
+                    emptyLabel={t('projects:placeholder.selectSubType')}
                     disabled={!formData.project_type_id}
-                    className={`form-select ${errors.project_sub_type_id ? 'error' : ''}`}
-                  >
-                    <option value="">{t('projects:placeholder.selectSubType')}</option>
-                    {availableSubTypes.map((subType: any) => (
-                      <option key={subType.id} value={subType.id}>{subType.name}</option>
-                    ))}
-                  </select>
+                    error={Boolean(errors.project_sub_type_id)}
+                    options={availableSubTypes.map((subType: any) => ({ value: subType.id, label: subType.name }))}
+                  />
                   {errors.project_sub_type_id && <span className="error-text">{errors.project_sub_type_id}</span>}
                   {formData.project_type_id && availableSubTypes.length === 0 && (
                     <span className="warning-text">{t('projects:noSubTypesForType')}</span>
@@ -283,48 +278,42 @@ export function ProjectNew() {
 
                 <div className="info-item">
                   <label>{t('projects:projectTypes.component')}</label>
-                  <select
-                    name="component_id"
+                  <FormSelect
+                    testId="component-select"
                     value={formData.component_id}
-                    onChange={(e) => handleChange('component_id', e.target.value)}
-                    className="form-select"
-                  >
-                    <option value="">{t('projects:placeholder.selectComponent')}</option>
-                    {(components || []).map((comp: any) => (
-                      <option key={comp.id} value={comp.id}>{comp.name}</option>
-                    ))}
-                  </select>
+                    onChange={(value) => handleChange('component_id', value)}
+                    emptyLabel={t('projects:placeholder.selectComponent')}
+                    options={(components || []).map((comp: any) => ({ value: comp.id, label: comp.name }))}
+                  />
                 </div>
 
                 <div className="info-item">
                   <label>{t('projects:priority')}</label>
-                  <select
-                    value={formData.priority}
-                    onChange={(e) => handleChange('priority', parseInt(e.target.value, 10))}
-                    className="form-select"
-                  >
-                    <option value={1}>{t('projects:priorityLevel.critical')}</option>
-                    <option value={2}>{t('projects:priorityLevel.high')}</option>
-                    <option value={3}>{t('projects:priorityLevel.medium')}</option>
-                    <option value={4}>{t('projects:priorityLevel.low')}</option>
-                  </select>
+                  <FormSelect
+                    testId="priority-select"
+                    value={String(formData.priority)}
+                    onChange={(value) => handleChange('priority', parseInt(value, 10))}
+                    options={[
+                      { value: '1', label: t('projects:priorityLevel.critical') },
+                      { value: '2', label: t('projects:priorityLevel.high') },
+                      { value: '3', label: t('projects:priorityLevel.medium') },
+                      { value: '4', label: t('projects:priorityLevel.low') }
+                    ]}
+                  />
                 </div>
 
                 <div className="info-item">
                   <label>{t('projects:owner')}</label>
-                  <select
-                    name="owner_id"
+                  <FormSelect
+                    testId="owner-select"
                     value={formData.owner_id}
-                    onChange={(e) => handleChange('owner_id', e.target.value)}
-                    className="form-select"
-                  >
-                    <option value="">{t('projects:noOwner')}</option>
-                    {filteredOwners?.map((person: any) => (
-                      <option key={person.id} value={person.id}>
-                        {person.name} {person.location_id === formData.location_id ? t('projects:sameLocation') : ''}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(value) => handleChange('owner_id', value)}
+                    emptyLabel={t('projects:noOwner')}
+                    options={(filteredOwners ?? []).map((person: any) => ({
+                      value: person.id,
+                      label: `${person.name} ${person.location_id === formData.location_id ? t('projects:sameLocation') : ''}`.trim()
+                    }))}
+                  />
                   {(formData.location_id || formData.project_type_id) && filteredOwners.length === 0 && (
                     <span className="info-text">{t('projects:noSuitableOwners')}</span>
                   )}

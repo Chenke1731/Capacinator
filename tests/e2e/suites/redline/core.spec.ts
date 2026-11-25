@@ -117,9 +117,14 @@ test('projects: create → verify in table → delete', async ({ authenticatedPa
   await authenticatedPage.goto('/projects/new');
   await authenticatedPage.waitForSelector('form', { timeout: 15000 });
   await authenticatedPage.getByPlaceholder('Enter project name').fill(projectName);
-  // Native selects; index 1 = first real option past the placeholder
-  await authenticatedPage.locator('select[name="project_type_id"]').selectOption({ index: 1 });
-  await authenticatedPage.locator('select[name="project_sub_type_id"]').selectOption({ index: 1 });
+  // App-drawn selects (I39): index 1 = first real option past the placeholder
+  await authenticatedPage.locator('[data-testid="project-type-select"]').click();
+  await authenticatedPage.getByRole('option').nth(1).click();
+  const subTypeTrigger = authenticatedPage.locator('[data-testid="project-sub-type-select"]');
+  await expect(subTypeTrigger).toBeEnabled({ timeout: 10000 });
+  await subTypeTrigger.click();
+  await expect(authenticatedPage.getByRole('option').nth(1)).toBeVisible({ timeout: 10000 });
+  await authenticatedPage.getByRole('option').nth(1).click();
   await authenticatedPage.getByRole('button', { name: 'Create Project' }).click();
 
   // Success navigates to the new project's detail page — the id from the

@@ -1,4 +1,5 @@
 import { ImeSafeForm } from '../components/ui/ime-safe-form';
+import { FormSelect } from '../components/ui/FormSelect';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -275,16 +276,14 @@ export function PersonNew() {
 
                 <div className="info-item">
                   <label>{t('people:fields.primaryRole')} *</label>
-                  <select
+                  <FormSelect
+                    testId="primary-role-select"
                     value={formData.primary_role_id}
-                    onChange={(e) => handleChange('primary_role_id', e.target.value)}
-                    className={`form-select ${errors.primary_role_id ? 'error' : ''}`}
-                  >
-                    <option value="">{t('people:placeholders.selectPrimaryRole')}</option>
-                    {filteredRoles?.map((role: any) => (
-                      <option key={role.id} value={role.id}>{role.name}</option>
-                    ))}
-                  </select>
+                    onChange={(value) => handleChange('primary_role_id', value)}
+                    emptyLabel={t('people:placeholders.selectPrimaryRole')}
+                    error={Boolean(errors.primary_role_id)}
+                    options={(filteredRoles ?? []).map((role: any) => ({ value: role.id, label: role.name }))}
+                  />
                   {errors.primary_role_id && <span className="error-text">{errors.primary_role_id}</span>}
                   {(formData.location_id || formData.department) && filteredRoles.length === 0 && (
                     <span className="warning-text">{t('people:noRolesForSelection')}</span>
@@ -293,18 +292,16 @@ export function PersonNew() {
 
                 <div className="info-item">
                   <label>{t('people:fields.supervisor')}</label>
-                  <select
+                  <FormSelect
+                    testId="supervisor-select"
                     value={formData.supervisor_id}
-                    onChange={(e) => handleChange('supervisor_id', e.target.value)}
-                    className="form-select"
-                  >
-                    <option value="">{t('people:select.noSupervisor')}</option>
-                    {filteredSupervisors?.map((person: any) => (
-                      <option key={person.id} value={person.id}>
-                        {person.name} {person.location_id === formData.location_id ? t('people:select.sameLocation') : ''}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(value) => handleChange('supervisor_id', value)}
+                    emptyLabel={t('people:select.noSupervisor')}
+                    options={(filteredSupervisors ?? []).map((person: any) => ({
+                      value: person.id,
+                      label: `${person.name} ${person.location_id === formData.location_id ? t('people:select.sameLocation') : ''}`.trim()
+                    }))}
+                  />
                   {formData.location_id && filteredSupervisors.length === 0 && (
                     <span className="info-text">{t('people:noSupervisorsForLocation')}</span>
                   )}
@@ -312,15 +309,16 @@ export function PersonNew() {
 
                 <div className="info-item">
                   <label>{t('people:fields.workerType')}</label>
-                  <select
+                  <FormSelect
+                    testId="worker-type-select"
                     value={formData.worker_type}
-                    onChange={(e) => handleChange('worker_type', e.target.value)}
-                    className="form-select"
-                  >
-                    <option value="FTE">{t('people:workerTypeOptions.fullTimeEmployeeTitle')}</option>
-                    <option value="CONTRACT">{t('people:workerTypeOptions.contractor')}</option>
-                    <option value="INTERN">{t('people:workerTypeOptions.intern')}</option>
-                  </select>
+                    onChange={(value) => handleChange('worker_type', value)}
+                    options={[
+                      { value: 'FTE', label: t('people:workerTypeOptions.fullTimeEmployeeTitle') },
+                      { value: 'CONTRACT', label: t('people:workerTypeOptions.contractor') },
+                      { value: 'INTERN', label: t('people:workerTypeOptions.intern') }
+                    ]}
+                  />
                 </div>
 
                 <div className="info-item">
@@ -369,15 +367,16 @@ export function PersonNew() {
 
                 <div className="info-item">
                   <label>{t('common:status')}</label>
-                  <select
+                  <FormSelect
+                    testId="status-select"
                     value={formData.status}
-                    onChange={(e) => handleChange('status', e.target.value)}
-                    className="form-select"
-                  >
-                    <option value="active">{t('people:personStatus.active')}</option>
-                    <option value="inactive">{t('people:personStatus.inactive')}</option>
-                    <option value="on_leave">{t('people:personStatus.onLeave')}</option>
-                  </select>
+                    onChange={(value) => handleChange('status', value)}
+                    options={[
+                      { value: 'active', label: t('people:personStatus.active') },
+                      { value: 'inactive', label: t('people:personStatus.inactive') },
+                      { value: 'on_leave', label: t('people:personStatus.onLeave') }
+                    ]}
+                  />
                 </div>
               </div>
             </div>

@@ -6,6 +6,7 @@ import { api } from '../lib/api-client';
 import { useScenario } from '../contexts/ScenarioContext';
 import { useBookmarkableTabs } from '../hooks/useBookmarkableTabs';
 import { UnifiedTabComponent } from '../components/ui/UnifiedTabComponent';
+import { FormSelect } from '../components/ui/FormSelect';
 import { OperationProgress, useOperationProgress } from '../components/ui/OperationProgress';
 import { useToast } from '../hooks/use-toast';
 import type { ImportAnalysisResponse } from '../types';
@@ -561,35 +562,37 @@ function ImportUnified() {
                       </label>
                       <div className="form-group">
                         <label>{t('importExport:import.defaultPriorityLabel')}</label>
-                        <select
-                          value={settingsOverrides.defaultProjectPriority ?? importSettings.defaultProjectPriority}
-                          onChange={(e) => setSettingsOverrides({
+                        <FormSelect
+                          testId="import-default-priority-select"
+                          value={String(settingsOverrides.defaultProjectPriority ?? importSettings.defaultProjectPriority)}
+                          onChange={(value) => setSettingsOverrides({
                             ...settingsOverrides,
-                            defaultProjectPriority: parseInt(e.target.value, 10)
+                            defaultProjectPriority: parseInt(value, 10)
                           })}
                           disabled={uploading}
-                          className="form-select"
-                        >
-                          <option value={1}>{t('importExport:import.priorityHigh')}</option>
-                          <option value={2}>{t('importExport:import.priorityMedium')}</option>
-                          <option value={3}>{t('importExport:import.priorityLow')}</option>
-                        </select>
+                          options={[
+                            { value: '1', label: t('importExport:import.priorityHigh') },
+                            { value: '2', label: t('importExport:import.priorityMedium') },
+                            { value: '3', label: t('importExport:import.priorityLow') }
+                          ]}
+                        />
                       </div>
                       <div className="form-group">
                         <label>{t('importExport:import.dateFormatLabel')}</label>
-                        <select
+                        <FormSelect
+                          testId="import-date-format-select"
                           value={settingsOverrides.dateFormat ?? importSettings.dateFormat}
-                          onChange={(e) => setSettingsOverrides({
+                          onChange={(value) => setSettingsOverrides({
                             ...settingsOverrides,
-                            dateFormat: e.target.value
+                            dateFormat: value
                           })}
                           disabled={uploading}
-                          className="form-select"
-                        >
-                          <option value="MM/DD/YYYY">MM/DD/YYYY</option>
-                          <option value="DD/MM/YYYY">DD/MM/YYYY</option>
-                          <option value="YYYY-MM-DD">YYYY-MM-DD</option>
-                        </select>
+                          options={[
+                            { value: 'MM/DD/YYYY', label: 'MM/DD/YYYY' },
+                            { value: 'DD/MM/YYYY', label: 'DD/MM/YYYY' },
+                            { value: 'YYYY-MM-DD', label: 'YYYY-MM-DD' }
+                          ]}
+                        />
                       </div>
                     </div>
                   </div>

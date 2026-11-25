@@ -236,7 +236,8 @@ export function VersionPart({ project, field, placeholder, hint, onSaved }: {
       <button type="button" tabIndex={-1} className="projects-version-part projects-version-part--single"
               title={hint}
               onClick={() => { setDraft(value); setEditing(true); }}>
-        {value || <CellEmpty />}
+        {/* 文字单独成段: 悬停时右内边距给铅笔让位,放不下就截成省略号(.projects-version-text) */}
+        {value ? <span className="projects-version-text">{value}</span> : <CellEmpty />}
       </button>
     </span>
   );

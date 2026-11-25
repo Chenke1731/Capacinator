@@ -2464,6 +2464,25 @@ describe('Empty cells and gaps (2026-11-25)', () => {
     expect(r.querySelector('.req-col--effort .req-empty-dash')).toBeInTheDocument();
   });
 
+  test('the short dash carries a hidden pencil — what the cell shows in its place on hover', async () => {
+    renderRows([row({ lifecycle_state: 'backlog', lifecycle_warnings: [] })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const dash = rowOf('Gap Item').querySelector('.req-col--iter .req-empty-dash')!;
+    // 线和铅笔同在一个图形里,显示哪一个由 App.css 按悬停决定。
+    // 少了铅笔这一笔,空格子悬停时什么都不出现;图形不写 fill="none",铅笔会被填成实心黑块
+    expect(dash.querySelector('.req-empty-dash__line')).toBeInTheDocument();
+    expect(dash.querySelector('.req-empty-dash__pencil')).toBeInTheDocument();
+    expect(dash.getAttribute('fill')).toBe('none');
+  });
+
+  test('a version is drawn in its own text run, so a long one is shortened with an ellipsis instead of running on', async () => {
+    renderRows([row({ lifecycle_state: 'backlog', lifecycle_warnings: [], product_version: 'B130' })]);
+    await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());
+    const text = rowOf('Gap Item').querySelector('.req-col--version .projects-version-part .projects-version-text');
+    expect(text).not.toBeNull();
+    expect(text!.textContent).toBe('B130');
+  });
+
   test('scheduled: missing number and staffing are flagged, a missing iteration is not', async () => {
     renderRows([row({ lifecycle_state: 'scheduled', lifecycle_warnings: ['NO_DEV_DEMAND', 'NO_ITERATION_NUMBER'] })]);
     await waitFor(() => expect(screen.getByText('Gap Item')).toBeInTheDocument());

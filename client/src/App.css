@@ -2397,6 +2397,11 @@ input[type="checkbox"] {
   padding: 0 12px;
   border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--neutral-surface-tint) 12%, transparent));
   cursor: pointer;
+  /* 铅笔图标(颜色 = --text-muted 的浅色值;图标是图片所以单独写一份,深色见下一条;见"悬停编辑提示") */
+  --req-pencil-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3e%3cpath stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m15 5 4 4'/%3e%3c/svg%3e");
+}
+[data-theme='dark'] .requirements-row {
+  --req-pencil-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3e%3cpath stroke='%23b3b8c1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3e%3cpath stroke='%23b3b8c1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m15 5 4 4'/%3e%3c/svg%3e");
 }
 .requirements-row:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 6%, transparent)); }
 /* 行左侧的警示竖条（.requirements-row--warned）已删（2026-11-25 用户裁决）：它和名称格的
@@ -2712,7 +2717,81 @@ body.req-col-dragging * {
   /* 透明热区: 只扩点击,不扩视觉 */
 }
 
-/* 纯提示铅笔已删(2026-09-23 用户裁决: 点击即知可编辑,预告无价值);req-pencil--act(标签入口按钮)样式保留 */
+/* 悬停编辑提示(2026-11-25 用户裁决: 保留就地修改,并让能改的地方看得见——鼠标移上去出现浅色底和
+   铅笔,移开就消失)。这推翻了 2026-09-23 那条"点击即知可编辑,预告无价值"的删除: 之后每行有
+   十几个看着是文字、其实是按钮的格子。req-pencil--act(标签入口按钮)样式照旧。
+   - 底色: 能改的格子都是同一个淡底(10% 中性色)。SE/MDE/实名投入原先没有底;版本两格原先是
+     bg-secondary——和悬停行同色,等于没有。
+   - 铅笔(图标 --req-pencil-icon,颜色 = --text-muted): 10px,贴着格子的右缘,画在按钮的
+     ::after 上——不占文字的位置,不改格子大小。右对齐的数字格(代码规模/人力)文字贴右,
+     铅笔改放左缘。
+   - 不压字,也不用衬底盖字——铅笔下面那一小块必须是空的:
+     · 编号/组件/迭代: 悬停时按钮右内边距加 8px。按钮宽度由格子定,外框不动;文字要是因此
+       放不下,就在铅笔左边截成省略号(和平时的截断是同一个机制)。
+     · 版本/交付/优先级: 文字离右缘至少 6px(优先级 10px),铅笔贴右缘,不加内边距——
+       默认列宽里四位版本号正好放得下,再加内边距悬停时就会变成省略号。
+     · 代码规模/人力: 文字贴右,铅笔在左缘。
+     · SE/MDE/实名投入: 人名加投入常常正好填满格子,右缘没有位置——铅笔接替行首的人员色点
+       (色点只认人,悬停那一瞬让位)。
+     曾试过"铅笔带一条与悬停底同色的衬底盖住文字": 衬底颜色要跟着普通行/SR 行/子行/命中行
+     和两个主题变,实测总差 1–2 级(深色下是一条浅带);内容正好填满格子时还会盖住最后一个字。
+   - 空格子: 短横线原地变成铅笔(.req-empty-dash),不另画;橙色空位自己就是入口,不叠铅笔。 */
+.requirements-row button.req-editable,
+.requirements-row button.projects-version-part { position: relative; }
+.requirements-row button.req-role:hover,
+.requirements-row button.req-primary:hover {
+  background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent);
+}
+/* 文字给铅笔让位: 右内边距 +8px(编号/组件原 6px;迭代原 4px)。按钮宽度由格子定,外框不动。
+   8px = 自适应列宽给每列留的余量: 这样"自适应"之后每列最宽的内容在悬停时也不会新出省略号。
+   版本/交付不加: 默认列宽 56px 里"B130"这样的四位版本号正好放得下,再加就变成省略号 */
+.requirements-row :is(.req-number-part, .requirements-component-btn):hover { padding-right: 14px; }
+.requirements-row .req-iter-val:hover { padding-right: 12px; }
+.requirements-row .req-kloc.req-editable,
+.requirements-row .req-effort.req-editable { --req-pencil-right: auto; --req-pencil-left: 0; }
+.requirements-row button:is(.req-editable, .projects-version-part):not(:has(.req-gap, .req-empty-dash, .req-person-dot)):hover::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  right: var(--req-pencil-right, 0);
+  left: var(--req-pencil-left, auto);
+  width: 10px;
+  height: 10px;
+  padding: 0; /* 伪元素: 不吃全局 button 内边距 */
+  background: var(--req-pencil-icon) center / 10px 10px no-repeat;
+  pointer-events: none;
+}
+/* 人员色点让位: 悬停时色点隐藏,同一位置画铅笔(色点本身留位,文字不动) */
+.requirements-row .req-person-dot { position: relative; }
+.requirements-row .req-person-dot::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 3px;
+  background: var(--req-pencil-icon) center / 10px 10px no-repeat;
+  display: none;
+}
+.requirements-row button:is(.req-editable, .projects-version-part):hover > .req-person-dot { visibility: hidden; }
+.requirements-row button:is(.req-editable, .projects-version-part):hover > .req-person-dot::after { display: block; visibility: visible; }
+.req-empty-dash__pencil { display: none; }
+.requirements-row button:is(.req-editable, .projects-version-part):hover > .req-empty-dash { color: var(--text-muted); }
+.requirements-row button:is(.req-editable, .projects-version-part):hover > .req-empty-dash .req-empty-dash__line { display: none; }
+.requirements-row button:is(.req-editable, .projects-version-part):hover > .req-empty-dash .req-empty-dash__pencil { display: inline; }
+/* 组件格与迭代格的按钮铺满格子(2026-11-25): 与编号/版本/SE-MDE/实名投入同一词汇——悬停底是
+   一整格,铅笔落在格子右缘;原先按钮只有文字那么宽,铅笔会压在名字的最后一个字上。 */
+.requirements-row .req-edit-cell--component > .requirements-component-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left; /* button 全局默认 center */
+}
+.req-iter-cell > button.req-iter-val { flex: 1 1 auto; }
+/* 版本/交付格的文字段: 可收缩 + 省略号(按钮是行内弹性容器,截断要落在这一段上) */
+.projects-board .projects-version-text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 .req-editable {
   appearance: none;
   background: none;
@@ -3177,7 +3256,7 @@ body.req-col-dragging * {
   font-weight: 400;
   cursor: text;
 }
-.projects-board .projects-version-part:hover { background: var(--bg-secondary, color-mix(in srgb, var(--neutral-surface-tint) 14.000000000000002%, transparent)); }
+.projects-board .projects-version-part:hover { background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent); } /* 与其余可改的格子同一个悬停淡底(2026-11-25);原 bg-secondary 与悬停行同色 */
 .projects-version-sep { color: var(--text-secondary); }
 
 /* 状态列内联件: 徽章实心 pill / 快捷幽灵 pill(同族同圆角) / 死线内联 / 告警短词 pill */

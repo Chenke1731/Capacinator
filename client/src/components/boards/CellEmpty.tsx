@@ -10,6 +10,8 @@ import type { BoardGap } from '../../lib/boardGaps';
  * 短横线对读屏隐藏——格子上原有的 title 仍然说明这一格是什么、点了做什么。
  * 短横线画成图形而不是文字（如"—"）: 颜色取按钮自己的文字色(currentColor),
  * 页面状态检查据此量到的就是短横线真实的对比度。
+ * 同一个图形里还藏着一支铅笔（平时不画）: 鼠标移到格子上时它接替短横线，
+ * 说明"这里是空的、可以填"。
  */
 export function CellEmpty({ gap, className = '' }: { gap?: BoardGap; className?: string }) {
   const { t } = useTranslation();
@@ -18,9 +20,18 @@ export function CellEmpty({ gap, className = '' }: { gap?: BoardGap; className?:
     return (
       <svg
         className={cls ? `req-empty-dash ${cls}` : 'req-empty-dash'}
-        width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"
+        width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"
       >
-        <path d="M2 7h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <path className="req-empty-dash__line" d="M2 7h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        {/* 铅笔平时不画： 鼠标移到格子上时它接替短横线(样式在 App.css 的"悬停编辑提示")。
+            图形与 App.css 里 --req-pencil-icon 是同一支(lucide pencil, 24 格), 缩到 10px 居中 */}
+        <g className="req-empty-dash__pencil" transform="translate(2.17 2) scale(0.4167)">
+          <path
+            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+          />
+          <path d="m15 5 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
       </svg>
     );
   }

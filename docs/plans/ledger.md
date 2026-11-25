@@ -55,3 +55,4 @@
 | I43 / 原生下拉替换第六批（下）：导入页导出区两项（场景/模板） | 完成待验收 / ZCode | 599b6480 / 干净 | 改用 FormSelect（模板支持 id + aria-describedby）；export-scenario 用例改点选（归场景 lane，11 例过）；导出页签像素重录 0.00%；条件断言基线下调 273。余 23 处 | | |
 | I44 / 原生下拉替换第七批：人员调配 2 处 + 场景比较目标 1 处；修红线导出用例 | 完成待验收 / ZCode | d5c3f371 / 干净 | 人员调配两个角色下拉与场景比较目标改用共用原语；FormSelect 补 data-value/aria-required/aria-describedby；4 处 selectOption 改点选；红线导出用例改点 Radix 菜单（I37 遗留断点）。场景结果态像素重录 0.00%。余 20 处 | | |
 | I45 / 原生下拉替换第八批：项目页工具栏两处（列预设/个人视图） | 完成待验收 / ZCode | 84c4e3bd / 干净 | 改用 FormSelect（保留 testid/aria-label、宽度档收窄）；Projects 单测 7+ 处原生断言改为展开列表按 data-value 点选（135 例过）；同值再选不触发的真实路径写进用例；看板像素重录 0.00%。余 18 处 | | |
+| I46 / 原生下拉替换第九批：迭代页挂接下拉 1 处；修字号档检查器两处盲区 | 完成待验收 / ZCode | 520b8461 / 干净 | 改用 FormSelect；check-control-box 修无单位 line-height 与按钮触发钮裁切测量，自证靶点同步；旧规则与白名单移除。余 17 处 | | |

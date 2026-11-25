@@ -21,6 +21,7 @@ import { ReqCheckbox } from '../components/boards/ReqCheckbox';
 import { RowDetailDrawer } from '../components/boards/RowDetailDrawer';
 import { BulkActionBar } from '../components/boards/BulkActionBar';
 import { FilterSelect } from '../components/ui/FilterSelect';
+import { FormSelect } from '../components/ui/FormSelect';
 import { BoardNotifications } from '../components/boards/BoardNotifications';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
 import ProjectModal from '../components/modals/ProjectModal';
@@ -1380,29 +1381,21 @@ export function Projects() {
           );
         })()}
         <div className="personal-views">
-          <select
-            data-testid="col-preset-select"
-            className="board-select"
-            aria-label={t('projects:colPresets.label')}
+          <FormSelect
+            testId="col-preset-select"
+            ariaLabel={t('projects:colPresets.label')}
             value={colPreset}
-            onChange={(e) => applyColPreset(e.target.value as ColPresetId)}
-          >
-            {COL_PRESET_IDS.map((p) => (
-              <option key={p} value={p}>{t(`projects:colPresets.${p}`)}</option>
-            ))}
-          </select>
-          <select
-            data-testid="personal-view-select"
-            className="board-select"
-            aria-label={t('projects:taskViews.myViews')}
+            onChange={(value) => applyColPreset(value as ColPresetId)}
+            options={COL_PRESET_IDS.map((p) => ({ value: p, label: t(`projects:colPresets.${p}`) }))}
+          />
+          <FormSelect
+            testId="personal-view-select"
+            ariaLabel={t('projects:taskViews.myViews')}
             value={appliedPersonalView}
-            onChange={(e) => restorePersonalView(e.target.value)}
-          >
-            <option value="">{t('projects:taskViews.myViews')}</option>
-            {personalViews.map((v) => (
-              <option key={v.name} value={v.name}>{v.name}</option>
-            ))}
-          </select>
+            onChange={restorePersonalView}
+            emptyLabel={t('projects:taskViews.myViews')}
+            options={personalViews.map((v) => ({ value: v.name, label: v.name }))}
+          />
           {namingView ? (
             <>
               <input

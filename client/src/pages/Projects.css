@@ -104,3 +104,11 @@
   margin-left: auto;
   white-space: nowrap;
 }
+
+/* 2026-11-26（I45）：工具栏的列预设/个人视图改自绘下拉——按原 .board-select 的宽度档收窄，
+   不随 SelectTrigger 的 w-full 撑满一行 */
+.personal-views .ui-select-trigger {
+  width: auto;
+  min-width: 120px;
+  max-width: 180px;
+}

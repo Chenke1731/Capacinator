@@ -28,6 +28,7 @@ export function FormSelect({
   id,
   describedBy,
   ariaRequired,
+  ariaLabel,
   className
 }: {
   value: string;
@@ -44,6 +45,8 @@ export function FormSelect({
   describedBy?: string;
   /** 必填语义（aria-required；提交校验仍由调用方负责） */
   ariaRequired?: boolean;
+  /** 无可见 label 时的可访问名（aria-label） */
+  ariaLabel?: string;
   className?: string;
 }) {
   return (
@@ -55,6 +58,7 @@ export function FormSelect({
       <SelectTrigger
         id={id}
         data-testid={testId}
+        aria-label={ariaLabel}
         aria-invalid={error || undefined}
         aria-describedby={describedBy}
         aria-required={ariaRequired || undefined}

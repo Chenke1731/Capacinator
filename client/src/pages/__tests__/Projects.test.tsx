@@ -1,6 +1,37 @@
 import React from 'react';
 import { render, screen, waitFor as rtlWaitFor, within, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+
+// I45：工具栏两个下拉改成自绘（Radix Select）——展开后按 data-value 点选
+async function pickSelectOption(testId: string, dataValue: string) {
+  const user = userEvent.setup();
+  const trigger = screen.getByTestId(testId);
+  trigger.focus();
+  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+  const option = await rtlWaitFor(() => {
+    const el = document.querySelector<HTMLElement>(`[role="option"][data-value="${dataValue}"]`);
+    if (!el) throw new Error(`option ${dataValue} not found`);
+    return el;
+  });
+  await user.click(option);
+  await rtlWaitFor(() => {
+    if (document.querySelector('[role="listbox"]')) throw new Error(`list stayed open after picking ${dataValue}`);
+  });
+}
+
+async function selectOptionValues(testId: string): Promise<string[]> {
+  const trigger = screen.getByTestId(testId);
+  trigger.focus();
+  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+  await rtlWaitFor(() => {
+    if (!document.querySelector('[role="option"]')) throw new Error('list not open');
+  });
+  const values = Array.from(document.querySelectorAll('[role="option"]')).map(
+    (el) => el.getAttribute('data-value') ?? ''
+  );
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+  return values;
+}
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Projects } from '../Projects';
 
@@ -1996,17 +2027,18 @@ describe('Task views (U15)', () => {
     fireEvent.click(screen.getByTestId('personal-view-save'));
     fireEvent.change(screen.getByTestId('personal-view-name'), { target: { value: 'my-queue' } });
     fireEvent.click(screen.getByTestId('personal-view-confirm'));
-    await waitFor(() => {
-      const sel = screen.getByTestId('personal-view-select') as HTMLSelectElement;
-      expect([...sel.options].some((o) => o.value === 'my-queue')).toBe(true);
+    await rtlWaitFor(async () => {
+      expect(await selectOptionValues('personal-view-select')).toContain('my-queue');
     });
 
     // 打散上下文
     fireEvent.click(screen.getByTestId('reset-filters'));
     await waitFor(() => expect(screen.getByText('Rat SR')).toBeInTheDocument());
 
-    // 恢复 my-queue(回放任务视图+筛选,lifecycle 键换再等一轮内容)
-    fireEvent.change(screen.getByTestId('personal-view-select'), { target: { value: 'my-queue' } });
+    // 恢复 my-queue：同值再选不会触发 onChange（原生下拉在真实浏览器里同样如此——旧用例
+    // 用合成 change 绕过了这一层），先清回占位再选回，走真实用户能做的路径
+    await pickSelectOption('personal-view-select', '');
+    await pickSelectOption('personal-view-select', 'my-queue');
     await waitFor(() => expect(screen.getByText('Backfill SR')).toBeInTheDocument());
     await waitFor(() => expect(screen.queryByText('Rat SR')).not.toBeInTheDocument());
     // 筛选框全文里还有撑宽度的隐藏候选文字，当前值只看这一格
@@ -2014,9 +2046,8 @@ describe('Task views (U15)', () => {
 
     // 删除
     fireEvent.click(screen.getByTestId('personal-view-delete'));
-    await waitFor(() => {
-      const sel = screen.getByTestId('personal-view-select') as HTMLSelectElement;
-      expect([...sel.options].some((o) => o.value === 'my-queue')).toBe(false);
+    await rtlWaitFor(async () => {
+      expect(await selectOptionValues('personal-view-select')).not.toContain('my-queue');
     });
   });
 
@@ -2025,8 +2056,7 @@ describe('Task views (U15)', () => {
       JSON.stringify([{ name: 'shared', taskView: 'hasConflict', filters: {} }]));
     renderBoard(); // 测试环境无 UserProvider → currentUser null → default 键
     await waitFor(() => expect(screen.getByText('Clean SR')).toBeInTheDocument());
-    const sel = screen.getByTestId('personal-view-select') as HTMLSelectElement;
-    expect([...sel.options].some((o) => o.value === 'shared')).toBe(false);
+    expect(await selectOptionValues('personal-view-select')).not.toContain('shared');
   });
 });
 
@@ -2099,8 +2129,7 @@ describe('Column presets & row detail (U16)', () => {
     kloc: 'KLOC', effort: 'Effort (PM)', se: 'SE', mde: 'MDE',
     version: 'Version', release: 'Release', iter: 'Iteration', priority: 'Priority', primary: 'Lead dev'
   };
-  const setPreset = (v: string) =>
-    fireEvent.change(screen.getByTestId('col-preset-select'), { target: { value: v } });
+  const setPreset = async (v: string) => pickSelectOption('col-preset-select', v);
 
   const headText = () => document.querySelector('.requirements-thead')?.textContent ?? '';
 
@@ -2115,7 +2144,7 @@ describe('Column presets & row detail (U16)', () => {
   test('评估预设: 藏 组件/迭代/实名(+紧凑档编号/交付),名称与状态受保护', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
-    setPreset('estimate');
+    await setPreset('estimate');
     await waitFor(() => expect(headText()).not.toContain('Component'));
     // 预设集(1700 全列档∪空集): component/iter/primary 藏
     expect(headText()).not.toContain('Lead dev');
@@ -2136,7 +2165,7 @@ describe('Column presets & row detail (U16)', () => {
   test('配人预设: 藏 编号/组件/版本/RP/迭代(+档位),SE/MDE/实名投入保留', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
-    setPreset('staffing');
+    await setPreset('staffing');
     await waitFor(() => expect(headText()).not.toContain('Version'));
     expect(headText()).not.toContain('Req. No.');
     expect(headText()).not.toContain('Release');
@@ -2151,7 +2180,7 @@ describe('Column presets & row detail (U16)', () => {
   test('交付预设: 藏 编号/组件/规模/人力/SE/MDE,版本/RP/迭代保留', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
-    setPreset('delivery');
+    await setPreset('delivery');
     await waitFor(() => expect(headText()).not.toContain('KLOC'));
     expect(headText()).not.toContain('Effort (PM)');
     expect(headText()).not.toContain('SE');
@@ -2166,11 +2195,11 @@ describe('Column presets & row detail (U16)', () => {
   test('预设持久化 + 恢复默认', async () => {
     renderBoard();
     await waitFor(() => expect(screen.getByText('U16 Feature SR')).toBeInTheDocument());
-    setPreset('estimate');
+    await setPreset('estimate');
     await waitFor(() => expect(headText()).not.toContain('Component'));
     expect(window.localStorage.getItem('req-col-preset-v1')).toBe('"estimate"');
 
-    setPreset('default');
+    await setPreset('default');
     await waitFor(() => expect(headText()).toContain('Component'));
     expect(window.localStorage.getItem('req-col-preset-v1')).toBe('"default"');
   });
@@ -2236,7 +2265,7 @@ describe('Column presets & row detail (U16)', () => {
     expect(menu.getAllByTestId(/^col-toggle-/)).toHaveLength(11);
     await closeMenus();
 
-    setPreset('estimate');
+    await setPreset('estimate');
     await waitFor(() => expect(headText()).not.toContain('Component'));
     menu = await openColumnMenu();
     menu.getAllByTestId(/^col-toggle-/).forEach((item) => expect(item).toHaveAttribute('data-disabled'));
@@ -2270,9 +2299,8 @@ describe('Column presets & row detail (U16)', () => {
     fireEvent.click(screen.getByTestId('personal-view-save'));
     fireEvent.change(screen.getByTestId('personal-view-name'), { target: { value: 'no-release' } });
     fireEvent.click(screen.getByTestId('personal-view-confirm'));
-    await waitFor(() => {
-      const sel = screen.getByTestId('personal-view-select') as HTMLSelectElement;
-      expect([...sel.options].some((o) => o.value === 'no-release')).toBe(true);
+    await rtlWaitFor(async () => {
+      expect(await selectOptionValues('personal-view-select')).toContain('no-release');
     });
 
     // 把列勾回来,再恢复视图: 视图记住的是"藏了交付计划"
@@ -2281,7 +2309,9 @@ describe('Column presets & row detail (U16)', () => {
     await waitFor(() => expect(headText()).toContain('Release'));
     await closeMenus();
 
-    fireEvent.change(screen.getByTestId('personal-view-select'), { target: { value: 'no-release' } });
+    // 同值再选不会触发 onChange：先清回占位再选回（真实用户路径）
+    await pickSelectOption('personal-view-select', '');
+    await pickSelectOption('personal-view-select', 'no-release');
     await waitFor(() => expect(headText()).not.toContain('Release'));
     expect(storedHidden()).toEqual(['release']);
   });

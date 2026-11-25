@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api-client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../components/ui/dialog';
+import { FormSelect } from '../components/ui/FormSelect';
+import { FilterSelect } from '../components/ui/FilterSelect';
 import { queryKeys } from '../lib/queryKeys';
 import { useBookmarkableTabs } from '../hooks/useBookmarkableTabs';
 import { useConfirmDialog } from '../hooks/useConfirmDialog';
@@ -136,6 +138,8 @@ export default function Availability() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // 下拉改成自绘后不再有原生 required；人员是必填项（类型总有值）
+    if (!formData.person_id) return;
     if (editingId) {
       updateMutation.mutate({ id: editingId, data: formData } as never);
     } else {
@@ -360,16 +364,14 @@ export default function Availability() {
       <div className="filter-section">
         <div className="filter-group">
           <label>{t('people:availability.person')}</label>
-          <select
+          <FilterSelect
+            testId="availability-person-filter"
+            label={t('people:availability.person')}
             value={selectedPerson}
-            onChange={(e) => setSelectedPerson(e.target.value)}
-            className="form-select"
-          >
-            <option value="">{t('people:availability.allPeople')}</option>
-            {people?.map(person => (
-              <option key={person.id} value={person.id}>{person.name}</option>
-            ))}
-          </select>
+            onChange={setSelectedPerson}
+            options={(people ?? []).map(person => ({ value: person.id, label: person.name }))}
+            allText={t('people:availability.allPeople')}
+          />
         </div>
       </div>
 
@@ -396,32 +398,28 @@ export default function Availability() {
             <div className="form-grid">
               <div className="form-group">
                 <label className="form-label">{t('people:availability.person')}</label>
-                <select
+                <FormSelect
+                  testId="availability-person-select"
                   value={formData.person_id}
-                  onChange={(e) => setFormData({...formData, person_id: e.target.value})}
-                  className="form-select"
-                  required
-                >
-                  <option value="">{t('people:availability.selectPerson')}</option>
-                  {people?.map(person => (
-                    <option key={person.id} value={person.id}>{person.name}</option>
-                  ))}
-                </select>
+                  onChange={(value) => setFormData({...formData, person_id: value})}
+                  emptyLabel={t('people:availability.selectPerson')}
+                  options={(people ?? []).map(person => ({ value: person.id, label: person.name }))}
+                />
               </div>
               <div className="form-group">
                 <label className="form-label">{t('people:columns.type')}</label>
-                <select
+                <FormSelect
+                  testId="availability-type-select"
                   value={formData.override_type}
-                  onChange={(e) => setFormData({...formData, override_type: e.target.value as any})}
-                  className="form-select"
-                  required
-                >
-                  <option value="vacation">{t('people:availability.overrideType.vacation')}</option>
-                  <option value="training">{t('people:availability.overrideType.training')}</option>
-                  <option value="partial">{t('people:availability.overrideType.partial')}</option>
-                  <option value="medical">{t('people:availability.overrideType.medical')}</option>
-                  <option value="other">{t('people:availability.overrideType.other')}</option>
-                </select>
+                  onChange={(value) => setFormData({...formData, override_type: value as OverrideForm['override_type']})}
+                  options={[
+                    { value: 'vacation', label: t('people:availability.overrideType.vacation') },
+                    { value: 'training', label: t('people:availability.overrideType.training') },
+                    { value: 'partial', label: t('people:availability.overrideType.partial') },
+                    { value: 'medical', label: t('people:availability.overrideType.medical') },
+                    { value: 'other', label: t('people:availability.overrideType.other') }
+                  ]}
+                />
               </div>
               <div className="form-group">
                 <label className="form-label">{t('common:startDate')}</label>
@@ -466,7 +464,12 @@ export default function Availability() {
               </div>
             </div>
             <DialogFooter className="mt-2 gap-2">
-              <button type="submit" className="dialog-primary-btn">
+              <button
+                type="submit"
+                className="dialog-primary-btn"
+                disabled={!formData.person_id}
+                title={!formData.person_id ? t('people:availability.selectPerson') : undefined}
+              >
                 {editingId ? t('common:update') : t('common:create')}
               </button>
               <button

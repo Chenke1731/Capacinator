@@ -1,4 +1,5 @@
 import { toISODateString } from '../utils/dateUtils';
+import { FormSelect } from '../components/ui/FormSelect';
 import { isImeComposing } from '../lib/ime';
 import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
@@ -1145,17 +1146,18 @@ export default function PersonDetails() {
                     <div className="form-row">
                       <div className="form-group">
                         <label>{t('people:columns.type')}</label>
-                        <select
-                          value={newTimeOffData?.override_type || ''}
-                          onChange={(e) => setNewTimeOffData({ ...newTimeOffData, override_type: e.target.value })}
-                          className="form-select"
-                        >
-                          <option value="vacation">{t('people:availability.overrideType.vacation')}</option>
-                          <option value="sick">{t('people:availability.overrideType.sick')}</option>
-                          <option value="training">{t('people:availability.overrideType.training')}</option>
-                          <option value="conference">{t('people:availability.overrideType.conference')}</option>
-                          <option value="other">{t('people:availability.overrideType.other')}</option>
-                        </select>
+                        <FormSelect
+                          testId="time-off-type-select"
+                          value={newTimeOffData?.override_type || 'vacation'}
+                          onChange={(value) => setNewTimeOffData({ ...newTimeOffData, override_type: value })}
+                          options={[
+                            { value: 'vacation', label: t('people:availability.overrideType.vacation') },
+                            { value: 'sick', label: t('people:availability.overrideType.sick') },
+                            { value: 'training', label: t('people:availability.overrideType.training') },
+                            { value: 'conference', label: t('people:availability.overrideType.conference') },
+                            { value: 'other', label: t('people:availability.overrideType.other') }
+                          ]}
+                        />
                       </div>
                       <div className="form-group">
                         <label>{t('people:details.availabilityPercent')}</label>

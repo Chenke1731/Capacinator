@@ -12,6 +12,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { getLocale } from '../i18n';
 import { useBookmarkableTabs } from '../hooks/useBookmarkableTabs';
 import { UnifiedTabComponent } from '../components/ui/UnifiedTabComponent';
+import { FormSelect } from '../components/ui/FormSelect';
 import { GitHubConnectionManager } from '../components/GitHubConnectionManager';
 
 interface SystemSettings {
@@ -218,17 +219,15 @@ export default function Settings() {
           
           <div className="setting-item">
             <label>{t('settings:system.fiscalYearStartMonth')}</label>
-            <select
-              value={systemSettings.fiscalYearStartMonth}
-              onChange={(e) => setSystemSettings({...systemSettings, fiscalYearStartMonth: parseInt(e.target.value, 10)})}
-              className="form-select"
-            >
-              {Array.from({ length: 12 }, (_, index) =>
-                new Date(2024, index, 1).toLocaleDateString(getLocale(), { month: 'long' })
-              ).map((month, index) => (
-                <option key={index} value={index + 1}>{month}</option>
-              ))}
-            </select>
+            <FormSelect
+              testId="fiscal-year-start-select"
+              value={String(systemSettings.fiscalYearStartMonth)}
+              onChange={(value) => setSystemSettings({...systemSettings, fiscalYearStartMonth: parseInt(value, 10)})}
+              options={Array.from({ length: 12 }, (_, index) => ({
+                value: String(index + 1),
+                label: new Date(2024, index, 1).toLocaleDateString(getLocale(), { month: 'long' })
+              }))}
+            />
           </div>
         </div>
 
@@ -373,28 +372,30 @@ export default function Settings() {
           <div className="form-grid two-column">
             <div className="setting-item">
               <label>{t('settings:import.defaultProjectPriority')}</label>
-              <select
-                value={importSettings.defaultProjectPriority}
-                onChange={(e) => setImportSettings({...importSettings, defaultProjectPriority: parseInt(e.target.value, 10)})}
-                className="form-select"
-              >
-                <option value={1}>{t('settings:import.priorityHigh')}</option>
-                <option value={2}>{t('settings:import.priorityMedium')}</option>
-                <option value={3}>{t('settings:import.priorityLow')}</option>
-              </select>
+              <FormSelect
+                testId="default-priority-select"
+                value={String(importSettings.defaultProjectPriority)}
+                onChange={(value) => setImportSettings({...importSettings, defaultProjectPriority: parseInt(value, 10)})}
+                options={[
+                  { value: '1', label: t('settings:import.priorityHigh') },
+                  { value: '2', label: t('settings:import.priorityMedium') },
+                  { value: '3', label: t('settings:import.priorityLow') }
+                ]}
+              />
             </div>
 
             <div className="setting-item">
               <label>{t('settings:import.dateFormat')}</label>
-              <select
+              <FormSelect
+                testId="date-format-select"
                 value={importSettings.dateFormat}
-                onChange={(e) => setImportSettings({...importSettings, dateFormat: e.target.value})}
-                className="form-select"
-              >
-                <option value="MM/DD/YYYY">{t('settings:import.dateFormatUS')}</option>
-                <option value="DD/MM/YYYY">{t('settings:import.dateFormatUK')}</option>
-                <option value="YYYY-MM-DD">{t('settings:import.dateFormatISO')}</option>
-              </select>
+                onChange={(value) => setImportSettings({...importSettings, dateFormat: value})}
+                options={[
+                  { value: 'MM/DD/YYYY', label: t('settings:import.dateFormatUS') },
+                  { value: 'DD/MM/YYYY', label: t('settings:import.dateFormatUK') },
+                  { value: 'YYYY-MM-DD', label: t('settings:import.dateFormatISO') }
+                ]}
+              />
             </div>
           </div>
           <div className="settings-alert info">

@@ -815,6 +815,23 @@ input[type="checkbox"] {
   color: var(--text-secondary);
 }
 
+/* 2026-11-26（I39 续）：可用性筛选栏的人员下拉（FilterSelect）与同排输入框同一个盒。
+   触发框默认透明、箭头是背景图——底色无法解析（对比度检查会报 unknown-background），
+   白底与输入框一致；hover 用不透明的 --bg-secondary。 */
+.filter-section .filter-group .board-filter-trigger {
+  width: 100%;
+  max-width: none;
+  height: var(--input-min-height, 2.5rem);
+  min-height: var(--input-min-height, 2.5rem);
+  font-size: 0.875rem;
+  padding: 0 25px 0 0.75rem;
+  background-color: var(--bg-primary);
+}
+
+.filter-section .filter-group .board-filter-trigger:hover {
+  background-color: var(--bg-secondary);
+}
+
 /* Loading State */
 .loading {
   display: flex;

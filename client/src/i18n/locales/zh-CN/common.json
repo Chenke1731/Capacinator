@@ -91,6 +91,7 @@
   "allocation": "分配比例",
   "date": "日期",
   "filterAll": "全部{{label}}",
+  "resetFilters": "重置筛选",
   "expand": "展开",
   "collapse": "折叠",
   "previousMonth": "上个月",

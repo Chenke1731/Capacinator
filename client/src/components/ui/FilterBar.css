@@ -16,9 +16,25 @@
 .filter-bar .form-control,
 .filter-bar .form-select,
 .filter-bar .search-input,
+.filter-bar .board-filter-trigger,
 .filter-bar .btn {
   height: var(--input-min-height, 2.5rem);
   min-height: var(--input-min-height, 2.5rem);
+}
+
+/* 2026-11-26（I37 续）：筛选栏的按钮式下拉铺满筛选格、与同排输入框同字号同一底色。
+   触发框默认透明、箭头是背景图——底色无法解析（对比度检查会报 unknown-background），
+   白底与输入框一致；hover 用不透明的 --bg-secondary，保留原语"边框 + 底色"两段反馈。 */
+.filter-bar .board-filter-trigger {
+  width: 100%;
+  max-width: none;
+  font-size: 0.875rem;
+  padding: 0 25px 0 0.75rem;
+  background-color: var(--bg-primary);
+}
+
+.filter-bar .board-filter-trigger:hover {
+  background-color: var(--bg-secondary);
 }
 
 .filter-bar-content {

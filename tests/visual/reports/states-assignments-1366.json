@@ -78,9 +78,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -102,9 +102,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -126,9 +126,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -150,9 +150,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1087,8 +1087,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -1171,9 +1171,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1195,9 +1195,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1219,9 +1219,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1243,9 +1243,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2180,8 +2180,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -2263,9 +2263,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2287,9 +2287,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2311,9 +2311,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2335,9 +2335,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3272,8 +3272,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3355,9 +3355,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3379,9 +3379,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3403,9 +3403,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3427,9 +3427,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -4364,8 +4364,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -4447,17 +4447,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(255, 255, 255)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            249,
+            250,
+            251
           ],
-          "contrast": 17.73971700407407,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -4471,9 +4471,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -4495,9 +4495,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -4519,9 +4519,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5456,8 +5456,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -5539,9 +5539,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5563,9 +5563,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5587,9 +5587,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5611,9 +5611,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6548,8 +6548,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -6631,9 +6631,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6655,9 +6655,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6679,9 +6679,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6703,9 +6703,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -7640,8 +7640,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -7723,9 +7723,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -7747,9 +7747,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -7771,9 +7771,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -7795,9 +7795,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8732,8 +8732,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -8815,9 +8815,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8839,9 +8839,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8863,9 +8863,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8887,9 +8887,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -9824,8 +9824,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -9907,9 +9907,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -9931,9 +9931,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -9955,9 +9955,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -9979,9 +9979,9 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -10916,8 +10916,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -10999,17 +10999,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -11023,17 +11023,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -11047,17 +11047,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -11071,17 +11071,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -12008,8 +12008,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "staticGaps": [],
       "axe": [],
@@ -12092,17 +12092,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -12116,17 +12116,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -12140,17 +12140,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -12164,17 +12164,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -13101,8 +13101,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -13184,17 +13184,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -13208,17 +13208,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -13232,17 +13232,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -13256,17 +13256,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -14193,8 +14193,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -14276,17 +14276,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -14300,17 +14300,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -14324,17 +14324,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -14348,17 +14348,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -15285,8 +15285,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -15368,9 +15368,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
@@ -15392,17 +15392,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -15416,17 +15416,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -15440,17 +15440,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -16377,8 +16377,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -16460,17 +16460,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -16484,17 +16484,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -16508,17 +16508,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -16532,17 +16532,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -17469,8 +17469,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -17552,17 +17552,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -17576,17 +17576,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -17600,17 +17600,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -17624,17 +17624,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -18561,8 +18561,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -18644,17 +18644,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -18668,17 +18668,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -18692,17 +18692,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -18716,17 +18716,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -19653,8 +19653,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -19736,17 +19736,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -19760,17 +19760,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -19784,17 +19784,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -19808,17 +19808,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -20745,8 +20745,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -20828,17 +20828,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部项目问题单支持项目事务客户门户改版移动端改版门户首页改版",
+          "selector": "[data-testid=\"project_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "项目问题单支持项目事务客户门户改版移动端改版门户首页改版数据",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -20852,17 +20852,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前",
+          "selector": "[data-testid=\"person_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员陈主管沈设计韩架构王开发李后端张前端赵全栈钱后端孙前端周",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -20876,17 +20876,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "角色MDESE交付管理开发测试角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -20900,17 +20900,17 @@
           "offsetLeft": 824.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部日期范围当前即将开始已结束本月下月",
+          "selector": "[data-testid=\"date_range-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "日期范围当前即将开始已结束本月下月日期范围",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 1018,
@@ -21837,8 +21837,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 1218,
-      "signature": "61|280|2002127729",
+      "domNodes": 1223,
+      "signature": "65|290|245374217",
       "scope": "main",
       "axe": [],
       "newIssues": []

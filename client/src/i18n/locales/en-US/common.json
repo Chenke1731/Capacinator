@@ -91,6 +91,7 @@
   "allocation": "Allocation",
   "date": "Date",
   "filterAll": "All {{label}}",
+  "resetFilters": "Reset Filters",
   "expand": "Expand",
   "collapse": "Collapse",
   "previousMonth": "Previous month",

@@ -6,9 +6,9 @@
       "state": "default",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -30,9 +30,9 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -151,8 +151,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "staticGaps": [],
       "axe": [],
@@ -163,17 +163,17 @@
       "state": "hover-0",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(255, 255, 255)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            249,
+            250,
+            251
           ],
-          "contrast": 17.73971700407407,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -187,9 +187,9 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -308,8 +308,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -319,9 +319,9 @@
       "state": "hover-1",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -343,9 +343,9 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -464,8 +464,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -475,9 +475,9 @@
       "state": "hover-2",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -499,9 +499,9 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -620,8 +620,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -631,9 +631,9 @@
       "state": "keyboard-focus",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -655,9 +655,9 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -776,8 +776,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -787,17 +787,17 @@
       "state": "default",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -811,17 +811,17 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -932,8 +932,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "staticGaps": [],
       "axe": [],
@@ -944,9 +944,9 @@
       "state": "hover-0",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
@@ -968,17 +968,17 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1089,8 +1089,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -1100,17 +1100,17 @@
       "state": "hover-1",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1124,17 +1124,17 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1245,8 +1245,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -1256,17 +1256,17 @@
       "state": "hover-2",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1280,17 +1280,17 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1401,8 +1401,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []
@@ -1412,17 +1412,17 @@
       "state": "keyboard-focus",
       "rows": [
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部数据表全部数据表人员项目角色分配资源",
+          "selector": "[data-testid=\"tableName-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "数据表人员项目角色分配资源数据表",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1436,17 +1436,17 @@
           "offsetLeft": 74
         },
         {
-          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部操作全部操作创建更新删除",
+          "selector": "[data-testid=\"action-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "操作创建更新删除操作",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 288.5,
@@ -1557,8 +1557,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 394,
-      "signature": "50|308|335815422",
+      "domNodes": 395,
+      "signature": "52|313|1057107609",
       "scope": ".page-container",
       "axe": [],
       "newIssues": []

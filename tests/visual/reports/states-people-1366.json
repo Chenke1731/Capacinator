@@ -198,9 +198,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -222,9 +222,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -246,9 +246,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1111,8 +1111,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "staticGaps": [
         {
@@ -1331,9 +1331,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1355,9 +1355,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -1379,9 +1379,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2244,8 +2244,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -2447,9 +2447,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2471,9 +2471,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -2495,9 +2495,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3360,8 +3360,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -3563,9 +3563,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3587,9 +3587,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -3611,9 +3611,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -4476,8 +4476,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -4679,9 +4679,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -4703,9 +4703,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -4727,9 +4727,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5592,8 +5592,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -5795,9 +5795,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5819,9 +5819,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -5843,9 +5843,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6708,8 +6708,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -6911,9 +6911,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6935,9 +6935,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -6959,9 +6959,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -7824,8 +7824,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -8027,9 +8027,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8051,9 +8051,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8075,9 +8075,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -8940,8 +8940,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -9143,17 +9143,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
-          "background": "rgb(255, 255, 255)",
+          "background": "rgb(249, 250, 251)",
           "effectiveBackground": [
-            255,
-            255,
-            255
+            249,
+            250,
+            251
           ],
-          "contrast": 17.73971700407407,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -9167,9 +9167,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -9191,9 +9191,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -10056,8 +10056,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -10259,9 +10259,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -10283,9 +10283,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -10307,9 +10307,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -11172,8 +11172,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -11375,9 +11375,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -11399,9 +11399,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -11423,9 +11423,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -12288,8 +12288,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -12491,9 +12491,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -12515,9 +12515,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -12539,9 +12539,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -13404,8 +13404,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -13607,9 +13607,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -13631,9 +13631,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -13655,9 +13655,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -14520,8 +14520,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -14723,9 +14723,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -14747,9 +14747,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -14771,9 +14771,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -15636,8 +15636,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -15839,9 +15839,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -15863,9 +15863,9 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -15887,9 +15887,9 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -16752,8 +16752,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -16955,17 +16955,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -16979,17 +16979,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -17003,17 +17003,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -17868,8 +17868,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "staticGaps": [
         {
@@ -18088,17 +18088,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -18112,17 +18112,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -18136,17 +18136,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -19001,8 +19001,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -19204,17 +19204,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -19228,17 +19228,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -19252,17 +19252,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -20117,8 +20117,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -20320,17 +20320,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -20344,17 +20344,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -20368,17 +20368,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -21233,8 +21233,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -21436,17 +21436,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -21460,17 +21460,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -21484,17 +21484,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -22349,8 +22349,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -22552,17 +22552,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -22576,17 +22576,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -22600,17 +22600,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -23465,8 +23465,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -23668,17 +23668,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -23692,17 +23692,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -23716,17 +23716,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -24581,8 +24581,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -24784,17 +24784,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -24808,17 +24808,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -24832,17 +24832,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -25697,8 +25697,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -25900,9 +25900,9 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
           "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
@@ -25924,17 +25924,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -25948,17 +25948,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -26813,8 +26813,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -27016,17 +27016,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -27040,17 +27040,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -27064,17 +27064,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -27929,8 +27929,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -28132,17 +28132,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -28156,17 +28156,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -28180,17 +28180,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -29045,8 +29045,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -29248,17 +29248,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -29272,17 +29272,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -29296,17 +29296,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -30161,8 +30161,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -30364,17 +30364,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -30388,17 +30388,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -30412,17 +30412,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -31277,8 +31277,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -31480,17 +31480,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -31504,17 +31504,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -31528,17 +31528,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -32393,8 +32393,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []
@@ -32596,17 +32596,17 @@
           "offsetLeft": 49
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部主要角色MDESE交付管理开发测试",
+          "selector": "[data-testid=\"primary_role_id-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "主要角色MDESE交付管理开发测试主要角色",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -32620,17 +32620,17 @@
           "offsetLeft": 307.5
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部人员类型正式员工合同工顾问",
+          "selector": "[data-testid=\"worker_type-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "人员类型正式员工合同工顾问人员类型",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -32644,17 +32644,17 @@
           "offsetLeft": 566
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > select:nth-of-type(1)",
-          "family": "form-control form-select|",
-          "text": "全部地点总部",
+          "selector": "[data-testid=\"location-filter\"]",
+          "family": "board-select board-filter-trigger|closed",
+          "text": "地点总部地点",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(31, 41, 55)",
+          "background": "rgb(17, 24, 39)",
           "effectiveBackground": [
-            31,
-            41,
-            55
+            17,
+            24,
+            39
           ],
-          "contrast": 14.046656202460271,
+          "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
           "width": 242.5,
@@ -33509,8 +33509,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 793,
-      "signature": "90|426|3812456794",
+      "domNodes": 797,
+      "signature": "93|436|2791268571",
       "scope": "main",
       "axe": [],
       "newIssues": []

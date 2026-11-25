@@ -12,6 +12,7 @@
  * 关闭/ESC/取消丢弃临时勾选，不清空 draftStore。
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FormSelect } from '../ui/FormSelect';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, RefreshCw, Search, X } from 'lucide-react';
@@ -504,17 +505,19 @@ export function TaskSelectionDialog(props: TaskSelectionDialogProps) {
           </form>
           <label className="pw-dialog-scope">
             <span>{t('assignments:workload.picker.scopeLabel')}</span>
-            <select
+            <FormSelect
+              testId="pw-task-scope"
+              ariaLabel={t('assignments:workload.picker.scopeLabel')}
               value={scope}
-              aria-label={t('assignments:workload.picker.scopeLabel')}
-              onChange={(event) => {
-                setScope(event.target.value as 'demand' | 'all');
+              onChange={(value) => {
+                setScope(value as 'demand' | 'all');
                 setPage(1);
               }}
-            >
-              <option value="demand">{t('assignments:workload.picker.scopeDemand')}</option>
-              <option value="all">{t('assignments:workload.picker.scopeAll')}</option>
-            </select>
+              options={[
+                { value: 'demand', label: t('assignments:workload.picker.scopeDemand') },
+                { value: 'all', label: t('assignments:workload.picker.scopeAll') }
+              ]}
+            />
           </label>
         </div>
 

@@ -9,6 +9,7 @@ import { asList } from '@/lib/apiPayload';
 import { useLifecycleTransition } from './useLifecycleTransition';
 import { stateLabelKey } from './LifecycleBanner';
 import { LifecycleStateList } from './LifecycleStateList';
+import { FormSelect } from '../ui/FormSelect';
 
 /**
  * LifecycleCellControls — 列表页就地推进生命周期 (2026-09-21 用户裁决:
@@ -59,13 +60,21 @@ export function LifecycleCellControls({ project }: { project: any }) {
   // Close on outside pointer-down / Escape
   useEffect(() => {
     if (!mode) return;
+    // 角色下拉（FormSelect）的内容 portal 到 body：焦点/点击/滚动落在它上面
+    // 不算离开本弹层——否则下拉一打开就被当成"焦点出去了"直接关掉整个弹层
+    const isOwnUi = (target: EventTarget | null) => {
+      if (!(target instanceof Node)) return false;
+      if (popRef.current?.contains(target) || anchorRef.current?.contains(target)) return true;
+      return target instanceof Element && !!target.closest('[role="listbox"]');
+    };
     const onDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (popRef.current?.contains(target) || anchorRef.current?.contains(target)) return;
+      if (isOwnUi(e.target)) return;
       closePopover();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
+      // 下拉展开时 ESC 先收起下拉（它自己处理），不连带关闭弹层
+      if (e.target instanceof Element && e.target.closest('[role="listbox"]')) return;
       closePopover();
       // 焦点归还徽章: 弹层里的菜单项随弹层卸载,不还焦点,焦点就掉到页面顶上
       badgeRef.current?.focus();
@@ -73,7 +82,7 @@ export function LifecycleCellControls({ project }: { project: any }) {
     // 滚动即关: 位置只在打开那一刻算一次(见下),表格一滚弹层就留在原地、对不上所在的行——
     // 与单元格气泡(useCellPopover)同一口径。弹层自己的内部滚动不算。
     const onScroll = (e: Event) => {
-      if (popRef.current?.contains(e.target as Node)) return;
+      if (isOwnUi(e.target)) return;
       closePopover();
     };
     document.addEventListener('mousedown', onDown);
@@ -195,9 +204,13 @@ export function LifecycleCellControls({ project }: { project: any }) {
           style={{ top: pos.top, left: pos.left }}
           onBlur={(e) => {
             // 焦点走到弹层和徽章之外(如 Tab 离开)就关。焦点掉到页面上(点了不可聚焦的地方)
-            // 不在这里处理——那由上面的外点处理,免得弹层内容切换时自己把自己关掉
-            const next = e.relatedTarget as Node | null;
-            if (next && !popRef.current?.contains(next) && !anchorRef.current?.contains(next)) closePopover();
+            // 不在这里处理——那由上面的外点处理,免得弹层内容切换时自己把自己关掉。
+            // 角色下拉的内容 portal 到 body：焦点进下拉不算离开（同上面的 isOwnUi 口径）
+            const next = e.relatedTarget as Element | null;
+            if (!next) return;
+            if (popRef.current?.contains(next) || anchorRef.current?.contains(next)) return;
+            if (next.closest('[role="listbox"]')) return;
+            closePopover();
           }}
         >
           {/* ---- schedule form (待排序 → 已排序: 顺带填人数占位) ---- */}
@@ -207,12 +220,13 @@ export function LifecycleCellControls({ project }: { project: any }) {
               <div className="lc-popover-form">
                 <label>
                   {t('projects:lifecycle.scheduleForm.role')}
-                  <select value={poolForm.role_id} onChange={(e) => setPoolForm({ ...poolForm, role_id: e.target.value })}>
-                    <option value="">{t('projects:staffing.selectRole')}</option>
-                    {roleList.map((r: { id: string; name: string }) => (
-                      <option key={r.id} value={r.id}>{r.name}</option>
-                    ))}
-                  </select>
+                  <FormSelect
+                    testId="lc-popover-role-select"
+                    value={poolForm.role_id}
+                    onChange={(value) => setPoolForm({ ...poolForm, role_id: value })}
+                    emptyLabel={t('projects:staffing.selectRole')}
+                    options={roleList.map((r: { id: string; name: string }) => ({ value: r.id, label: r.name }))}
+                  />
                 </label>
                 <label>
                   {t('projects:lifecycle.scheduleForm.headcount')}

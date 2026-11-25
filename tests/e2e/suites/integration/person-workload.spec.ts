@@ -119,7 +119,9 @@ test.describe('Person workbench v2 (dialog selection → ghost → commit)', () 
     expect(overflowInDialog.scrollWidth).toBeLessThanOrEqual(overflowInDialog.innerWidth + 1);
 
     // 选中本用例自己的两个叶子项目（按 task id 精确勾选，不依赖首屏排序）
-    await dialog.getByLabel('Task scope').selectOption('all');
+    // 自绘下拉（I47）：展开后按 data-value 选
+    await dialog.getByLabel('Task scope').click();
+    await authenticatedPage.locator('[role="option"][data-value="all"]').click();
     const search = dialog.locator('input[type="search"]');
     await search.fill(ownedTag);
     await search.press('Enter');
@@ -128,7 +130,8 @@ test.describe('Person workbench v2 (dialog selection → ghost → commit)', () 
     await taskACheckbox.check();
     await dialog.getByTestId(`pw-select-task-${ownedTaskB.id}`).check();
 
-    // 统一 fixed 日期，保证草稿可提交
+    // 统一 fixed 日期，保证草稿可提交（此处仍是 SelectionComposer 的原生下拉，
+    // 随工作负荷簇批次一并改自绘；届时同步改这里）
     await dialog.getByLabel('Unified date mode').selectOption('fixed');
     const now = Date.now();
     const iso = (offsetDays: number) => new Date(now + offsetDays * 86400000).toISOString().slice(0, 10);

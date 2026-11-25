@@ -3759,3 +3759,37 @@ body.req-col-dragging * {
 /* Priority remains identifiable when the generic hovered item also matches. */
 .cell-pop-item:hover .req-pri.req-pri--1 { color: var(--status-danger-text); }
 .cell-pop-item:hover .req-pri.req-pri--2 { color: var(--priority-warning-hover); }
+
+/* 2026-11-26（I47）：生命周期两处角色下拉开成自绘（FormSelect）——沿用各自紧凑表单盒
+   （字体/内边距与同格 input 一致；高度 auto，不钉 px，随字号缩放） */
+.lifecycle-expand-form .ui-select-trigger.ui-select-trigger {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 5px 0.75rem 5px 8px;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  background-color: transparent;
+  line-height: normal;
+}
+
+.lifecycle-expand-form .ui-select-trigger.ui-select-trigger > svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.lc-popover-form .ui-select-trigger.ui-select-trigger {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 5px 0.75rem 5px 8px;
+  font-size: 0.875rem;
+  border-radius: 4px;
+  background-color: transparent;
+  line-height: normal;
+}
+
+.lc-popover-form .ui-select-trigger.ui-select-trigger > svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}

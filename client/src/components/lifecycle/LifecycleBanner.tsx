@@ -7,6 +7,7 @@ import { api } from '../../lib/api-client';
 import { asList } from '@/lib/apiPayload';
 import { LifecycleStateList } from './LifecycleStateList';
 import { queryKeys } from '../../lib/queryKeys';
+import { FormSelect } from '../ui/FormSelect';
 
 /**
  * LifecycleBanner — 事项生命周期步进条 (2026-09-21 契约).
@@ -353,14 +354,12 @@ export function LifecycleBanner({ project }: { project: any }) {
           <div className="lifecycle-expand-form">
             <label>
               {t('projects:lifecycle.scheduleForm.role')}
-              <select
+              <FormSelect
+                testId="lifecycle-banner-role-select"
                 value={poolForm.role_id}
-                onChange={(e) => setPoolForm({ ...poolForm, role_id: e.target.value })}
-              >
-                {roleList.map((r: { id: string; name: string }) => (
-                  <option key={r.id} value={r.id}>{r.name}</option>
-                ))}
-              </select>
+                onChange={(value) => setPoolForm({ ...poolForm, role_id: value })}
+                options={roleList.map((r: { id: string; name: string }) => ({ value: r.id, label: r.name }))}
+              />
             </label>
             <label>
               {t('projects:lifecycle.scheduleForm.headcount')}

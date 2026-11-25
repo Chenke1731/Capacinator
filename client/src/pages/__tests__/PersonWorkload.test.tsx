@@ -1,5 +1,6 @@
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
@@ -490,6 +491,23 @@ async function openDialog() {
   await screen.findByTestId('pw-task-board');
 }
 
+/** 自绘下拉（I47）：聚焦触发器开列表，按 data-value 点选真实选项 */
+async function pickSelectOption(testId: string, dataValue: string) {
+  const user = userEvent.setup();
+  const trigger = screen.getByTestId(testId);
+  trigger.focus();
+  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+  const option = await waitFor(() => {
+    const el = document.querySelector<HTMLElement>(`[role="option"][data-value="${dataValue}"]`);
+    if (!el) throw new Error(`option ${dataValue} not found`);
+    return el;
+  });
+  await user.click(option);
+  await waitFor(() => {
+    if (document.querySelector('[role="listbox"]')) throw new Error(`list stayed open after picking ${dataValue}`);
+  });
+}
+
 test('dialog: parent/terminal rows locked, leaf selectable; scope=demand by default', async () => {
   mockBoard();
   renderPage();
@@ -510,8 +528,8 @@ test('dialog: parent/terminal rows locked, leaf selectable; scope=demand by defa
   expect(screen.queryByTestId('pw-select-task-task-terminal')).not.toBeInTheDocument();
   expect(screen.getAllByTitle(/Delivered or cancelled/i).length).toBeGreaterThan(0);
 
-  // scope 切换到 all
-  fireEvent.change(screen.getByLabelText('Task scope'), { target: { value: 'all' } });
+  // scope 切换到 all（自绘下拉：展开后按 data-value 选）
+  await pickSelectOption('pw-task-scope', 'all');
   await waitFor(() => {
     expect((api.projects.list as jest.Mock).mock.calls.at(-1)?.[0]).toMatchObject({
       selection: '1',
@@ -757,10 +775,10 @@ test('retry-failed only resubmits the failed row; batch edit applies unified par
   fireEvent.click(screen.getByTestId('pw-add-to-lane'));
   await screen.findByTestId('pw-commit-bar');
 
-  // 批量编辑：统一比例 33 + 统一 fixed 日期（补齐 fixed 任务的缺日期）
+  // 批量编辑：统一比例 33 + 统一 fixed 日期（自绘下拉：展开后按 data-value 选）
   fireEvent.click(screen.getByTestId('pw-batch-edit'));
   fireEvent.change(screen.getByLabelText('Unified allocation %'), { target: { value: '33' } });
-  fireEvent.change(screen.getAllByLabelText('Date mode')[0], { target: { value: 'fixed' } });
+  await pickSelectOption('pw-batch-date-mode', 'fixed');
   fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2026-04-01' } });
   fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2026-04-30' } });
   fireEvent.click(screen.getByRole('button', { name: /Apply to 2/i }));

@@ -9,6 +9,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api-client';
+import { FormSelect } from '../ui/FormSelect';
 
 interface ScenarioDifference {
   entityType: 'project' | 'person' | 'assignment' | 'project_phase';
@@ -207,17 +208,20 @@ export const ScenarioComparisonView: React.FC<ScenarioComparisonViewProps> = ({
         </div>
 
         <div className="ml-auto">
-          <select
+          <FormSelect
+            testId="compare-entity-type-filter"
+            ariaLabel={t('gitSync:compare.entityTypeFilter')}
+            className="w-auto"
             value={selectedEntityType}
-            onChange={(e) => setSelectedEntityType(e.target.value)}
-            className="px-3 py-1.5 border border-gray-300 rounded text-sm"
-          >
-            <option value="all">{t('gitSync:compare.allTypes')}</option>
-            <option value="project">{t('gitSync:entityTypes.projects')}</option>
-            <option value="person">{t('gitSync:entityTypes.people')}</option>
-            <option value="assignment">{t('gitSync:entityTypes.assignments')}</option>
-            <option value="project_phase">{t('gitSync:entityTypes.projectPhases')}</option>
-          </select>
+            onChange={setSelectedEntityType}
+            options={[
+              { value: 'all', label: t('gitSync:compare.allTypes') },
+              { value: 'project', label: t('gitSync:entityTypes.projects') },
+              { value: 'person', label: t('gitSync:entityTypes.people') },
+              { value: 'assignment', label: t('gitSync:entityTypes.assignments') },
+              { value: 'project_phase', label: t('gitSync:entityTypes.projectPhases') }
+            ]}
+          />
         </div>
       </div>
 

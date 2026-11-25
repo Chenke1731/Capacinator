@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CheckCheck, ListPlus, PencilLine, RotateCcw, Trash2, Undo2 } from 'lucide-react';
 import type { AssignmentDraft } from '../../lib/assignmentDrafts';
 import { IsoDateInput, isIsoCalendarDate } from '../ui/iso-date-input';
+import { FormSelect } from '../ui/FormSelect';
 
 export interface BatchEditValue {
   allocation: string;
@@ -170,15 +171,17 @@ export const DraftCommitBar = forwardRef<HTMLDivElement, DraftCommitBarProps>(
               value={batch.allocation}
               onChange={(event) => setBatch((prev) => ({ ...prev, allocation: event.target.value }))}
             />
-            <select
-              aria-label={t('assignments:workload.picker.dateMode')}
+            <FormSelect
+              testId="pw-batch-date-mode"
+              ariaLabel={t('assignments:workload.picker.dateMode')}
               value={batch.dateMode}
-              onChange={(event) => setBatch((prev) => ({ ...prev, dateMode: event.target.value as BatchEditValue['dateMode'] }))}
-            >
-              <option value="">{t('assignments:workbench.composer.modePerTask')}</option>
-              <option value="fixed">{t('assignments:workload.dateMode.fixed')}</option>
-              <option value="project">{t('assignments:workload.dateMode.project')}</option>
-            </select>
+              onChange={(value) => setBatch((prev) => ({ ...prev, dateMode: value as BatchEditValue['dateMode'] }))}
+              emptyLabel={t('assignments:workbench.composer.modePerTask')}
+              options={[
+                { value: 'fixed', label: t('assignments:workload.dateMode.fixed') },
+                { value: 'project', label: t('assignments:workload.dateMode.project') }
+              ]}
+            />
             {batch.dateMode === 'fixed' ? (
               <>
                 <IsoDateInput

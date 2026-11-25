@@ -35,6 +35,7 @@
     "modified": "修改",
     "removed": "删除",
     "allTypes": "全部类型",
+    "entityTypeFilter": "实体类型",
     "noDifferences": "当前筛选条件下没有差异",
     "modifiedFields": "修改的字段",
     "comparingPrefix": "正在对比",

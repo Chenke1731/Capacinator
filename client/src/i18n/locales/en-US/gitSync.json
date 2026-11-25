@@ -35,6 +35,7 @@
     "modified": "Modified",
     "removed": "Removed",
     "allTypes": "All Types",
+    "entityTypeFilter": "Entity type",
     "noDifferences": "No differences found with current filters",
     "modifiedFields": "Modified fields",
     "comparingPrefix": "Comparing",

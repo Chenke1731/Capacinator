@@ -10,7 +10,7 @@ async function pickSelectOption(testId: string, dataValue: string) {
   fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
   const option = await rtlWaitFor(() => {
     const el = document.querySelector<HTMLElement>(`[role="option"][data-value="${dataValue}"]`);
-    if (!el) throw new Error(`option ${dataValue} not found`);
+    if (!el) throw new Error(`option ${dataValue} not found (popover ${document.querySelector('.lc-popover') ? 'present' : 'gone'}, listbox ${document.querySelector('[role="listbox"]') ? 'present' : 'gone'})`);
     return el;
   });
   await user.click(option);
@@ -2417,7 +2417,8 @@ describe('Status menu (2026-11-25)', () => {
     fireEvent.click(menu.getByTestId('state-schedule'));
     await waitFor(() => expect(screen.getByText('Schedule: headcount placeholder')).toBeInTheDocument());
     expect(api.lifecycle.transition).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByDisplayValue('Select role…'), { target: { value: 'r-dev' } });
+    // 自绘下拉（I47）：展开后按 data-value 选
+    await pickSelectOption('lc-popover-role-select', 'r-dev');
     fireEvent.click(screen.getByText('Confirm scheduling'));
     await waitFor(() => expect(api.lifecycle.transition).toHaveBeenCalledWith('s-1', {
       to: 'scheduled',

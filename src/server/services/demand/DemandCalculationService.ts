@@ -7,6 +7,7 @@ import {
   HOURS_PER_WORKDAY
 } from '../calc/workCalendar.js';
 import { BASELINE_SCENARIO_ID } from '../calc/effectiveAssignments.js';
+import { demandHoursWithin } from '../calc/demandHours.js';
 import { roleCapacityGaps } from '../calc/roleGaps.js';
 import type {
   DemandSummaryFilters,
@@ -74,24 +75,33 @@ export class DemandCalculationService {
       .orderBy('project_demands_view.start_date', 'project_phases.order_index', 'roles.name');
 
     // Calculate FTE for each demand
-    const demandsWithFte: DemandWithFte[] = demands.map((demand: Record<string, unknown>) => ({
-      ...demand,
-      project_id: demand.project_id as string,
-      role_id: demand.role_id as string,
-      phase_id: demand.phase_id as string,
-      demand_hours: demand.demand_hours as number,
-      start_date: demand.start_date as string,
-      end_date: demand.end_date as string,
-      phase_name: demand.phase_name as string,
-      phase_order: demand.phase_order as number,
-      role_name: demand.role_name as string,
-      is_override: demand.is_override as boolean,
-      demand_fte: this.calculateFte(
-        demand.demand_hours as number,
-        demand.start_date as string,
-        demand.end_date as string
-      ),
-    }));
+    const demandsWithFte: DemandWithFte[] = demands.map((demand: Record<string, unknown>) => {
+      // I36：视图列 demand_hours 是"日历日 × 5/7（结束日不计）"；这里改走共享原语——
+      // 真实工作日（含两端、只剔除周末）× 8，与报表 / 角色缺口同一口径
+      const demandHours = demandHoursWithin({
+        allocation_percentage: Number(demand.allocation_percentage) || 0,
+        start_date: (demand.start_date as string) ?? null,
+        end_date: (demand.end_date as string) ?? null,
+      });
+      return {
+        ...demand,
+        project_id: demand.project_id as string,
+        role_id: demand.role_id as string,
+        phase_id: demand.phase_id as string,
+        demand_hours: Math.round(demandHours),
+        start_date: demand.start_date as string,
+        end_date: demand.end_date as string,
+        phase_name: demand.phase_name as string,
+        phase_order: demand.phase_order as number,
+        role_name: demand.role_name as string,
+        is_override: demand.is_override as boolean,
+        demand_fte: this.calculateFte(
+          demandHours,
+          demand.start_date as string,
+          demand.end_date as string
+        ),
+      };
+    });
 
     // Group by phase
     const phaseMap = new Map<string, PhaseWithDemands>();
@@ -485,15 +495,11 @@ export class DemandCalculationService {
 
   /**
    * Calculate FTE from hours and date range
+   * I36：与 workCalendar 同口径——真实工作日（含两端、只剔除周末）× 8；
+   * 旧实现是 日历天 × 5/7 的近似，和工时本身对不上（50% 的投入会算出 0.47~0.54）
    */
   calculateFte(hours: number, startDate: string, endDate: string): number {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const days = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-    const workingDays = days * (5 / 7);
-    const hoursPerDay = 8;
-    const totalAvailableHours = workingDays * hoursPerDay;
-
+    const totalAvailableHours = workdaysBetween(startDate, endDate) * HOURS_PER_WORKDAY;
     return totalAvailableHours > 0 ? hours / totalAvailableHours : 0;
   }
 

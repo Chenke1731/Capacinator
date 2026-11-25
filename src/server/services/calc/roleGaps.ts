@@ -30,8 +30,8 @@
  * 断言：tests/integration/api/report-scenario-slice.test.ts（场景切片）、
  * tests/integration/api/role-gaps-window.test.ts（窗口、分摊、不抵消、覆盖、未排期）。
  *
- * 遗留：数据库视图 capacity_gaps_view（迁移 077）和 services/capacity/CapacityCalculator.ts
- * 里各有一套不看时间的同类计算，运行时已无读取方；它们与本原语长期不一致，删除需另开迁移。
+ * 遗留：数据库视图 capacity_gaps_view（迁移 077）里还有一套不看时间的同类计算，运行时已无
+ * 读取方；与本原语长期不一致，删除需另开迁移（CapacityCalculator.ts 已于 I36 删除）。
  */
 import type { Knex } from 'knex';
 import { fetchApprovedAvailabilityOverrides } from './availabilityOverrides.js';

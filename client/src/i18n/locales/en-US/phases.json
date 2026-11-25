@@ -122,7 +122,7 @@
   "tooltip": {
     "projectId": "Project ID: {{id}}",
     "durationLabel": "Duration:",
-    "workDays": "~{{count}} work days",
+    "workDays": "{{count}} work days",
     "descriptionLabel": "Description:",
     "notesLabel": "Notes:",
     "phaseSequence": "Phase #{{order}} in project sequence",

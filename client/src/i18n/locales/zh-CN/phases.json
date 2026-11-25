@@ -122,7 +122,7 @@
   "tooltip": {
     "projectId": "项目 ID:{{id}}",
     "durationLabel": "时长:",
-    "workDays": "约 {{count}} 个工作日",
+    "workDays": "{{count}} 个工作日",
     "descriptionLabel": "描述:",
     "notesLabel": "备注:",
     "phaseSequence": "项目序列中的第 {{order}} 个阶段",

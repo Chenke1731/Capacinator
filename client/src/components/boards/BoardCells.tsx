@@ -14,6 +14,7 @@ import { useCellSave } from './useCellSave';
 import { CellEmpty, titleWithGap } from './CellEmpty';
 import { boardGaps } from '../../lib/boardGaps';
 import { asList } from '@/lib/apiPayload';
+import { workdaysBetween } from '../../utils/workdays';
 
 /**
  * 看板新格件(BOARD_REDESIGN_2026-09-23,实施日志 D2):
@@ -23,19 +24,6 @@ import { asList } from '@/lib/apiPayload';
  * 排版契约: 值=12.5 mono/主色 或 姓名+值; 注记=11/次色; SR 行由页面侧
  * 传入聚合值(只读,设计 §1)。
  */
-
-
-/** 区间工作日数(与服务端 IterationStats 同口径,设计 §0.3) */
-function workdaysBetween(start: string, end: string): number {
-  const a = new Date(start + 'T00:00:00');
-  const b = new Date(end + 'T00:00:00');
-  let days = 0;
-  for (let t = new Date(a); t <= b; t.setDate(t.getDate() + 1)) {
-    const dow = t.getDay();
-    if (dow !== 0 && dow !== 6) days++;
-  }
-  return Math.max(days, 1);
-}
 
 /** I21a/F-03: 数字格严格解析——只接受十进制整数/小数；`1,5`/`12k`/`abc` 返回 null。 */
 export function parseStrictNumber(raw: string): number | null {
@@ -321,7 +309,8 @@ export function RoleCell({
     : (iter
         ? { start: iter.start_date, end: iter.end_date }
         : { start: iso(today), end: iso(plus30) });
-  const workdays = window ? workdaysBetween(window.start, window.end) : 0;
+  // 月换算的分母：纯周末的窗口按 1 天兜底（原语本身对纯周末返回 0，见 utils/workdays）
+  const workdays = window ? Math.max(workdaysBetween(window.start, window.end), 1) : 0;
   const months = Math.round((workdays / 21.75) * 100) / 100;
   const pmVal = pmDraft !== '' ? Number(pmDraft) || 0 : (pm ?? 0);
   // U14(2026-10-17):0 工作量不产出建议(旧兜底 100 会把 0pm 包装成

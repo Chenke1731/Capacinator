@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import { getDateFnsLocale } from '../../i18n';
+import { calendarDaysBetween, workdaysBetween } from '../../utils/workdays';
 
 interface PhaseData {
   phase_name: string;
@@ -25,8 +26,10 @@ export function TimelineItemTooltip({ phase, mode }: TimelineItemTooltipProps) {
   const { t } = useTranslation();
   const startDate = new Date(phase.start_date);
   const endDate = new Date(phase.end_date);
-  const duration = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
-  const workingDays = Math.ceil(duration * 5 / 7);
+  // I36：天数与工作日走同一个日历——区间含两端、只剔除周末。此前是"结束日不计的日历天 × 5/7"，
+  // 一天的阶段显示 0 个工作日、周一到周五显示 3 个
+  const duration = calendarDaysBetween(phase.start_date, phase.end_date);
+  const workingDays = workdaysBetween(phase.start_date, phase.end_date);
 
   return (
     <div style={{

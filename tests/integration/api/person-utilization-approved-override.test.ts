@@ -2,7 +2,7 @@
  * 迁移 076（工作台 v2 §9.2.7 / Claude 复评盯点 2）：
  * person_utilization_view 的可用率覆盖只取 is_approved=1——
  * 未批准覆盖不得改写 current_availability_percentage 与相对判档，
- * 与 fetchApprovedAvailabilityOverrides / CapacityCalculator 同口径。
+ * 与 fetchApprovedAvailabilityOverrides 同口径（旧的 CapacityCalculator 已于 I36 删除）。
  */
 import { describe, test, expect, beforeAll } from '@jest/globals';
 import { randomUUID } from 'crypto';

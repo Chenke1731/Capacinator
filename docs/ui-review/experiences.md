@@ -713,3 +713,15 @@ decision: I34 详卡 §7.3——判"提示是否压住文字"不以 Range 盒为
 status: enforced
 note: overflow: hidden + text-overflow 的元素里，文字节点的 getClientRects 仍然给完整宽度。量"画出来的部分"只有两条路：截图，或自己按内容盒裁剪。探针里每族只取第一个可见样本，等于只量了一种行
 ```
+
+```yaml exp
+id: EXP-060
+source: ledger/I35补（2026-11-25 交付前盲评；用户批准报表图表批次后，实现只去掉图的截断，两张"高需求"表仍 slice(0,5)；提交说明与台账写成"图/表列全部项目"——17 条报表流程用例与重录的 1366 视口基准都没有覆盖表格行数）
+class: 同一实体的多个呈现×各自隐式截断×无计数身份断言
+mechanism_slice: one-entity × multiple-presentations × independent-truncation × count-identity
+disposition: GUARD
+guard: enforced — tests/e2e/suites/reports/demand-report-accuracy.spec.ts：卡片数 N 与"高需求项目"表标题（N>5 时含 top 5 of N）、tbody 行数 min(N,5) 三者绑定；渲染单测断言 16 行时标题带后缀且只有 5 个详情链。变异：还原 maxRows=5 且去后缀 → 渲染用例红；标题/行数与卡片脱钩 → 流程用例红
+verification: done 2026-11-25 — 盲评按代码与状态快照（domNodes 只增加了 bar 节点）发现表行数未变；修复后报表流程用例 7 条全绿、像素两档 0.00%
+status: enforced
+note: 并行实现把"卡片 16、图 10"当成图表问题修掉，表是第三个呈现（slice(0,5)），没人再核对。声称"全部列出"之前，先按实体数一遍它在这页出现几次（卡片 / 图 / 表 / 导出 / 提示框），每处各自的 maxRows/slice 都要么去掉、要么在可见标题写明"前 N（共 M）"。覆盖证明要用渲染层断言：helper 长度、首屏截图、h3 可见都不算——17 条用例只查了 h3 在不在。横向条形图按行数压缩，480px 硬顶在约 28 行以下可读（16 行约 28px/行），超过就要固定行高滚动或改表格（登记在 I35）
+```

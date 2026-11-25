@@ -312,3 +312,15 @@ verification: pending — 调换顺序后该用例绿；把顺序改回去必红
 status: candidate
 note: 告警/标志类计算若读"稍后才挂到行上"的字段，在单条详情路径上验证通过不代表列表路径也对——每条读路径的调用顺序都各自写了一遍，加新告警码时先把所有调用点列出来，逐个查它读的字段是何时就位的
 ```
+
+```yaml exp
+id: EXP-B27
+source: i34/2026-11-25-board-denoise（后端盲评 B-01：同一条规则"已启动的需求不能清空编号"在两个写入口各写了一份拒绝，控制器多写了半句；客户端按整句精确匹配翻译，命中不了）
+class: 同一规则×多个写入口×精确匹配文案
+mechanism_slice: rule-duplicated × entry-point-message × client-exact-match-table
+disposition: GUARD
+guard: enabled — tests/unit/meta/requirement-number-gate-contracts.test.ts：服务（transition / updateFields）、控制器（update）与客户端精确匹配表（client/src/lib/i18n-error.ts）里的两句拒绝文案一字不差；两个入口的拒绝条件都是"编号去空白后为空 且 已启动"
+verification: done 2026-11-25 — 变异：把控制器的句子改回带半句的长句 → 契约测试红（另两条用例仍绿）；恢复后绿
+status: enforced
+note: 一条规则落在两个写入口时，把句子当契约钉住（两个入口 + 客户端翻译表），不要靠"记得同步"。消费端按整句匹配的文案，改一个词就等于改了接口
+```

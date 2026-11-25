@@ -690,3 +690,26 @@ decision: I34 详卡 §6——不用"同色衬底"盖内容，改结构让内容
 status: enforced
 note: 需要看起来是同一个颜色的两块，尽量让它们出自同一条 CSS 声明、同一个合成路径；做不到就别用遮盖，改结构。量同色用截图解码后的像素扫描线（一行里逐像素比对），computed color 相等不算数
 ```
+
+```yaml exp
+id: EXP-058
+source: i34/2026-11-25-board-denoise（前端盲评 F1/F2/F3。需求台的状态徽标改成了带下拉箭头的按钮，弹层加了 role="menu" / "menuitem"，却没补菜单的键盘行为：方向键不动、焦点不进菜单、按 Tab 焦点跳走而菜单还开着；表格滚动后弹层留在原地）
+class: 角色声明×键盘处理来源
+mechanism_slice: aria-role-declared × keyboard-handler-origin × scroll-detach
+disposition: GUARD
+guard: enabled — Projects.test.tsx 的「Status menu」组：打开后焦点在第一个可操作项上，ArrowDown / ArrowUp / Home 在项间走，菜单里每个按钮都有 menuitem 角色，Esc 关闭并把焦点还给徽章，焦点走出弹层即关，表格滚动即关。实现在 LifecycleCellControls（打开即聚焦、失焦关、scroll 捕获阶段关、Esc 还焦点）与 LifecycleStateList（方向键）
+verification: done 2026-11-25 — 变异：去掉"打开即聚焦" → 键盘用例红；恢复后绿。真实页面（主开发环境、根字号 20px）：7 项、首项聚焦、ArrowDown 移到下一项、Esc 后焦点在徽章、滚动表格后弹层关闭
+status: enforced
+note: 给自绘浮层补 ARIA 角色时，角色是对行为的承诺——同一批里把键盘行为补齐，或者不要加角色。"新浮层优先用 Radix 原语"仍是首选；这里因为弹层里要放小表单才沿用自绘
+```
+
+```yaml exp
+id: EXP-059
+source: i34/2026-11-25-board-denoise（前端盲评 F5 报"子行编号格、迭代格上悬停铅笔压住文字 10px"；3 倍像素截图显示文字在铅笔前截成了省略号。评审量的是文字的 Range 盒——排版宽度，被裁掉的部分并没有画出来。另：实现侧第一轮探针每族只取第一个样本，恰好都是顶层行）
+class: 量法与抽样×裁剪与行族
+mechanism_slice: overlap-probe × range-rect-vs-painted × sample-covers-row-kinds
+disposition: DECISION
+decision: I34 详卡 §7.3——判"提示是否压住文字"不以 Range 盒为准：要么看截图像素，要么拿文字的截断边界（内容盒右缘）与提示的位置比。抽样必须覆盖每一种行族（顶层 / SR / 子行）× 每一列，子行的内容通常更长
+status: enforced
+note: overflow: hidden + text-overflow 的元素里，文字节点的 getClientRects 仍然给完整宽度。量"画出来的部分"只有两条路：截图，或自己按内容盒裁剪。探针里每族只取第一个可见样本，等于只量了一种行
+```

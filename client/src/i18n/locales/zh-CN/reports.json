@@ -154,6 +154,7 @@
     "tables": {
       "highDemandProjects": "高需求项目",
       "highDemandRoles": "高需求角色",
+      "topN": "（前 {{shown}} 个，共 {{total}} 个）",
       "emptyProjects": "暂无项目需求数据",
       "emptyRoles": "暂无角色需求数据"
     }

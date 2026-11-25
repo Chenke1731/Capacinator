@@ -139,7 +139,7 @@
       "projectsWithDemand": "# Projects with Demand",
       "rolesWithDemand": "# Roles with Demand"
     },
-    "basisNote": "Cards and charts cover the selected date range: demand is counted only for the part inside the range, on Mondays to Fridays (the same calendar as capacity); the total shown above is the sum of the trend months.",
+    "basisNote": "Cards and charts cover the selected date range: demand is counted only for the part inside the range, Monday to Friday (the same calendar as capacity); the total shown above is the sum of the trend months.",
     "empty": {
       "title": "No Demand Data Found",
       "description": "No project demand information is available for the selected date range.",
@@ -154,6 +154,7 @@
     "tables": {
       "highDemandProjects": "High-Demand Projects",
       "highDemandRoles": "High-Demand Roles",
+      "topN": " (top {{shown}} of {{total}})",
       "emptyProjects": "No project demand data available",
       "emptyRoles": "No role demand data available"
     }

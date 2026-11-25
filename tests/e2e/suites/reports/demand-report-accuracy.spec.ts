@@ -134,6 +134,18 @@ test.describe('Demand Report Accuracy', () => {
         }
       }
     }
+    // I35 补：卡片统计全部项目，表格只列前 5——标题必须写明总数、行数必须等于 min(总数, 5)，
+    // 否则同一页会出现"卡片 16、表 5"而没有任何说明（盲评 P1）。
+    const projectCard = authenticatedPage.locator('.summary-card', { hasText: 'Projects with Demand' }).first();
+    const cardMetric = await projectCard.locator('.metric').textContent();
+    const projectTotal = Number((cardMetric || '').replace(/[^\d]/g, ''));
+    expect(projectTotal).toBeGreaterThan(0);
+    const projectTable = authenticatedPage.locator('.report-table-container', { hasText: 'High-Demand Projects' }).first();
+    const expectedTitle = projectTotal > 5
+      ? `High-Demand Projects (top 5 of ${projectTotal})`
+      : 'High-Demand Projects';
+    await expect(projectTable.locator('h3')).toHaveText(expectedTitle);
+    await expect(projectTable.locator('tbody tr')).toHaveCount(Math.min(projectTotal, 5));
   });
   test(`${tags.reports} ${tags.api} should verify demand API data`, async ({ 
     apiContext,

@@ -7,6 +7,9 @@ import { getChartColor, CHART_AXIS_CONFIG, horizontalBarHeight, truncateCategory
 import { useScenario } from '../../contexts/ScenarioContext';
 import type { Column, ActionButton } from './ReportTable';
 
+/** 两张"高需求"表只列前 5 个；超过时标题必须写明总数，避免与上方卡片数矛盾（I35 补）。 */
+const TABLE_TOP_N = 5;
+
 interface DemandReportProps {
   data: any;
   filters: any;
@@ -22,6 +25,15 @@ export const DemandReport: React.FC<DemandReportProps> = ({
   const { currentScenario } = useScenario();
 
   if (!data) return <div className="loading">{t('reports:loaders.demand')}</div>;
+
+  const projectRows = data.byProject || [];
+  const roleRows = data.by_role || [];
+  // I35 补：卡片统计全部实体，表格只列前 5；超过 5 时把总数写进标题，
+  // 否则同一页出现"卡片 16、表 5"且没有任何说明。
+  const tableTitle = (base: string, total: number) =>
+    total > TABLE_TOP_N
+      ? `${base}${t('reports:demand.tables.topN', { shown: TABLE_TOP_N, total })}`
+      : base;
 
   // Debug logging
 
@@ -126,7 +138,7 @@ export const DemandReport: React.FC<DemandReportProps> = ({
         />
       </div>
 
-      {/* I31：说清卡片与图表怎么算——只算所选日期内的部分，按真实工作日折算（与产能同一口径）；
+      {/* I31：说清卡片与图表怎么算——只算所选日期内的部分，按周一至周五折算（只剔除周末，与产能同一口径）；
           总需求 = 趋势各月之和（此前卡片取的是沾到窗口的每条需求的整段工时，与趋势对不上） */}
       <p className="chart-subtitle report-inline-note">{t('reports:demand.basisNote')}</p>
 
@@ -209,20 +221,20 @@ export const DemandReport: React.FC<DemandReportProps> = ({
 
       <div className="action-lists" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
         <ReportTable
-          title={t('reports:demand.tables.highDemandProjects')}
+          title={tableTitle(t('reports:demand.tables.highDemandProjects'), projectRows.length)}
           columns={projectDemandColumns}
-          data={data.byProject || []}
+          data={projectRows}
           actions={projectDemandActions}
-          maxRows={5}
+          maxRows={TABLE_TOP_N}
           emptyMessage={t('reports:demand.tables.emptyProjects')}
         />
 
         <ReportTable
-          title={t('reports:demand.tables.highDemandRoles')}
+          title={tableTitle(t('reports:demand.tables.highDemandRoles'), roleRows.length)}
           columns={roleDemandColumns}
-          data={data.by_role || []}
+          data={roleRows}
           actions={roleDemandActions}
-          maxRows={5}
+          maxRows={TABLE_TOP_N}
           emptyMessage={t('reports:demand.tables.emptyRoles')}
         />
       </div>

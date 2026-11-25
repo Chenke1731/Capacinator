@@ -156,7 +156,7 @@ export function RowDetailDrawer({ row, childRows, onClose, onFilterWarning, prio
         <Field fieldKey="se" label={t('projects:board.colSe')}>{se}</Field>
         <Field fieldKey="mde" label={t('projects:board.colMde')}>{mde}</Field>
         <Field fieldKey="version" label={t('projects:board.colVersion')}>{row.product_version || '—'}</Field>
-        <Field fieldKey="release" label={t('projects:board.colRelease')}>{row.release_version || (childReleases.length ? childReleases.join('、') : t('projects:version.releasePlaceholder'))}</Field>
+        <Field fieldKey="release" label={t('projects:board.colRelease')}>{row.release_version || (childReleases.length ? childReleases.join('、') : '—')}</Field>
         <Field fieldKey="iter" label={t('projects:board.colIteration')}>
           {iterText}
         </Field>

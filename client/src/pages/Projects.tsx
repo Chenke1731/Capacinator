@@ -1252,7 +1252,8 @@ export function Projects() {
           onChange={(v) => setFilters((prev) => ({ ...prev, product_version: v }))}
           options={[
             ...productOptions.map((v) => ({ value: v, label: v })),
-            { value: VERSION_NONE, label: t('projects:version.productPlaceholder') }
+            // 筛选里的"没有产品版本"一项有自己的词条: 占位词条是输入框里的示例(如 B),不是这个意思
+            { value: VERSION_NONE, label: t('projects:version.filterNoneProduct') }
           ]}
         />
         <BoardFilterSelect
@@ -1262,7 +1263,7 @@ export function Projects() {
           onChange={(v) => setFilters((prev) => ({ ...prev, release_version: v }))}
           options={[
             ...releaseOptions.map((v) => ({ value: v, label: v })),
-            { value: VERSION_NONE, label: t('projects:version.releasePlaceholder') }
+            { value: VERSION_NONE, label: t('projects:version.filterNoneRelease') }
           ]}
         />
         {(filters.search || filters.lifecycle_state || filters.tag_id || filters.component || filters.subtype

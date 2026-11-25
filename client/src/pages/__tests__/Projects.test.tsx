@@ -369,6 +369,20 @@ describe('Requirements Board (需求台)', () => {
       expect(screen.getByText(/No matching items/)).toBeInTheDocument();
     });
 
+    test('the "none" entry of the version and release filters says "Not set", not the input example (2026-11-25)', async () => {
+      renderComponent();
+      await waitFor(() => expect(screen.getByText('Project Alpha')).toBeInTheDocument());
+      // 版本、交付计划两格的输入占位改成了示例("e.g. B");筛选里的"没有"一项曾复用这两个词条
+      const noneEntry = () => document.querySelector<HTMLElement>('[role="menuitemradio"][data-value="__none__"]');
+      for (const testId of ['product-filter', 'release-filter']) {
+        fireEvent.keyDown(screen.getByTestId(testId), { key: 'ArrowDown' });
+        await waitFor(() => expect(noneEntry()).not.toBeNull());
+        expect(noneEntry()!.textContent).toBe('Not set');
+        fireEvent.keyDown(document, { key: 'Escape' });
+        await waitFor(() => expect(noneEntry()).toBeNull());
+      }
+    });
+
     test('release version filter narrows rows client-side', async () => {
       renderComponent();
 

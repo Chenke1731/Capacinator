@@ -529,7 +529,9 @@
     "productTitle": "Product version, click to edit (e.g. B)",
     "releaseTitle": "Release version, click to edit (e.g. 26.RP4)",
     "productPlaceholder": "e.g. B",
-    "releasePlaceholder": "e.g. 26.RP4"
+    "releasePlaceholder": "e.g. 26.RP4",
+    "filterNoneProduct": "Not set",
+    "filterNoneRelease": "Not set"
   },
   "cellSave": {
     "failed": "{{field}} was not saved: {{reason}}"

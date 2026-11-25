@@ -526,7 +526,9 @@
     "productTitle": "产品版本，点击填写（如 B）",
     "releaseTitle": "交付版本，点击填写（如 26.RP4）",
     "productPlaceholder": "如 B",
-    "releasePlaceholder": "如 26.RP4"
+    "releasePlaceholder": "如 26.RP4",
+    "filterNoneProduct": "未排",
+    "filterNoneRelease": "未排"
   },
   "cellSave": {
     "failed": "{{field}}没有保存成功：{{reason}}"

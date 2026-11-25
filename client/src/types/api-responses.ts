@@ -17,11 +17,6 @@ export interface TimelineEntry {
   capacity?: number;
 }
 
-export interface FteMetrics {
-  hours: number;
-  fte: number;
-}
-
 // ============= Dashboard & Health Responses =============
 
 export interface ProjectHealthItem {
@@ -136,104 +131,12 @@ export interface ProjectDemandsResponse {
   };
 }
 
-export interface DemandSummaryByRole {
-  role_id: string;
-  role_name: string;
-  total_hours: number;
-  total_fte: number;
-  project_count: number;
-}
-
-export interface DemandSummaryByProjectType {
-  project_type_id: string;
-  project_type_name: string;
-  total_hours: number;
-  total_fte: number;
-  project_count: number;
-}
-
-export interface DemandSummaryTimelineEntry {
-  month: string;
-  total_hours: number;
-  total_fte: number;
-  role_breakdown: Record<string, FteMetrics>;
-}
-
-export interface DemandSummaryResponse {
-  filters: {
-    start_date?: string;
-    end_date?: string;
-    location_id?: string;
-    project_type_id?: string;
-  };
-  summary: {
-    total_demands: number;
-    total_projects: number;
-    total_hours: number;
-    total_fte: number;
-  };
-  by_role: DemandSummaryByRole[];
-  by_project_type: DemandSummaryByProjectType[];
-  timeline: DemandSummaryTimelineEntry[];
-}
-
-export interface DemandForecastEntry {
-  month: string;
-  start_date: string;
-  end_date: string;
-  total_hours: number;
-  total_fte: number;
-  by_role: Record<string, FteMetrics>;
-  project_count: number;
-}
-
-export interface DemandForecastResponse {
-  forecast: DemandForecastEntry[];
-  summary: {
-    months: number;
-    start_date: string;
-    end_date: string;
-    total_projects: number;
-    peak_month: {
-      month: string;
-      total_fte: number;
-    };
-    average_monthly_fte: number;
-  };
-}
-
-export interface DemandGapItem {
-  role_id: string;
-  role_name: string;
-  total_demand_fte: number;
-  total_capacity_fte: number;
-  gap_fte: number;
-}
-
-export interface DemandGapsResponse {
-  gaps: DemandGapItem[];
-  summary: {
-    total_gaps: number;
-    total_shortage_fte: number;
-    critical_gaps: number;
-  };
-}
-
 export interface DemandOverrideResponse {
   id: string;
   project_id: string;
   role_id: string;
   override_hours: number;
   created_at: string;
-}
-
-export interface ScenarioDemandResponse {
-  scenario_id: string;
-  demands: ProjectDemandItem[];
-  summary: {
-    total_demands: number;
-    total_hours: number;
-  };
 }
 
 // ============= Reporting Responses =============

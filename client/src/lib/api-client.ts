@@ -39,10 +39,7 @@ import type {
   ResourceTemplateSummaryResponse,
   AvailabilityCalendarResponse,
   AvailabilityForecastResponse,
-  DemandSummaryResponse,
   DemandOverrideResponse,
-  DemandForecastResponse,
-  DemandGapsResponse,
   DashboardReportResponse,
   CapacityReportResponse,
   DemandReportResponse,
@@ -514,12 +511,8 @@ export const api = {
   // Demands
   demands: {
     getProjectDemands: (projectId: string) => apiClient.get<ProjectDemandsResponse>(`/demands/project/${projectId}`),
-    getSummary: (params?: PaginationParams) => apiClient.get<DemandSummaryResponse>('/demands/summary', { params }),
     createOverride: (data: Record<string, unknown>) => apiClient.post<DemandOverrideResponse>('/demands/override', data),
     deleteOverride: (id: string) => apiClient.delete<{ message: string }>(`/demands/override/${id}`),
-    getForecast: (params?: PaginationParams) => apiClient.get<DemandForecastResponse>('/demands/forecast', { params }),
-    getGaps: () => apiClient.get<DemandGapsResponse>('/demands/gaps'),
-    calculateScenario: (data: Record<string, unknown>) => apiClient.post<DemandSummaryResponse>('/demands/scenario', data),
   },
 
   // Reporting

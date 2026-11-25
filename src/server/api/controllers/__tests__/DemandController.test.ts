@@ -26,10 +26,6 @@ describe('DemandController', () => {
     // Create mock service instance
     mockDemandService = {
       getProjectDemands: jest.fn(),
-      getDemandSummary: jest.fn(),
-      getDemandForecast: jest.fn(),
-      getDemandGaps: jest.fn(),
-      calculateScenarioImpact: jest.fn(),
     } as unknown as jest.Mocked<DemandCalculationService>;
 
     controller = new DemandController();
@@ -62,32 +58,16 @@ describe('DemandController', () => {
       mockReq.params.project_id = 'project-1';
 
       const mockProjectDemandsResult = {
-        project: {
-          id: 'project-1',
-          name: 'Test Project',
-          project_type_id: 'type-1',
-          project_type_name: 'Development'
-        },
-        phases: [
-          {
-            phase_id: 'phase-1',
-            phase_name: 'Planning',
-            total_hours: 160,
-            roles: [{ role_name: 'Developer', demand_hours: 160 }]
-          },
-          {
-            phase_id: 'phase-2',
-            phase_name: 'Development',
-            total_hours: 320,
-            roles: [{ role_name: 'Developer', demand_hours: 320 }]
-          }
-        ],
+        project: { id: 'project-1', name: 'Test Project' },
+        phases: [],
+        demands: [],
         summary: {
-          total_phases: 2,
-          total_demands: 2,
-          total_hours: 480,
+          total_phases: 0,
+          total_demands: 0,
+          total_hours: 0,
+          total_fte: 0,
           override_count: 0,
-          roles_needed: 1
+          roles_needed: 0
         }
       };
 
@@ -112,77 +92,6 @@ describe('DemandController', () => {
       expect(mockRes.json).toHaveBeenCalledWith({
         error: 'Project not found'
       });
-    });
-  });
-
-  describe('getDemandSummary - Get Demand Summary', () => {
-    it('retrieves demand summary with filters', async () => {
-      mockReq.query = {
-        start_date: '2024-01-01',
-        end_date: '2024-12-31',
-        location_id: 'loc-1',
-        project_type_id: 'type-1'
-      };
-
-      const mockSummaryResult = {
-        filters: {
-          start_date: '2024-01-01',
-          end_date: '2024-12-31'
-        },
-        summary: {
-          total_demands: 1,
-          total_projects: 1
-        },
-        by_role: [{ role_name: 'Developer', total_fte: 0.5 }],
-        by_project_type: [{ project_type_name: 'Development', total_fte: 0.5 }],
-        timeline: [{ month: '2024-01', total_fte: 0.5 }]
-      };
-
-      mockDemandService.getDemandSummary.mockResolvedValue(mockSummaryResult as any);
-
-      await controller.getDemandSummary(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockDemandService.getDemandSummary).toHaveBeenCalledWith({
-        startDate: '2024-01-01',
-        endDate: '2024-12-31',
-        locationId: 'loc-1',
-        projectTypeId: 'type-1',
-        scenarioId: 'baseline-0000-0000-0000-000000000000' // IP-02b: 缺省场景切片
-      });
-      expect(mockRes.json).toHaveBeenCalledWith(mockSummaryResult);
-    });
-
-    it('returns empty summary when no demands exist', async () => {
-      mockReq.query = {
-        start_date: '2024-01-01',
-        end_date: '2024-12-31'
-      };
-
-      const mockEmptyResult = {
-        filters: {},
-        summary: {
-          total_demands: 0,
-          total_projects: 0
-        },
-        by_role: [],
-        by_project_type: [],
-        timeline: []
-      };
-
-      mockDemandService.getDemandSummary.mockResolvedValue(mockEmptyResult as any);
-
-      await controller.getDemandSummary(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockRes.json).toHaveBeenCalledWith(
-        expect.objectContaining({
-          summary: expect.objectContaining({
-            total_demands: 0,
-            total_projects: 0
-          })
-        })
-      );
     });
   });
 
@@ -274,104 +183,6 @@ describe('DemandController', () => {
     });
   });
 
-  describe('getDemandForecast - Get Demand Forecast', () => {
-    it('generates demand forecast for specified months', async () => {
-      mockReq.query = { months: '3' };
-
-      const mockForecastResult = {
-        forecast: [
-          { month: '2024-01', total_fte: 2.5, by_role: { Developer: 1.5, Designer: 1.0 } }
-        ],
-        summary: {
-          months: 3,
-          total_projects: 1
-        }
-      };
-
-      mockDemandService.getDemandForecast.mockResolvedValue(mockForecastResult as any);
-
-      await controller.getDemandForecast(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockDemandService.getDemandForecast).toHaveBeenCalledWith(3);
-      expect(mockRes.json).toHaveBeenCalledWith(mockForecastResult);
-    });
-
-    it('defaults to 6 months when not specified', async () => {
-      mockReq.query = {};
-
-      const mockForecastResult = {
-        forecast: [],
-        summary: { months: 6, total_projects: 0 }
-      };
-
-      mockDemandService.getDemandForecast.mockResolvedValue(mockForecastResult as any);
-
-      await controller.getDemandForecast(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockDemandService.getDemandForecast).toHaveBeenCalledWith(6);
-      expect(mockRes.json).toHaveBeenCalledWith(
-        expect.objectContaining({
-          summary: expect.objectContaining({
-            months: 6
-          })
-        })
-      );
-    });
-  });
-
-  describe('getDemandGaps - Get Demand Gaps', () => {
-    it('retrieves capacity gaps', async () => {
-      const mockGapsResult = {
-        gaps: [
-          {
-            role_id: 'role-1',
-            role_name: 'Developer',
-            gap_fte: 3
-          }
-        ],
-        summary: {
-          total_gaps: 1,
-          total_shortage_fte: 3
-        }
-      };
-
-      mockDemandService.getDemandGaps.mockResolvedValue(mockGapsResult as any);
-
-      await controller.getDemandGaps(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockDemandService.getDemandGaps).toHaveBeenCalled();
-      expect(mockRes.json).toHaveBeenCalledWith(mockGapsResult);
-    });
-
-    it('returns empty gaps when no shortage exists', async () => {
-      const mockGapsResult = {
-        gaps: [],
-        summary: {
-          total_gaps: 0,
-          total_shortage_fte: 0
-        }
-      };
-
-      mockDemandService.getDemandGaps.mockResolvedValue(mockGapsResult as any);
-
-      await controller.getDemandGaps(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockRes.json).toHaveBeenCalledWith(
-        expect.objectContaining({
-          gaps: [],
-          summary: expect.objectContaining({
-            total_gaps: 0,
-            total_shortage_fte: 0
-          })
-        })
-      );
-    });
-  });
-
   describe('calculateScenario - Calculate Scenario Impact', () => {
     it('F08: 明确返回 501 不可用——占位实现不得产出"资源可行"结论,服务不被调用', async () => {
       mockReq.body = {
@@ -397,7 +208,6 @@ describe('DemandController', () => {
           message: expect.stringContaining('scenario impact')
         })
       );
-      expect(mockDemandService.calculateScenarioImpact).not.toHaveBeenCalled();
     });
   });
 
@@ -416,45 +226,6 @@ describe('DemandController', () => {
           error: expect.any(String)
         })
       );
-    });
-
-    it('handles service errors in getDemandSummary', async () => {
-      mockReq.query = {
-        start_date: '2024-01-01',
-        end_date: '2024-12-31'
-      };
-
-      mockDemandService.getDemandSummary.mockRejectedValue(new Error('Database connection failed'));
-
-      await controller.getDemandSummary(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockRes.status).toHaveBeenCalledWith(500);
-      expect(mockRes.json).toHaveBeenCalledWith(
-        expect.objectContaining({
-          error: expect.any(String)
-        })
-      );
-    });
-
-    it('handles service errors in getDemandForecast', async () => {
-      mockReq.query = { months: '6' };
-
-      mockDemandService.getDemandForecast.mockRejectedValue(new Error('Query failed'));
-
-      await controller.getDemandForecast(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockRes.status).toHaveBeenCalledWith(500);
-    });
-
-    it('handles service errors in getDemandGaps', async () => {
-      mockDemandService.getDemandGaps.mockRejectedValue(new Error('Query failed'));
-
-      await controller.getDemandGaps(mockReq, mockRes);
-      await flushPromises();
-
-      expect(mockRes.status).toHaveBeenCalledWith(500);
     });
 
     it('calculateScenario F08 后无服务错误路径——恒 501 不可用', async () => {

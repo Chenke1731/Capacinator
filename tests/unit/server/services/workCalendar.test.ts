@@ -9,7 +9,6 @@ import {
   monthBuckets,
   demandHoursInWindow
 } from '../../../../src/server/services/calc/workCalendar';
-import { DemandCalculationService } from '../../../../src/server/services/demand/DemandCalculationService';
 
 /**
  * IP-02a / C01–C04: 统一时间口径的共享原语。
@@ -84,33 +83,19 @@ describe('workCalendar (统一工作日历原语)', () => {
   });
 });
 
-describe('DemandCalculationService 统一后行为 (C01–C03)', () => {
-  const service = new DemandCalculationService(null as any); // 纯方法不触库
-
-  test('C01: calculateWorkDays 同日 = 1 (与迭代口径一致)', () => {
-    expect(service.calculateWorkDays('2026-01-30', '2026-01-30')).toBe(1);
+describe('统一日历原语（C01–C03 的契约）', () => {
+  test('C01: 同日 = 1 个工作日（与迭代口径一致）', () => {
+    expect(workdaysBetween('2026-01-30', '2026-01-30')).toBe(1);
   });
 
   test('C02: 100% 分配 01-30~02-02 → 两月各 8 小时,共 16', () => {
-    const timeline = service.calculateTimelineFromDemands(
-      [{ project_id: 'p1', role_id: 'r1', allocation_percentage: 100, start_date: '2026-01-30', end_date: '2026-02-02' }],
-      undefined,
-      undefined
-    );
-    expect(timeline).toEqual([
-      expect.objectContaining({ month: '2026-01', total_hours: 8 }),
-      expect.objectContaining({ month: '2026-02', total_hours: 8 })
-    ]);
+    // 1-30 是周五：1 月窗口 1 个工作日；2-01 周日、2-02 周一：2 月窗口 1 个工作日
+    expect(demandHoursInWindow(100, '2026-01-30', '2026-02-02', '2026-01-30', '2026-01-31')).toBe(8);
+    expect(demandHoursInWindow(100, '2026-01-30', '2026-02-02', '2026-02-01', '2026-02-28')).toBe(8);
   });
 
   test('C03: 分配覆盖 1–3 月,查询窗口 1 月 → 只计 176 小时', () => {
-    const timeline = service.calculateTimelineFromDemands(
-      [{ project_id: 'p1', role_id: 'r1', allocation_percentage: 100, start_date: '2026-01-01', end_date: '2026-03-31' }],
-      '2026-01-01',
-      '2026-01-31'
-    );
-    expect(timeline).toEqual([
-      expect.objectContaining({ month: '2026-01', total_hours: 176 })
-    ]);
+    // 2026-01 共 22 个工作日 × 8 小时
+    expect(demandHoursInWindow(100, '2026-01-01', '2026-03-31', '2026-01-01', '2026-01-31')).toBe(176);
   });
 });

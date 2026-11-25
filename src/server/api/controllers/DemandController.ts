@@ -1,8 +1,6 @@
 import type { Request, Response } from 'express';
 import { BaseController } from './BaseController.js';
 import { DemandCalculationService } from '../../services/demand/DemandCalculationService.js';
-import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
-import type { DemandSummaryFilters } from '../../services/demand/types.js';
 
 export class DemandController extends BaseController {
   private _demandService?: DemandCalculationService;
@@ -33,27 +31,6 @@ export class DemandController extends BaseController {
       },
       res,
       'Failed to fetch project demands'
-    );
-
-    if (result) {
-      res.json(result);
-    }
-  }
-
-  async getDemandSummary(req: Request, res: Response) {
-    const filters: DemandSummaryFilters = {
-      startDate: req.query.start_date as string | undefined,
-      endDate: req.query.end_date as string | undefined,
-      locationId: req.query.location_id as string | undefined,
-      projectTypeId: req.query.project_type_id as string | undefined,
-      // IP-02b: 需求按请求选定场景的有效切片计算(缺省 baseline)
-      scenarioId: resolveScenarioId(req.headers['x-scenario-id']),
-    };
-
-    const result = await this.executeQuery(
-      async () => this.demandService.getDemandSummary(filters),
-      res,
-      'Failed to fetch demand summary'
     );
 
     if (result) {
@@ -105,38 +82,9 @@ export class DemandController extends BaseController {
     }
   }
 
-  async getDemandForecast(req: Request, res: Response) {
-    const months = Number(req.query.months) || 6;
-
-    const result = await this.executeQuery(
-      async () => this.demandService.getDemandForecast(months),
-      res,
-      'Failed to generate demand forecast'
-    );
-
-    if (result) {
-      res.json(result);
-    }
-  }
-
-  async getDemandGaps(req: Request, res: Response) {
-    const result = await this.executeQuery(
-      // I01v/D15：缺口按选定场景切片（缺省 baseline）——与报表读侧同一原语，
-      // 旧 capacity_gaps_view 会把全部 active 分支叠加（EXP-B09 同缺陷）
-      async () => this.demandService.getDemandGaps(resolveScenarioId(req.headers['x-scenario-id'])),
-      res,
-      'Failed to fetch demand gaps'
-    );
-
-    if (result) {
-      res.json(result);
-    }
-  }
-
   async calculateScenario(req: Request, res: Response) {
-    // IP-02e/F08: 场景影响模拟为未完成能力——新项目需求读已改名的旧表、
-    // 缺口为占位实现。按裁决"保留则接真实计算,否则明确不可用"显式返回
-    // 501:占位数据不得产出"资源可行"的结论。接回真实计算属 IP-09b 多事推演。
+    // IP-02e/F08: 场景影响模拟为未完成能力——按裁决"保留则接真实计算,否则明确不可用"
+    // 显式返回 501:占位数据不得产出"资源可行"的结论。接回真实计算属 IP-09b 多事推演。
     void req;
     res.status(501).json({
       error: 'Not implemented',

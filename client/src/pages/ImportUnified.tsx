@@ -970,21 +970,17 @@ function ImportUnified() {
                     <div className="controls-section-title">{t('importExport:export.scenarioSelection')}</div>
                     <div className="form-group">
                       <label>{t('importExport:export.chooseScenario')}</label>
-                      <select
+                      <FormSelect
+                        testId="export-scenario-select"
                         value={exportScenarioId}
-                        onChange={(e) => setExportScenarioId(e.target.value)}
-                        className="form-select"
+                        onChange={setExportScenarioId}
                         disabled={exportingScenario || exportingTemplate}
-                      >
-                        <option value="">
-                          {currentScenario ? t('importExport:export.currentOption', { name: currentScenario.name, type: currentScenario.scenario_type }) : t('common:loadingScenarios')}
-                        </option>
-                        {scenarios.map(scenario => (
-                          <option key={scenario.id} value={scenario.id}>
-                            {scenario.name} ({scenario.scenario_type})
-                          </option>
-                        ))}
-                      </select>
+                        emptyLabel={currentScenario ? t('importExport:export.currentOption', { name: currentScenario.name, type: currentScenario.scenario_type }) : t('common:loadingScenarios')}
+                        options={scenarios.map(scenario => ({
+                          value: scenario.id,
+                          label: `${scenario.name} (${scenario.scenario_type})`
+                        }))}
+                      />
                     </div>
                   </div>
 
@@ -1130,18 +1126,19 @@ function ImportUnified() {
                       >
                         <div className="form-group">
                           <label htmlFor="template-type-select">{t('importExport:export.templateType')}</label>
-                          <select
+                          <FormSelect
                             id="template-type-select"
+                            testId="template-type-select"
                             value={templateType}
-                            onChange={(e) => setTemplateType(e.target.value)}
-                            className="form-select"
+                            onChange={setTemplateType}
                             disabled={exportingTemplate}
-                            aria-describedby="template-type-help"
-                          >
-                            <option value="complete">{t('importExport:export.templateComplete')}</option>
-                            <option value="basic">{t('importExport:export.templateBasic')}</option>
-                            <option value="minimal">{t('importExport:export.templateMinimal')}</option>
-                          </select>
+                            describedBy="template-type-help"
+                            options={[
+                              { value: 'complete', label: t('importExport:export.templateComplete') },
+                              { value: 'basic', label: t('importExport:export.templateBasic') },
+                              { value: 'minimal', label: t('importExport:export.templateMinimal') }
+                            ]}
+                          />
                           <div className="form-help">
                             <small className="text-muted" id="template-type-help">
                               {templateType === 'complete' && t('importExport:export.helpComplete')}

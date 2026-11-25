@@ -26,6 +26,7 @@ export function FormSelect({
   error,
   testId,
   id,
+  describedBy,
   className
 }: {
   value: string;
@@ -38,6 +39,8 @@ export function FormSelect({
   testId?: string;
   /** 触发钮的 id（<label htmlFor> 指向它，与原生输入框一致） */
   id?: string;
+  /** 帮助文字的 id（aria-describedby） */
+  describedBy?: string;
   className?: string;
 }) {
   return (
@@ -46,7 +49,13 @@ export function FormSelect({
       onValueChange={(next) => onChange(next === EMPTY ? '' : next)}
       disabled={disabled}
     >
-      <SelectTrigger id={id} data-testid={testId} aria-invalid={error || undefined} className={className}>
+      <SelectTrigger
+        id={id}
+        data-testid={testId}
+        aria-invalid={error || undefined}
+        aria-describedby={describedBy}
+        className={className}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

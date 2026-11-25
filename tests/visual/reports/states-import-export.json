@@ -6,9 +6,9 @@
       "state": "default",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -20,7 +20,7 @@
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 511.375,
           "clipTop": 292,
@@ -46,9 +46,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 629.375,
+          "top": 620.375,
           "clipTop": 292,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -70,9 +70,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 728.375,
+          "top": 719.375,
           "clipTop": 292,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -127,8 +127,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "staticGaps": [],
       "axe": [],
@@ -139,9 +139,9 @@
       "state": "hover-0",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -153,7 +153,7 @@
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 510.375,
           "clipTop": 291,
@@ -179,9 +179,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 628.375,
+          "top": 619.375,
           "clipTop": 291,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -203,9 +203,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 727.375,
+          "top": 718.375,
           "clipTop": 291,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -260,8 +260,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -271,9 +271,9 @@
       "state": "hover-1",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -285,7 +285,7 @@
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 510.375,
           "clipTop": 291,
@@ -311,9 +311,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 628.375,
+          "top": 619.375,
           "clipTop": 291,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -335,9 +335,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 727.375,
+          "top": 718.375,
           "clipTop": 291,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -392,8 +392,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -403,9 +403,9 @@
       "state": "hover-2",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -417,7 +417,7 @@
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 510.375,
           "clipTop": 291,
@@ -443,9 +443,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 628.375,
+          "top": 619.375,
           "clipTop": 291,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -467,9 +467,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 727.375,
+          "top": 718.375,
           "clipTop": 291,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -524,8 +524,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -535,9 +535,9 @@
       "state": "hover-3",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -549,7 +549,7 @@
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 511.375,
           "clipTop": 292,
@@ -575,9 +575,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 629.375,
+          "top": 620.375,
           "clipTop": 292,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -599,9 +599,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 728.375,
+          "top": 719.375,
           "clipTop": 292,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -656,8 +656,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -667,9 +667,9 @@
       "state": "keyboard-focus",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -681,7 +681,7 @@
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 511.375,
           "clipTop": 292,
@@ -707,9 +707,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 629.375,
+          "top": 620.375,
           "clipTop": 292,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -731,9 +731,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 728.375,
+          "top": 719.375,
           "clipTop": 292,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -788,8 +788,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -799,21 +799,21 @@
       "state": "default",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 511.375,
           "clipTop": 292,
@@ -839,9 +839,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 629.375,
+          "top": 620.375,
           "clipTop": 292,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -863,9 +863,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 728.375,
+          "top": 719.375,
           "clipTop": 292,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -920,8 +920,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "staticGaps": [],
       "axe": [],
@@ -932,21 +932,21 @@
       "state": "hover-0",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 510.375,
           "clipTop": 291,
@@ -972,9 +972,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 628.375,
+          "top": 619.375,
           "clipTop": 291,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -996,9 +996,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 727.375,
+          "top": 718.375,
           "clipTop": 291,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1053,8 +1053,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1064,21 +1064,21 @@
       "state": "hover-1",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 510.375,
           "clipTop": 291,
@@ -1104,9 +1104,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 628.375,
+          "top": 619.375,
           "clipTop": 291,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1128,9 +1128,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 727.375,
+          "top": 718.375,
           "clipTop": 291,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1185,8 +1185,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1196,21 +1196,21 @@
       "state": "hover-2",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 510.375,
           "clipTop": 291,
@@ -1236,9 +1236,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 628.375,
+          "top": 619.375,
           "clipTop": 291,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1260,9 +1260,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 727.375,
+          "top": 718.375,
           "clipTop": 291,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1317,8 +1317,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1328,21 +1328,21 @@
       "state": "hover-3",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 511.375,
           "clipTop": 292,
@@ -1368,9 +1368,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 629.375,
+          "top": 620.375,
           "clipTop": 292,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1392,9 +1392,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 728.375,
+          "top": 719.375,
           "clipTop": 292,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1449,8 +1449,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1460,21 +1460,21 @@
       "state": "keyboard-focus",
       "rows": [
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "当前：基线（baseline）基线 (baseline)",
+          "selector": "[data-testid=\"export-scenario-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "基线 (baseline)",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 376.5,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 511.375,
           "clipTop": 292,
@@ -1500,9 +1500,9 @@
           "width": 102,
           "height": 35,
           "font": 14,
-          "top": 629.375,
+          "top": 620.375,
           "clipTop": 292,
-          "offsetTop": 337.375,
+          "offsetTop": 328.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1524,9 +1524,9 @@
           "width": 160,
           "height": 47,
           "font": 14,
-          "top": 728.375,
+          "top": 719.375,
           "clipTop": 292,
-          "offsetTop": 436.375,
+          "offsetTop": 427.375,
           "left": 440,
           "clipLeft": 406,
           "offsetLeft": 34
@@ -1581,8 +1581,8 @@
         }
       ],
       "issues": [],
-      "domNodes": 233,
-      "signature": "16|166|2417683192",
+      "domNodes": 234,
+      "signature": "17|179|2370107847",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []

@@ -39,8 +39,14 @@ test.describe('Export Scenario Functionality', () => {
 
   // Stable anchors into the export tab of ImportUnified.tsx
   const exportCard = () => page.locator('.import-card.export-section');
-  const scenarioSelect = () =>
-    page.locator('.form-group:has(label:has-text("Choose Scenario to Export:")) select');
+  const scenarioTrigger = () => page.locator('[data-testid="export-scenario-select"]');
+  // 自绘下拉（I43）：打开列表，返回菜单项（首项是"当前场景"占位）
+  const openScenarioList = async () => {
+    await scenarioTrigger().click();
+    const options = page.getByRole('option');
+    await expect(options.first()).toBeVisible({ timeout: 10000 });
+    return options;
+  };
   const showOptionsButton = () => page.locator('button[aria-label="Show export options"]');
   const includeAssignmentsCheckbox = () =>
     page.locator('.checkbox-label:has-text("Include Project Assignments") input');
@@ -70,7 +76,7 @@ test.describe('Export Scenario Functionality', () => {
 
     await testHelpers.navigateTo('/import?tab=export');
     await expect(exportCard()).toBeVisible();
-    await expect(scenarioSelect()).toBeVisible();
+    await expect(scenarioTrigger()).toBeVisible();
   });
 
   test.afterEach(async ({ testDataHelpers }) => {
@@ -98,8 +104,10 @@ test.describe('Export Scenario Functionality', () => {
     ).toBeVisible();
 
     // Placeholder (Current: …) + at least Baseline and the branch scenario
-    const optionCount = await scenarioSelect().locator('option').count();
+    const scenarioOptions = await openScenarioList();
+    const optionCount = await scenarioOptions.count();
     expect(optionCount).toBeGreaterThanOrEqual(3);
+    await page.keyboard.press('Escape');
 
     await expect(exportButton()).toBeVisible();
     await expect(exportButton()).toBeEnabled();
@@ -145,19 +153,12 @@ test.describe('Export Scenario Functionality', () => {
   });
 
   test(`should export a specific scenario when selected`, async () => {
-    // First real (non-placeholder) option — placeholder is value=""
-    const options = scenarioSelect().locator('option');
-    const count = await options.count();
-    let selectedValue = '';
-    for (let i = 0; i < count; i++) {
-      const value = await options.nth(i).getAttribute('value');
-      if (value) {
-        selectedValue = value;
-        break;
-      }
-    }
-    expect(selectedValue, 'no real scenario option in export dropdown').toBeTruthy();
-    await scenarioSelect().selectOption(selectedValue);
+    // 自绘下拉（I43）：首项是"当前场景"占位，第一条真实场景在索引 1
+    const options = await openScenarioList();
+    expect(await options.count(), 'no real scenario option in export dropdown').toBeGreaterThan(1);
+    const pickedLabel = ((await options.nth(1).textContent()) || '').trim();
+    await options.nth(1).click();
+    await expect(scenarioTrigger()).toContainText(pickedLabel);
 
     const savedPath = await exportAndSave();
 
@@ -190,9 +191,9 @@ test.describe('Export Scenario Functionality', () => {
   });
 
   test(`should be keyboard accessible`, async () => {
-    // Select is focusable and identifiable
-    await scenarioSelect().focus();
-    await expect(scenarioSelect()).toBeFocused();
+    // 自绘下拉（I43）：触发钮本身可聚焦（按钮）
+    await scenarioTrigger().focus();
+    await expect(scenarioTrigger()).toBeFocused();
 
     // Disclosure reveals the checkboxes; Space toggles
     await showOptionsButton().click();
@@ -246,7 +247,7 @@ test.describe('Export Scenario Functionality', () => {
     await page.setViewportSize({ width: 375, height: 667 });
 
     await expect(page.locator('h3', { hasText: 'Export Scenario Data' })).toBeVisible();
-    await expect(scenarioSelect()).toBeVisible();
+    await expect(scenarioTrigger()).toBeVisible();
     await expect(exportButton()).toBeEnabled();
 
     const downloadPromise = page.waitForEvent('download');
@@ -281,45 +282,33 @@ test.describe('Export Scenario Functionality', () => {
   });
 
   test(`should only list valid scenarios in the dropdown`, async () => {
-    const options = await scenarioSelect().locator('option').all();
+    const options = await openScenarioList();
+    const labels = (await options.allTextContents()).map((text) => text.trim());
 
-    // Placeholder + at least Baseline and the test branch
-    expect(options.length).toBeGreaterThanOrEqual(3);
-
-    let realOptions = 0;
-    for (const option of options) {
-      const text = (await option.textContent()) || '';
-      // Placeholder reads "Current: {name} ({type})" — value=""
-      const value = await option.getAttribute('value');
-      if (!value) {
-        expect(text).toContain('Current:');
-        continue;
-      }
-      realOptions++;
-      // Every scenario option carries its type in parentheses
+    // 首项是"当前场景"占位，其后至少 Baseline 与测试分支
+    expect(labels.length).toBeGreaterThanOrEqual(3);
+    expect(labels[0]).toContain('Current:');
+    const realOptions = labels.slice(1);
+    expect(realOptions.length).toBeGreaterThanOrEqual(2);
+    for (const text of realOptions) {
+      // 每个真实场景都带类型括号
       expect(text).toMatch(/\([^)]+\)/);
     }
-    expect(realOptions).toBeGreaterThanOrEqual(2);
+    await page.keyboard.press('Escape');
   });
 
   test(`should keep export available when switching scenarios`, async () => {
-    const initialValue = await scenarioSelect().inputValue();
+    const initialText = ((await scenarioTrigger().textContent()) || '').trim();
 
-    // Pick the first option whose value differs from the current one
-    const options = scenarioSelect().locator('option');
-    const count = await options.count();
-    let switched = false;
-    for (let i = 0; i < count; i++) {
-      const value = await options.nth(i).getAttribute('value');
-      if (value && value !== initialValue) {
-        await scenarioSelect().selectOption(value);
-        switched = true;
-        break;
-      }
-    }
-    expect(switched, 'no alternative scenario to switch to').toBe(true);
+    // 换成第一条真实场景（首项是"当前场景"占位）
+    const options = await openScenarioList();
+    const labels = (await options.allTextContents()).map((text) => text.trim());
+    expect(labels.length, 'no alternative scenario to switch to').toBeGreaterThan(1);
+    const picked = labels[1];
+    await options.nth(1).click();
 
-    expect(await scenarioSelect().inputValue()).not.toBe(initialValue);
+    expect(((await scenarioTrigger().textContent()) || '').trim()).not.toBe(initialText);
+    await expect(scenarioTrigger()).toContainText(picked);
     await expect(exportButton()).toBeEnabled();
   });
 });

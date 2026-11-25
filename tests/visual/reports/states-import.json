@@ -487,9 +487,9 @@
           "offsetLeft": 858.328125
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "高中低",
+          "selector": "[data-testid=\"import-default-priority-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "中",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -501,7 +501,7 @@
           "textual": true,
           "disabled": false,
           "width": 326.65625,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 515.796875,
           "clipTop": 100,
@@ -511,9 +511,9 @@
           "offsetLeft": 173
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "MM/DD/YYYYDD/MM/YYYYYYYY-MM-DD",
+          "selector": "[data-testid=\"import-date-format-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "MM/DD/YYYY",
           "foreground": "rgb(17, 24, 39)",
           "background": "rgb(255, 255, 255)",
           "effectiveBackground": [
@@ -525,7 +525,7 @@
           "textual": true,
           "disabled": false,
           "width": 326.671875,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 515.796875,
           "clipTop": 100,
@@ -537,7 +537,7 @@
       ],
       "issues": [],
       "domNodes": 257,
-      "signature": "18|164|1972427489",
+      "signature": "20|175|2221104108",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []
@@ -1028,21 +1028,21 @@
           "offsetLeft": 858.328125
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "高中低",
+          "selector": "[data-testid=\"import-default-priority-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "中",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 326.65625,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 515.796875,
           "clipTop": 100,
@@ -1052,21 +1052,21 @@
           "offsetLeft": 173
         },
         {
-          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > select:nth-of-type(1)",
-          "family": "form-select|",
-          "text": "MM/DD/YYYYDD/MM/YYYYYYYY-MM-DD",
+          "selector": "[data-testid=\"import-date-format-select\"]",
+          "family": "ui-select-trigger flex w-full items-center justify-between [&>span]:line-clamp-1|closed",
+          "text": "MM/DD/YYYY",
           "foreground": "rgb(249, 250, 251)",
-          "background": "rgb(17, 24, 39)",
+          "background": "rgb(31, 41, 55)",
           "effectiveBackground": [
-            17,
-            24,
-            39
+            31,
+            41,
+            55
           ],
-          "contrast": 16.97538624440406,
+          "contrast": 14.046656202460271,
           "textual": true,
           "disabled": false,
           "width": 326.671875,
-          "height": 49,
+          "height": 40,
           "font": 14,
           "top": 515.796875,
           "clipTop": 100,
@@ -1078,7 +1078,7 @@
       ],
       "issues": [],
       "domNodes": 257,
-      "signature": "18|164|1972427489",
+      "signature": "20|175|2221104108",
       "scope": ".import-container",
       "axe": [],
       "newIssues": []

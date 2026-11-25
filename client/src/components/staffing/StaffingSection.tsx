@@ -7,6 +7,7 @@ import { api, apiClient } from '../../lib/api-client';
 import { asList } from '@/lib/apiPayload';
 import { queryKeys } from '../../lib/queryKeys';
 import { invalidateSchedulingReads } from '../../lib/invalidateSchedulingReads';
+import { FormSelect } from '../ui/FormSelect';
 
 // Minimal axios accessors (avoid widening api-client typings for these two calls)
 async function apiClientGet(url: string): Promise<unknown> {
@@ -170,12 +171,13 @@ function NamingPanel({
       <div className="staffing-naming-form">
         <label>
           {t('projects:staffing.role')}
-          <select value={roleId} onChange={(e) => setRoleId(e.target.value)}>
-            <option value="">{t('projects:staffing.selectRole')}</option>
-            {roleList.map((r: { id: string; name: string }) => (
-              <option key={r.id} value={r.id}>{r.name}</option>
-            ))}
-          </select>
+          <FormSelect
+            testId="staffing-role-select"
+            value={roleId}
+            onChange={setRoleId}
+            emptyLabel={t('projects:staffing.selectRole')}
+            options={roleList.map((r: { id: string; name: string }) => ({ value: r.id, label: r.name }))}
+          />
         </label>
         <label>
           {t('common:startDate')}
@@ -300,12 +302,13 @@ function PoolForm({
       <div className="lifecycle-expand-form">
         <label>
           {t('projects:staffing.role')}
-          <select value={roleId} onChange={(e) => setRoleId(e.target.value)}>
-            <option value="">{t('projects:staffing.selectRole')}</option>
-            {roleList.map((r: { id: string; name: string }) => (
-              <option key={r.id} value={r.id}>{r.name}</option>
-            ))}
-          </select>
+          <FormSelect
+            testId="staffing-pool-role-select"
+            value={roleId}
+            onChange={setRoleId}
+            emptyLabel={t('projects:staffing.selectRole')}
+            options={roleList.map((r: { id: string; name: string }) => ({ value: r.id, label: r.name }))}
+          />
         </label>
         <label>
           {t('projects:staffing.headcount')}

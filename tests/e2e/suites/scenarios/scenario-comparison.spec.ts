@@ -24,7 +24,9 @@ test.describe('Scenario Comparison', () => {
       .first();
     await baselineRow.locator('.action-button.compare').click();
     await page.waitForSelector('[role="dialog"]');
-    await page.selectOption('#compare-scenario-select', targetId);
+    // 自绘下拉（I44）：按选项的 data-value 选目标场景
+    await page.locator('[data-testid="compare-scenario-select"]').click();
+    await page.locator(`[role="option"][data-value="${targetId}"]`).click();
     await page.click('button:has-text("Run Comparison")');
     await page.waitForSelector('.comparison-results', { timeout: 10000 });
   };
@@ -141,7 +143,9 @@ test.describe('Scenario Comparison', () => {
     await authenticatedPage.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first()
       .locator('.action-button.compare').click();
     await authenticatedPage.waitForSelector('[role="dialog"]');
-    await authenticatedPage.selectOption('#compare-scenario-select', targetScenarioId);
+    // 自绘下拉（I44）：按 data-value 选目标场景
+    await authenticatedPage.locator('[data-testid="compare-scenario-select"]').click();
+    await authenticatedPage.locator(`[role="option"][data-value="${targetScenarioId}"]`).click();
     await authenticatedPage.click('button:has-text("Run Comparison")');
 
     // The failure must surface in the dialog, not die in the console

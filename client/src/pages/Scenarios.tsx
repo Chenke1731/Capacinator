@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FormSelect } from '../components/ui/FormSelect';
 import type { TFunction } from 'i18next';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -722,21 +723,20 @@ const CompareModal: React.FC<CompareModalProps> = ({
 
                 <div className="scenario-selector">
                   <Label htmlFor="compare-scenario-select">{t('scenarios:compare.compareTo')}</Label>
-                  <select
+                  <FormSelect
                     id="compare-scenario-select"
+                    testId="compare-scenario-select"
                     value={compareToScenario}
-                    onChange={(e) => setCompareToScenario(e.target.value)}
+                    onChange={setCompareToScenario}
                     className="scenario-select"
-                    aria-describedby="compare-scenario-help"
-                    aria-required="true"
-                  >
-                    <option value="">{t('scenarios:compare.selectPlaceholder')}</option>
-                    {availableScenarios.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name} ({scenarioTypeLabel(s.scenario_type)})
-                      </option>
-                    ))}
-                  </select>
+                    describedBy="compare-scenario-help"
+                    ariaRequired
+                    emptyLabel={t('scenarios:compare.selectPlaceholder')}
+                    options={availableScenarios.map((s) => ({
+                      value: s.id,
+                      label: `${s.name} (${scenarioTypeLabel(s.scenario_type)})`
+                    }))}
+                  />
                   <div id="compare-scenario-help" className="help-text" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
                     {t('scenarios:compare.chooseAgainstHelp', { name: scenario.name })}
                   </div>

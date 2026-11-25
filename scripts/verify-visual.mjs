@@ -137,7 +137,7 @@ for (const combo of COMBOS) {
       else if(STATE==='edit')await page.locator('.hierarchy-row.baseline .action-button.edit').click();
       else if(STATE==='filter')await page.locator('.filter-button').click();
       else if(STATE.startsWith('merge')){await page.locator('.hierarchy-row.branch .action-button.merge').click();await page.locator('[role="dialog"]').waitFor();if(STATE==='merge-confirm')await page.locator('#confirm-merge').click();}
-      else {await page.locator('.hierarchy-row.branch .action-button.compare').click();await page.locator('[role="dialog"]').waitFor();if(STATE==='compare-results'){await page.locator('#compare-scenario-select').selectOption('baseline-0000-0000-0000-000000000000');await page.getByRole('dialog').locator('.comparison-actions button').click();await page.locator('.comparison-results').waitFor();}}
+      else {await page.locator('.hierarchy-row.branch .action-button.compare').click();await page.locator('[role="dialog"]').waitFor();if(STATE==='compare-results'){/* I44：比较目标下拉改自绘——展开后按 data-value 选基线 */await page.locator('[data-testid="compare-scenario-select"]').click();await page.locator('[role="option"][data-value="baseline-0000-0000-0000-000000000000"]').click();await page.getByRole('dialog').locator('.comparison-actions button').click();await page.locator('.comparison-results').waitFor();}}
       await page.locator(STATE==='filter'?'.filter-dropdown-content':'[role="dialog"]').waitFor({state:'visible'});
     } else {
     const phaseState=STATE.startsWith('phase-');

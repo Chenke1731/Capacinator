@@ -106,9 +106,9 @@ test.describe('Scenario Comparison Modal Styling', () => {
     await openComparison(authenticatedPage);
     const modal = authenticatedPage.locator('[role="dialog"]');
 
-    // Pick the first available target and run the comparison
-    const select = modal.locator('#compare-scenario-select');
-    await select.selectOption({ index: 1 });
+    // Pick the first available target and run the comparison（自绘下拉 I44）
+    await modal.locator('[data-testid="compare-scenario-select"]').click();
+    await authenticatedPage.locator('[role="option"]').nth(1).click();
     await waitForSync(authenticatedPage);
 
     await modal.locator('button:has-text("Run Comparison")').click();
@@ -160,8 +160,9 @@ test.describe('Scenario Comparison Modal Styling', () => {
       animations: 'disabled'
     });
 
-    // Also with a target selected
-    await modal.locator('#compare-scenario-select').selectOption({ index: 1 });
+    // Also with a target selected（自绘下拉 I44）
+    await modal.locator('[data-testid="compare-scenario-select"]').click();
+    await authenticatedPage.locator('[role="option"]').nth(1).click();
     await waitForSync(authenticatedPage);
 
     await authenticatedPage.screenshot({

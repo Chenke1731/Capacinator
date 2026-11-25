@@ -27,6 +27,7 @@ export function FormSelect({
   testId,
   id,
   describedBy,
+  ariaRequired,
   className
 }: {
   value: string;
@@ -41,6 +42,8 @@ export function FormSelect({
   id?: string;
   /** 帮助文字的 id（aria-describedby） */
   describedBy?: string;
+  /** 必填语义（aria-required；提交校验仍由调用方负责） */
+  ariaRequired?: boolean;
   className?: string;
 }) {
   return (
@@ -54,14 +57,15 @@ export function FormSelect({
         data-testid={testId}
         aria-invalid={error || undefined}
         aria-describedby={describedBy}
+        aria-required={ariaRequired || undefined}
         className={className}
       >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        {emptyLabel !== undefined && <SelectItem value={EMPTY}>{emptyLabel}</SelectItem>}
+        {emptyLabel !== undefined && <SelectItem value={EMPTY} data-value="">{emptyLabel}</SelectItem>}
         {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
+          <SelectItem key={option.value} value={option.value} data-value={option.value}>
             {option.label}
           </SelectItem>
         ))}

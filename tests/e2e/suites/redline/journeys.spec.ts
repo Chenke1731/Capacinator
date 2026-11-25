@@ -7,7 +7,7 @@
 import { test, expect } from '../../fixtures';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 8. Export smoke — reports page, custom dropdown (NOT Radix), download event
+// 8. Export smoke — reports page, export menu (Radix dropdown since I37), download
 // ─────────────────────────────────────────────────────────────────────────────
 test('export: demand report exports as Excel (download event fires)', async ({ authenticatedPage }) => {
   // kill-mutation: break handleExport in ReportsTabContent (→ no download)
@@ -15,8 +15,9 @@ test('export: demand report exports as Excel (download event fires)', async ({ a
   await authenticatedPage.waitForSelector('[role="tabpanel"]', { timeout: 15000 });
 
   const downloadPromise = authenticatedPage.waitForEvent('download', { timeout: 15000 });
-  await authenticatedPage.locator('.page-header .dropdown > button').first().click();
-  await authenticatedPage.locator('.dropdown-menu button:has-text("Export as Excel")').click();
+  // 2026-11-26（I44）：导出菜单自 I37 起是下拉原语——旧的手写 .dropdown / .dropdown-menu 已不存在
+  await authenticatedPage.locator('.page-header').getByRole('button', { name: /export/i }).click();
+  await authenticatedPage.getByRole('menuitem', { name: /Export as Excel/i }).click();
   const download = await downloadPromise;
 
   // Verify — data-level: client-generated filename contains endpoint + date
@@ -213,8 +214,9 @@ test('comparison: modal shows summary counts and difference groups', async ({ au
     await baselineRow.locator('.action-button.compare').click();
     await authenticatedPage.waitForSelector('[role="dialog"]', { timeout: 10000 });
 
-    // Select the branch as target and run
-    await authenticatedPage.selectOption('#compare-scenario-select', branch.id);
+    // Select the branch as target and run（自绘下拉 I44：按 data-value 选）
+    await authenticatedPage.locator('[data-testid="compare-scenario-select"]').click();
+    await authenticatedPage.locator(`[role="option"][data-value="${branch.id}"]`).click();
     await authenticatedPage.getByRole('button', { name: /run comparison/i }).click();
 
     // Verify — data-level: three summary items (added/modified/removed)

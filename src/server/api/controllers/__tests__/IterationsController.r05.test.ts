@@ -177,4 +177,16 @@ describe('IterationsController.getAll SE 开工前窗口 (R05, 真 sqlite)', () 
     expect(body.data[0].stats.dev_pm).toBe(4);
     void load;
   });
+
+  test('今天按服务器本地日期取：本地 0 点半不会因 UTC 倒退一天', async () => {
+    // 旧实现 new Date().toISOString().slice(0,10)：东八区 00:30 的 UTC 还是前一天
+    jest.setSystemTime(new Date('2026-10-14T00:30:00'));
+    try {
+      const load = await loadRows();
+      const se = load.find((r: any) => r.role === 'SE');
+      expect(se.window).toEqual({ start: '2026-10-14', end: '2026-11-01' });
+    } finally {
+      jest.setSystemTime(new Date('2026-10-14T08:00:00'));
+    }
+  });
 });

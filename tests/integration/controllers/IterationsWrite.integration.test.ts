@@ -25,7 +25,24 @@ const DDL = [
     label TEXT NOT NULL, date TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0,
     created_at DATETIME, updated_at DATETIME
   )`,
+  `CREATE TABLE roles (id TEXT PRIMARY KEY, name TEXT)`,
+  `CREATE TABLE people (id TEXT PRIMARY KEY, name TEXT)`,
+  `CREATE TABLE scenario_project_assignments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, scenario_id TEXT NOT NULL,
+    project_id TEXT, person_id TEXT, role_id TEXT, allocation_percentage REAL,
+    status TEXT DEFAULT 'active'
+  )`,
+  `CREATE TABLE project_estimations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT,
+    estimated_loc REAL, loc_rate_per_pm REAL, estimated_pm REAL, created_at DATETIME
+  )`,
+  `CREATE TABLE project_design_estimations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT,
+    se_estimate_pm REAL, mde_estimate_pm REAL, created_at DATETIME
+  )`,
 ];
+
+const BASELINE_ID = 'baseline-0000-0000-0000-000000000000';
 
 const mkRes = () => {
   const res: any = {
@@ -40,10 +57,12 @@ const mkRes = () => {
 
 const call = async (controller: any, method: string, req: any) => {
   const res = mkRes();
-  await Promise.resolve((controller[method] as any)({ headers: {}, ...req }, res)).catch((e: any) => {
+  const logAuditEvent = jest.fn().mockResolvedValue(undefined);
+  await Promise.resolve((controller[method] as any)({ headers: {}, logAuditEvent, ...req }, res)).catch((e: any) => {
     throw new Error(`${method} failed: ${e?.message}`);
   });
   for (let i = 0; i < 500 && !res._done; i++) await new Promise((r) => setImmediate(r));
+  (res as any).audit = logAuditEvent;
   return res;
 };
 
@@ -94,6 +113,10 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     const rows = await db('iteration_milestones').orderBy('position');
     expect(rows.map((r: any) => r.label)).toEqual(['提测', '立项评审']);
     expect(rows.map((r: any) => r.position)).toEqual([0, 1]);
+    // 审计：迭代一行 CREATE + 每条关键日期一行 CREATE（事务提交后写）
+    const calls = (res as any).audit.mock.calls;
+    expect(calls.filter((c: any[]) => c[0] === 'iterations' && c[2] === 'CREATE')).toHaveLength(1);
+    expect(calls.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'CREATE')).toHaveLength(2);
   });
 
   test('创建：同名（不区分大小写）返回 409', async () => {
@@ -140,6 +163,11 @@ describe('IterationsController 写路径（真 sqlite）', () => {
 
     const replaced = await update('it-a', { milestones: [{ label: '评审', date: '2026-11-28' }] });
     expect(replaced.body.data.milestones.map((m: any) => m.label)).toEqual(['评审']);
+    // 审计：迭代一行 UPDATE；旧关键日期逐条 DELETE、新关键日期逐条 CREATE
+    const audit = (replaced as any).audit.mock.calls;
+    expect(audit.filter((c: any[]) => c[0] === 'iterations' && c[2] === 'UPDATE')).toHaveLength(1);
+    expect(audit.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'DELETE')).toHaveLength(1);
+    expect(audit.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'CREATE')).toHaveLength(1);
 
     const cleared = await update('it-a', { milestones: [] });
     expect(cleared.body.data.milestones).toEqual([]);
@@ -167,6 +195,9 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     const ok = await remove('it-a');
     expect(ok.statusCode).toBe(200);
     expect(await db('iteration_milestones').count('* as n').first()).toMatchObject({ n: 0 });
+    const delAudit = (ok as any).audit.mock.calls;
+    expect(delAudit.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'DELETE')).toHaveLength(1);
+    expect(delAudit.filter((c: any[]) => c[0] === 'iterations' && c[2] === 'DELETE')).toHaveLength(1);
 
     await seed({ id: 'it-c' });
     await db('projects').insert({ id: 'p1', name: '挂着的需求', iteration_id: 'it-c' });
@@ -174,26 +205,35 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     expect(blocked.statusCode).toBe(400);
   });
 
-  test('GET：返回 project_name、关键日期与复盘字段', async () => {
+  test('GET：返回项目、关键日期、复盘、未评估数；负载按人员编号并按场景切片', async () => {
     await seed({ project_name: '门户项目', retro_date: '2026-12-03', retro_summary: '总结' });
+    await db('projects').insert({ id: 'p1', name: '要评估的需求', iteration_id: 'it-a', lifecycle_state: 'designing', priority: 2 });
     await db('iteration_milestones').insert({
       id: 'ms-1', iteration_id: 'it-a', label: '提测', date: '2026-11-20', position: 0,
       created_at: new Date(), updated_at: new Date(),
     });
-    // getAll 还依赖这些表（统计用），补最小结构
-    for (const stmt of [
-      `CREATE TABLE IF NOT EXISTS project_estimations (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT, estimated_loc REAL, loc_rate_per_pm REAL, estimated_pm REAL, created_at DATETIME)`,
-      `CREATE TABLE IF NOT EXISTS project_design_estimations (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT, se_estimate_pm REAL, mde_estimate_pm REAL, created_at DATETIME)`,
-      `CREATE TABLE IF NOT EXISTS roles (id TEXT PRIMARY KEY, name TEXT)`,
-      `CREATE TABLE IF NOT EXISTS people (id TEXT PRIMARY KEY, name TEXT)`,
-      `CREATE VIEW IF NOT EXISTS assignments_view AS SELECT 1 AS project_id, 1 AS role_id, 1 AS person_id, 'active' AS status, 0 AS allocation_percentage WHERE 0`,
-    ]) await db.raw(stmt);
-    const res = await call(controller, 'getAll', {});
-    expect(res.statusCode).toBe(200);
-    const row = res.body.data.find((r: any) => r.id === 'it-a');
+    await db('roles').insert([{ id: 'r-se', name: 'SE' }, { id: 'r-mde', name: 'MDE' }]);
+    await db('people').insert([{ id: 'se1', name: '沈设计' }, { id: 'se2', name: '同名的人' }, { id: 'se3', name: '同名的人' }]);
+    await db('scenario_project_assignments').insert([
+      { scenario_id: BASELINE_ID, project_id: 'p1', person_id: 'se1', role_id: 'r-se', allocation_percentage: 60, status: 'active' },
+      { scenario_id: 'scen-b', project_id: 'p1', person_id: 'se2', role_id: 'r-se', allocation_percentage: 100, status: 'active' },
+      { scenario_id: 'scen-b', project_id: 'p1', person_id: 'se3', role_id: 'r-se', allocation_percentage: 40, status: 'active' },
+    ]);
+
+    const baseline = await call(controller, 'getAll', { headers: { 'x-scenario-id': BASELINE_ID } });
+    const row = baseline.body.data.find((r: any) => r.id === 'it-a');
     expect(row.project_name).toBe('门户项目');
     expect(row.retro_summary).toBe('总结');
     expect(row.milestones).toEqual([{ id: 'ms-1', label: '提测', date: '2026-11-20' }]);
+    expect(row.unestimated_count).toBe(1);
+    expect(row.stats.load).toHaveLength(1);
+    expect(row.stats.load[0]).toMatchObject({ role: 'SE', person: '沈设计', person_id: 'se1', alloc_pct: 60 });
+
+    // 另一个场景只看见自己的分配；两个同名的人按编号分开，不合并
+    const other = await call(controller, 'getAll', { headers: { 'x-scenario-id': 'scen-b' } });
+    const otherRow = other.body.data.find((r: any) => r.id === 'it-a');
+    expect(otherRow.stats.load.map((l: any) => l.person_id).sort()).toEqual(['se2', 'se3']);
+    expect(otherRow.stats.load.map((l: any) => l.person)).toEqual(['同名的人', '同名的人']);
   });
 });
 

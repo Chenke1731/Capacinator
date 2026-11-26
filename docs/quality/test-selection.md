@@ -108,6 +108,30 @@ Stop condition:
   H1–H5 各有会红 oracle 且当前全绿。
 ```
 
+### 已填：迭代页第一批（审计与读数纠正，2026-11-26）
+
+```text
+Changed:
+  迭代写操作在事务提交后写审计（迭代一行 + 关键日期逐行）；负载读数改为按请求所属场景切片、
+  按人员编号聚合、今天取本地日期；需求列表加 iteration_attached；审计白名单五处 + REQUIRED_TABLES。
+
+Fault hypotheses:
+  H1: 审计调用被静默跳过（req 上没有 logAuditEvent，或某个环境白名单漏了表）。
+  H2: 多场景的分配叠加到同一人；同名的两个人被合并成一行。
+  H3: 今天取 UTC 日期，本地零点前后差一天。
+
+Oracles:
+  H1 → check-audit-whitelist（逐环境有效集含本批表）+ 写路径测试断言审计调用；开发库真实调用后查 audit_logs（交付前跑一次）。
+  H2 → IterationsWrite 集成测试「GET：…按场景切片」「同名的人按编号分开」。
+  H3 → IterationsController.r05「今天按服务器本地日期取」。
+
+Not run:
+  states/visual/E2E：页面重排批统一跑；接口新形状的界面呈现由第二批组件测试覆盖。
+
+Stop condition:
+  H1–H3 各有会红 oracle 且当前全绿。
+```
+
 ## 迭代快检（替代逐项手拼命令）
 
 ```bash

@@ -1,4 +1,6 @@
 import { quarterOf, monthsOf, intensityPct } from '../../services/iteration/IterationStats.js';
+import { activeAssignmentsInScenario, resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
+import { toISODateLocal } from '../../utils/isoDate.js';
 import { BaseController, RequestWithContext } from './BaseController.js';
 
 type RequestWithLogging = RequestWithContext;
@@ -57,6 +59,19 @@ export class IterationsController extends BaseController {
 
   private invalid(res: any, details: ValidationDetail[]) {
     return res.status(400).json({ error: 'Validation error', message: '迭代参数不合法', details });
+  }
+
+  /** 审计：由 enhancedAuditMiddleware 注入到请求上；直接调用控制器（单测）时缺省跳过。
+   *  一律在事务提交后写（单连接池里，事务内写审计会互相等待，见 AGENTS 级联一节）。 */
+  private async audit(
+    req: any,
+    table: string,
+    recordId: string,
+    action: 'CREATE' | 'UPDATE' | 'DELETE',
+    before?: any,
+    after?: any,
+  ) {
+    await req?.logAuditEvent?.(table, recordId, action, before, after);
   }
 
   /**
@@ -131,13 +146,15 @@ export class IterationsController extends BaseController {
     const designEst = new Map<string, { se: number | null; mde: number | null }>();
     for (const r of deRows) designEst.set(r.project_id, { se: r.se_estimate_pm, mde: r.mde_estimate_pm });
 
-    // SE/MDE 分配(按人): 人月取该人分配事项的分量粗估,项数=分配数
-    const roleRows = await this.db('assignments_view as av')
-      .join('roles as r', 'av.role_id', 'r.id')
-      .join('people as pe', 'av.person_id', 'pe.id')
-      .whereIn('av.status', ['active'])
+    // SE/MDE 分配(按人)：只取请求所属场景的有效切片（设计 4.4 读数纠正）——
+    // 旧实现读 assignments_view，会把所有启用场景的分配叠加；按人员编号聚合，
+    // 同名的两个人不再被合并。
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
+    const roleRows = await activeAssignmentsInScenario(this.db, scenarioId)
+      .join('roles as r', 'spa.role_id', 'r.id')
+      .join('people as pe', 'spa.person_id', 'pe.id')
       .whereIn('r.name', ['SE', 'MDE'])
-      .select('av.project_id', 'r.name as role_name', 'pe.name as person_name', 'av.allocation_percentage');
+      .select('spa.project_id', 'spa.person_id', 'r.name as role_name', 'pe.name as person_name', 'spa.allocation_percentage');
 
     // 关键日期：一次取全，按迭代分组（读取按 date, position 排序，设计 4.2）
     const msRows = await this.db('iteration_milestones')
@@ -162,22 +179,24 @@ export class IterationsController extends BaseController {
       const stateDist = new Map<string, number>();
       for (const p of mine) stateDist.set(p.lifecycle_state, (stateDist.get(p.lifecycle_state) ?? 0) + 1);
 
-      // 按人汇总(SE/MDE): 人月=其分配事项的分量和;强度%=人月÷角色窗口(月)
+      // 按人汇总(SE/MDE): 人月=其分配事项的分量和;强度%=人月÷角色窗口(月);按人员编号聚合
       const months = monthsOf(it.start_date, it.end_date);
-      const byRolePerson = new Map<string, { role: string; person: string; items: number; pm: number }>();
+      const byRolePerson = new Map<string, { role: string; person: string; person_id: string; items: number; pm: number; alloc_pct: number }>();
       for (const r of roleRows) {
         if (!mine.some((p: any) => p.id === r.project_id)) continue;
-        const key = `${r.role_name}::${r.person_name}`;
-        if (!byRolePerson.has(key)) byRolePerson.set(key, { role: r.role_name, person: r.person_name, items: 0, pm: 0 });
+        const key = `${r.role_name}::${r.person_id}`;
+        if (!byRolePerson.has(key)) byRolePerson.set(key, { role: r.role_name, person: r.person_name, person_id: r.person_id, items: 0, pm: 0, alloc_pct: 0 });
         const rec = byRolePerson.get(key)!;
         rec.items += 1;
+        rec.alloc_pct += Number(r.allocation_percentage ?? 0);
         const de = designEst.get(r.project_id);
         rec.pm += Number((r.role_name === 'SE' ? de?.se : de?.mde) ?? 0);
       }
       // IP-02d/R05: SE 必须在开工前完成——强度用"今天→开工前一日"窗口
       // (含端点:开工日本身属开发);MDE/开发用迭代窗口。窗口起止随行透出,
       // 旧实现按整迭代窗口把开工前 1 人月显示成 50%(实际开工前 13 工作日 ≈167%)
-      const todayISO = new Date().toISOString().slice(0, 10);
+      // 今天按服务器本地日期（toISOString 走 UTC，东八区零点会倒退一天）
+      const todayISO = toISODateLocal(new Date());
       // 本地日期算术(toISOString 走 UTC,东八区零点会倒退一天)
       const dayBefore = (iso: string) => {
         const d = new Date(iso + 'T00:00:00');
@@ -190,6 +209,7 @@ export class IterationsController extends BaseController {
         const winEnd = sePreStart ? dayBefore(it.start_date) : it.end_date;
         return {
           ...r, pm: round2(r.pm),
+          alloc_pct: Math.round(r.alloc_pct * 10) / 10,
           intensity_pct: intensityPct(r.pm, winStart, winEnd),
           window: { start: winStart, end: winEnd }
         };
@@ -198,6 +218,7 @@ export class IterationsController extends BaseController {
       return {
         ...it,
         milestones: milestonesBy.get(it.id) ?? [],
+        unestimated_count: mine.filter((p: any) => !devPm.has(p.id)).length,
         quarter: quarterOf(it.start_date),
         stats: {
           item_count: mine.length,
@@ -257,10 +278,11 @@ export class IterationsController extends BaseController {
         })));
       }
     });
-    res.status(201).json({
-      success: true,
-      data: { ...(await this.db('iterations').where({ id }).first()), milestones: await this.milestonesFor(id) },
-    });
+    const created = await this.db('iterations').where({ id }).first();
+    const createdMs = await this.milestonesFor(id);
+    await this.audit(req, 'iterations', id, 'CREATE', undefined, created);
+    for (const m of createdMs) await this.audit(req, 'iteration_milestones', String(m.id), 'CREATE', undefined, m);
+    res.status(201).json({ success: true, data: { ...created, milestones: createdMs } });
   });
 
   update = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
@@ -301,6 +323,7 @@ export class IterationsController extends BaseController {
     // 关键日期三态：不带 = 不动；null 或 [] = 清空；数组 = 删旧插新（设计 4.2）
     const replaceMilestones = body.milestones !== undefined;
     const milestones = replaceMilestones ? this.normalizeMilestones(body.milestones) : [];
+    const beforeMs = replaceMilestones ? await this.milestonesFor(id) : [];
 
     await this.db.transaction(async (trx: any) => {
       await trx('iterations').where({ id }).update(patch);
@@ -320,14 +343,20 @@ export class IterationsController extends BaseController {
       }
     });
 
-    res.json({
-      success: true,
-      data: { ...(await this.db('iterations').where({ id }).first()), milestones: await this.milestonesFor(id) },
-    });
+    const updated = await this.db('iterations').where({ id }).first();
+    const afterMs = await this.milestonesFor(id);
+    await this.audit(req, 'iterations', id, 'UPDATE', existing, updated);
+    if (replaceMilestones) {
+      for (const m of beforeMs) await this.audit(req, 'iteration_milestones', String(m.id), 'DELETE', m, undefined);
+      for (const m of afterMs) await this.audit(req, 'iteration_milestones', String(m.id), 'CREATE', undefined, m);
+    }
+    res.json({ success: true, data: { ...updated, milestones: afterMs } });
   });
 
   remove = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
     const { id } = req.params;
+    const existing = await this.db('iterations').where({ id }).first();
+    if (!existing) { res.status(404).json({ error: 'Not Found', message: '迭代不存在' }); return; }
     const attached = await this.db('projects').where({ iteration_id: id }).count('* as n').first();
     if (Number(attached?.n ?? 0) > 0) {
       res.status(400).json({
@@ -336,13 +365,14 @@ export class IterationsController extends BaseController {
       });
       return;
     }
-    let deleted = 0;
+    const removedMs = await this.milestonesFor(id);
     await this.db.transaction(async (trx: any) => {
       // 关键日期在同一事务里显式删除（外键级联只作兜底，设计 4.2）
       await trx('iteration_milestones').where({ iteration_id: id }).del();
-      deleted = await trx('iterations').where({ id }).del();
+      await trx('iterations').where({ id }).del();
     });
-    if (!deleted) { res.status(404).json({ error: 'Not Found', message: '迭代不存在' }); return; }
+    for (const m of removedMs) await this.audit(req, 'iteration_milestones', String(m.id), 'DELETE', m, undefined);
+    await this.audit(req, 'iterations', id, 'DELETE', existing, undefined);
     res.json({ success: true });
   });
 }

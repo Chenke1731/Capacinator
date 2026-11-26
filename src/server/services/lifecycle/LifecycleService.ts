@@ -70,6 +70,20 @@ export const BLESSED_FLOW: Record<LifecycleState, LifecycleState[]> = {
 /** Dev-side role names — same source of truth as EstimationService. */
 export const DEV_SIDE_ROLE_NAMES = ['开发'];
 
+/**
+ * 迭代挂接判据（2026-11-26，迭代页重排第一批；设计 §6 左栏口径）。
+ * 只看需求自身的字段：挂接 id / 旧文本迭代标 / 已 join 到行上的窗口。
+ * NO_ITERATION 告警与 GET /api/projects 的 iteration_attached 都走这一处，
+ * 两个面不能各算各的。
+ */
+export function isIterationAttached(project: any): boolean {
+  return Boolean(
+    project?.iteration_id
+    || String(project?.iteration_label ?? '').trim()
+    || (project?.iter_start_date && project?.iter_end_date)
+  );
+}
+
 export interface TransitionInput {
   projectId: string;
   to: LifecycleState;
@@ -510,9 +524,7 @@ export class LifecycleService {
     }
     // 已启动必须挂在迭代上。只看需求自身的字段(挂接 id / 旧文本 / 已 join 的窗口):
     // 列表与详情路径上,窗口由控制器在算告警之后才挂到行上,不能只依赖它
-    const attached = project.iteration_id
-      || String(project.iteration_label ?? '').trim()
-      || (project.iter_start_date && project.iter_end_date);
+    const attached = isIterationAttached(project);
     if (state === 'in_iteration' && !attached) {
       warnings.push('NO_ITERATION');
     }

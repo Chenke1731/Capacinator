@@ -23,7 +23,7 @@ export const pageEntries = {
   ProjectRoadmap: { profiles: ['roadmap'], e2e: [] },
   ProjectTypes: { profiles: ['project-types', 'project-types-1366', 'project-types-hierarchy'], e2e: [] },
   ProjectTypeDetails: { profiles: ['project-type-detail', 'phase-template'], e2e: [] },
-  Iterations: { profiles: ['iterations', 'iterations-1366'], e2e: [] },
+  Iterations: { profiles: ['iterations', 'iterations-1366'], e2e: [`${E2E}/features/iterations/iterations-timeline.spec.ts`] },
   People: { profiles: ['people', 'people-1366'], e2e: [`${E2E}/crud/people.spec.ts`] },
   PeopleUnified: { profiles: ['people', 'people-1366'], e2e: [`${E2E}/crud/people.spec.ts`] },
   PersonDetails: { profiles: ['person-detail'], e2e: [`${E2E}/integration/person-details-theme.spec.ts`, `${E2E}/crud/people.spec.ts`] },

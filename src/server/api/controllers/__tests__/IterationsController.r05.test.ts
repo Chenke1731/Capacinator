@@ -12,6 +12,12 @@ const BASELINE = 'baseline-0000-0000-0000-000000000000';
 const DDL = [
   `CREATE TABLE iterations (
     id TEXT PRIMARY KEY, name TEXT, start_date TEXT, end_date TEXT,
+    project_name TEXT, retro_date TEXT, retro_summary TEXT,
+    created_at DATETIME, updated_at DATETIME
+  )`,
+  `CREATE TABLE iteration_milestones (
+    id TEXT PRIMARY KEY, iteration_id TEXT NOT NULL, label TEXT NOT NULL,
+    date TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0,
     created_at DATETIME, updated_at DATETIME
   )`,
   `CREATE TABLE projects (

@@ -438,7 +438,7 @@
 | `scripts/verify-map.mjs` | `Iterations: { e2e: [] }` | 增加一条冒烟用例（打开页面、点段开抽屉、点选挂接）。新用例不得把 `expect` 写进条件分支；新增用例会动用例类型计数（`tests/e2e/.collection-floor.json`），同步台账 |
 | `scripts/check-page-css-scope.mjs`、作用域基线 | 根 `.iterations-page` | 保留根类名；样式拆成多个文件时，每个文件各自登记作用域根 |
 | `scripts/layout-audit.config.json`、`verify-site` | 路径条目 | 不变 |
-| `scripts/check-dialog-footers.mjs` | 名单每次从源码读，新表单弹窗与抽屉会被自动收编 | 按断言适配；不适配处带证据豁免 |
+| `scripts/check-dialog-footers.mjs` | 名单在脚本的 `family()` 里按入口按钮维护（不是从源码扫描） | 已追加 `迭代-新建`；抽屉不是 DialogContent，由状态检查的打开态覆盖；执行后 45 组全绿 |
 | `verify-focus-rings` | 程序化聚焦的容器要豁免，须在同一元素声明 `tabIndex={-1}` | 抽屉的标题容器照此声明 |
 | 输入法回车守卫 | `tests/unit/meta/ime-enter-guard.test.ts` | 新表单的三个文本输入过守卫 |
 | 错误翻译 | `client/src/lib/i18n-error.ts` 的精确匹配表 | 加结构化 `reason` 到文案的映射与契约测试 |
@@ -463,6 +463,23 @@
 审计白名单和读数纠正碰的是共享面，所以从第一批里拆出来单独走。第二批开工前先补 13 节的渲染证据。
 
 每批按项目的验证分级走：批内迭代检查、批末档、推送前冒烟；里程碑档按既有触发规则。
+
+### 19.1 实施记录（2026-11-27）
+
+功能分支 `feature/iterations-timeline`，四个提交，未推送、未打包：
+
+| 提交 | 内容 |
+|---|---|
+| `b6d3bd94` | 迁移 080（`project_name`、`retro_date`、`retro_summary`、`iteration_milestones`，回退用原生 DROP COLUMN 保住挂接）、迭代写接口（合并后校验、结构化 400、关键日期三态、同事务删除）、服务端集成测试、设计文档 §2/§4 |
+| `454a02b2` | 新建/编辑对话框（Radix、项目名建议列表、服务端明细回填到字段、重名 409 落在名称上） |
+| `51ef7c62` | 迭代写操作接入审计（五处白名单 + 必需表清单）、负载读数改为按场景切片与人员编号、本地日期、项目列表 `iteration_attached` |
+| `868c229e` | 页面重排（左栏、时间表、抽屉、复盘块、定位五态）+ 拖动（0.3rem 阈值、已结束拒绝、Esc 取消、写入中禁用）、两份档案与视觉基线重录、控件盒作业改为打开表单、样式作用域化 |
+
+与方案的两处差异：页面组件放在 `client/src/components/iterations/`（`verify-map` 只映射 `pages/*.tsx`，放 `pages/iterations/` 会拦下）；拖动与页面同批交付，没有单独留第三批（组件测试已覆盖矩阵，端到端走查换到真实页面做）。
+
+新增冒烟用例 `tests/e2e/suites/features/iterations/iterations-timeline.spec.ts`（已登记 `verify-map` 的 `Iterations.e2e`，`tests/e2e/.collection-floor.json` 主档 289 → 290）：表单建迭代 → 段出现 → 接口建一条未排需求 → 左栏出现 → 菜单挂接 → 左栏清空 → 点段开抽屉看到该需求。E2E 种子没有启用生命周期的需求类型（种子里叫 `需求交付-E2E-Web`，创建时只认精确的 `需求交付`），用例自己建类型与子类型并在结束时删除，含父类型自带的默认子类型。
+
+验证证据：迭代相关 Jest 32 条（页面 9、对话框 7、时间表数学 16）与服务端 16 条全绿；`iterations`、`iterations-1366` 两档状态检查 0 失败；两档视觉检查 0 失败（基线已重录）；弹窗底栏检查 45/45（新追加 `迭代-新建`，自测 8 例通过）；控件盒检查 `/iterations` 通过；`lint:ui`、页面作用域、输入法回车、缓存键、集合台账、映射守卫全绿；新冒烟用例实测通过（25s，含世界启动）；规格类型检查预算 102 = 基线。
 
 ## 20. 验证计划
 

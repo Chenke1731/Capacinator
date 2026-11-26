@@ -477,7 +477,7 @@
 
 收尾提交：`57fb9d23` 冒烟用例与映射/集合台账；`b543b484` 弹窗底栏检查补迭代表单；`e67200c3`、`58c743fa` 实施记录与证据；`a6a67f19` 复盘三态、五个定位横幅、审计默认表清单断言；`030be0fe` 控件盒自证样本；`652d3361` 根 meta 文件分类；`f8e9b221` 复盘长文展开/收起（设计 §12 的最后一项）；另有一处与本次无关的检查样本修正（`dashboard-1366` 的可见控件下限：录制场景的告警区把 KPI 卡顶到 1366×900 视口外）。
 
-与方案的两处差异：页面组件放在 `client/src/components/iterations/`（`verify-map` 只映射 `pages/*.tsx`，放 `pages/iterations/` 会拦下）；拖动与页面同批交付，没有单独留第三批（组件测试已覆盖矩阵，端到端走查换到真实页面做）。
+与方案的三处差异：页面组件放在 `client/src/components/iterations/`（`verify-map` 只映射 `pages/*.tsx`，放 `pages/iterations/` 会拦下）；拖动与页面同批交付，没有单独留第三批（组件测试已覆盖矩阵，端到端走查换到真实页面做）；抽屉没有用 Radix Dialog 的非模态形态——它仍会圈住 Tab 与焦点，与 §8 的"Tab 可以离开抽屉"冲突，改用同一可访问语义的手写侧栏（`role="dialog"`、`aria-modal="false"`，打开时焦点落标题、Esc 关闭并回到触发段）。
 
 新增冒烟用例 `tests/e2e/suites/features/iterations/iterations-timeline.spec.ts`（已登记 `verify-map` 的 `Iterations.e2e`，`tests/e2e/.collection-floor.json` 主档 289 → 290）：表单建迭代 → 段出现 → 接口建一条未排需求 → 左栏出现 → 菜单挂接 → 左栏清空 → 点段开抽屉看到该需求。E2E 种子没有启用生命周期的需求类型（种子里叫 `需求交付-E2E-Web`，创建时只认精确的 `需求交付`），用例自己建类型与子类型并在结束时删除，含父类型自带的默认子类型。
 

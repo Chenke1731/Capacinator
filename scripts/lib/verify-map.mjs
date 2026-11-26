@@ -646,6 +646,20 @@ export function classifyChangedFile(file) {
       out.reasons.push('document — no build input');
       return out;
     }
+    // Root meta files that are neither code nor documents. The same set is
+    // named again further down, but that branch was unreachable for root files:
+    // the throw below ran first, so changing .env.e2e (audit whitelist) broke
+    // T0/T1 planning with "Unmapped root file" (found 2026-11-27).
+    if (
+      p.startsWith('.env') ||
+      p === 'gitleaks.toml' ||
+      p === '.gitleaksignore' ||
+      p === '.nvmrc' ||
+      p === '.gitignore'
+    ) {
+      out.reasons.push('meta/tooling file — no check applies');
+      return out;
+    }
     if (!CODE_FILE.test(p)) {
       throw new Error(`Unmapped root file: ${p} (add it to ROOT_FILE_RULES or ROOT_DOCUMENTS in scripts/lib/verify-map.mjs)`);
     }
@@ -874,6 +888,14 @@ export function selfTest() {
   expectChecks('tests/integration/api/user-permissions.test.ts', 'skip-budget');
   if (classifyChangedFile('README.md').checks.length || classifyChangedFile('LICENSE').checks.length) {
     throw new Error('self-test failed: documents select no check');
+  }
+  // Root meta files (2026-11-27): .env.e2e used to throw before the meta branch,
+  // so a committed env-template change made verify-tier unable to plan at all.
+  for (const metaFile of ['.env.e2e', '.env.test', '.env.example', '.nvmrc', '.gitignore', 'gitleaks.toml']) {
+    const plan = classifyChangedFile(metaFile);
+    if (plan.checks.length || plan.profiles.length || plan.e2e.length) {
+      throw new Error(`self-test failed: ${metaFile} is a root meta file and must select no check`);
+    }
   }
   if (!classifyChangedFile('.githooks/pre-commit').shFiles.includes('.githooks/pre-commit')) {
     throw new Error('self-test failed: a git hook must get a syntax check');

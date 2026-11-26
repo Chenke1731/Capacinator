@@ -148,6 +148,20 @@ describe('Iterations 页（重排后）', () => {
     expect(await screen.findByTestId('retro-dialog')).toBeInTheDocument();
   });
 
+  test('已复盘：抽屉显示总结与"编辑复盘"，不再显示"记复盘"', async () => {
+    (api.iterations.list as jest.Mock).mockResolvedValue({
+      data: [{ ...iterations[1], id: 'it-done', name: '门户项目10月迭代（已复盘）', retro_date: shift(-16), retro_summary: '提测晚了两天，下阶段提前一轮联调' }],
+    });
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-done')).toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('itl-bar-it-done'));
+    await screen.findByTestId('itd-drawer');
+    expect(screen.getByTestId('itd-retro-summary').textContent).toContain('提测晚了两天，下阶段提前一轮联调');
+    expect(screen.queryByTestId('itd-retro-record')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /编辑复盘|^Edit$/ }));
+    expect(await screen.findByTestId('retro-dialog')).toBeInTheDocument();
+  });
+
   test('锚点：已挂接 → 横幅 + 查看迭代', async () => {
     (api.projects.get as jest.Mock).mockResolvedValueOnce({ data: { ...projects[2] } });
     renderPage('/iterations?projectId=p3');
@@ -161,6 +175,28 @@ describe('Iterations 页（重排后）', () => {
     renderPage('/iterations?projectId=p4');
     const banner = await screen.findByTestId('iterations-anchor-banner');
     expect(banner.textContent).toMatch(/does not take part|不参与排迭代/);
+  });
+
+  test('锚点：需求找不到 → 横幅说明', async () => {
+    (api.projects.get as jest.Mock).mockRejectedValueOnce(new Error('404'));
+    renderPage('/iterations?projectId=gone');
+    const banner = await screen.findByTestId('iterations-anchor-banner');
+    expect(banner.textContent).toContain('Project not found');
+  });
+
+  test('锚点：非需求类 → 横幅 + 去需求台，没有"查看迭代"', async () => {
+    (api.projects.get as jest.Mock).mockResolvedValueOnce({ data: { ...projects[4] } });
+    renderPage('/iterations?projectId=p5');
+    const banner = await screen.findByTestId('iterations-anchor-banner');
+    expect(banner.textContent).toContain('This project type does not support iterations');
+    expect(screen.queryByTestId('iterations-anchor-view-iteration')).not.toBeInTheDocument();
+  });
+
+  test('锚点：父需求（聚合行）→ 横幅指向子行', async () => {
+    (api.projects.get as jest.Mock).mockResolvedValueOnce({ data: { ...projects[5] } });
+    renderPage('/iterations?projectId=p6');
+    const banner = await screen.findByTestId('iterations-anchor-banner');
+    expect(banner.textContent).toContain('This project aggregates child items');
   });
 
   test('拖动挂接：位移超过阈值、落在未结束的段上才写入；Esc 取消不写入', async () => {

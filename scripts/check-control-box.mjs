@@ -56,7 +56,7 @@ const JOBS = [
   // 150% 字号档：[url, 根字号, 准备动作]
   ['/projects', 24],
   ['/projects?tab=roadmap', 24],
-  ['/iterations', 24, 'attach-select'],
+  ['/iterations', 24, 'open-form'],
 ];
 /** 自证用注入：每一份对应一条断言的"原缺陷形态"。 */
 const INJECT = {
@@ -77,7 +77,7 @@ const INJECT = {
   // C2（操作列）：人员页的图标钮退回"只有一个 14px 图标"的高度（2026-11-24 评审附带观察的形态）
   iconShort: '.people-page .btn.quick-action-icon::after { display: none !important; } .people-page .btn.quick-action-icon { font-size: 0.75rem !important; }',
   // 150% 档：紧凑下拉被压到装不下一行字（I46：挂接下拉开成自绘，靶点跟到触发钮）
-  tinySelect: '.it-attach .ui-select-trigger.ui-select-trigger { height: 18px !important; min-height: 18px !important; }',
+  tinySelect: '#iteration-name { height: 18px !important; min-height: 18px !important; font-size: .875rem !important; line-height: 1.5 !important; padding: 0 !important; }',
   // C2 / C3（需求看板）：搜索框的输入框叠回全局的上下内边距与 40px 下限——它比带边框的外层盒子
   // 还高，搜索框就成了这一行里最高的控件（2026-11-25 之前一直是这样）
   searchTall: '.projects-toolbar .board-search-input { padding: 0.5rem 0.75rem !important; align-self: auto !important; min-height: 40px !important; }',
@@ -109,7 +109,7 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
   try {
     await page.goto(`${auditEnvironment.base}${url}`, { waitUntil: 'networkidle' });
     // 分配 / 审计日志是整页路由（没有页签面板），只量 C1–C3；其余页面带页签面板
-    await page.waitForSelector('.unified-tab-content, .report-filters select, .filter-bar select, .filter-bar input, .intake-filters input, .it-item-row', { timeout: 20000 });
+    await page.waitForSelector('.unified-tab-content, .report-filters select, .filter-bar select, .filter-bar input, .intake-filters input, .it-item-row, .itp-row', { timeout: 20000 });
     await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
     // 就绪：面板内没有"正在加载"字样，且元素数连续两次采样不变（最长 12 秒）。
     // 回放数据缺某页请求时会一直停在加载态——元素数连续 6 次（3 秒）不变也视为到位，C4 不计加载态。
@@ -123,20 +123,20 @@ async function measure({ browser, auth, url, root, inject = [], prep }) {
       stable = n1 === n2 ? stable + 1 : 0;
       if (stable && (!busy || stable >= 6)) break;
     }
-    // 准备动作：迭代页的挂接下拉只在展开的迭代卡片里，逐个点开卡片头直到它出现
-    // （I46：挂接下拉开成自绘，选择器跟到触发钮）
-    if (prep === 'attach-select' && !(await page.$('.it-attach .ui-select-trigger'))) {
-      for (const head of await page.$$('.it-card-head')) {
-        await head.click();
-        await page.waitForTimeout(250);
-        if (await page.$('.it-attach .ui-select-trigger')) break;
-      }
-    }
     for (const css of inject) await page.addStyleTag({ content: css });
     // 先用鼠标点一下非交互区域：进入"鼠标操作"模式（键盘态由 C6 单独制造）
     const neutral = await clickNeutral(page);
     await page.evaluate((r) => { document.documentElement.style.fontSize = `${r}px`; }, root);
     await page.waitForTimeout(300);
+    // 准备动作：迭代页重排后桌上没有表单控件；打开新建对话框，量里面的输入框（150% 档）。
+    // 放在 clickNeutral 之后：模态遮罩上的那一击会把对话框关掉。
+    if (prep === 'open-form' && !(await page.$('[data-testid="iteration-form-dialog"]'))) {
+      const btn = page.locator('[data-testid="it-new-iteration"]');
+      if (await btn.count()) {
+        await btn.click();
+        await page.waitForTimeout(400);
+      }
+    }
     const bad = [];
     // C1 + C2
     const ctl = await page.evaluate(() => {
@@ -379,7 +379,7 @@ try {
       { name: '面板键盘焦点框被拿掉', job: reports(20, [INJECT.noKbRing]), mustRed: ['C6'] },
       { name: '操作列图标钮退回 24px', job: { url: '/people', root: 16, inject: [INJECT.iconShort] }, mustRed: ['C2 操作列按钮不等高'] },
       // 这一条同时证明 150% 档不是空转：挂接下拉若没被准备动作点出来，这里就缺 C1
-      { name: '150% 字号下紧凑下拉被压到 18px', job: { url: '/iterations', root: 24, prep: 'attach-select', inject: [INJECT.tinySelect] }, mustRed: ['C1 文字录入控件装不下一行'] },
+      { name: '150% 字号下表单输入框被压到 18px', job: { url: '/iterations', root: 24, prep: 'open-form', inject: [INJECT.tinySelect] }, mustRed: ['C1 文字录入控件装不下一行'] },
     ];
     const flat = cases.flatMap((c) => (c.jobs ?? [c.job]).map((job) => ({ case: c, job })));
     const { results } = await runJobs(browser, auth, flat.map((f) => f.job));

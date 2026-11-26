@@ -132,6 +132,34 @@ Stop condition:
   H1–H3 各有会红 oracle 且当前全绿。
 ```
 
+### 已填：迭代页第二、三批（页面重排 + 拖动，2026-11-27）
+
+```text
+Changed:
+  整页重排（左栏、时间表、抽屉、挂接菜单、锚点）；拖动挂接；时间表数学抽成纯函数；
+  视觉基线重录；守卫夹具（routes 就绪选择器、ui-profiles 两档、check-control-box 的迭代页条目）同步。
+
+Fault hypotheses:
+  H1: 时间表位置/长度/范围/行排布算错（跨月跨年、截断、重叠排布）。
+  H2: 左栏口径与橙标跟服务端不一致（已挂的进了左栏、橙标计数不对）。
+  H3: 挂接（点选或拖动）写入错、重复提交、或写完不刷新。
+  H4: 抽屉的负载/并行/复盘呈现与数据不符（null 显示成 0、并行按迭代窗口算）。
+  H5: 键盘与视觉守卫回归（抽屉焦点、命中 <24、对比度、标签碰撞、弹窗底部操作区）。
+
+Oracles:
+  H1 → timelineMath.test.ts（16 条）+ 页面组件测试里的时间表渲染。
+  H2 → Iterations.test.tsx「左栏口径」。
+  H3 → 「点选挂接」「拖动挂接」（含 Esc 取消与 0.3rem 阈值）「移出需求」。
+  H4 → 「抽屉：负载按窗口分组、强度算不出写 —」。
+  H5 → verify:states（两档全量）+ verify:visual（两档四组合，基线已重录）+ check-control-box + check-dialog-footers，全部绿。
+
+Not run:
+  E2E 全量：页面级冒烟在提交点跑；全量 E2E 留给 T2（按里程碑触发规则）。
+
+Stop condition:
+  H1–H5 各有会红 oracle 且当前全绿。
+```
+
 ## 迭代快检（替代逐项手拼命令）
 
 ```bash

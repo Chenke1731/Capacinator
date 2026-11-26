@@ -29,7 +29,7 @@ export const curatedRoutes = [
   { id: 'project-roadmap', path: '/projects?tab=roadmap', ready: '.interactive-timeline' },
   { id: 'project-detail', path: '/projects/project-1789912193111-zikdnz8c5', ready: '.chart-container .chart-tab' },
   { id: 'project-detail-tagged', path: profiles['project-detail-tagged'].path, ready: '.tag-badge' },
-  { id: 'iterations', path: '/iterations', ready: '.it-card-head' },
+  { id: 'iterations', path: '/iterations', ready: '[data-testid="itp-pool"]' },
   { id: 'people', path: '/people', ready: 'table' },
   { id: 'roles', path: '/people?tab=roles', ready: 'table' },
   { id: 'role-detail', path: profiles['role-detail'].path, ready: '.role-content' },

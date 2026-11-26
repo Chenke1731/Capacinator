@@ -1,5 +1,6 @@
 /**
- * I02h 批3：迭代页沉底区行内挂接 + 锚点四态 + 卡头/清单同源计数。
+ * 迭代页（重排后）：左栏口径、点选挂接、抽屉（含复盘与移出）、锚点状态、空态。
+ * 时间表几何由 timelineMath 单测覆盖；这里只验证页面把数据摆对、写请求发对。
  */
 import React from 'react';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
@@ -9,21 +10,6 @@ import { MemoryRouter } from 'react-router-dom';
 import '@testing-library/jest-dom';
 import { Iterations } from '../Iterations';
 import { api } from '../../lib/api-client';
-import * as toastHook from '../../hooks/use-toast';
-
-// 2026-11-26（I46）：行内挂接下拉开成自绘（Radix Select）——键盘展开后按 data-value 点选
-async function pickAttachIteration(projectId: string, iterationId: string) {
-  const user = userEvent.setup();
-  const trigger = screen.getByTestId(`iter-attach-select-${projectId}`);
-  trigger.focus();
-  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
-  const option = await waitFor(() => {
-    const el = document.querySelector<HTMLElement>(`[role="option"][data-value="${iterationId}"]`);
-    if (!el) throw new Error(`option ${iterationId} not found`);
-    return el;
-  });
-  await user.click(option);
-}
 
 jest.mock('../../lib/api-client', () => ({
   api: {
@@ -32,38 +18,62 @@ jest.mock('../../lib/api-client', () => ({
   },
 }));
 
-jest.mock('../../hooks/use-toast', () => {
-  const toast = jest.fn();
-  return { useToast: () => ({ toast }), __iterToastMock: toast };
-});
-const getToastMock = () => (toastHook as any).__iterToastMock;
+const today = new Date();
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const shift = (n: number) => { const d = new Date(today); d.setDate(d.getDate() + n); return iso(d); };
 
 const iterations = [
   {
-    id: 'it1',
-    name: '2026 Q1',
-    start_date: '2026-01-01',
-    end_date: '2026-03-31',
-    quarter: '2026-Q1',
-    stats: { item_count: 1, se_pm: 0, mde_pm: 0, dev_pm: 0, states: [], load: [] },
+    id: 'it-cur',
+    name: '门户项目11月迭代',
+    start_date: shift(-10),
+    end_date: shift(10),
+    project_name: '门户项目',
+    retro_date: null,
+    unestimated_count: 1,
+    milestones: [{ id: 'ms-1', label: '提测', date: shift(3) }],
+    stats: {
+      item_count: 2, se_pm: 0.9, mde_pm: 1.1, dev_pm: 8,
+      load: [
+        { role: 'SE', person: '沈设计', person_id: 'se1', items: 1, pm: 0.9, alloc_pct: 60, intensity_pct: 120, window: { start: shift(-10), end: shift(10) } },
+        { role: 'MDE', person: '马架构', person_id: 'mde1', items: 1, pm: 1.1, alloc_pct: 40, intensity_pct: null, window: { start: shift(-10), end: shift(10) } },
+      ],
+    },
+  },
+  {
+    id: 'it-past',
+    name: '门户项目10月迭代',
+    start_date: shift(-40),
+    end_date: shift(-15),
+    project_name: '门户项目',
+    retro_date: null,
+    unestimated_count: 0,
+    milestones: [],
+    stats: { item_count: 0, se_pm: 0, mde_pm: 0, dev_pm: 0, load: [] },
   },
 ];
 
-// p1=SR 父行（p2 之子），p2=已挂 it1 的子 AR，p3=非生命周期但带 iteration_id
-const items = [
-  { id: 'p1', name: '父需求SR', project_type_name: '需求交付', lifecycle_state: 'pending_rat', priority: 1, iteration_id: null, parent_id: null },
-  { id: 'p2', name: '子AR', project_type_name: '需求交付', lifecycle_state: 'pending_rat', priority: 2, iteration_id: 'it1', parent_id: 'p1' },
-  { id: 'p3', name: '问题单-挂迭代', project_type_name: '问题单支持', lifecycle_state: null, priority: 2, iteration_id: 'it1', parent_id: null },
-  { id: 'p4', name: '待排需求', project_type_name: '需求交付', lifecycle_state: 'pending_rat', priority: 3, iteration_id: null, parent_id: null },
+const projects = [
+  // 未挂、已启动 → 左栏 + 橙标
+  { id: 'p1', name: '分析-报表-数据脱敏', project_type_name: '需求交付', lifecycle_state: 'in_iteration', priority: 1, iteration_attached: false, lifecycle_warnings: ['NO_ITERATION'], parent_id: null },
+  // 未挂、待排序 → 左栏、无橙标
+  { id: 'p2', name: '分析-平台-多租户隔离', project_type_name: '需求交付', lifecycle_state: 'backlog', priority: 2, iteration_attached: false, lifecycle_warnings: [], parent_id: null },
+  // 已挂 → 不在左栏
+  { id: 'p3', name: '已挂的需求', project_type_name: '需求交付', lifecycle_state: 'designing', priority: 2, iteration_attached: true, lifecycle_warnings: [], parent_id: null, iteration_id: 'it-cur', primary_dev: { person_name: '赵设计' } },
+  // 已结束 → 不在左栏
+  { id: 'p4', name: '已交付的需求', project_type_name: '需求交付', lifecycle_state: 'delivered', priority: 2, iteration_attached: false, lifecycle_warnings: [], parent_id: null },
+  // 非需求类 → 不在左栏
+  { id: 'p5', name: '问题单', project_type_name: '问题单支持', lifecycle_state: 'backlog', priority: 2, iteration_attached: false, lifecycle_warnings: [], parent_id: null },
+  // 父需求（未挂）+ 子需求（未挂）→ 成组
+  { id: 'p6', name: '分析-平台-开放API网关', project_type_name: '需求交付', lifecycle_state: 'in_iteration', priority: 1, iteration_attached: false, lifecycle_warnings: ['NO_ITERATION'], parent_id: null },
+  { id: 'p7', name: '分析-平台-开放API网关:审计中心', project_type_name: '需求交付', lifecycle_state: 'backlog', priority: 2, iteration_attached: false, lifecycle_warnings: [], parent_id: 'p6' },
 ];
 
-const renderPage = (initialEntry = '/iterations') => {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-  });
+const renderPage = (entry = '/iterations') => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <MemoryRouter initialEntries={[initialEntry]}>
+      <MemoryRouter initialEntries={[entry]}>
         <Iterations />
       </MemoryRouter>
     </QueryClientProvider>
@@ -73,111 +83,122 @@ const renderPage = (initialEntry = '/iterations') => {
 beforeEach(() => {
   jest.clearAllMocks();
   (api.iterations.list as jest.Mock).mockResolvedValue({ data: iterations });
-  (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: items } });
-  (api.projects.update as jest.Mock).mockResolvedValue({ data: { data: {} } });
+  (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: projects } });
+  (api.projects.update as jest.Mock).mockResolvedValue({ success: true });
+  (api.iterations.update as jest.Mock).mockResolvedValue({ success: true, data: {} });
+  (api.projects.get as jest.Mock).mockResolvedValue({ data: { data: projects[0] } });
 });
 
-describe('Iterations 批3（I02h）', () => {
-  test('沉底区行内挂接：select + 显式确认才发写请求，成功 toast', async () => {
+describe('Iterations 页（重排后）', () => {
+  test('左栏口径：未挂、非终态、需求类；父需求成组；橙标按服务端告警计数', async () => {
     renderPage();
-    await waitFor(() => expect(screen.getByTestId('iter-attach-select-p4')).toBeInTheDocument());
-
-    // 只改选择不发请求（change 即写会随箭头键误发——F2）
-    await pickAttachIteration('p4', 'it1');
-    expect(api.projects.update).not.toHaveBeenCalled();
-
-    fireEvent.click(screen.getByTestId('iter-attach-confirm-p4'));
-    await waitFor(() =>
-      expect(api.projects.update).toHaveBeenCalledWith('p4', { iteration_id: 'it1' })
-    );
-    await waitFor(() =>
-      expect(getToastMock()).toHaveBeenCalledWith({ title: 'Attached to "2026 Q1"' })
-    );
+    await waitFor(() => expect(screen.getByTestId('itp-waiting')).toHaveTextContent('3'));
+    expect(screen.getByTestId('itp-row-p1')).toBeInTheDocument();
+    expect(screen.getByTestId('itp-row-p2')).toBeInTheDocument();
+    expect(screen.queryByTestId('itp-row-p3')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('itp-row-p4')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('itp-row-p5')).not.toBeInTheDocument();
+    // 父需求行 + 子需求行
+    expect(screen.getByTestId('itp-group-p6')).toBeInTheDocument();
+    expect(screen.getByTestId('itp-row-p7')).toBeInTheDocument();
+    // 橙标：p1 与父需求 p6（2 行带 NO_ITERATION）
+    expect(screen.getByTestId('itp-alert-count')).toHaveTextContent('2');
   });
 
-  test('挂接失败：行内错误可见且 select 回滚到占位（不显示未持久化的值）', async () => {
-    (api.projects.update as jest.Mock).mockRejectedValue({
-      response: { data: { message: 'Iteration not found' } },
-    });
+  test('点选挂接：菜单里选一个即保存，并发出 iteration_id 写请求', async () => {
+    const user = userEvent.setup();
     renderPage();
-    await waitFor(() => expect(screen.getByTestId('iter-attach-select-p4')).toBeInTheDocument());
-
-    await pickAttachIteration('p4', 'it1');
-    fireEvent.click(screen.getByTestId('iter-attach-confirm-p4'));
-
-    await waitFor(() => expect(screen.getByTestId('iter-attach-error-p4')).toBeInTheDocument());
-    expect(screen.getByTestId('iter-attach-error-p4').textContent).toBe('Iteration not found');
-    // 回滚到占位：触发钮不再显示所选迭代（自绘下拉没有 .value 可读）
-    expect(screen.getByTestId('iter-attach-select-p4').textContent).not.toContain('2026 Q1');
+    await waitFor(() => expect(screen.getByTestId('itp-row-p1')).toBeInTheDocument());
+    await user.click(within(screen.getByTestId('itp-row-p1')).getByRole('button', { name: /挂到迭代|Attach/ }));
+    const item = await screen.findByTestId('itp-attach-p1-it-cur');
+    await user.click(item);
+    await waitFor(() => expect(api.projects.update).toHaveBeenCalledWith('p1', { iteration_id: 'it-cur' }));
   });
 
-  test('SR 聚合父行：挂接控件禁用并说明原因；顶部有聚合说明', async () => {
+  test('抽屉：立项/结项、负载按窗口分组、强度算不出写"—"、已结束未复盘可记复盘', async () => {
     renderPage();
-    await waitFor(() => expect(screen.getByTestId('iter-attach-select-p1')).toBeInTheDocument());
-    expect(screen.getByTestId('iter-attach-select-p1')).toBeDisabled();
-    expect(screen.getByTestId('iterations-aggregate-note').textContent).toContain('1');
-    // 子行 AR 仍可挂接（已挂就无沉底行——这里验证 p4 可用即可）
-    expect(screen.getByTestId('iter-attach-select-p4')).toBeEnabled();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('itl-bar-it-cur'));
+    const drawer = await screen.findByTestId('itd-drawer');
+    expect(within(drawer).getByText(iterations[0].name)).toBeInTheDocument();
+    expect(drawer.textContent).toContain(`kickoff ${iterations[0].start_date} · close ${iterations[0].end_date}`);
+    expect(screen.getByTestId('itd-load-se1').textContent).toContain('120%');
+    expect(screen.getByTestId('itd-load-mde1').textContent).toContain('—');
+    expect(screen.getByTestId('itd-unestimated')).toHaveTextContent('1');
+    // 进行中的迭代：复盘区写"迭代结束后复盘"，没有"记复盘"
+    expect(within(drawer).queryByTestId('itd-retro-record')).not.toBeInTheDocument();
   });
 
-  test('卡头计数 = 展开清单行数（非生命周期项目不计入，F4）', async () => {
-    const { container } = renderPage();
-    await waitFor(() => expect(screen.getAllByText('2026 Q1').length).toBeGreaterThan(0));
-    // 展开迭代卡（卡头与沉底 select option 同名——用卡头 class 定位）
-    const head = container.querySelector('.it-card-head') as HTMLElement;
-    fireEvent.click(head);
-    await waitFor(() =>
-      expect(within(container.querySelector('.it-card') as HTMLElement).getByText('子AR')).toBeInTheDocument()
-    );
-    // p3（问题单支持，非生命周期）虽带 iteration_id，但不在清单里
-    expect(within(container.querySelector('.it-card') as HTMLElement).queryByText('问题单-挂迭代')).not.toBeInTheDocument();
+  test('抽屉：移出需求 → iteration_id 置空并刷新', async () => {
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('itl-bar-it-cur'));
+    await screen.findByTestId('itd-drawer');
+    fireEvent.click(screen.getByTestId('itd-remove-p3'));
+    await waitFor(() => expect(api.projects.update).toHaveBeenCalledWith('p3', { iteration_id: null }));
   });
 
-  test('锚点四态：已挂接项目 → banner 说明并给"查看迭代卡"', async () => {
-    (api.projects.get as jest.Mock).mockResolvedValue({
-      data: { data: { id: 'p2', name: '子AR', iteration_id: 'it1' } },
-    });
-    renderPage('/iterations?projectId=p2');
-    await waitFor(() => expect(screen.getByTestId('iterations-anchor-banner')).toBeInTheDocument());
-    expect(screen.getByTestId('iterations-anchor-banner').textContent).toContain('2026 Q1');
-    expect(screen.getByTestId('iterations-anchor-view-card')).toBeInTheDocument();
+  test('已结束的迭代：抽屉里给"记复盘"', async () => {
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-past')).toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('itl-bar-it-past'));
+    await screen.findByTestId('itd-drawer');
+    expect(screen.getByTestId('itd-retro-record')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('itd-retro-record'));
+    expect(await screen.findByTestId('retro-dialog')).toBeInTheDocument();
   });
 
-  test('锚点四态：聚合父行 → banner 指路子项', async () => {
-    (api.projects.get as jest.Mock).mockResolvedValue({
-      data: { data: { id: 'p1', name: '父需求SR', iteration_id: null, lifecycle_state: 'pending_rat', project_type_name: '需求交付' } },
-    });
-    renderPage('/iterations?projectId=p1');
-    await waitFor(() => expect(screen.getByTestId('iterations-anchor-banner')).toBeInTheDocument());
-    expect(screen.getByTestId('iterations-anchor-banner').textContent).toMatch(/child/i);
-  });
-
-  test('锚点四态：不支持类型 → banner 指向需求台', async () => {
-    (api.projects.get as jest.Mock).mockResolvedValue({
-      data: { data: { id: 'p3', name: '问题单', iteration_id: null, lifecycle_state: null, project_type_name: '问题单支持' } },
-    });
+  test('锚点：已挂接 → 横幅 + 查看迭代', async () => {
+    (api.projects.get as jest.Mock).mockResolvedValueOnce({ data: { ...projects[2] } });
     renderPage('/iterations?projectId=p3');
-    await waitFor(() => expect(screen.getByTestId('iterations-anchor-banner')).toBeInTheDocument());
-    expect(screen.getByTestId('iterations-anchor-goto-projects')).toBeInTheDocument();
+    const banner = await screen.findByTestId('iterations-anchor-banner');
+    expect(banner.textContent).toContain('门户项目11月迭代');
+    expect(screen.getByTestId('iterations-anchor-view-iteration')).toBeInTheDocument();
   });
 
-  test('锚点四态：项目不存在 → banner 说明', async () => {
-    (api.projects.get as jest.Mock).mockRejectedValue(new Error('404'));
-    renderPage('/iterations?projectId=ghost');
-    await waitFor(() => expect(screen.getByTestId('iterations-anchor-banner')).toBeInTheDocument());
-    expect(screen.getByTestId('iterations-anchor-banner').textContent).toMatch(/not found/i);
-  });
-
-  test('锚点命中未挂项目：沉底行高亮（可挂接路径）', async () => {
-    (api.projects.get as jest.Mock).mockResolvedValue({
-      data: { data: { id: 'p4', name: '待排需求', iteration_id: null, lifecycle_state: 'pending_rat', project_type_name: '需求交付' } },
-    });
+  test('锚点：已结束的需求 → 横幅说明不参与排迭代', async () => {
+    (api.projects.get as jest.Mock).mockResolvedValueOnce({ data: { ...projects[3] } });
     renderPage('/iterations?projectId=p4');
-    await waitFor(() => {
-      const row = screen.getByTestId('iter-attach-select-p4').closest('.it-item-row');
-      expect(row?.className).toContain('it-item-row--anchor');
-    });
-    // 高亮态不显示 banner（行本身即反馈）
-    expect(screen.queryByTestId('iterations-anchor-banner')).not.toBeInTheDocument();
+    const banner = await screen.findByTestId('iterations-anchor-banner');
+    expect(banner.textContent).toMatch(/does not take part|不参与排迭代/);
+  });
+
+  test('拖动挂接：位移超过阈值、落在未结束的段上才写入；Esc 取消不写入', async () => {
+    // jsdom 没有 PointerEvent：用 MouseEvent 顶上，事件才带 clientX / button
+    const w = window as any;
+    const hadPointer = w.PointerEvent;
+    if (!hadPointer) w.PointerEvent = w.MouseEvent;
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itp-row-p1')).toBeInTheDocument());
+    const row = screen.getByTestId('itp-row-p1');
+    const bar = screen.getByTestId('itl-bar-it-cur');
+    const orig = (document as any).elementFromPoint;
+    (document as any).elementFromPoint = () => bar;
+    try {
+      fireEvent.pointerDown(row, { button: 0, clientX: 100, clientY: 100, pointerId: 1 });
+      fireEvent.pointerMove(window, { clientX: 220, clientY: 200, pointerId: 1 });
+      expect(bar.className).toContain('itl-bar--drop');
+      fireEvent.pointerUp(window, { clientX: 220, clientY: 200, pointerId: 1 });
+      await waitFor(() => expect(api.projects.update).toHaveBeenCalledWith('p1', { iteration_id: 'it-cur' }));
+
+      (api.projects.update as jest.Mock).mockClear();
+      fireEvent.pointerDown(row, { button: 0, clientX: 100, clientY: 100, pointerId: 2 });
+      fireEvent.pointerMove(window, { clientX: 220, clientY: 200, pointerId: 2 });
+      fireEvent.keyDown(window, { key: 'Escape' });
+      fireEvent.pointerUp(window, { clientX: 220, clientY: 200, pointerId: 2 });
+      expect(api.projects.update).not.toHaveBeenCalled();
+      expect(bar.className).not.toContain('itl-bar--drop');
+    } finally {
+      (document as any).elementFromPoint = orig;
+      if (!hadPointer) delete w.PointerEvent;
+    }
+  });
+
+  test('空态：没有迭代时时间表给空态与新建入口', async () => {
+    (api.iterations.list as jest.Mock).mockResolvedValue({ data: [] });
+    renderPage();
+    expect(await screen.findByTestId('itl-empty')).toBeInTheDocument();
+    fireEvent.click(within(screen.getByTestId('itl-empty')).getByRole('button'));
+    expect(await screen.findByTestId('iteration-form-dialog')).toBeInTheDocument();
   });
 });

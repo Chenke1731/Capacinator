@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -41,19 +41,36 @@ interface IterationDrawerProps {
 
 const fmtPm = (v: number | null | undefined): string => String(Math.round((v ?? 0) * 10) / 10);
 
-/** ��代情况抽屉（设计 §8）：非模态 Radix Dialog，右侧 26rem；点另一段只换内容 */
+/** 迭代情况抽屉（设计 §8）：手写的非模态右侧栏（不用 Radix——它会圈住 Tab），点另一段只换内容 */
 export function IterationDrawer({ iteration, today, items, parallel, onClose, onEdit }: IterationDrawerProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const retroRef = useRef<HTMLParagraphElement | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [retroOpen, setRetroOpen] = useState(false);
+  const [retroExpanded, setRetroExpanded] = useState(false);
+  const [retroClamped, setRetroClamped] = useState(false);
   const [removeError, setRemoveError] = useState<string | null>(null);
 
   useEffect(() => {
     setConfirmingDelete(false);
     setRemoveError(null);
+    setRetroExpanded(false);
   }, [iteration?.id]);
+
+  // 复盘总结折叠到 5 行，只有真的截断了才给"展开"（短总结不出现多余按钮）。
+  // jsdom 量不到高度，长文本按长度兜底，浏览器里以实际截断为准。
+  useLayoutEffect(() => {
+    if (!iteration?.retro_date) { setRetroClamped(false); return; }
+    if (retroExpanded) return;
+    const el = retroRef.current;
+    if (!el) { setRetroClamped(false); return; }
+    setRetroClamped(el.scrollHeight > el.clientHeight + 1);
+  }, [iteration?.id, iteration?.retro_date, iteration?.retro_summary, retroExpanded]);
+
+  const retroLongText = (iteration?.retro_summary?.length ?? 0) > 160;
+  const showRetroToggle = Boolean(iteration?.retro_date && iteration?.retro_summary) && (retroClamped || retroLongText);
 
   useEffect(() => {
     if (!iteration) return;
@@ -249,7 +266,12 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
             <div className="itd-block-head"><span>{t('iterations:drawer.retroTitle')}</span><small>{iteration.retro_date ?? (phase === 'past' ? t('iterations:drawer.retroTodo') : t('iterations:drawer.retroNone'))}</small></div>
             {iteration.retro_date ? (
               <>
-                <p className="itd-retro" data-testid="itd-retro-summary">{iteration.retro_summary || t('iterations:drawer.noData')}</p>
+                <p ref={retroRef} className={`itd-retro${retroExpanded ? ' itd-retro--open' : ''}`} data-testid="itd-retro-summary">{iteration.retro_summary || t('iterations:drawer.noData')}</p>
+                {showRetroToggle && (
+                  <Button type="button" variant="outline" size="sm" className="itd-retro-toggle" data-testid="itd-retro-toggle" onClick={() => setRetroExpanded((v) => !v)}>
+                    {retroExpanded ? t('iterations:drawer.retroCollapse') : t('iterations:drawer.retroExpand')}
+                  </Button>
+                )}
                 <Button type="button" variant="outline" size="sm" onClick={() => setRetroOpen(true)}>{t('iterations:drawer.retroEdit')}</Button>
               </>
             ) : phase === 'past' ? (

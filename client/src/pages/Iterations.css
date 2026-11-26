@@ -373,6 +373,8 @@
 .iterations-page .itd-item-name:hover{ text-decoration: underline; }
 .iterations-page .itd-item-dev{ flex: none; min-width: 3rem; text-align: right; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .iterations-page .itd-retro{ margin: 0 0 0.375rem; font-size: 0.75rem; line-height: 1.25rem; color: var(--text-secondary); white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.iterations-page .itd-retro--open{ display: block; overflow: visible; }
+.iterations-page .itd-retro-toggle{ margin: 0 0.375rem 0.375rem 0; }
 .iterations-page .itd-ms-row{ display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; min-height: 1.5rem; font-size: 0.75rem; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
 .iterations-page .itd-ms-row span:first-child{ color: var(--text-secondary); }
 .iterations-page .itd-foot{ position: sticky; bottom: -1rem; margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 0 1rem; background: var(--bg-primary); border-top: 1px solid var(--border-color); }

@@ -130,6 +130,8 @@
     "retroTodo": "还没复盘",
     "retroRecord": "记复盘",
     "retroEdit": "编辑",
+    "retroExpand": "展开全文",
+    "retroCollapse": "收起",
     "milestonesTitle": "关键日期",
     "edit": "编辑迭代",
     "delete": "删除迭代",

@@ -158,8 +158,25 @@ describe('Iterations 页（重排后）', () => {
     await screen.findByTestId('itd-drawer');
     expect(screen.getByTestId('itd-retro-summary').textContent).toContain('提测晚了两天，下阶段提前一轮联调');
     expect(screen.queryByTestId('itd-retro-record')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('itd-retro-toggle')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /编辑复盘|^Edit$/ }));
     expect(await screen.findByTestId('retro-dialog')).toBeInTheDocument();
+  });
+
+  test('复盘总结很长：默认折叠，可展开与收起', async () => {
+    const longSummary = '第一段总结，提测晚了两天。'.repeat(20);
+    (api.iterations.list as jest.Mock).mockResolvedValue({
+      data: [{ ...iterations[1], id: 'it-long', name: '门户项目10月迭代（长复盘）', retro_date: shift(-16), retro_summary: longSummary }],
+    });
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-long')).toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('itl-bar-it-long'));
+    const summary = await screen.findByTestId('itd-retro-summary');
+    expect(summary).not.toHaveClass('itd-retro--open');
+    fireEvent.click(screen.getByTestId('itd-retro-toggle'));
+    expect(summary).toHaveClass('itd-retro--open');
+    fireEvent.click(screen.getByTestId('itd-retro-toggle'));
+    expect(summary).not.toHaveClass('itd-retro--open');
   });
 
   test('锚点：已挂接 → 横幅 + 查看迭代', async () => {

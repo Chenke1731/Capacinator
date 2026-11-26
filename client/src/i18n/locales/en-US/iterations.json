@@ -130,6 +130,8 @@
     "retroTodo": "not written yet",
     "retroRecord": "Write retrospective",
     "retroEdit": "Edit",
+    "retroExpand": "Show full text",
+    "retroCollapse": "Collapse",
     "milestonesTitle": "Key dates",
     "edit": "Edit iteration",
     "delete": "Delete iteration",

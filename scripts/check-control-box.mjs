@@ -368,7 +368,7 @@ try {
     // 需求看板（/projects，使用者字号）是"输入框量外层盒子"那条映射的负空间：搜索框里的
     // 输入框比盒子矮 2px，按输入框自己量就会误报不等高。
     const cases = [
-      { name: '干净页面（报表 + 人员 + 需求看板 + 150% 档的迭代页）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }, { url: '/projects', root: 20, inject: [] }, { url: '/iterations', root: 24, prep: 'attach-select', inject: [] }], mustRed: [], mustGreen: true },
+      { name: '干净页面（报表 + 人员 + 需求看板 + 150% 档的迭代页）', jobs: [reports(20), { url: '/people', root: 16, inject: [] }, { url: '/projects', root: 20, inject: [] }, { url: '/iterations', root: 24, prep: 'open-form', inject: [] }], mustRed: [], mustGreen: true },
       { name: '需求看板搜索框叠回全局内边距，比同排控件高', job: { url: '/projects', root: 20, inject: [INJECT.searchTall] }, mustRed: ['C2 筛选行控件不等高'] },
       { name: '需求看板工具栏整行不在', job: { url: '/projects', root: 20, inject: [INJECT.noToolbar] }, mustRed: ['C0 没量到登记过的行'] },
       { name: '需求看板搜索框的输入框不再撑满外层盒子', job: { url: '/projects', root: 20, inject: [INJECT.inputShort] }, mustRed: ['C2 外壳式输入框没有撑满外层盒子'] },

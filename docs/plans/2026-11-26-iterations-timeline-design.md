@@ -192,7 +192,7 @@
 | 抽屉 | 单个迭代的情况（第 8 节），从右侧滑出，宽 26rem、最宽不超过视口减 2rem |
 | 定位横幅 | 带 `?projectId=` 进入时的提示（第 11 节） |
 
-组件拆分（都在 `client/src/pages/iterations/` 下，页面入口仍是 `client/src/pages/Iterations.tsx`）：
+组件拆分（页面入口仍是 `client/src/pages/Iterations.tsx`；页面内部组件放 `client/src/components/iterations/`——`verify-map` 的完成度守卫只认 `client/src/pages/` 下的顶层文件，放页面子目录会被当成未登记页面拦下）：
 
 - `IterationsPage`：取数、组合。
 - `UnassignedPool`：左栏。

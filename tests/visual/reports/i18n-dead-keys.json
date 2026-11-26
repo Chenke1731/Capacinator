@@ -1,7 +1,31 @@
 {
- "scannedAt": "2026-11-21T05:03:00.584Z",
- "total": 2642,
- "dead": 0,
- "byNamespace": {},
- "report": []
+ "scannedAt": "2026-11-26T14:50:40.702Z",
+ "total": 2744,
+ "dead": 9,
+ "byNamespace": {
+  "projects": [
+   "scale.deviationHint",
+   "effort.deviationHint"
+  ],
+  "reports": [
+   "period.current",
+   "period.currentMonth",
+   "period.nextMonth",
+   "period.inThreeMonths",
+   "series.total_allocation_percentage",
+   "capacity.headers.utilizedHrs",
+   "capacity.headers.availableHrs"
+  ]
+ },
+ "report": [
+  "projects:scale.deviationHint",
+  "projects:effort.deviationHint",
+  "reports:period.current",
+  "reports:period.currentMonth",
+  "reports:period.nextMonth",
+  "reports:period.inThreeMonths",
+  "reports:series.total_allocation_percentage",
+  "reports:capacity.headers.utilizedHrs",
+  "reports:capacity.headers.availableHrs"
+ ]
 }

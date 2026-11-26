@@ -332,6 +332,34 @@ function redirectToLogin(): void {
 }
 
 // Type-safe API endpoints
+/** 迭代（080 起：所属项目、关键日期、复盘，设计 4.1/4.2/4.6） */
+export interface IterationMilestone {
+  id: string;
+  label: string;
+  date: string;
+}
+
+export interface IterationRow {
+  id: string;
+  name: string;
+  start_date: string;
+  end_date: string;
+  project_name: string | null;
+  retro_date: string | null;
+  retro_summary: string | null;
+  milestones: IterationMilestone[];
+}
+
+export interface IterationWriteInput {
+  name: string;
+  start_date: string;
+  end_date: string;
+  project_name?: string | null;
+  milestones?: Array<{ label: string; date: string }> | null;
+  retro_date?: string | null;
+  retro_summary?: string | null;
+}
+
 export const api = {
   // Projects
   projects: {
@@ -960,11 +988,11 @@ export const api = {
 
   // 迭代域(BOARD_REDESIGN_2026-09-23 §9): 执行窗口的唯一日期真相
   iterations: {
-    list: () => apiClient.get<{ data: any[] }>('/iterations'),
-    create: (data: { name: string; start_date: string; end_date: string }) =>
-      apiClient.post<{ data: any }>('/iterations', data),
-    update: (id: string, data: Partial<{ name: string; start_date: string; end_date: string }>) =>
-      apiClient.put<{ data: any }>(`/iterations/${id}`, data),
+    list: () => apiClient.get<{ data: Array<IterationRow & { quarter?: string; stats?: any }> }>('/iterations'),
+    create: (data: IterationWriteInput) =>
+      apiClient.post<{ success: true; data: IterationRow }>('/iterations', data),
+    update: (id: string, data: Partial<IterationWriteInput>) =>
+      apiClient.put<{ success: true; data: IterationRow }>(`/iterations/${id}`, data),
     delete: (id: string) => apiClient.delete<{ success: true }>(`/iterations/${id}`),
   },
 

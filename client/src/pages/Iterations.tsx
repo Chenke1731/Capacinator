@@ -11,6 +11,7 @@ import { categoryOfTypeName } from '../lib/projectCategories';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
 import { FormSelect } from '../components/ui/FormSelect';
+import { IterationFormDialog } from '../components/iterations/IterationFormDialog';
 import './Iterations.css';
 
 /**
@@ -50,6 +51,11 @@ interface Iteration {
   end_date: string;
   quarter?: string;
   stats?: IterationStats;
+  /** 以下字段由 080 迁移与迭代接口补充（设计 4.1/4.2/4.6） */
+  project_name?: string | null;
+  retro_date?: string | null;
+  retro_summary?: string | null;
+  milestones?: Array<{ id: string; label: string; date: string }>;
 }
 
 const fmtPm = (v: number | null | undefined): string =>
@@ -188,32 +194,20 @@ function IterationCard({
   items,
   expanded,
   onToggle,
+  onEdit,
 }: {
   iteration: Iteration;
   items: any[];
   expanded: boolean;
   onToggle: () => void;
+  onEdit: () => void;
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [editing, setEditing] = useState(false);
-  const [draftName, setDraftName] = useState(iteration.name);
-  const [draftStart, setDraftStart] = useState(iteration.start_date);
-  const [draftEnd, setDraftEnd] = useState(iteration.end_date);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: queryKeys.iterations.all });
-
-  const saveMutation = useMutation({
-    mutationFn: () =>
-      api.iterations.update(iteration.id, {
-        name: draftName.trim(),
-        start_date: draftStart,
-        end_date: draftEnd,
-      }),
-    onSuccess: () => { setEditing(false); invalidate(); },
-  });
 
   const deleteMutation = useMutation({
     mutationFn: () => api.iterations.delete(iteration.id),
@@ -227,60 +221,6 @@ function IterationCard({
   // I02h（F4 兜底）：展开清单与卡头 stats 同用 lifecycle 谓词——非生命周期
   // 项目即使带 iteration_id 也不进清单（服务端统计本来就只数 lifecycle）
   const cardItems = items.filter((p) => p.iteration_id === iteration.id && p.lifecycle_state);
-
-  if (editing) {
-    return (
-      <div className="it-card">
-        <div className="it-edit-form">
-          <span className="it-subhead">{t('iterations:editIteration')}</span>
-          <input
-            className="it-input it-edit-name"
-            value={draftName}
-            autoFocus
-            placeholder={t('iterations:namePlaceholder')}
-            onChange={(e) => setDraftName(e.target.value)}
-          />
-          <div className="it-edit-dates">
-            <input
-              className="it-input"
-              type="date"
-              value={draftStart}
-              onChange={(e) => setDraftStart(e.target.value)}
-            />
-            <span className="it-date-sep">~</span>
-            <input
-              className="it-input"
-              type="date"
-              value={draftEnd}
-              onChange={(e) => setDraftEnd(e.target.value)}
-            />
-          </div>
-          <div className="it-edit-actions">
-            <button
-              type="button"
-              className="it-btn it-btn--primary"
-              disabled={!draftName.trim() || !draftStart || !draftEnd || saveMutation.isPending}
-              onClick={() => saveMutation.mutate()}
-            >
-              {t('iterations:save')}
-            </button>
-            <button
-              type="button"
-              className="it-btn"
-              onClick={() => {
-                setDraftName(iteration.name);
-                setDraftStart(iteration.start_date);
-                setDraftEnd(iteration.end_date);
-                setEditing(false);
-              }}
-            >
-              {t('iterations:cancel')}
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className={`it-card ${expanded ? 'it-card--open' : ''}`} data-iteration-id={iteration.id}>
@@ -309,7 +249,7 @@ function IterationCard({
             type="button"
             className="it-icon-btn"
             title={t('iterations:editIteration')}
-            onClick={() => setEditing(true)}
+            onClick={onEdit}
           >
             <Pencil size={13} />
           </button>
@@ -377,10 +317,8 @@ export function Iterations() {
   const anchorProjectId = searchParams.get('projectId');
   const { toast } = useToast();
   const anchorRowRef = useRef<HTMLDivElement | null>(null);
-  const [creating, setCreating] = useState(false);
-  const [newName, setNewName] = useState('');
-  const [newStart, setNewStart] = useState('');
-  const [newEnd, setNewEnd] = useState('');
+  const [formOpen, setFormOpen] = useState(false);
+  const [formTarget, setFormTarget] = useState<Iteration | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const { data: itersResp, isLoading, error } = useQuery({
@@ -390,6 +328,11 @@ export function Iterations() {
   const iterations: Iteration[] = useMemo(
     () => asList(itersResp),
     [itersResp]
+  );
+  /** 已用过的项目名，给"所属项目"做输入建议（没有项目主数据，设计 4.1） */
+  const projectNames = useMemo(
+    () => iterations.map((it: any) => it.project_name).filter((n: any): n is string => Boolean(n)),
+    [iterations]
   );
 
   /** 事项池: 展开清单与未排沉底区共用一份数据(客户端过滤)。
@@ -494,16 +437,6 @@ export function Iterations() {
     toast({ title: t('iterations:attach.success', { name: name ?? '' }) });
   };
 
-  const createMutation = useMutation({
-    mutationFn: () =>
-      api.iterations.create({ name: newName.trim(), start_date: newStart, end_date: newEnd }),
-    onSuccess: () => {
-      setCreating(false);
-      setNewName(''); setNewStart(''); setNewEnd('');
-      queryClient.invalidateQueries({ queryKey: queryKeys.iterations.all });
-    },
-  });
-
   if (isLoading) return <LoadingSpinner />;
   if (error) return <ErrorMessage message={(error as any)?.message || String(error)} />;
 
@@ -518,7 +451,7 @@ export function Iterations() {
           <button
             type="button"
             className="it-btn it-btn--primary"
-            onClick={() => setCreating((v) => !v)}
+            onClick={() => { setFormTarget(null); setFormOpen(true); }}
           >
             <Plus size={14} />
             {t('iterations:newIteration')}
@@ -565,49 +498,6 @@ export function Iterations() {
         </div>
       )}
 
-      {creating && (
-        <div className="it-create-form">
-          <input
-            className="it-input it-create-name"
-            value={newName}
-            autoFocus
-            placeholder={t('iterations:namePlaceholder')}
-            onChange={(e) => setNewName(e.target.value)}
-          />
-          <div className="it-edit-dates">
-            <input
-              className="it-input"
-              type="date"
-              value={newStart}
-              onChange={(e) => setNewStart(e.target.value)}
-            />
-            <span className="it-date-sep">~</span>
-            <input
-              className="it-input"
-              type="date"
-              value={newEnd}
-              onChange={(e) => setNewEnd(e.target.value)}
-            />
-          </div>
-          <button
-            type="button"
-            className="it-btn it-btn--primary"
-            disabled={!newName.trim() || !newStart || !newEnd || createMutation.isPending}
-            onClick={() => createMutation.mutate()}
-          >
-            {t('iterations:create')}
-          </button>
-          <button type="button" className="it-btn" onClick={() => setCreating(false)}>
-            {t('iterations:cancel')}
-          </button>
-          {createMutation.isError && (
-            <span className="it-form-error">
-              {t('iterations:createFailed')}
-            </span>
-          )}
-        </div>
-      )}
-
       {iterations.length === 0 ? (
         <div className="it-empty">
           <CalendarRange size={28} className="it-empty-icon" />
@@ -625,6 +515,7 @@ export function Iterations() {
                 items={items}
                 expanded={expandedId === it.id}
                 onToggle={() => setExpandedId((cur) => (cur === it.id ? null : it.id))}
+                onEdit={() => { setFormTarget(it); setFormOpen(true); }}
               />
             ))}
           </section>
@@ -669,6 +560,12 @@ export function Iterations() {
           </>
         )}
       </section>
+      <IterationFormDialog
+        open={formOpen}
+        iteration={formTarget}
+        projectNames={projectNames}
+        onClose={() => setFormOpen(false)}
+      />
     </div>
   );
 }

@@ -396,7 +396,7 @@ node scripts/verify-tier.mjs --tier t1 --base main
 
 验证证据（全部在提交后的树上跑过）：
 - 组件/页面/契约：PaneSplitter 8 条、页面 17 条（其中分隔条 3 条）、CSS 契约 7 条（池组间距 1 + 分隔条结构 6）、来源契约全绿。
-- 真实浏览器：`iterations-splitters.spec.ts` 3 条（A 拖动/刷新持久/复位/连续两次/Esc；B 表头与行对齐、`scrollLeft` 不变、复位；20px 下 A 最小/B 最大不溢出）；`iterations-timeline.spec.ts` 1 条；共 4 条通过（49s）。
+- 真实浏览器：`iterations-splitters.spec.ts` 3 条（A 拖动/刷新持久/复位/连续两次/Esc；B 表头与行对齐、`scrollLeft` 不变、连续两次、复位；20px 下 A 最小/B 最大不溢出）；`iterations-timeline.spec.ts` 1 条；共 4 条通过（49s）。
 - `iterations`、`iterations-1366` 两档状态检查（各 22 相位）0 失败；两档视觉检查 20/20（8 张基线已重录）；控件盒 `/iterations` 通过；集合台账 293 精确、映射守卫通过。
 - 批次门禁 `verify-tier --tier t1 --base main` 在 `57dc18f7` 通过；并行会话的相邻修复落库后，HEAD 上重跑了受影响的组件/契约/状态/视觉/两条浏览器用例，全绿。
 

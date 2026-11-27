@@ -123,6 +123,12 @@ test.describe('Iterations splitters', () => {
       expect(Math.abs(after.scroll - before.scroll)).toBeLessThanOrEqual(1);
       expect(await page.evaluate(() => localStorage.getItem('iterations-gutter-width-v1'))).toBeTruthy();
 
+      // 同一手势连续两次（中间不刷新）：第二次从当前宽度继续，表头/行仍对齐
+      const afterFirst = after.header;
+      await drag(page, split, 10);
+      expect(Math.abs((await widthOf(header)) - (afterFirst + 10))).toBeLessThanOrEqual(2);
+      expect(Math.abs((await widthOf(header)) - (await widthOf(lane)))).toBeLessThanOrEqual(1);
+
       await page.mouse.dblclick((await split.boundingBox())!.x + 8, (await split.boundingBox())!.y + 8);
       await page.waitForTimeout(250);
       expect(Math.abs((await widthOf(header)) - before.header)).toBeLessThanOrEqual(2);

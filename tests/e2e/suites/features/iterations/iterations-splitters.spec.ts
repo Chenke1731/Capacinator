@@ -103,6 +103,14 @@ test.describe('Iterations splitters', () => {
     try {
       const page = authenticatedPage;
       await openPage(page);
+      // H7 只有在时间表真有滚动余量时才有意义：先适度拖宽左栏把时间表挤窄，
+      // 再把滚动位置设到非 0（拖太多会让 B 的上限只剩几十像素，60px 增量会被钳制）
+      await drag(page, page.getByTestId('it-split-pool'), 80);
+      await page.evaluate(() => {
+        const el = document.querySelector('[data-testid="itl-scroll"]') as HTMLElement;
+        el.scrollLeft = Math.min(60, el.scrollWidth - el.clientWidth);
+      });
+      await page.waitForTimeout(200);
       const header = page.locator('.itl-gutter-head');
       const lane = page.locator('.itl-lane-name').first();
       const split = page.getByTestId('it-split-gutter');

@@ -43,6 +43,11 @@ describe('iterations splitters static contracts', () => {
     expect(timeline).not.toContain('GUTTER_REM');
   });
 
+  test('容器宽度变化通过 ResizeObserver 重算（不靠 range 变化）', () => {
+    expect(timeline).toContain('new ResizeObserver(measure)');
+    expect(timeline).toContain('ro.observe(el)');
+  });
+
   test('两条分隔条的命中区 ≥ 1.5rem（24px@16）', () => {
     expect(ruleBody('.iterations-page .it-split{')).toContain('flex: 0 0 1.5rem');
     const gutter = ruleBody('.iterations-page .it-split--gutter{');

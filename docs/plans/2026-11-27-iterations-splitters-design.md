@@ -380,3 +380,31 @@ node scripts/verify-tier.mjs --tier t1 --base main
 - 视觉基线是"和上次一样"，不是"是对的"：重录后按 2× 裁切看分隔线两侧。
 - 段摘要的容器是 `.itl-bar` 自己（规划期已有），**不要**搬到 `.itl-lane-body`/`.itl`/板子；本次只保留它。原设计把最近的容器误读成板子，实施时已核对。
 - 板宽未量到前（首帧 0）用静态上限 30rem，不要用 0 去钳制；`useStoredRem` 是本方案新增的小 hook（也可直接在页面里写 useState+localStorage），键名/语义按 4.2。
+
+## 9. 实施记录（2026-11-27）
+
+提交：
+- `57dc18f7` feat(iterations): resizable pool and project-column splitters（A/B 实现、PaneSplitter/useStoredRem、CSS 变量、ResizeObserver、i18n、页面/组件/契约测试、E2E、集合台账 293、8 张视觉基线重录）
+- `8eb06a8e` fix(iterations): keep the pool group alert bar straight（并行会话的相邻改动，rebase 到本提交之上；本页基线由它重录）
+- `40cd181c` test(iterations): make the splitter scroll and re-measure oracles non-vacuous（B 用例先制造滚动余量；契约钉 ResizeObserver 接线）
+- 后续 docs 提交记录本节。
+
+与设计的三处实施修正：
+1. **不做 scrollLeft 补偿**：轨道缩放本身改变每个日期的 x；补差值在滚动范围不足时被钳制，形成半补偿。改为保持滚动位置不变（B 用例断言 `scrollLeft` 不变）。
+2. **段摘要容器保持 `.itl-bar` 自己**：原设计把最近的容器误读成板子；实测容器链是 `.itl-bar → .it-board`，阈值本就按段宽工作。删掉了多余的 `.itl-lane-body` containment。
+3. **板宽观察器依赖 isLoading**：页面先渲染加载态，板子在数据回来后才挂载；首帧 `boardRef` 为空会让板宽永远 0、左栏 45% 上限失效。effect 依赖加载态，数据到达后重新观察。
+
+验证证据（全部在提交后的树上跑过）：
+- 组件/页面/契约：PaneSplitter 8 条、页面 17 条（其中分隔条 3 条）、CSS 契约 7 条（池组间距 1 + 分隔条结构 6）、来源契约全绿。
+- 真实浏览器：`iterations-splitters.spec.ts` 3 条（A 拖动/刷新持久/复位/连续两次/Esc；B 表头与行对齐、`scrollLeft` 不变、复位；20px 下 A 最小/B 最大不溢出）；`iterations-timeline.spec.ts` 1 条；共 4 条通过（49s）。
+- `iterations`、`iterations-1366` 两档状态检查（各 22 相位）0 失败；两档视觉检查 20/20（8 张基线已重录）；控件盒 `/iterations` 通过；集合台账 293 精确、映射守卫通过。
+- 批次门禁 `verify-tier --tier t1 --base main` 在 `57dc18f7` 通过；并行会话的相邻修复落库后，HEAD 上重跑了受影响的组件/契约/状态/视觉/两条浏览器用例，全绿。
+
+变异自证（逐条做过，红后已还原）：
+- 去掉 `ResizeObserver` 接线 → 契约红；
+- `.itl-bar` 的 `container-type` 改 normal → 契约红；
+- 项目列宽度改回 `8.5rem` 字面量 → 契约红；
+- 今天线改回 `8.5rem` → 页面测试红；
+- `measure()` 里把 `scrollLeft` 归零 → B 浏览器用例红（60 → 0）。
+
+已知边界：分隔条只有一条 2px 视觉线（命中区 1.5rem）；B 只能从表头拖；宽度只记在本浏览器（localStorage，键含 v1）；左侧导航栏未做。

@@ -47,6 +47,7 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
   const queryClient = useQueryClient();
   const contentRef = useRef<HTMLDivElement | null>(null);
   const retroRef = useRef<HTMLParagraphElement | null>(null);
+  const retroToggleRef = useRef<HTMLButtonElement | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [retroOpen, setRetroOpen] = useState(false);
   const [retroExpanded, setRetroExpanded] = useState(false);
@@ -71,6 +72,18 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
 
   const retroLongText = (iteration?.retro_summary?.length ?? 0) > 160;
   const showRetroToggle = Boolean(iteration?.retro_date && iteration?.retro_summary) && (retroClamped || retroLongText);
+
+  // 展开后总结长高，吸底操作区会盖住"收起"——把抽屉滚到按钮露在操作区上方，
+  // 否则展开容易、收起要点走一步。只补差额，不把整页滚走。
+  useLayoutEffect(() => {
+    if (!retroExpanded) return;
+    const drawer = contentRef.current;
+    const toggle = retroToggleRef.current;
+    const foot = drawer?.querySelector('.itd-foot') as HTMLElement | null;
+    if (!drawer || !toggle || !foot) return;
+    const overlap = toggle.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
+    if (overlap > 0) drawer.scrollTop += overlap + 8;
+  }, [retroExpanded]);
 
   useEffect(() => {
     if (!iteration) return;
@@ -268,7 +281,7 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
               <>
                 <p ref={retroRef} className={`itd-retro${retroExpanded ? ' itd-retro--open' : ''}`} data-testid="itd-retro-summary">{iteration.retro_summary || t('iterations:drawer.noData')}</p>
                 {showRetroToggle && (
-                  <Button type="button" variant="outline" size="sm" className="itd-retro-toggle" data-testid="itd-retro-toggle" onClick={() => setRetroExpanded((v) => !v)}>
+                  <Button ref={retroToggleRef} type="button" variant="outline" size="sm" className="itd-retro-toggle" data-testid="itd-retro-toggle" onClick={() => setRetroExpanded((v) => !v)}>
                     {retroExpanded ? t('iterations:drawer.retroCollapse') : t('iterations:drawer.retroExpand')}
                   </Button>
                 )}

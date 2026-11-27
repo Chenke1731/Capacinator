@@ -164,7 +164,9 @@
 .iterations-page .itp-row:hover .itp-attach, .iterations-page .itp-row:focus-within .itp-attach, .iterations-page .itp-attach[data-state='open'], .iterations-page .itp-attach:focus-visible{ opacity: 1; }
 .iterations-page .itp-row-error{ flex-basis: 100%; order: 9; color: var(--status-danger-text); font-size: 0.75rem; }
 .iterations-page .itp-group{ display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; margin: 0.25rem 0 0; padding: 0.25rem 0.5rem; border-radius: 0.25rem; background: var(--bg-secondary); }
-.iterations-page .itp-group--alert{ box-shadow: inset 0.1875rem 0 0 var(--status-warning-text); }
+/* 告警条是内阴影，画在行自己的圆角里：圆角(0.25rem)比条宽(0.1875rem)大，父行两端的条会被削成
+   斜尖，接不上子行的直条（2026-11-27）。条所在的一侧改直角。 */
+.iterations-page .itp-group--alert{ box-shadow: inset 0.1875rem 0 0 var(--status-warning-text); border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .iterations-page .itp-note{ color: var(--text-secondary); font-size: 0.75rem; }
 .iterations-page .itp-empty{ padding: 1rem 0.5rem; }
 .iterations-page .itp-empty-title{ font-weight: 600; }

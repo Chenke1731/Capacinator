@@ -315,7 +315,7 @@ export const CHECK_STEPS = {
   // them, so `--findRelatedTests` never selects them when the source they describe
   // changes. They are selected by name whenever their inputs change (2026-11-23,
   // I24 follow-ups; I26 added the people-candidates contract).
-  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts)'] },
+  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts|iterations-pool-css-contracts)'] },
   'build:client': { group: 'test', label: 'client production build', command: 'npm', args: ['run', 'build:client'] },
 };
 /**
@@ -481,6 +481,9 @@ export function classifyChangedFile(file) {
     out.eslintFiles.push(p);
     out.profiles.push(...(entry.profiles ?? []));
     out.e2e.push(...(entry.e2e ?? []));
+    // 迭代页左栏父行的"色条 × 标题"间距契约（2026-11-27）：改这份样式时必须跑
+    // 对应的源码契约，防止 padding-left 又回到 0、色条压回标题。
+    if (p === 'client/src/pages/Iterations.css') out.checks.push('jest:source-contracts');
     if (entry.reason) out.reasons.push(entry.reason);
     return out;
   }
@@ -864,6 +867,7 @@ export function selfTest() {
   expectChecks('scripts/lib/page-css-scope-baseline.json', 'page-css-scope');
   expectChecks('scripts/lib/css-vars-baseline.json', 'css-vars');
   expectChecks('client/src/pages/AuditLog.css', 'css-vars');
+  expectChecks('client/src/pages/Iterations.css', 'jest:source-contracts');
   expectChecks('client/src/components/ui/checkbox.css', 'css-vars');
   expectChecks('client/src/styles/design-system.css', 'css-vars');
   expectChecks('client/src/components/ui/button.css', 'css-vars', 'jest:source-contracts');

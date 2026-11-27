@@ -1,10 +1,12 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TriangleAlert, Users } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { isImeComposing } from '../../lib/ime';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { PaneSplitter } from './PaneSplitter';
+import { clampRem, useStoredRem } from './useStoredRem';
 import {
   buildRange,
   barGeometry,
@@ -53,9 +55,11 @@ interface IterationTimelineProps {
   onCreate: () => void;
 }
 
-const GUTTER_REM = 8.5;
 const MIN_DAY_REM = 0.4;
 const UNSPECIFIED = '\u0000unspecified';
+const GUTTER_MIN = 6.5;
+const GUTTER_MAX = 16;
+const GUTTER_DEFAULT = 8.5;
 
 export function IterationTimeline({
   iterations,
@@ -71,11 +75,16 @@ export function IterationTimeline({
   const [customRange, setCustomRange] = useState<TimelineRange | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [laneWidth, setLaneWidth] = useState(0);
+  const [scrollW, setScrollW] = useState(0);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
+  const gutterPref = useStoredRem('iterations-gutter-width-v1', { min: GUTTER_MIN, max: GUTTER_MAX, fallback: GUTTER_DEFAULT });
 
   const range = useMemo(() => customRange ?? buildRange(preset, today), [customRange, preset, today]);
   const rootRem = typeof document !== 'undefined' ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16 : 16;
+  const maxGutter = Math.max(GUTTER_MIN, scrollW ? Math.min(GUTTER_MAX, (scrollW * 0.35) / rootRem) : GUTTER_MAX);
+  const gutter = clampRem(gutterPref.value ?? GUTTER_DEFAULT, GUTTER_MIN, maxGutter);
+  const gutterPx = gutter * rootRem;
 
   const inRange = useMemo(() => iterations.filter((it) => intersectsRange(it, range)), [iterations, range]);
   const outOfRange = useMemo(
@@ -113,24 +122,34 @@ export function IterationTimeline({
       });
   }, [inRange, today]);
 
-  // 表身铺满可用宽度；日宽不足下限时横向滚动（设计 7.2）
-  useLayoutEffect(() => {
+  // 表身铺满可用宽度；日宽不足下限时横向滚动（设计 7.2）。
+  // 2026-11-27：容器宽度变化（左栏分隔条/窗口）不经过 range 变化，必须用尺寸观察器重算，
+  // 否则标签避让与"回到今天"会用到过期宽度。
+  const measure = useCallback(() => {
     const scroll = scrollRef.current;
     const inner = innerRef.current;
     if (!scroll || !inner) return;
-    const gutter = GUTTER_REM * rootRem;
-    const avail = Math.max(0, scroll.clientWidth - gutter);
-    inner.style.minWidth = `${Math.max(avail, range.days * MIN_DAY_REM * rootRem) + gutter}px`;
-    setLaneWidth(Math.max(0, inner.clientWidth - gutter));
-  }, [range, rootRem, lanes.length]);
+    setScrollW(scroll.clientWidth);
+    const avail = Math.max(0, scroll.clientWidth - gutterPx);
+    inner.style.minWidth = `${Math.max(avail, range.days * MIN_DAY_REM * rootRem) + gutterPx}px`;
+    setLaneWidth(Math.max(0, inner.clientWidth - gutterPx));
+  }, [gutterPx, range.days, rootRem, lanes.length]);
+
+  useLayoutEffect(() => {
+    measure();
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [measure]);
 
   // 滚动起点：今天前 7 天对齐左边缘（今天不在范围里就对范围起点）
   const anchorScroll = () => {
     const scroll = scrollRef.current;
     const inner = innerRef.current;
     if (!scroll || !inner) return;
-    const gutter = GUTTER_REM * rootRem;
-    const track = inner.clientWidth - gutter;
+    const track = inner.clientWidth - gutterPx;
     if (track <= 0) return;
     const offsetDays = dayNumber(today) - dayNumber(range.start) - 7;
     scroll.scrollLeft = Math.max(0, (offsetDays / range.days) * track);
@@ -149,8 +168,7 @@ export function IterationTimeline({
     const scroll = scrollRef.current;
     const inner = innerRef.current;
     if (!scroll || !inner) return;
-    const gutter = GUTTER_REM * rootRem;
-    const track = inner.clientWidth - gutter;
+    const track = inner.clientWidth - gutterPx;
     const x = (pctOf(it.start_date, range) / 100) * track;
     scroll.scrollLeft = Math.max(0, x - track / 3);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -206,11 +224,10 @@ export function IterationTimeline({
     const scroll = scrollRef.current;
     const inner = innerRef.current;
     if (!scroll || !inner || !todayInRange) return false;
-    const gutter = GUTTER_REM * rootRem;
-    const track = inner.clientWidth - gutter;
+    const track = inner.clientWidth - gutterPx;
     const x = (todayPct / 100) * track;
-    return x < scroll.scrollLeft || x > scroll.scrollLeft + (scroll.clientWidth - gutter);
-  }, [todayPct, todayInRange, rootRem, laneWidth, range]);
+    return x < scroll.scrollLeft || x > scroll.scrollLeft + (scroll.clientWidth - gutterPx);
+  }, [todayPct, todayInRange, rootRem, laneWidth, range, gutterPx]);
 
   const showIteration = (it: IterationTimelineRow) => {
     if (isOutOfRange(it, range)) {
@@ -225,7 +242,7 @@ export function IterationTimeline({
   const msIcon = <TriangleAlert size={13} aria-hidden="true" />;
 
   return (
-    <section className="itl" aria-label={t('iterations:timeline.aria')}>
+    <section className="itl" aria-label={t('iterations:timeline.aria')} style={{ '--itl-gutter': `${gutter}rem` } as React.CSSProperties}>
       <div className="itl-toolbar">
         <Tabs
           value={customRange ? 'custom' : preset}
@@ -288,7 +305,21 @@ export function IterationTimeline({
         <div className="itl-scroll" ref={scrollRef} data-testid="itl-scroll">
           <div className="itl-inner" ref={innerRef}>
             <div className="itl-head">
-              <div className="itl-gutter-head">{t('iterations:timeline.projectColumn')}</div>
+              <div className="itl-gutter-head">
+                {t('iterations:timeline.projectColumn')}
+                <PaneSplitter
+                  className="it-split--gutter"
+                  testId="it-split-gutter"
+                  value={gutter}
+                  min={GUTTER_MIN}
+                  max={maxGutter}
+                  label={t('iterations:split.gutterLabel')}
+                  title={`${t('iterations:split.gutterLabel')} · ${t('iterations:split.resetHint')}`}
+                  onChange={gutterPref.setValue}
+                  onCommit={gutterPref.commit}
+                  onReset={() => gutterPref.commit(null)}
+                />
+              </div>
               <div className="itl-months">
                 {months.map((m) => {
                   const hideLabel = m.width < 3;
@@ -304,7 +335,7 @@ export function IterationTimeline({
               </div>
             </div>
             <div className="itl-body">
-              {todayInRange && <div className="itl-today-line" style={{ left: `calc(${GUTTER_REM}rem + (100% - ${GUTTER_REM}rem) * ${todayPct / 100})` }} />}
+              {todayInRange && <div className="itl-today-line" style={{ left: `calc(var(--itl-gutter) + (100% - var(--itl-gutter)) * ${todayPct / 100})` }} />}
               {lanes.map((lane) => (
                 <div className="itl-lane" key={lane.project}>
                   <div className="itl-lane-name">

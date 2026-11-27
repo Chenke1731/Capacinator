@@ -37,7 +37,7 @@
   - `.itl-lane-name{ width:8.5rem; position:sticky; left:0; z-index:5; border-right:...; }`
   - `.itl-lane-body{ flex:1; min-width:0; position:relative; }`
   - `.itl-today-line` 的 `left` 在 TSX 里写死 `calc(8.5rem + (100% - 8.5rem) * pct)`。
-  - 段摘要的显示阈值是 `@container (max-width:19rem/15rem/13rem/6rem/2rem)`，**容器是 `.it-board`**（不是时间表自身）。
+  - 段摘要的显示阈值是 `@container (max-width:19rem/15rem/13rem/6rem/2rem)`，**容器是每段 `.itl-bar` 自己**（段宽；规划期已有的机制）。左栏/项目列缩放改变段的像素宽度，阈值自动跟着变；本次不要把它搬走。
 
 ### 2.2 时间表计算
 
@@ -92,7 +92,7 @@
 | 范围 | 最小 6.5rem；最大 `min(16rem, 时间表宽×35%)` |
 | 持久化 | `localStorage['iterations-gutter-width-v1']` |
 | 双击 / 键盘 / Esc | 同 A |
-| 拖动时 | **保持日期区当前看到的位置**：项目列每变 Δ，`scrollLeft` 补 Δ（钳制），日期不横向跳动 |
+| 拖动时 | **保持滚动位置不变**（不补 `scrollLeft`）；日期区随列宽缩放，不跳回起点或今天。实施修正（2026-11-27）：原设计的"补 Δ"在滚动范围不足时会被钳制，形成半补偿——轨道缩放本身就会改变各日期的 x，补偿并不能让所有日期都不动 |
 | 表头/行对齐 | 同一个 CSS 变量 `--itl-gutter`，表头与每行项目列宽度必须相等（±1px） |
 
 ### 3.3 共用分隔条组件
@@ -148,8 +148,8 @@ interface PaneSplitterProps {
 | `client/src/components/iterations/PaneSplitter.tsx` | 新建：分隔条原语（A/B 共用） |
 | `client/src/pages/Iterations.tsx` | 板子加 `boardRef`、池宽状态、`<PaneSplitter>`；把 `widthRem` 传给池 |
 | `client/src/components/iterations/UnassignedPool.tsx` | 新增 `widthRem?: number \| null`；非空时给 `.itp` 写内联 `flexBasis` |
-| `client/src/components/iterations/IterationTimeline.tsx` | 新增 `gutterRem` 状态；`GUTTER_REM` 常量改状态；加 `ResizeObserver`；加滚动补偿；表头放 B 分隔条；今天线用变量 |
-| `client/src/pages/Iterations.css` | 板子 `gap:0`；`.it-split*`；项目列宽度改 `var(--itl-gutter)`；`.itl` 加 `container-type`；左栏窄宽隐藏规则 |
+| `client/src/components/iterations/IterationTimeline.tsx` | 新增 `gutterRem` 状态；`GUTTER_REM` 常量改状态；加 `ResizeObserver`；不补滚动位置（见 3.2）；表头放 B 分隔条；今天线用变量 |
+| `client/src/pages/Iterations.css` | 板子 `gap:0`；`.it-split*`；项目列宽度改 `var(--itl-gutter)`；左栏窄宽隐藏规则；**保留**段的 `container-type` |
 | `client/src/i18n/locales/{zh-CN,en-US}/iterations.json` | `split.poolLabel`、`split.gutterLabel`、`split.resetHint` |
 | `tests/unit/meta/iterations-splitters-css-contracts.test.ts` | 新建：CSS 变量/容器/命中区契约 |
 | `client/src/components/iterations/__tests__/PaneSplitter.test.tsx` | 新建：原语单测 |
@@ -218,7 +218,7 @@ const gutterPx = gutter * rootRem;
 CSS：
 
 ```css
-.iterations-page .itl-lane-body{ container-type:inline-size; }
+/* 段摘要的容器（.itl-bar 的 container-type）是既有机制，保留 */
 .iterations-page .itl-gutter-head{ width:var(--itl-gutter, 8.5rem); }
 .iterations-page .itl-lane-name{ width:var(--itl-gutter, 8.5rem); }
 .iterations-page .it-split--gutter{ position:absolute; right:-0.75rem; top:50%; transform:translateY(-50%); width:1.5rem; height:1.5rem; z-index:7; }
@@ -248,21 +248,10 @@ useLayoutEffect(() => {
 }, [measure]);
 ```
 
-- 滚动补偿（跳过首帧）：
-
-```tsx
-const prevGutter = useRef(gutter);
-useLayoutEffect(() => {
-  const delta = (gutter - prevGutter.current) * rootRem;
-  prevGutter.current = gutter;
-  const scroll = scrollRef.current;
-  if (!scroll || !delta) return;
-  scroll.scrollLeft = Math.max(0, scroll.scrollLeft + delta);
-}, [gutter, rootRem]);
-```
+- 滚动位置：**不补偿**（实施修正，见 3.2）；只保留尺寸重算：
 
 - `anchorScroll`、锚点滚动、`backToTodayVisible` 的依赖加 `gutter`/`gutterPx`。
-- 段摘要的 `@container` 改以**每行日期区 `.itl-lane-body`** 为容器（轨道宽度，已扣除项目列）；`.it-board` 的 `container-type` 保留给左栏的 20/23rem 规则。**实现后必须实测**：B 拖宽项目列或 A 拖宽左栏使轨道变窄时，摘要按轨道宽度隐藏（把两条都拖到各自上限、或用更窄视口把轨道压到 ≤13rem 时 `.itl-meta-count` 隐藏），而不是按板子或时间表整体宽度。
+- 段摘要的容器是**每段 `.itl-bar` 自己**（规划期已有的 `container-type: inline-size`）：阈值按"这一段有多宽"隐藏，左栏/项目列缩放改变段宽时自动跟着变。**不要**把它搬到 `.itl-lane-body`/`.itl`/板子（实施核对时发现原设计把最近的容器误读成了板子）。
 
 ### 4.5 兼容与回滚
 
@@ -281,10 +270,10 @@ useLayoutEffect(() => {
 | H1 | 拖动不改宽或增量算错（px/rem、起始宽度） | PaneSplitter：move +120px@20px → +6rem | 拖 120px，池宽 +120px（±2px） | — |
 | H2 | 松手不持久化/刷新不恢复 | 提交写 mock 存储 | 刷新后宽度不变 | 键名契约 |
 | H3 | 容器变宽后时间表不重算（标签撞、回到今天错） | ResizeObserver mock → measure 被调 | 拖宽后标签不叠、`itl-back-today` 可见性正确 | 契约：`ResizeObserver` 存在 |
-| H4 | 段摘要阈值仍按板子/时间表宽度（未按轨道） | — | 用窄视口（如 1024/20px）把两条拖到上限，轨道 <13rem，`.itl-meta-count` 隐藏 | 契约：`.itl-lane-body` 有 `container-type`，摘要规则不写在板子容器上 |
+| H4 | 段摘要的容器被移除或搬走（摘要不再按段宽让位） | — | 窄段上摘要隐藏；拖窄时间表后同一段的摘要按新段宽让位 | 契约：`.itl-bar` 保留 `container-type: inline-size` |
 | H5 | 表头与行项目列错位 | — | 表头右边缘 == 行项目列右边缘（±1px） | 契约：两处都用 `var(--itl-gutter)`，无 8.5rem 字面量 |
 | H6 | 今天线位置公式未随 gutter 变 | — | 今天线 left == gutter + track×pct（±1px） | 契约：today-line 用变量 |
-| H7 | 拖 B 时日期横向跳动 | — | 拖前/后某固定日期的 viewport x 差 ≤1px | — |
+| H7 | 拖 B 时滚动位置跳变/图表跳回起点 | — | 拖前/后 `scrollLeft` 不变（±1），不跳 0 或今天；表头/行仍对齐 | — |
 | H8 | 左栏最小宽度溢出/压字 | — | 14rem@20px：池内无横向滚动、名称省略号、按钮可点 | 契约：`.itp` 容器 + 16rem 隐藏规则 |
 | H9 | 分隔条命中区 <24px / 对比度/遮挡 | — | 状态检查 + axe | 契约：1.5rem 命中区 |
 | H10 | Esc/双击/键盘失效 | PaneSplitter 全覆盖 | 真实手势各一次 | — |
@@ -293,7 +282,7 @@ useLayoutEffect(() => {
 | H13 | 窗口缩小后超上限 | clamp 单测 | 拖到最大后缩窗，宽度 ≤ 新上限 | — |
 | H14 | 刷新/换字号后宽度语义错（px 当 rem） | 单测用 20px 根字号 | 20px 下重跑 H1 | — |
 
-**停止条件**：每个 H 都有对应会红 oracle 跑绿；H3/H5/H6/H7 要做变异自证（去掉观察器/补偿/变量 → 对应断言必红）。
+**停止条件**：每个 H 都有对应会红 oracle 跑绿；H3/H5/H6/H7 要做变异自证（去掉观察器/变量/滚动归零 → 对应断言必红）。
 
 ### 5.2 组件/单元测试
 
@@ -320,9 +309,9 @@ useLayoutEffect(() => {
 
 - 前置：API 建一个迭代（窗口覆盖今天前后各 15 天）让时间表渲染出表头/段（空态时表头不渲染）。
 - 用例 1（A）：拖 `it-split-pool` +120px → 池宽 +120px（±2）；刷新后不变；双击复位；Esc 取消；键盘 → +0.5rem。
-- 用例 2（B）：拖 `it-split-gutter` +60px → 表头右缘与行项目列右缘同步（±1px）；今天线 left 与公式一致（±1px）；拖前/后固定日期 viewport x 差 ≤1px；双击复位；Esc。
+- 用例 2（B）：拖 `it-split-gutter` +60px → 表头右缘与行项目列右缘同步（±1px）；今天线 left 与公式一致（±1px）；拖前/后 `scrollLeft` 不变（±1）、不跳 0；双击复位；Esc。
 - 用例 3（重复手势）：两条各连续拖两次（中间不刷新、不保存），第二次从上次宽度继续；第二次后对齐/今天线仍正确。
-- 用例 4（20px/1366 边界）：根字号设 20px，A 拖到最小 14rem、B 拖到最大 16rem；池内无横向滚动、名称省略号、段摘要按时间表宽度隐藏；截图留给人工/评审。
+- 用例 4（20px/1366 边界）：根字号设 20px，A 拖到最小 14rem、B 拖到最大；池内无横向滚动、名称省略号；截图留给人工/评审。
 - 用例 5（窗口缩小钳制）：拖到最大后把视口缩到 1366，宽度 ≤ 新上限。
 - 登记：`verify-map` 的 `Iterations.e2e` 加该 spec；集合台账主档 +N；`check-collection` 过。
 
@@ -337,8 +326,8 @@ useLayoutEffect(() => {
 ### 5.5 变异自证（交付前必做）
 
 1. 去掉 `ResizeObserver` → H3 红（拖宽后标签/回到今天断言）。
-2. 去掉滚动补偿 → H7 红（日期 viewport x 变化 >1px）。
-3. 把 `.itl-lane-body` 的 `container-type` 去掉 → H4 红（摘要不隐藏）。
+2. 拖动 B 时把 `scrollLeft` 归零 → H7 红（滚动位置跳回起点）。
+3. 把 `.itl-bar` 的 `container-type` 去掉 → H4 红（摘要不再按段宽隐藏）。
 4. 把表头宽度写回 8.5rem 字面量 → H5 红（表头/行错位）。
 5. 把 today-line 写回常量 → H6 红。
 
@@ -366,10 +355,10 @@ node scripts/verify-tier.mjs --tier t1 --base main
 
 1. 共用 `PaneSplitter` + 单测（0.5 天）。
 2. A：池宽状态/存储/左栏窄宽规则 + 时间表 `ResizeObserver` + 容器查询迁移 + 页面测试 + 浏览器用例（0.5–1 天）。
-3. B：gutter 变量/公式替换/滚动补偿 + 测试（0.5–1 天）。
+3. B：gutter 变量/公式替换/滚动位置稳定 + 测试（0.5–1 天）。
 4. 基线重录、集合台账、映射、文档（0.25 天）。
 
-合计 **1.5–2 天**（含验证）。先 A 后 B：A 先验证观察器与容器迁移可靠，B 再接同一套。
+合计 **1.5–2 天**（含验证）。先 A 后 B：A 先验证观察器可靠，B 再接同一套；段的既有容器查询保持不动。
 
 ---
 
@@ -389,5 +378,5 @@ node scripts/verify-tier.mjs --tier t1 --base main
 - 20px 字号：`rootRem` 必须读 `document.documentElement`，不要读 `.mk-root` 或写死 16。
 - 空态没有表头：B 的浏览器用例必须先建一个迭代。
 - 视觉基线是"和上次一样"，不是"是对的"：重录后按 2× 裁切看分隔线两侧。
-- 段摘要的容器要放在 `.itl-lane-body`（轨道），不是 `.itl`（含项目列）：B 拖宽项目列时轨道变窄、时间表整体宽度不变，放错容器摘要不会让位。
+- 段摘要的容器是 `.itl-bar` 自己（规划期已有），**不要**搬到 `.itl-lane-body`/`.itl`/板子；本次只保留它。原设计把最近的容器误读成板子，实施时已核对。
 - 板宽未量到前（首帧 0）用静态上限 30rem，不要用 0 去钳制；`useStoredRem` 是本方案新增的小 hook（也可直接在页面里写 useState+localStorage），键名/语义按 4.2。

@@ -23,7 +23,7 @@ export const pageEntries = {
   ProjectRoadmap: { profiles: ['roadmap'], e2e: [] },
   ProjectTypes: { profiles: ['project-types', 'project-types-1366', 'project-types-hierarchy'], e2e: [] },
   ProjectTypeDetails: { profiles: ['project-type-detail', 'phase-template'], e2e: [] },
-  Iterations: { profiles: ['iterations', 'iterations-1366'], e2e: [`${E2E}/features/iterations/iterations-timeline.spec.ts`] },
+  Iterations: { profiles: ['iterations', 'iterations-1366'], e2e: [`${E2E}/features/iterations/iterations-timeline.spec.ts`, `${E2E}/features/iterations/iterations-splitters.spec.ts`] },
   People: { profiles: ['people', 'people-1366'], e2e: [`${E2E}/crud/people.spec.ts`] },
   PeopleUnified: { profiles: ['people', 'people-1366'], e2e: [`${E2E}/crud/people.spec.ts`] },
   PersonDetails: { profiles: ['person-detail'], e2e: [`${E2E}/integration/person-details-theme.spec.ts`, `${E2E}/crud/people.spec.ts`] },
@@ -315,7 +315,7 @@ export const CHECK_STEPS = {
   // them, so `--findRelatedTests` never selects them when the source they describe
   // changes. They are selected by name whenever their inputs change (2026-11-23,
   // I24 follow-ups; I26 added the people-candidates contract).
-  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts|iterations-pool-css-contracts)'] },
+  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts|iterations-pool-css-contracts|iterations-splitters-css-contracts)'] },
   'build:client': { group: 'test', label: 'client production build', command: 'npm', args: ['run', 'build:client'] },
 };
 /**

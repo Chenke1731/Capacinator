@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +15,8 @@ import { IterationFormDialog } from '../components/iterations/IterationFormDialo
 import { IterationDrawer } from '../components/iterations/IterationDrawer';
 import { IterationTimeline, type IterationTimelineRow } from '../components/iterations/IterationTimeline';
 import { UnassignedPool } from '../components/iterations/UnassignedPool';
+import { PaneSplitter } from '../components/iterations/PaneSplitter';
+import { clampRem, useStoredRem } from '../components/iterations/useStoredRem';
 import { useAllProjects } from '../components/iterations/useAllProjects';
 import { parallelEntries, sharedPeople, toLocalISO } from '../components/iterations/timelineMath';
 import './Iterations.css';
@@ -44,6 +46,26 @@ export function Iterations() {
   const [formOpen, setFormOpen] = useState(false);
   const [formTarget, setFormTarget] = useState<IterationTimelineRow | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const boardRef = useRef<HTMLDivElement | null>(null);
+  const poolRef = useRef<HTMLElement | null>(null);
+  const [boardW, setBoardW] = useState(0);
+  const [autoPoolRem, setAutoPoolRem] = useState(17);
+
+  // 左栏/时间表分隔条（设计 2026-11-27）：池宽记忆 14–30rem，上限同时受板宽 45% 约束。
+  const rootRem = typeof document !== 'undefined'
+    ? Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+    : 16;
+  const poolPref = useStoredRem('iterations-pool-width-v1', { min: 14, max: 30, fallback: null });
+  const maxPoolRem = Math.max(14, boardW ? Math.min(30, (boardW * 0.45) / rootRem) : 30);
+  const poolWidthRem = poolPref.value == null ? null : clampRem(poolPref.value, 14, maxPoolRem);
+
+  // 没有用户值时，拖动要从眼睛看到的响应式宽度起步（17/20/23rem）
+  useLayoutEffect(() => {
+    const el = poolRef.current;
+    if (!el) return;
+    const rem = el.getBoundingClientRect().width / rootRem;
+    if (rem > 0) setAutoPoolRem(rem);
+  }, [boardW, poolWidthRem, rootRem]);
 
   const { data: itersResp, isLoading, error } = useQuery({
     queryKey: queryKeys.iterations.list(),
@@ -51,6 +73,19 @@ export function Iterations() {
     queryFn: async () => (await api.iterations.list()).data,
   });
   const iterations: IterationTimelineRow[] = useMemo(() => asList<IterationTimelineRow>(itersResp), [itersResp]);
+
+  // 页面先渲染加载态，板子在数据回来后才挂载：依赖里必须带上 isLoading，
+  // 否则首次 effect 拿不到 boardRef，板宽永远 0、左栏 45% 上限失效。
+  useLayoutEffect(() => {
+    const el = boardRef.current;
+    if (!el) return;
+    const update = () => setBoardW(el.clientWidth);
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isLoading]);
 
   const { data: allProjectsResp } = useAllProjects();
   const allProjects = useMemo(() => asList<any>(allProjectsResp), [allProjectsResp]);
@@ -139,11 +174,25 @@ export function Iterations() {
 
       {anchorBanner}
 
-      <div className="it-board">
+      <div className="it-board" ref={boardRef}>
         <UnassignedPool
           iterations={iterations as any}
           today={today}
           anchorProjectId={anchor.kind === 'highlight' ? anchorProjectId : null}
+          widthRem={poolWidthRem}
+          sectionRef={poolRef}
+        />
+        <PaneSplitter
+          className="it-split--pool"
+          testId="it-split-pool"
+          value={poolWidthRem ?? autoPoolRem}
+          min={14}
+          max={maxPoolRem}
+          label={t('iterations:split.poolLabel')}
+          title={`${t('iterations:split.poolLabel')} · ${t('iterations:split.resetHint')}`}
+          onChange={poolPref.setValue}
+          onCommit={poolPref.commit}
+          onReset={() => poolPref.commit(null)}
         />
         <IterationTimeline
           iterations={iterations}

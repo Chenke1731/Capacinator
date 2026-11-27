@@ -149,5 +149,10 @@
     "cancel": "Cancel",
     "failed": "Could not save. Try again.",
     "dateRequired": "Pick the retro date"
+  },
+  "split": {
+    "poolLabel": "Resize the unassigned column",
+    "gutterLabel": "Resize the project column",
+    "resetHint": "Double-click to reset the width"
   }
 }

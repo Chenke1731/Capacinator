@@ -82,6 +82,8 @@ const renderPage = (entry = '/iterations') => {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  localStorage.clear();
+  if (!(window as any).PointerEvent) (window as any).PointerEvent = (window as any).MouseEvent;
   (api.iterations.list as jest.Mock).mockResolvedValue({ data: iterations });
   (api.projects.list as jest.Mock).mockResolvedValue({ data: { data: projects } });
   (api.projects.update as jest.Mock).mockResolvedValue({ success: true });
@@ -253,5 +255,53 @@ describe('Iterations 页（重排后）', () => {
     expect(await screen.findByTestId('itl-empty')).toBeInTheDocument();
     fireEvent.click(within(screen.getByTestId('itl-empty')).getByRole('button'));
     expect(await screen.findByTestId('iteration-form-dialog')).toBeInTheDocument();
+  });
+
+  test('分隔条 A：拖动改左栏宽度并持久化，双击复位', async () => {
+    document.documentElement.style.fontSize = '20px';
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itp-row-p1')).toBeInTheDocument());
+    const split = screen.getByTestId('it-split-pool');
+    const pool = screen.getByTestId('itp-pool');
+    expect(pool.style.flexBasis).toBe('');
+    fireEvent.pointerDown(split, { button: 0, clientX: 100, pointerId: 1 });
+    fireEvent.pointerMove(split, { clientX: 220, pointerId: 1 }); // +6rem：17 → 23
+    fireEvent.pointerUp(split, { clientX: 220, pointerId: 1 });
+    expect(pool.style.flexBasis).toBe('23rem');
+    expect(localStorage.getItem('iterations-pool-width-v1')).toBe('23');
+    fireEvent.doubleClick(split);
+    expect(pool.style.flexBasis).toBe('');
+    expect(localStorage.getItem('iterations-pool-width-v1')).toBeNull();
+    document.documentElement.style.fontSize = '';
+  });
+
+  test('分隔条 B：拖动项目列宽度，今天线用变量，双击复位', async () => {
+    document.documentElement.style.fontSize = '20px';
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());
+    const split = screen.getByTestId('it-split-gutter');
+    const timeline = document.querySelector('.itl') as HTMLElement;
+    expect(timeline.style.getPropertyValue('--itl-gutter')).toBe('8.5rem');
+    expect(document.querySelector('.itl-today-line')?.getAttribute('style')).toContain('var(--itl-gutter)');
+    fireEvent.pointerDown(split, { button: 0, clientX: 100, pointerId: 1 });
+    fireEvent.pointerMove(split, { clientX: 140, pointerId: 1 }); // +2rem：8.5 → 10.5
+    fireEvent.pointerUp(split, { clientX: 140, pointerId: 1 });
+    expect(timeline.style.getPropertyValue('--itl-gutter')).toBe('10.5rem');
+    expect(localStorage.getItem('iterations-gutter-width-v1')).toBe('10.5');
+    fireEvent.doubleClick(split);
+    expect(timeline.style.getPropertyValue('--itl-gutter')).toBe('8.5rem');
+    expect(localStorage.getItem('iterations-gutter-width-v1')).toBeNull();
+    document.documentElement.style.fontSize = '';
+  });
+
+  test('分隔条宽度从本地存储恢复', async () => {
+    localStorage.setItem('iterations-pool-width-v1', '22');
+    localStorage.setItem('iterations-gutter-width-v1', '11');
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());
+    expect(screen.getByTestId('itp-pool').style.flexBasis).toBe('22rem');
+    expect(document.querySelector('.itl')?.getAttribute('style')).toContain('--itl-gutter: 11rem');
+    expect(screen.getByTestId('it-split-pool')).toHaveAttribute('aria-valuenow', '22');
+    expect(screen.getByTestId('it-split-gutter')).toHaveAttribute('aria-valuenow', '11');
   });
 });

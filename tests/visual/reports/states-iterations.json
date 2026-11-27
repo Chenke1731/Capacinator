@@ -673,8 +673,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -697,8 +697,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -721,8 +721,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -739,15 +739,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -763,15 +763,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -787,19 +787,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "staticGaps": [],
@@ -1478,8 +1478,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -1502,8 +1502,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -1526,8 +1526,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -1544,15 +1544,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -1568,15 +1568,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -1592,19 +1592,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -2282,8 +2282,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -2306,8 +2306,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -2330,8 +2330,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -2348,15 +2348,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -2372,15 +2372,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -2396,19 +2396,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -3086,8 +3086,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -3110,8 +3110,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -3134,8 +3134,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -3152,15 +3152,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -3176,15 +3176,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -3200,19 +3200,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -3890,8 +3890,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -3914,8 +3914,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -3938,8 +3938,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -3956,15 +3956,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -3980,15 +3980,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -4004,19 +4004,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -4694,8 +4694,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -4718,8 +4718,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -4742,8 +4742,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -4760,15 +4760,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -4784,15 +4784,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -4808,19 +4808,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -5498,8 +5498,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -5522,8 +5522,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -5546,8 +5546,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -5564,15 +5564,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -5588,15 +5588,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -5612,19 +5612,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -6302,8 +6302,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -6326,8 +6326,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -6350,8 +6350,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -6368,15 +6368,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -6392,15 +6392,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -6416,19 +6416,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -7106,8 +7106,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -7130,8 +7130,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -7154,8 +7154,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -7172,15 +7172,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -7196,15 +7196,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -7220,19 +7220,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -7910,8 +7910,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -7934,8 +7934,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -7958,8 +7958,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -7976,15 +7976,15 @@
           "contrast": 16.52237962415495,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -8000,15 +8000,15 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -8024,19 +8024,19 @@
           "contrast": 17.73971700407407,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -8264,7 +8264,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 842,
+      "domNodes": 844,
       "signature": "59|329|534998528",
       "scope": "[data-testid=\"itd-drawer\"]",
       "axe": [],
@@ -8942,8 +8942,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -8966,8 +8966,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -8990,8 +8990,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -9008,15 +9008,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -9032,15 +9032,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -9056,19 +9056,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "staticGaps": [],
@@ -9747,8 +9747,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -9771,8 +9771,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -9795,8 +9795,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -9813,15 +9813,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -9837,15 +9837,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -9861,19 +9861,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -10551,8 +10551,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -10575,8 +10575,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -10599,8 +10599,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -10617,15 +10617,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -10641,15 +10641,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -10665,19 +10665,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -11355,8 +11355,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -11379,8 +11379,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -11403,8 +11403,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -11421,15 +11421,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -11445,15 +11445,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -11469,19 +11469,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -12159,8 +12159,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -12183,8 +12183,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -12207,8 +12207,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -12225,15 +12225,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -12249,15 +12249,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -12273,19 +12273,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -12963,8 +12963,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -12987,8 +12987,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -13011,8 +13011,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -13029,15 +13029,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -13053,15 +13053,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -13077,19 +13077,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -13767,8 +13767,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -13791,8 +13791,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -13815,8 +13815,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -13833,15 +13833,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -13857,15 +13857,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -13881,19 +13881,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -14571,8 +14571,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -14595,8 +14595,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -14619,8 +14619,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -14637,15 +14637,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -14661,15 +14661,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -14685,19 +14685,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -15375,8 +15375,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -15399,8 +15399,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -15423,8 +15423,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -15441,15 +15441,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -15465,15 +15465,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -15489,19 +15489,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -16179,8 +16179,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 583,
-          "clipLeft": 566,
+          "left": 587,
+          "clipLeft": 570,
           "offsetLeft": 17
         },
         {
@@ -16203,8 +16203,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 678.40625,
-          "clipLeft": 566,
+          "left": 682.40625,
+          "clipLeft": 570,
           "offsetLeft": 112.40625
         },
         {
@@ -16227,8 +16227,8 @@
           "top": 136,
           "clipTop": 127,
           "offsetTop": 9,
-          "left": 773.8125,
-          "clipLeft": 566,
+          "left": 777.8125,
+          "clipLeft": 570,
           "offsetLeft": 207.8125
         },
         {
@@ -16245,15 +16245,15 @@
           "contrast": 14.437154880591422,
           "textual": true,
           "disabled": false,
-          "width": 297.046875,
+          "width": 295.6875,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 865.890625,
-          "clipLeft": 703,
-          "offsetLeft": 162.890625
+          "left": 869.140625,
+          "clipLeft": 707,
+          "offsetLeft": 162.140625
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-11\"]",
@@ -16269,15 +16269,15 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 287.46875,
+          "width": 286.140625,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1162.953125,
-          "clipLeft": 703,
-          "offsetLeft": 459.953125
+          "left": 1164.84375,
+          "clipLeft": 707,
+          "offsetLeft": 457.84375
         },
         {
           "selector": "[data-testid=\"itl-bar-iter-2026-12\"]",
@@ -16293,19 +16293,19 @@
           "contrast": 16.97538624440406,
           "textual": true,
           "disabled": false,
-          "width": 124.5625,
+          "width": 124,
           "height": 57.59375,
           "font": 14,
           "top": 247.59375,
           "clipTop": 238,
           "offsetTop": 9.59375,
-          "left": 1450.421875,
-          "clipLeft": 703,
-          "offsetLeft": 747.421875
+          "left": 1451,
+          "clipLeft": 707,
+          "offsetLeft": 744
         }
       ],
       "issues": [],
-      "domNodes": 739,
+      "domNodes": 741,
       "signature": "95|549|3663420290",
       "scope": ".iterations-page",
       "axe": [],
@@ -16533,7 +16533,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 842,
+      "domNodes": 844,
       "signature": "59|329|534998528",
       "scope": "[data-testid=\"itd-drawer\"]",
       "axe": [],

@@ -149,5 +149,10 @@
     "cancel": "取消",
     "failed": "保存失败，请重试",
     "dateRequired": "请选复盘日期"
+  },
+  "split": {
+    "poolLabel": "调整未排需求栏宽度",
+    "gutterLabel": "调整项目列宽度",
+    "resetHint": "双击恢复默认宽度"
   }
 }

@@ -29,6 +29,9 @@ interface UnassignedPoolProps {
   today: string;
   anchorProjectId?: string | null;
   onAttachFailed?: () => void;
+  /** 用户拖出来的宽度（rem）；null/undefined = 由 CSS 响应式决定 */
+  widthRem?: number | null;
+  sectionRef?: React.Ref<HTMLElement>;
 }
 
 const TERMINAL = new Set(['delivered', 'cancelled']);
@@ -59,7 +62,7 @@ const shortName = (name: string, parentName: string): string =>
  * 口径 = 需求类 ∧ 服务端 iteration_attached 为 false ∧ 非终态；橙色竖条用服务端
  * NO_ITERATION 告警（含父需求行）。挂接用自绘菜单，选一个即保存，可撤销。
  */
-export function UnassignedPool({ iterations, today, anchorProjectId }: UnassignedPoolProps) {
+export function UnassignedPool({ iterations, today, anchorProjectId, widthRem, sectionRef }: UnassignedPoolProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -308,7 +311,13 @@ export function UnassignedPool({ iterations, today, anchorProjectId }: Unassigne
   };
 
   return (
-    <section className="itp" aria-label={t('iterations:pool.title')} data-testid="itp-pool">
+    <section
+      className="itp"
+      aria-label={t('iterations:pool.title')}
+      data-testid="itp-pool"
+      ref={sectionRef}
+      style={widthRem != null ? { flexBasis: `${widthRem}rem`, flexGrow: 0, flexShrink: 0 } : undefined}
+    >
       <header className="itp-head">
         <div className="itp-title">
           <span className="itp-title-name">{t('iterations:pool.title')}</span>

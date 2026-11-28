@@ -761,3 +761,14 @@ verification: done 2026-11-28 — 61/61 PASS（修前崩溃、49/57）；两处 
 status: enforced
 note: 守卫红了几个月就不再是守卫——设计字阶/行高/颜色口径变了要同步改规则，并给"白名单里的值必须真的出现"的死条目断言；否则规则只是把旧设计冻住，崩溃点也没人修。身份色（头像/人员点/标签点）与状态信号要分开数
 ```
+
+```yaml exp
+id: EXP-064
+source: i54/2026-11-28-roadmap-date-height（I30 最后一条 px 白名单；日期框改 0.9×input token 后 20px 下比 40px 导航按钮高 5px）
+class: 控件盒×全局按钮 px min-height×同排
+mechanism_slice: control-box × global-button-min-height-px × same-row
+disposition: DECISION
+decision: 路线图表头日期框高度改为 calc(var(--input-min-height) * 0.9)（36/45/54），文字随根字号且不裁；同排导航按钮保留全局 @--button-min-height 40px。使用者 20px 字号下日期框比按钮高 5px，作为导航簇已知边界记录；若觉得不齐，整组导航按钮一起换 token，不单改日期框。
+status: enforced
+note: 全局 --button-min-height 是 px 保底，输入框/下拉随 --input-min-height 长；同一行只改一个控件会在使用者字号下出现 5px 级差。要么整行一起换 token，要么在台账写明已知边界并保留运行时文字装得下断言。控件盒白名单清零后，规则 14 只剩防新增，不再有到期债。
+```

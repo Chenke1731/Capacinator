@@ -39,13 +39,24 @@ const request = supertest(app);
 
 const BRANCH = 'i50-branch';
 const PROJECT = 'i50-proj';
+const WARN_FUTURE = 'i50-warn-future';
+const WARN_PAST = 'i50-warn-past';
+const WARN_SCEN = 'i50-warn-scenario';
+const ITER_FUTURE = 'i50-iter-future';
+const ITER_PAST = 'i50-iter-past';
 const now = new Date().toISOString();
+/** 告警按 UTC 日判（服务里是 toISOString），夹具也用 UTC 偏移 */
+const day = (offset: number) => {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d.toISOString().slice(0, 10);
+};
 
 /** 统一从两种信封里取看板行 */
-function boardRow(res: any) {
+function boardRow(res: any, id = PROJECT) {
   const payload = res.body.data;
   const rows = Array.isArray(payload) ? payload : payload.data;
-  const row = rows.find((r: any) => r.id === PROJECT);
+  const row = rows.find((r: any) => r.id === id);
   expect(row).toBeTruthy();
   return row;
 }
@@ -62,6 +73,9 @@ function planningShape(row: any) {
 
 describe('I50 scenario-sliced board reads', () => {
   const roleIds: Record<string, string> = {};
+  /** 集成库若已有全局'设计'阶段就复用，别删别人的 */
+  let createdDesignPhase = false;
+  const projectIds = () => [PROJECT, WARN_FUTURE, WARN_PAST, WARN_SCEN];
 
   /** MDE 由迁移种入；SE / 开发 可能已存在。统一按名字取，缺了才建。 */
   const createdRoleIds: string[] = [];
@@ -111,14 +125,16 @@ describe('I50 scenario-sliced board reads', () => {
     const assignment = (
       id: string,
       scenarioId: string,
+      projectId: string,
       personId: string,
       roleId: string,
       pct: number,
-      isPrimary = 0
+      isPrimary = 0,
+      dates: Record<string, string> = {}
     ) => ({
       id,
       scenario_id: scenarioId,
-      project_id: PROJECT,
+      project_id: projectId,
       person_id: personId,
       role_id: roleId,
       allocation_percentage: pct,
@@ -126,23 +142,86 @@ describe('I50 scenario-sliced board reads', () => {
       is_primary: isPrimary,
       version: 1,
       created_at: now,
-      updated_at: now
+      updated_at: now,
+      ...dates
     });
     await testDb('scenario_project_assignments').insert([
       // 基线：SE 100% / MDE 50% / 开发主投入 100% → design 1、dev 1.5
-      assignment('i50-a1', BASELINE_SCENARIO_ID, 'i50-p-se-base', roleIds['SE'], 100),
-      assignment('i50-a2', BASELINE_SCENARIO_ID, 'i50-p-mde-base', roleIds['MDE'], 50),
-      assignment('i50-a3', BASELINE_SCENARIO_ID, 'i50-p-dev-base', roleIds['开发'], 100, 1),
+      assignment('i50-a1', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-se-base', roleIds['SE'], 100),
+      assignment('i50-a2', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-mde-base', roleIds['MDE'], 50),
+      assignment('i50-a3', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-dev-base', roleIds['开发'], 100, 1),
       // 分支：另一组人、另一组比例 → design 0.4、dev 0.9
-      assignment('i50-b1', BRANCH, 'i50-p-se-branch', roleIds['SE'], 40),
-      assignment('i50-b2', BRANCH, 'i50-p-mde-branch', roleIds['MDE'], 30),
-      assignment('i50-b3', BRANCH, 'i50-p-dev-branch', roleIds['开发'], 60, 1)
+      assignment('i50-b1', BRANCH, PROJECT, 'i50-p-se-branch', roleIds['SE'], 40),
+      assignment('i50-b2', BRANCH, PROJECT, 'i50-p-mde-branch', roleIds['MDE'], 30),
+      assignment('i50-b3', BRANCH, PROJECT, 'i50-p-dev-branch', roleIds['开发'], 60, 1)
+    ]);
+
+    // ── 告警夹具（EXP-B26：迭代域告警读装配后才有的字段）──────────────
+    await testDb('iterations').insert([
+      { id: ITER_FUTURE, name: 'I50 未来迭代', start_date: day(30), end_date: day(60) },
+      { id: ITER_PAST, name: 'I50 过去迭代', start_date: day(-60), end_date: day(-30) }
+    ]);
+    let designPhase = await testDb('project_phases').where({ name: '设计' }).first();
+    if (!designPhase) {
+      designPhase = { id: 'i50-phase-design' };
+      createdDesignPhase = true;
+      await testDb('project_phases').insert({
+        id: designPhase.id, name: '设计', order_index: 1, created_at: now, updated_at: now
+      });
+    }
+    const warnProject = (id: string, iterationId: string, extra: Record<string, any> = {}) => ({
+      id,
+      name: id,
+      project_type_id: TEST_PROJECT_TYPE_ID,
+      project_sub_type_id: TEST_PROJECT_SUB_TYPE_ID,
+      include_in_demand: 1,
+      lifecycle_state: 'in_iteration',
+      iteration_id: iterationId,
+      created_at: now,
+      updated_at: now,
+      ...extra
+    });
+    await testDb('projects').insert([
+      // 未来迭代：赶不上 / 节奏不符 / 超死线 / 无 MDE / 投入晚于交付
+      warnProject(WARN_FUTURE, ITER_FUTURE, { external_number: 'SR-I50F', release_version: '99.RP9' }),
+      // 过去未清：迭代窗口已过、需求仍未交付
+      warnProject(WARN_PAST, ITER_PAST, { external_number: 'SR-I50P' }),
+      // 场景切片：只有分支里有实名投入
+      warnProject(WARN_SCEN, ITER_FUTURE, { external_number: 'SR-I50S' })
+    ]);
+    await testDb('project_design_estimations').insert({
+      project_id: WARN_FUTURE,
+      estimated_design_pm: 1,
+      se_estimate_pm: 10,
+      mde_estimate_pm: null,
+      created_at: now,
+      updated_at: now
+    });
+    await testDb('project_phases_timeline').insert({
+      id: 'i50-tl-design',
+      project_id: WARN_FUTURE,
+      phase_id: designPhase.id,
+      start_date: day(0),
+      end_date: day(10),
+      phase_source: 'template',
+      created_at: now,
+      updated_at: now
+    });
+    await testDb('scenario_project_assignments').insert([
+      assignment('i50-w1', BASELINE_SCENARIO_ID, WARN_FUTURE, 'i50-p-se-base', roleIds['SE'], 100),
+      assignment('i50-w2', BASELINE_SCENARIO_ID, WARN_FUTURE, 'i50-p-dev-base', roleIds['开发'], 100, 1,
+        { start_date: day(0), end_date: day(90) }),
+      assignment('i50-w3', BRANCH, WARN_SCEN, 'i50-p-dev-branch', roleIds['开发'], 50, 1)
     ]);
   });
 
   afterAll(async () => {
-    await testDb('scenario_project_assignments').where({ project_id: PROJECT }).del();
-    await testDb('projects').where({ id: PROJECT }).del();
+    await testDb('scenario_project_assignments').whereIn('project_id', projectIds()).del();
+    await testDb('project_phases_timeline').whereIn('project_id', projectIds()).del();
+    await testDb('project_design_estimations').whereIn('project_id', projectIds()).del();
+    await testDb('projects').whereIn('id', projectIds()).del();
+    await testDb('iterations').whereIn('id', [ITER_FUTURE, ITER_PAST]).del();
+    if (createdDesignPhase) await testDb('project_phases').where({ id: 'i50-phase-design' }).del();
     await testDb('scenarios').whereIn('id', [BASELINE_SCENARIO_ID, BRANCH]).del();
     await testDb('people').where('id', 'like', 'i50-p-%').del();
     if (createdRoleIds.length > 0) await testDb('roles').whereIn('id', createdRoleIds).del();
@@ -182,5 +261,53 @@ describe('I50 scenario-sliced board reads', () => {
     expect(row).toBeTruthy();
     expect(row.se_assignment.person_name).toBe('i50-se-base');
     expect(row.staffing_summary.dev.named).toBe(1.5);
+  });
+
+  const ITERATION_WARNINGS = [
+    'SE_WONT_MAKE_IT',
+    'ITER_RHYTHM_MISMATCH',
+    'ITER_OVER_DEADLINE',
+    'DEV_NO_MDE',
+    'ASSIGN_AFTER_DELIVERY'
+  ];
+
+  test('H8 迭代域告警在看板 / 列表 / 详情三条路径都触发（EXP-B26）', async () => {
+    const board = boardRow(await request.get('/api/projects/board-feed'), WARN_FUTURE);
+    expect(board.lifecycle_warnings).toEqual(expect.arrayContaining(ITERATION_WARNINGS));
+
+    const listRes = await request.get('/api/projects').query({ limit: 500 });
+    const listRows = Array.isArray(listRes.body.data) ? listRes.body.data : listRes.body.data?.data ?? [];
+    const listRow = listRows.find((r: any) => r.id === WARN_FUTURE);
+    expect(listRow.lifecycle_warnings).toEqual(expect.arrayContaining(ITERATION_WARNINGS));
+
+    const detail = await request.get(`/api/projects/${WARN_FUTURE}`);
+    expect(detail.status).toBe(200);
+    expect(detail.body.data.lifecycle_warnings).toEqual(expect.arrayContaining(ITERATION_WARNINGS));
+
+    const past = boardRow(await request.get('/api/projects/board-feed'), WARN_PAST);
+    expect(past.lifecycle_warnings).toContain('ITER_ENDED_UNDONE');
+  });
+
+  test('H9 单条生命周期接口同样带出迭代域告警', async () => {
+    const res = await request.get(`/api/projects/${WARN_FUTURE}/lifecycle`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.warnings).toEqual(expect.arrayContaining(ITERATION_WARNINGS));
+  });
+
+  test('H7 告警的实名判断跟场景走：分支补了主投入，基线仍报 NO_NAMED_DEV', async () => {
+    const base = boardRow(await request.get('/api/projects/board-feed'), WARN_SCEN);
+    expect(base.lifecycle_warnings).toContain('NO_NAMED_DEV');
+
+    const branch = boardRow(
+      await request.get('/api/projects/board-feed').set('x-scenario-id', BRANCH),
+      WARN_SCEN
+    );
+    expect(branch.lifecycle_warnings).not.toContain('NO_NAMED_DEV');
+
+    const baseLifecycle = await request.get(`/api/projects/${WARN_SCEN}/lifecycle`);
+    expect(baseLifecycle.body.data.warnings).toContain('NO_NAMED_DEV');
+    const branchLifecycle = await request.get(`/api/projects/${WARN_SCEN}/lifecycle`)
+      .set('x-scenario-id', BRANCH);
+    expect(branchLifecycle.body.data.warnings).not.toContain('NO_NAMED_DEV');
   });
 });

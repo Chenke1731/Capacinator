@@ -9,7 +9,8 @@ import { LifecycleService } from '../../services/lifecycle/LifecycleService.js';
 import { computeProjectConflicts } from '../../services/board/projectConflictFlags.js';
 import { overdueDays, overdueProjects, resolveOverdueReferenceDate } from '../../services/projects/overdueProjects.js';
 import { AssignmentRecalculationService, type AssignmentDateChange } from '../../services/AssignmentRecalculationService.js';
-import { resolveScenarioId, effectiveAssignments, activeAssignmentsInScenario } from '../../services/calc/effectiveAssignments.js';
+import { resolveScenarioId, effectiveAssignments } from '../../services/calc/effectiveAssignments.js';
+import { loadPlanningFacts, applyPlanningFacts, type PlanningFactsMap } from '../../services/board/planningFacts.js';
 import { matchResourceTemplates, type ResourceTemplateLike } from '../../services/projects/resourceTemplateMatch.js';
 import { logger } from '../../services/logging/config.js';
 
@@ -373,84 +374,14 @@ export class ProjectsController extends BaseController {
 
   /**
    * 看板规划数据源(BOARD_REDESIGN_2026-09-23 §9): 迭代挂接/设计粗估分量/
-   * SE·MDE 分配/开发主投入——批量为列表页挂载。分配读 assignments_view
-   * (场景感知,与人力汇总同源);主投入标记在场景分配表(063c)。
+   * SE·MDE 分配/开发主投入/设计死线——批量为列表页挂载。分配按请求场景切片
+   * （assignments_view 并入了全部 active 场景）；事实加载在 planningFacts 里，
+   * 告警服务复用同一份，调用顺序不再是告警能否触发的前提（EXP-B26）。
    */
-  private async attachBoardPlanning(projects: any[], scenarioId: string): Promise<void> {
-    const ids = projects.map((p: any) => p.id);
-    if (ids.length === 0) return;
-
-    const iterRows = await this.db('projects as p')
-      .leftJoin('iterations as i', 'p.iteration_id', 'i.id')
-      .whereIn('p.id', ids)
-      .select('p.id as pid', 'i.id as iter_id', 'i.name as iter_name',
-              'i.start_date as iter_start', 'i.end_date as iter_end');
-    const iterBy = new Map(iterRows.map((r: any) => [r.pid, r]));
-
-    const deRows = await this.db('project_design_estimations')
-      .whereIn('project_id', ids).orderBy('id')
-      .select('project_id', 'se_estimate_pm', 'mde_estimate_pm');
-    const deBy = new Map<string, any>();
-    for (const r of deRows) deBy.set(r.project_id, r); // id 升序遍历,后者=id 最大=最新(与写入口径一致)
-
-    const roleRows = await effectiveAssignments(this.db, scenarioId)
-      .join('roles as r', 'av.role_id', 'r.id')
-      .join('people as pe', 'av.person_id', 'pe.id')
-      .whereIn('av.project_id', ids)
-      .where('av.status', 'active')
-      .whereIn('r.name', ['SE', 'MDE'])
-      .orderBy('av.id')
-      .select('av.id as av_id', 'av.project_id', 'r.name as role_name', 'pe.name as person_name',
-              'av.allocation_percentage', 'av.start_date', 'av.end_date');
-    const seBy = new Map<string, any>();
-    const mdeBy = new Map<string, any>();
-    for (const r of roleRows) {
-      (r.role_name === 'SE' ? seBy : mdeBy).set(r.project_id, {
-        id: r.av_id,
-        person_name: r.person_name,
-        allocation_pct: Number(r.allocation_percentage ?? 0),
-        start_date: r.start_date ?? null,
-        end_date: r.end_date ?? null
-      });
-    }
-
-    // 实名投入（主投入）只在场景切片里取；id 保持场景表的数值 id，前端按它撤出。
-    const primaryRows = await activeAssignmentsInScenario(this.db, scenarioId)
-      .join('people as pe', 'spa.person_id', 'pe.id')
-      .join('roles as r', 'spa.role_id', 'r.id')
-      .whereIn('spa.project_id', ids)
-      .where('spa.is_primary', 1)
-      .orderBy('spa.id')
-      .select('spa.id as spa_id', 'spa.project_id', 'pe.name as person_name', 'r.name as role_name',
-              'spa.allocation_percentage', 'spa.start_date', 'spa.end_date');
-    const primaryBy = new Map(primaryRows.map((r: any) => [r.project_id, r]));
-
-    for (const p of projects) {
-      const it: any = iterBy.get(p.id);
-      p.iteration = it?.iter_id
-        ? { id: it.iter_id, name: it.iter_name, start_date: it.iter_start, end_date: it.iter_end }
-        : null;
-      const de: any = deBy.get(p.id);
-      p.design_estimates = de
-        ? { se: de.se_estimate_pm ?? null, mde: de.mde_estimate_pm ?? null }
-        : null;
-      p.se_assignment = seBy.get(p.id) ?? null;
-      p.mde_assignment = mdeBy.get(p.id) ?? null;
-      const pr: any = primaryBy.get(p.id);
-      // 告警推导用的行内事实(告警计算不回表)
-      p.iter_start_date = it?.iter_start ?? null;
-      p.iter_end_date = it?.iter_end ?? null;
-      p.primary_dev_name = pr?.person_name ?? null;
-      p.primary_dev_end = pr?.end_date ?? null;
-      p.mde_person_name = mdeBy.get(p.id)?.person_name ?? null;
-      p.se_estimate_pm = de?.se_estimate_pm ?? null;
-      p.se_pct = seBy.get(p.id)?.allocation_pct ?? null;
-      p.primary_dev = pr
-        ? { id: pr.spa_id, person_name: pr.person_name, role_name: pr.role_name,
-            allocation_pct: Number(pr.allocation_percentage ?? 0),
-            start_date: pr.start_date ?? null, end_date: pr.end_date ?? null }
-        : null;
-    }
+  private async attachBoardPlanning(projects: any[], scenarioId: string): Promise<PlanningFactsMap> {
+    const facts = await loadPlanningFacts(this.db, projects.map((p: any) => p.id), scenarioId);
+    for (const p of projects) applyPlanningFacts(p, facts.get(p.id));
+    return facts;
   }
 
   /** SR→AR 一层父子: 父必须存在且自身无父(禁止 SR 套 SR),禁止自引用。
@@ -658,12 +589,13 @@ export class ProjectsController extends BaseController {
           tagsByProject.set(row.project_id, list);
         }
 
-        // Advisory lifecycle warnings (状态告警) + 人力汇总 — batched for the page
+        // Advisory lifecycle warnings (状态告警) + 人力汇总 — batched for the page.
+        // 先挂规划事实再算告警：迭代域告警读 iter_*/se_*/primary_*（EXP-B26）。
         const lifecycleService = new LifecycleService(this.db);
-        const warningsByProject = await lifecycleService.computeWarningsForProjects(projects);
         await this.attachStaffingSummaries(projects, scenarioId);
         await this.attachEstimationSummaries(projects);
-        await this.attachBoardPlanning(projects, scenarioId);
+        const facts = await this.attachBoardPlanning(projects, scenarioId);
+        const warningsByProject = await lifecycleService.computeWarningsForProjects(projects, { scenarioId, facts });
 
         for (const project of projects) {
           project.tags = tagsByProject.get(project.id) ?? [];
@@ -801,10 +733,10 @@ export class ProjectsController extends BaseController {
       }
       const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
       const lifecycleService = new LifecycleService(this.db);
-      const warningsByProject = await lifecycleService.computeWarningsForProjects(projects);
       await this.attachStaffingSummaries(projects, scenarioId);
       await this.attachEstimationSummaries(projects);
-      await this.attachBoardPlanning(projects, scenarioId);
+      const facts = await this.attachBoardPlanning(projects, scenarioId);
+      const warningsByProject = await lifecycleService.computeWarningsForProjects(projects, { scenarioId, facts });
       // U15 有冲突视图: 消费 person_utilization_view 统一判档(相对可用率),
       // 超载人员的活跃分配所涉项目置位——前端只组织不重算
       // I33: 标志与明细出自同一次计算，并跟着请求头里的场景走（与人员页同源同场景）
@@ -959,13 +891,14 @@ export class ProjectsController extends BaseController {
       // Advisory lifecycle warnings (状态告警) + 人力汇总
       const lifecycleService = new LifecycleService(this.db);
       const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
-      const lifecycle_warnings = project.lifecycle_state != null
-        ? await lifecycleService.computeWarnings(id)
-        : [];
       const projectForSummary = [project];
       await this.attachStaffingSummaries(projectForSummary, scenarioId);
       await this.attachEstimationSummaries(projectForSummary);
-      await this.attachBoardPlanning(projectForSummary, scenarioId);
+      const facts = await this.attachBoardPlanning(projectForSummary, scenarioId);
+      const warningsByProject = project.lifecycle_state != null
+        ? await lifecycleService.computeWarningsForProjects(projectForSummary, { scenarioId, facts })
+        : null;
+      const lifecycle_warnings = warningsByProject?.get(project.id) ?? [];
 
       return {
         ...project,

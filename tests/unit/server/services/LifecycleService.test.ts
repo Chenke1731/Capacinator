@@ -28,15 +28,35 @@ describe('LifecycleService (in-memory SQLite)', () => {
       )`,
       `CREATE TABLE roles (id TEXT PRIMARY KEY, name TEXT)`,
       `CREATE TABLE iterations (id TEXT PRIMARY KEY, name TEXT, start_date TEXT, end_date TEXT)`,
+      `CREATE TABLE people (id TEXT PRIMARY KEY, name TEXT)`,
       `CREATE TABLE project_assignments (
-        id TEXT PRIMARY KEY, project_id TEXT, role_id TEXT,
+        id TEXT PRIMARY KEY, project_id TEXT, role_id TEXT, person_id TEXT,
         status TEXT NOT NULL DEFAULT 'active',
+        allocation_percentage REAL, start_date TEXT, end_date TEXT,
+        is_primary INTEGER DEFAULT 0,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
       )`,
       `CREATE TABLE scenario_project_assignments (
-        id TEXT PRIMARY KEY, project_id TEXT, role_id TEXT,
+        id TEXT PRIMARY KEY, project_id TEXT, role_id TEXT, person_id TEXT,
         status TEXT NOT NULL DEFAULT 'active',
+        scenario_id TEXT NOT NULL DEFAULT 'baseline-0000-0000-0000-000000000000',
+        allocation_percentage REAL, start_date TEXT, end_date TEXT,
+        is_primary INTEGER DEFAULT 0,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )`,
+      // I50: 读路径统一走 assignments_view（生产里是 UNION ALL 视图）；本地建同形视图
+      `CREATE VIEW assignments_view AS
+        SELECT 'spa-' || id AS id, project_id, role_id, person_id, status, scenario_id,
+               allocation_percentage, start_date, end_date, is_primary
+        FROM scenario_project_assignments
+        UNION ALL
+        SELECT id, project_id, role_id, person_id, status,
+               'baseline-0000-0000-0000-000000000000' AS scenario_id,
+               allocation_percentage, start_date, end_date, is_primary
+        FROM project_assignments`,
+      `CREATE TABLE project_phases (id TEXT PRIMARY KEY, name TEXT)`,
+      `CREATE TABLE project_phases_timeline (
+        project_id TEXT, phase_id TEXT, end_date TEXT
       )`,
       `CREATE TABLE project_pool_demands (
         id TEXT PRIMARY KEY, project_id TEXT, role_id TEXT, headcount REAL,
@@ -54,6 +74,7 @@ describe('LifecycleService (in-memory SQLite)', () => {
       `CREATE TABLE project_design_estimations (
         id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT,
         estimated_design_pm REAL NOT NULL,
+        se_estimate_pm REAL, mde_estimate_pm REAL,
         deviation_low_pct REAL DEFAULT 20, deviation_high_pct REAL DEFAULT 50,
         notes TEXT, actual_design_pm REAL, backfilled_at DATETIME,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP

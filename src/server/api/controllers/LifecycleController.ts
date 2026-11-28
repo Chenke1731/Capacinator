@@ -7,6 +7,7 @@ import {
   LifecycleError,
   type LifecycleState
 } from '../../services/lifecycle/LifecycleService.js';
+import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 
 interface TransitionBody {
   to?: string;
@@ -58,9 +59,10 @@ export class LifecycleController extends BaseController {
       return;
     }
     const current = project.lifecycle_state as LifecycleState | null;
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
     const [events, warnings] = await Promise.all([
       this.lifecycleService.listEvents(req.params.id),
-      current != null ? this.lifecycleService.computeWarnings(req.params.id) : Promise.resolve([])
+      current != null ? this.lifecycleService.computeWarnings(req.params.id, scenarioId) : Promise.resolve([])
     ]);
 
     res.json({

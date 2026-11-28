@@ -18,6 +18,12 @@
  */
 
 import { workdaysBetween, workMonths } from '../calc/workCalendar.js';
+import { BASELINE_SCENARIO_ID, effectiveAssignments } from '../calc/effectiveAssignments.js';
+import {
+  loadPlanningFacts,
+  applyPlanningFacts,
+  type PlanningFactsMap
+} from '../board/planningFacts.js';
 
 export const LIFECYCLE_STATES = [
   'pending_rat',
@@ -390,15 +396,18 @@ export class LifecycleService {
    *  - NO_ITERATION      in_iteration without an attached iteration (2026-11-25
    *                      用户裁决: 这种情况一般不该存在,提醒即可)
    */
-  async computeWarnings(projectId: string): Promise<string[]> {
+  async computeWarnings(projectId: string, scenarioId: string = BASELINE_SCENARIO_ID): Promise<string[]> {
     const project = await this.db('projects').where('id', projectId).first();
     if (!project || project.lifecycle_state == null) return [];
-    const inputs = await this.warningInputs([projectId]);
+    // 迭代域告警读 iter_*/se_*/primary_*；单条路径也必须先取规划事实（EXP-B26）。
+    const facts = await loadPlanningFacts(this.db, [projectId], scenarioId);
+    applyPlanningFacts(project, facts.get(projectId));
+    const inputs = await this.warningInputs([projectId], scenarioId);
     return this.computeWarningsForProject(project, inputs);
   }
 
   /** Batched inputs for warning computation across a page of projects. */
-  private async warningInputs(projectIds: string[]): Promise<Map<string, any>> {
+  private async warningInputs(projectIds: string[], scenarioId: string = BASELINE_SCENARIO_ID): Promise<Map<string, any>> {
     const inputs = new Map<string, any>();
     for (const id of projectIds) {
       inputs.set(id, {
@@ -421,23 +430,17 @@ export class LifecycleService {
         .where('status', 'open')
         .whereIn('role_id', devRoleIds)
         .select('project_id');
-      const spaRows = await this.db('scenario_project_assignments')
-        .whereIn('project_id', projectIds)
-        .where('status', 'active')
-        .whereIn('role_id', devRoleIds)
-        .select('project_id');
-      const paRows = await this.db('project_assignments')
-        .whereIn('project_id', projectIds)
-        .where('status', 'active')
-        .whereIn('role_id', devRoleIds)
-        .select('project_id');
+      // 视图 = 全部 active 场景切片 ∪ 旧表（标基线）；再过场景谓词才是有效集合。
+      const namedRows = await effectiveAssignments(this.db, scenarioId)
+        .whereIn('av.project_id', projectIds)
+        .where('av.status', 'active')
+        .whereIn('av.role_id', devRoleIds)
+        .select('av.project_id');
       const withDemand = new Set(
-        [...poolRows, ...spaRows, ...paRows].map((r: any) => r.project_id)
+        [...poolRows, ...namedRows].map((r: any) => r.project_id)
       );
       // 实名投入 = 开发侧有"在职的分配"(池占位不算)
-      const withNamed = new Set(
-        [...spaRows, ...paRows].map((r: any) => r.project_id)
-      );
+      const withNamed = new Set(namedRows.map((r: any) => r.project_id));
       for (const id of projectIds) {
         if (withDemand.has(id)) inputs.get(id).hasOpenDevDemand = true;
         if (withNamed.has(id)) inputs.get(id).hasNamedDev = true;
@@ -558,12 +561,21 @@ export class LifecycleService {
     return warnings;
   }
 
-  /** Warnings for a page of project rows (batched, list-friendly). */
-  async computeWarningsForProjects(projects: any[]): Promise<Map<string, string[]>> {
+  /** Warnings for a page of project rows (batched, list-friendly).
+   *  facts 可由控制器先加载（attachBoardPlanning）后传入，避免同一页重复查询；
+   *  未传时自己按场景加载——告警不再依赖"调用方先挂字段"的顺序（EXP-B26）。 */
+  async computeWarningsForProjects(
+    projects: any[],
+    options: { scenarioId?: string; facts?: PlanningFactsMap } = {}
+  ): Promise<Map<string, string[]>> {
+    const scenarioId = options.scenarioId ?? BASELINE_SCENARIO_ID;
     const ids = projects.filter((p) => p.lifecycle_state != null).map((p) => p.id);
-    const inputs = await this.warningInputs(ids);
+    const inputs = await this.warningInputs(ids, scenarioId);
+    const facts = options.facts ?? await loadPlanningFacts(this.db, ids, scenarioId);
     const out = new Map<string, string[]>();
     for (const p of projects) {
+      const fact = facts.get(p.id);
+      if (fact) applyPlanningFacts(p, fact);
       out.set(p.id, this.computeWarningsForProject(p, inputs));
     }
     return out;

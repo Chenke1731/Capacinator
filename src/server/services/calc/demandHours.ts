@@ -18,7 +18,7 @@
  * 场景切片：baseline（缺省）= 旧表轨道 + baseline 场景行；分支 = 该分支的行；开放池需求没有
  * 场景维度，两种情况都计入（需求页此前在分支下会漏掉它们）。
  *
- * 视图里的 demand_hours 一列还在（数据库视图重建需另开迁移），但报表不再读它。
+ * 视图里的 demand_hours 列已由迁移 081 删除；本文件是唯一工时口径。
  * 断言：tests/integration/api/report-monthly-timeline.test.ts。
  */
 import type { Knex } from 'knex';

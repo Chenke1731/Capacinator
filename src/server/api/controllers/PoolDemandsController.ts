@@ -17,9 +17,9 @@ const POOL_STATUSES = ['open', 'named', 'cancelled'];
  *
  * A pool placeholder is role-side quantity demand WITHOUT a named person
  * ("3月起 2 个开发"). It consumes side capacity in every calculation exactly
- * like named assignments (capacity_gaps_view / project_demands_view /
- * EstimationService supply checks all include open pools). Naming a pool row
- * is done by creating real assignments and then PATCHing status → 'named'.
+ * like named assignments (the demand views and EstimationService supply checks
+ * all include open pools). Naming a pool row is done by creating real
+ * assignments and then PATCHing status → 'named'.
  */
 export class PoolDemandsController extends BaseController {
   private validateHeadcount(headcount: unknown, res: Response): headcount is number {

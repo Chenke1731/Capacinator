@@ -222,7 +222,7 @@ export class ReportDataService {
       demandsQuery = demandsQuery.where('project_demands_view.start_date', '<=', endDate);
     }
 
-    // I31：明细行里的 demand_hours 不再外发视图的 日历日 × 5/7——按真实工作日重算（整段）
+    // I31：明细行里的 demand_hours 不再外发视图值（视图列已由迁移 081 删除）——按真实工作日重算（整段）
     const projectDemands = ((await demandsQuery.orderBy('project_demands_view.start_date')) as unknown as DemandRow[]).map((row) => ({
       ...row,
       demand_hours: hasDemandDates(row) ? Math.round(demandHoursWithin(row)) : null,
@@ -412,7 +412,7 @@ export class ReportDataService {
     const by_project_type = demandHoursBy(inWindow, window, (row) => row.project_type_id)
       .map((entry) => ({ project_type_name: nameOf(entry.key, 'project_type_id', 'project_type_name'), total_hours: entry.hours }));
 
-    // 明细行：视图里的 demand_hours（日历日 × 5/7）不再外发——整段与所选范围内的工时都按真实工作日算
+    // 明细行：视图 demand_hours 已随迁移 081 删除；整段与所选范围内的工时都按真实工作日算
     const demandData = inWindow.map((row) => ({
       ...row,
       demand_hours: Math.round(demandHoursWithin(row)),

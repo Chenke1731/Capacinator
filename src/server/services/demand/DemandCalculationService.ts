@@ -9,7 +9,7 @@ import type { ProjectDemandsData, DemandWithFte, PhaseWithDemands } from './type
  * 2026-11-25（I32）：无界面调用方的汇总 / 预测 / 缺口 / what-if 推演方法连同它们的
  * 私有辅助一并删除——三个接口已从路由退役，推演接口只返回 501 占位。删除后
  * project_demands_view.demand_hours（日历日 × 5/7）在本服务里不再被读取；报表侧只剩
- * 一个取回即覆盖的 select *（值不再外发），删列可以单独开迁移做。
+ * 一个取回即覆盖的 select *（值不再外发）。该视图列已由迁移 081 删除。
  */
 export class DemandCalculationService {
   constructor(private db: Knex) {}

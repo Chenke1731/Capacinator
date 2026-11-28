@@ -303,7 +303,7 @@ export class RolesController extends BaseController {
   async getCapacityGaps(req: RequestWithLogging, res: Response) {
     const result = await this.executeQuery(async () => {
       // I01v/D15：场景切片原语（缺省 baseline）；旧实现读 capacity_gaps_view
-      // 且 orderBy('gap_fte') 列不存在——本端点此前必 500（客户端声明无消费方）。
+      // （迁移 081 已删）且 orderBy('gap_fte') 列不存在——本端点此前必 500（客户端声明无消费方）。
       // I28：原语按日期范围统计，这里取默认规划窗口（本月 1 日 ~ 未来三个月末）；
       // 缺口最大的角色在前（原语已按短缺小时降序排好）。
       return roleCapacityGaps(this.db, resolveScenarioId(req.headers['x-scenario-id']), {});

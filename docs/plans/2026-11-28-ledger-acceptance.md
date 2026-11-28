@@ -93,7 +93,7 @@ I50、I51、I52、I53、I54、I55。
 - 类型：根、客户端、生产配置三套 `tsc --noEmit` 通过。
 - 样式/门禁：`lint:ui`、CSS 重复/页面作用域、后端门禁（INV-1/INV-4/G2/G3/G-S/G-E/INV-2）、场景切片、缓存键、跳过预算、AGENTS 镜像、颜色门禁、页面/配置映射、架构检查全部通过。
 - 定向 Jest：集成 36 例、客户端 344 例、报表组件 32 例、meta 契约 50 例、queryKeys 5 例，共 467 例通过。
-- E2E：工作负荷/看板/报表/场景隔离 51 例通过（4.1 分钟，零重试）。
+- E2E：工作负荷/看板/报表/场景隔离 51 例通过（4.1 分钟，零重试）；补回迁移 080 后又重跑看板筛选 4 例，仍全部通过。
 - 页面检查：控件盒 34 组、弹窗底部 42 组、焦点环 4 个路由均通过；页面状态档 12 个（projects、person-workload、reports、reports-capacity、reports-gaps、reports-demand-trend、reports-capacity-trend、reports-gaps-trend、roadmap、people-1366、person-detail、assignments-1366），合计 391 项 PASS、0 FAIL。
 - 真实页面/接口：需求台 48 行、6 个筛选、状态菜单、11 列开关、空态/悬停/冲突抽屉；报表三页数字与接口逐项对齐；工作负荷 9 条 bar/9 条泳道/无横向溢出；新建项目/人员表单；路线图三档字号。
 

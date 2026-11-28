@@ -796,3 +796,15 @@ verification: done 2026-11-27 — 修复前新断言红（规则体只有 box-sh
 status: enforced
 note: 内阴影画在元素自己的圆角盒里：父行圆角 0.25rem、条宽 0.1875rem，圆角比条宽大，条的两端各约一个圆角的高度被削成斜尖，接上子行的直条就成了半个括号。示意图（trial.js 的 .mk-group-row / .mk-group-row--alert）就是这一对规则，实现原样照搬，第一版像素基线把它录成了参照——上午修压字时重录的基线里仍有它。为什么同一天重犯：上午的同类枚举只按"文字离装饰 < 2px"一个谓词扫（tmp/paint-scan.mjs），守卫只钉"内边距 ≥ 条宽 + 2px"一个数，都没有把"竖条自己"当对象枚举失效模式（两端形状、与相邻段的接续、是否被容器裁切）。装饰件的同类清单按它自己的失效模式列，不按用户报的那个症状列；从示意图搬实现时，装饰件按设计意图（"竖条"）核对渲染结果的两端与接续，不只核对行内结构有没有丢。全库内阴影贴边条只有 3 条规则（本页 2 条 + App.css 的 .requirements-row--hit，其宿主无圆角），暂不升全站守卫；第二个页面采用"圆角行 + 内阴影贴边条"时再把普查升成渲染时刻检查
 ```
+
+```yaml exp
+id: EXP-067
+source: layout-audit/2026-11-28-roadmap-month-header（推送前版面体检：路线图 4月标签被 5 月格子盖住，1366/1600 两档）
+class: 月份表头×首月部分宽度×最小宽度撑开
+mechanism_slice: partial-first-month × min-width-override × opaque-neighbor-cell
+disposition: GUARD
+guard: enforced — client/src/lib/__tests__/roadmapMonthCells.test.ts：首月从视口中间开始时只取可见宽度、相邻月 left 连续、放不下的标签不画；布局体检 projects-roadmap 两档 0 findings
+verification: done 2026-11-28 — 修复前首月格子被 Math.max(width,60) 撑到 60px、5 月起于 14.33px，4月标签 75% 被不透明格子盖住；修复后首月 14.33px、无标签，5 月起于 14.33px，体检 0；路线图视觉 diff 0.02%（阈值内）、状态档 0 失败
+status: enforced
+note: 首月从视口中间开始时，给所有月份补最小 60px 会把首月格子撑进下个月，后一个不透明格子把标签涂掉。月份格宽度必须取视口内真实段；标签放不下就不画，不要用撑宽容器解决文字。版面体检的 occluded-text 会按"标签命中点被后一个格子挡住"报出，修复后同一档位归零
+```

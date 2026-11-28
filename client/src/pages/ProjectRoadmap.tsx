@@ -6,6 +6,7 @@ import { Calendar, ZoomIn, ZoomOut, Search, ChevronLeft, ChevronRight } from 'lu
 import { api } from '../lib/api-client';
 import { queryKeys } from '../lib/queryKeys';
 import { invalidateSchedulingReads } from '../lib/invalidateSchedulingReads';
+import { buildTimelineMonthCells, monthLabelFits } from '../lib/roadmapMonthCells';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../components/ui/dialog';
@@ -557,33 +558,21 @@ export default function ProjectRoadmap() {
 
   // Generate timeline header with dates
   const generateTimelineHeader = () => {
-    const headers: React.ReactNode[] = [];
-    const totalDays = (viewport.endDate.getTime() - viewport.startDate.getTime()) / (1000 * 60 * 60 * 24);
-    const monthsToShow = Math.ceil(totalDays / 30);
-    
-    for (let i = 0; i < monthsToShow; i++) {
-      const date = new Date(viewport.startDate.getFullYear(), viewport.startDate.getMonth() + i, 1);
-      const position = getDatePosition(date);
-      const nextDate = new Date(date.getFullYear(), date.getMonth() + 1, 1);
-      const width = getDatePosition(nextDate) - position;
-      
-      headers.push(
-        <div 
-          key={i} 
+    return buildTimelineMonthCells(viewport.startDate, viewport.endDate, viewport.pixelsPerDay).map(({ date, left, width }, i) => {
+      const label = date.toLocaleDateString(getLocale(), { month: 'short' });
+      return (
+        <div
+          key={i}
           className="timeline-header-month"
-          style={{ 
-            left: position,
-            width: Math.max(width, 60) // Ensure minimum width
+          style={{
+            left,
+            width
           }}
         >
-          <div className="month-label">
-            {date.toLocaleDateString(getLocale(), { month: 'short' })}
-          </div>
+          {monthLabelFits(width, label) && <div className="month-label">{label}</div>}
         </div>
       );
-    }
-    
-    return headers;
+    });
   };
 
   // Generate month/week headers for detail view

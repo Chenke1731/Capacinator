@@ -29,6 +29,10 @@
 - 批次门禁：`node scripts/verify-tier.mjs --tier t1 --base main` 通过（U1/U3 241s、29 路由，0 blocking；类型检查、服务端/集成测试与门禁均绿）。实投入竞速用例因新场景列首轮红，补夹具后 4/4。
 - 既有：`board-feed`、`ProjectsController`、`LifecycleService`、`ScenarioContext` 相关套件保持绿；typecheck（根/客户端预算/生产）通过。
 
+## 开发库影响面（只读实测，2026-11-28）
+
+46 个有生命周期的需求里，18 个会新出现至少一条迭代域提醒：`ITER_OVER_DEADLINE` 16、`ITER_ENDED_UNDONE` 4、`SE_WONT_MAKE_IT` 2、`ASSIGN_AFTER_DELIVERY` 1（同一条可有多码）。`ITER_RHYTHM_MISMATCH`、`DEV_NO_MDE` 当前数据为 0。看板/列表/详情上的状态告警图标会因此变多，属本次可见变化。
+
 ## 未做 / 已知边界
 
 - 「待安排」芯片比格子多一类行（I34 §8）未动。

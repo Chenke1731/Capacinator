@@ -9,7 +9,7 @@ import { LifecycleService } from '../../services/lifecycle/LifecycleService.js';
 import { computeProjectConflicts } from '../../services/board/projectConflictFlags.js';
 import { overdueDays, overdueProjects, resolveOverdueReferenceDate } from '../../services/projects/overdueProjects.js';
 import { AssignmentRecalculationService, type AssignmentDateChange } from '../../services/AssignmentRecalculationService.js';
-import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
+import { resolveScenarioId, effectiveAssignments, activeAssignmentsInScenario } from '../../services/calc/effectiveAssignments.js';
 import { matchResourceTemplates, type ResourceTemplateLike } from '../../services/projects/resourceTemplateMatch.js';
 import { logger } from '../../services/logging/config.js';
 
@@ -72,7 +72,7 @@ export class ProjectsController extends BaseController {
    * named FTE from active assignments (SE → design side, others → dev),
    * pool FTE from open pool placeholders.
    */
-  private async attachStaffingSummaries(projects: any[]): Promise<void> {
+  private async attachStaffingSummaries(projects: any[], scenarioId: string): Promise<void> {
     const ids = projects.map((p: any) => p.id);
     const blank = () => ({
       design: { named: 0, pool: 0, named_detail: [] as any[] },
@@ -84,7 +84,7 @@ export class ProjectsController extends BaseController {
 
     const sideOf = (roleName: string) => (roleName === 'SE' ? 'design' : 'dev');
 
-    const namedRows = await this.db('assignments_view as av')
+    const namedRows = await effectiveAssignments(this.db, scenarioId)
       .join('roles as r', 'av.role_id', 'r.id')
       .join('people as pe', 'av.person_id', 'pe.id')
       .whereIn('av.project_id', ids)
@@ -376,7 +376,7 @@ export class ProjectsController extends BaseController {
    * SE·MDE 分配/开发主投入——批量为列表页挂载。分配读 assignments_view
    * (场景感知,与人力汇总同源);主投入标记在场景分配表(063c)。
    */
-  private async attachBoardPlanning(projects: any[]): Promise<void> {
+  private async attachBoardPlanning(projects: any[], scenarioId: string): Promise<void> {
     const ids = projects.map((p: any) => p.id);
     if (ids.length === 0) return;
 
@@ -393,12 +393,13 @@ export class ProjectsController extends BaseController {
     const deBy = new Map<string, any>();
     for (const r of deRows) deBy.set(r.project_id, r); // id 升序遍历,后者=id 最大=最新(与写入口径一致)
 
-    const roleRows = await this.db('assignments_view as av')
+    const roleRows = await effectiveAssignments(this.db, scenarioId)
       .join('roles as r', 'av.role_id', 'r.id')
       .join('people as pe', 'av.person_id', 'pe.id')
       .whereIn('av.project_id', ids)
       .where('av.status', 'active')
       .whereIn('r.name', ['SE', 'MDE'])
+      .orderBy('av.id')
       .select('av.id as av_id', 'av.project_id', 'r.name as role_name', 'pe.name as person_name',
               'av.allocation_percentage', 'av.start_date', 'av.end_date');
     const seBy = new Map<string, any>();
@@ -413,12 +414,13 @@ export class ProjectsController extends BaseController {
       });
     }
 
-    const primaryRows = await this.db('scenario_project_assignments as spa')
+    // 实名投入（主投入）只在场景切片里取；id 保持场景表的数值 id，前端按它撤出。
+    const primaryRows = await activeAssignmentsInScenario(this.db, scenarioId)
       .join('people as pe', 'spa.person_id', 'pe.id')
       .join('roles as r', 'spa.role_id', 'r.id')
       .whereIn('spa.project_id', ids)
       .where('spa.is_primary', 1)
-      .where('spa.status', 'active')
+      .orderBy('spa.id')
       .select('spa.id as spa_id', 'spa.project_id', 'pe.name as person_name', 'r.name as role_name',
               'spa.allocation_percentage', 'spa.start_date', 'spa.end_date');
     const primaryBy = new Map(primaryRows.map((r: any) => [r.project_id, r]));
@@ -611,6 +613,8 @@ export class ProjectsController extends BaseController {
       const pageIds = projects.map((p: any) => p.id);
       const pageIdSet = new Set(pageIds);
       const slim = req.query.slim === '1' || req.query.slim === 'true' || selectionMode;
+      // 场景在装配阶段就要用到：看板的人力汇总 / SE·MDE / 主投入都按请求场景切片
+      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
 
       // 任务挑选器（人员工作负载页）用：搜索命中项 + 祖先路径。祖先按
       // parent_id 逐层补齐（不依赖 LIMIT，也不受 2000 行看板上限影响），
@@ -657,9 +661,9 @@ export class ProjectsController extends BaseController {
         // Advisory lifecycle warnings (状态告警) + 人力汇总 — batched for the page
         const lifecycleService = new LifecycleService(this.db);
         const warningsByProject = await lifecycleService.computeWarningsForProjects(projects);
-        await this.attachStaffingSummaries(projects);
+        await this.attachStaffingSummaries(projects, scenarioId);
         await this.attachEstimationSummaries(projects);
-        await this.attachBoardPlanning(projects);
+        await this.attachBoardPlanning(projects, scenarioId);
 
         for (const project of projects) {
           project.tags = tagsByProject.get(project.id) ?? [];
@@ -703,7 +707,6 @@ export class ProjectsController extends BaseController {
       const totalCount = Number(total?.count) || 0;
 
       // 选择模式行投影（§13.1）：裁列 + 角色需求/分配摘要/槽位，按请求场景
-      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
       if (selectionMode) {
         data = await this.buildSelectionRows(data, scenarioId);
       }
@@ -796,15 +799,15 @@ export class ProjectsController extends BaseController {
         list.push({ id: row.id, name: row.name, color: row.color });
         tagsByProject.set(row.project_id, list);
       }
+      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
       const lifecycleService = new LifecycleService(this.db);
       const warningsByProject = await lifecycleService.computeWarningsForProjects(projects);
-      await this.attachStaffingSummaries(projects);
+      await this.attachStaffingSummaries(projects, scenarioId);
       await this.attachEstimationSummaries(projects);
-      await this.attachBoardPlanning(projects);
+      await this.attachBoardPlanning(projects, scenarioId);
       // U15 有冲突视图: 消费 person_utilization_view 统一判档(相对可用率),
       // 超载人员的活跃分配所涉项目置位——前端只组织不重算
       // I33: 标志与明细出自同一次计算，并跟着请求头里的场景走（与人员页同源同场景）
-      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
       const conflicts = await computeProjectConflicts(this.db, scenarioId);
       for (const project of projects) {
         project.tags = tagsByProject.get(project.id) ?? [];
@@ -955,13 +958,14 @@ export class ProjectsController extends BaseController {
 
       // Advisory lifecycle warnings (状态告警) + 人力汇总
       const lifecycleService = new LifecycleService(this.db);
+      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
       const lifecycle_warnings = project.lifecycle_state != null
         ? await lifecycleService.computeWarnings(id)
         : [];
       const projectForSummary = [project];
-      await this.attachStaffingSummaries(projectForSummary);
+      await this.attachStaffingSummaries(projectForSummary, scenarioId);
       await this.attachEstimationSummaries(projectForSummary);
-      await this.attachBoardPlanning(projectForSummary);
+      await this.attachBoardPlanning(projectForSummary, scenarioId);
 
       return {
         ...project,

@@ -20,3 +20,16 @@ export function activeAssignmentsInScenario(db: any, scenarioId: string) {
     .where('spa.scenario_id', scenarioId)
     .where('spa.status', 'active');
 }
+
+/**
+ * 选定场景的分配视图切片（行形状与 assignments_view 完全相同：id 带 'spa-' 前缀、
+ * computed_* 已 COALESCE、带 scenario_name、status 透传）。视图是
+ * "全部 active 场景行 ∪ 全部旧表行（标成基线）"，**读取必须再过一道场景谓词**，
+ * 否则启用第二个场景后基线会把分支行叠进来（C05 同族）。
+ *
+ * 基线：视图里的基线切片 + 旧表行（两者都标基线 id）；
+ * 分支：该场景自己的切片。要不要只取 active 行由调用方声明。
+ */
+export function effectiveAssignments(db: any, scenarioId: string) {
+  return db('assignments_view as av').where('av.scenario_id', scenarioId);
+}

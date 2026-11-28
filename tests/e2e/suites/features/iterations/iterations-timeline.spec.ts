@@ -115,6 +115,16 @@ test.describe('Iterations timeline', () => {
       await expect(drawer).toBeVisible();
       await expect(authenticatedPage.getByTestId(`itd-item-${projectId}`)).toBeVisible();
       await expect(drawer.locator('#itd-title')).toHaveText(iterationName);
+
+      // Six fixed checklist nodes are present; confirming one and undoing it
+      // exercises the status endpoint without changing the demand.
+      const fixedNodes = drawer.locator('[data-testid^="itd-ms-ms-"]');
+      await expect(fixedNodes).toHaveCount(6);
+      const integration = drawer.locator('[data-testid^="itd-ms-ms-integration-"]');
+      await integration.getByRole('button', { name: 'Mark done' }).click();
+      await expect(integration).toContainText('Done');
+      await integration.getByRole('button', { name: 'Undo' }).click();
+      await expect(integration).toContainText('Unscheduled');
     } finally {
       if (projectId) await apiContext.delete(`/api/projects/${projectId}`).catch(() => {});
       if (iterationId) await apiContext.delete(`/api/iterations/${iterationId}`).catch(() => {});

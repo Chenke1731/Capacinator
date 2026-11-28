@@ -13,6 +13,7 @@
     "scripts/audit-nightly.mjs": "dev-infrastructure script — parse check only",
     "scripts/audit-typography.mjs": "gate / analysis script without a selftest",
     "scripts/audit-ui.mjs": "gate / analysis script without a selftest",
+    "scripts/backfill-iteration-checklist.ts": "one-time data backfill — dry-run reviewed manually; parse check only",
     "scripts/build-electron.js": "ops / data script — parse check only",
     "scripts/check-agent-docs.mjs": "gate / analysis script without a selftest",
     "scripts/check-architecture.mjs": "gate / analysis script without a selftest",

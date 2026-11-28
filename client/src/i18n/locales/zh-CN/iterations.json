@@ -42,7 +42,18 @@
     "projectNameTooLong": "项目名太长（最多 100 字）",
     "duplicateName": "已有同名迭代，换个名字",
     "saveFailed": "保存失败，请重试",
-    "saving": "保存中…"
+    "saving": "保存中…",
+    "noOwner": "不指定",
+    "notApplicable": "不适用",
+    "unscheduled": "未排期",
+    "owner": "负责人",
+    "fixedNode": "固定节点",
+    "addCustomMilestone": "添加自定义节点",
+    "milestoneOrderInvalid": "节点日期顺序不能倒：联调不能晚于转测",
+    "notApplicableNotAllowed": "开工/结项不能标为不适用",
+    "startFollows": "默认等于开始日；改开始日会跟随",
+    "closeLocked": "锁定为结束日",
+    "customNodes": "自定义节点"
   },
   "timeline": {
     "aria": "迭代时间表",
@@ -74,7 +85,17 @@
     "emptyTitle": "还没有迭代",
     "emptyHint": "点右上角「新建迭代」开始排产。",
     "emptyRangeTitle": "这个范围里没有迭代",
-    "emptyRangeHint": "换一个时间范围，或点上面「范围外」的清单。"
+    "emptyRangeHint": "换一个时间范围，或点上面「范围外」的清单。",
+    "done": "已完成",
+    "dueToday": "今天到期",
+    "dueIn": "{{count}} 天后到期",
+    "upcoming": "未到",
+    "na": "不适用",
+    "legendDone": "已完成",
+    "legendOverdue": "已逾期",
+    "legendDue": "5 天内到期",
+    "legendNa": "不适用 / 未排期",
+    "overdue": "已逾期 {{count}} 天"
   },
   "pool": {
     "title": "未排需求",
@@ -137,7 +158,31 @@
     "delete": "删除迭代",
     "deleteConfirm": "再次点击确认删除",
     "deleteBlocked": "里面还有 {{count}} 项需求，移出后可删除",
-    "deleteFailed": "删除失败，请重试"
+    "deleteFailed": "删除失败，请重试",
+    "riskOverdue": "{{count}} 个已逾期",
+    "riskDue": "{{count}} 个 5 天内到期",
+    "msSummaryOverdue": "{{count}} 逾期",
+    "msSummaryDue": "{{count}} 临期",
+    "msSummaryDone": "{{count}} 完成",
+    "msSummaryNa": "{{count}} 不适用",
+    "msSummaryUnscheduled": "{{count}} 未排期",
+    "readiness": "本迭代 {{total}} 条需求：{{started}} 条已启动，{{backlog}} 条待排序，{{delivered}} 条已交付",
+    "readinessOther": "，{{count}} 条其他",
+    "msNa": "不适用",
+    "msDone": "已完成 · {{who}} · {{time}}",
+    "msUnscheduled": "未排期",
+    "msOverdue": "已逾期 {{count}} 天",
+    "msDueToday": "今天到期",
+    "msDueIn": "{{count}} 天后到期",
+    "msUpcoming": "未到",
+    "undo": "撤销",
+    "restore": "恢复",
+    "confirm": "确认完成",
+    "markNa": "不适用",
+    "customNodes": "自定义节点",
+    "noOwner": "未指定负责人",
+    "ownerUnassigned": "负责人已删除",
+    "statusFailed": "更新状态失败，请重试"
   },
   "retro": {
     "title": "复盘 · {{name}}",
@@ -154,5 +199,13 @@
     "poolLabel": "调整未排需求栏宽度",
     "gutterLabel": "调整项目列宽度",
     "resetHint": "双击恢复默认宽度"
+  },
+  "nodes": {
+    "start": "开工",
+    "deliverable_review": "交付件评审",
+    "code": "Code",
+    "integration": "联调",
+    "test_handoff": "转测",
+    "close": "结项"
   }
 }

@@ -333,10 +333,41 @@ function redirectToLogin(): void {
 
 // Type-safe API endpoints
 /** 迭代（080 起：所属项目、关键日期、复盘，设计 4.1/4.2/4.6） */
+export type IterationMilestoneStatus =
+  | 'not_applicable' | 'done' | 'unscheduled' | 'overdue' | 'due_soon' | 'upcoming';
+
 export interface IterationMilestone {
   id: string;
+  node_type: string | null;
   label: string;
-  date: string;
+  date: string | null;
+  position: number;
+  owner_id: string | null;
+  owner_name: string | null;
+  not_applicable: boolean;
+  completed_at: string | null;
+  completed_by: string | null;
+  completed_by_name: string | null;
+  status: IterationMilestoneStatus;
+  risk: IterationMilestoneStatus;
+  risk_days: number | null;
+}
+
+export interface IterationRiskSummary {
+  overdue: number;
+  due_soon: number;
+  completed: number;
+  not_applicable: number;
+  unscheduled: number;
+  upcoming: number;
+}
+
+export interface IterationReadiness {
+  total: number;
+  in_iteration: number;
+  backlog: number;
+  delivered: number;
+  other: number;
 }
 
 export interface IterationRow {
@@ -347,7 +378,10 @@ export interface IterationRow {
   project_name: string | null;
   retro_date: string | null;
   retro_summary: string | null;
+  owner_id?: string | null;
   milestones: IterationMilestone[];
+  risk_summary?: IterationRiskSummary;
+  readiness?: IterationReadiness;
 }
 
 export interface IterationWriteInput {
@@ -355,7 +389,14 @@ export interface IterationWriteInput {
   start_date: string;
   end_date: string;
   project_name?: string | null;
-  milestones?: Array<{ label: string; date: string }> | null;
+  milestones?: Array<{
+    id?: string | null;
+    node_type?: string | null;
+    label?: string | null;
+    date?: string | null;
+    owner_id?: string | null;
+    not_applicable?: boolean;
+  }> | null;
   retro_date?: string | null;
   retro_summary?: string | null;
 }
@@ -994,6 +1035,11 @@ export const api = {
     update: (id: string, data: Partial<IterationWriteInput>) =>
       apiClient.put<{ success: true; data: IterationRow }>(`/iterations/${id}`, data),
     delete: (id: string) => apiClient.delete<{ success: true }>(`/iterations/${id}`),
+    updateMilestoneStatus: (iterationId: string, milestoneId: string, status: 'done' | 'pending' | 'not_applicable') =>
+      apiClient.patch<{ success: true; data: IterationMilestone }>(
+        `/iterations/${iterationId}/milestones/${milestoneId}/status`,
+        { status },
+      ),
   },
 
   // Lifecycle (8-state machine: 待RAT/NOK/设计中/待排序/已排序/已启动/已交付/裁决取消)

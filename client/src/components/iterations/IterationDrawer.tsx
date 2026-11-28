@@ -2,10 +2,11 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { TriangleAlert, X } from 'lucide-react';
 import { api } from '../../lib/api-client';
 import { queryKeys } from '../../lib/queryKeys';
 import { workdaysBetween } from '../../utils/workdays';
+import type { IterationMilestone, IterationReadiness, IterationRiskSummary } from '../../lib/api-client';
 import { Button } from '../ui/button';
 import { RetroDialog } from './RetroDialog';
 import {
@@ -26,7 +27,9 @@ interface DrawerIteration {
   retro_date?: string | null;
   retro_summary?: string | null;
   unestimated_count?: number;
-  milestones?: Array<{ id: string; label: string; date: string }>;
+  milestones?: IterationMilestone[];
+  risk_summary?: IterationRiskSummary;
+  readiness?: IterationReadiness;
   stats?: { item_count?: number; se_pm?: number; mde_pm?: number; dev_pm?: number; load?: LoadRow[] };
 }
 
@@ -40,6 +43,7 @@ interface IterationDrawerProps {
 }
 
 const fmtPm = (v: number | null | undefined): string => String(Math.round((v ?? 0) * 10) / 10);
+const NOT_APPLICABLE_NODES = new Set(['deliverable_review', 'code', 'integration', 'test_handoff']);
 
 /** 迭代情况抽屉（设计 §8）：手写的非模态右侧栏（不用 Radix——它会圈住 Tab），点另一段只换内容 */
 export function IterationDrawer({ iteration, today, items, parallel, onClose, onEdit }: IterationDrawerProps) {
@@ -53,10 +57,12 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
   const [retroExpanded, setRetroExpanded] = useState(false);
   const [retroClamped, setRetroClamped] = useState(false);
   const [removeError, setRemoveError] = useState<string | null>(null);
+  const [statusError, setStatusError] = useState<{ id: string; message: string } | null>(null);
 
   useEffect(() => {
     setConfirmingDelete(false);
     setRemoveError(null);
+    setStatusError(null);
     setRetroExpanded(false);
   }, [iteration?.id]);
 
@@ -133,6 +139,16 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
     onError: (err: any) => setRemoveError(err?.response?.data?.message ?? t('iterations:drawer.deleteFailed')),
   });
 
+  const statusMutation = useMutation({
+    mutationFn: ({ milestoneId, status }: { milestoneId: string; status: 'done' | 'pending' | 'not_applicable' }) =>
+      api.iterations.updateMilestoneStatus(iteration!.id, milestoneId, status),
+    onSuccess: () => { setStatusError(null); invalidate(); },
+    onError: (err: any, variables) => setStatusError({
+      id: variables.milestoneId,
+      message: err?.response?.data?.message ?? t('iterations:drawer.statusFailed'),
+    }),
+  });
+
   const groups = useMemo(() => {
     const rows = iteration?.stats?.load ?? [];
     return {
@@ -142,6 +158,89 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
   }, [iteration, today]);
 
   if (!iteration) return null;
+
+  const allMilestones = iteration.milestones ?? [];
+  const fixedMilestones = allMilestones.filter((m) => m.node_type);
+  const customMilestones = allMilestones.filter((m) => !m.node_type);
+  const riskSummary: IterationRiskSummary = iteration.risk_summary ?? {
+    overdue: allMilestones.filter((m) => m.risk === 'overdue').length,
+    due_soon: allMilestones.filter((m) => m.risk === 'due_soon').length,
+    completed: allMilestones.filter((m) => m.status === 'done').length,
+    not_applicable: allMilestones.filter((m) => m.not_applicable).length,
+    unscheduled: allMilestones.filter((m) => m.status === 'unscheduled').length,
+    upcoming: allMilestones.filter((m) => m.risk === 'upcoming').length,
+  };
+  const readiness: IterationReadiness = iteration.readiness ?? {
+    total: items.length,
+    in_iteration: 0,
+    backlog: 0,
+    delivered: 0,
+    other: items.length,
+  };
+  const hasRisk = riskSummary.overdue > 0 || riskSummary.due_soon > 0;
+  const canMarkNotApplicable = (m: IterationMilestone) => !m.node_type || NOT_APPLICABLE_NODES.has(m.node_type);
+  const milestoneStatusText = (m: IterationMilestone) => {
+    if (m.not_applicable) return t('iterations:drawer.msNa');
+    if (m.status === 'done') {
+      const when = m.completed_at ? new Date(m.completed_at) : null;
+      const time = when && !Number.isNaN(when.getTime())
+        ? `${String(when.getMonth() + 1).padStart(2, '0')}-${String(when.getDate()).padStart(2, '0')} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`
+        : '';
+      return t('iterations:drawer.msDone', { who: m.completed_by_name ?? '', time });
+    }
+    if (m.status === 'unscheduled') return t('iterations:drawer.msUnscheduled');
+    if (m.risk === 'overdue') return t('iterations:drawer.msOverdue', { count: Math.abs(m.risk_days ?? 0) });
+    if (m.risk === 'due_soon') return m.risk_days === 0 ? t('iterations:drawer.msDueToday') : t('iterations:drawer.msDueIn', { count: m.risk_days ?? 0 });
+    return t('iterations:drawer.msUpcoming');
+  };
+  const milestoneClass = (m: IterationMilestone) => `itd-ms-row--${m.not_applicable ? 'na' : m.status === 'done' ? 'done' : m.risk}`;
+  const ownerText = (m: IterationMilestone) => m.owner_name ?? (m.owner_id ? t('iterations:drawer.ownerUnassigned') : t('iterations:drawer.noOwner'));
+  const msSummary = [
+    riskSummary.overdue ? t('iterations:drawer.msSummaryOverdue', { count: riskSummary.overdue }) : '',
+    riskSummary.due_soon ? t('iterations:drawer.msSummaryDue', { count: riskSummary.due_soon }) : '',
+    riskSummary.completed ? t('iterations:drawer.msSummaryDone', { count: riskSummary.completed }) : '',
+    riskSummary.not_applicable ? t('iterations:drawer.msSummaryNa', { count: riskSummary.not_applicable }) : '',
+    riskSummary.unscheduled ? t('iterations:drawer.msSummaryUnscheduled', { count: riskSummary.unscheduled }) : '',
+  ].filter(Boolean).join(' · ');
+
+  const milestoneRow = (m: IterationMilestone) => {
+    const pending = statusMutation.isPending && statusMutation.variables?.milestoneId === m.id;
+    const error = statusError?.id === m.id ? statusError.message : null;
+    return (
+      <div key={m.id} className={`itd-ms-row ${milestoneClass(m)}`} data-testid={`itd-ms-${m.id}`} data-status={m.not_applicable ? 'na' : m.status}>
+        <span className={`itd-ms-dot itd-ms-dot--${m.not_applicable ? 'na' : m.status === 'done' ? 'done' : m.risk}`} aria-hidden="true" />
+        <span className="itd-ms-name">{m.label}</span>
+        <span className="itd-ms-date">{m.not_applicable ? '—' : m.date?.slice(5) ?? t('iterations:drawer.msUnscheduled')}</span>
+        <span className="itd-ms-status">
+          {milestoneStatusText(m)}
+          <small>{ownerText(m)}</small>
+        </span>
+        <span className="itd-ms-actions">
+          {m.status === 'done' ? (
+            <Button type="button" variant="ghost" size="sm" disabled={pending} onClick={() => statusMutation.mutate({ milestoneId: m.id, status: 'pending' })}>
+              {t('iterations:drawer.undo')}
+            </Button>
+          ) : m.not_applicable ? (
+            <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => statusMutation.mutate({ milestoneId: m.id, status: 'pending' })}>
+              {t('iterations:drawer.restore')}
+            </Button>
+          ) : (
+            <>
+              <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => statusMutation.mutate({ milestoneId: m.id, status: 'done' })}>
+                {t('iterations:drawer.confirm')}
+              </Button>
+              {canMarkNotApplicable(m) && (
+                <Button type="button" variant="ghost" size="sm" disabled={pending} onClick={() => statusMutation.mutate({ milestoneId: m.id, status: 'not_applicable' })}>
+                  {t('iterations:drawer.markNa')}
+                </Button>
+              )}
+            </>
+          )}
+        </span>
+        {error && <p className="itd-error" role="alert">{error}</p>}
+      </div>
+    );
+  };
 
   const phase = phaseOf(iteration.start_date, iteration.end_date, today);
   const totalDays = daysBetween(iteration.start_date, iteration.end_date);
@@ -220,6 +319,31 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
             <p className="itd-note" data-testid="itd-unestimated">{t('iterations:timeline.unestimated', { count: iteration.unestimated_count })}</p>
           )}
 
+          {hasRisk && (
+            <div className={`itd-risk-banner ${riskSummary.overdue > 0 ? 'is-overdue' : 'is-due'}`} role="status" data-testid="itd-risk-banner">
+              <TriangleAlert size={14} aria-hidden="true" />
+              {riskSummary.overdue > 0 && <span>{t('iterations:drawer.riskOverdue', { count: riskSummary.overdue })}</span>}
+              {riskSummary.overdue > 0 && riskSummary.due_soon > 0 && <span className="itd-risk-sep">·</span>}
+              {riskSummary.due_soon > 0 && <span>{t('iterations:drawer.riskDue', { count: riskSummary.due_soon })}</span>}
+            </div>
+          )}
+
+          <section className="itd-block">
+            <div className="itd-block-head">
+              <span>{t('iterations:drawer.milestonesTitle')}</span>
+              <small>{msSummary}</small>
+            </div>
+            <div className="itd-ready" data-testid="itd-ready">
+              {t('iterations:drawer.readiness', { total: readiness.total, started: readiness.in_iteration, backlog: readiness.backlog, delivered: readiness.delivered })}
+              {readiness.other > 0 ? t('iterations:drawer.readinessOther', { count: readiness.other }) : ''}
+            </div>
+            {fixedMilestones.map((m) => milestoneRow(m))}
+            {customMilestones.length > 0 && (
+              <div className="itd-ms-custom-head">{t('iterations:drawer.customNodes')}</div>
+            )}
+            {customMilestones.map((m) => milestoneRow(m))}
+          </section>
+
           <section className="itd-block">
             <div className="itd-block-head">
               <span>{t('iterations:drawer.loadTitle')}</span>
@@ -291,17 +415,6 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
               <Button type="button" variant="outline" size="sm" onClick={() => setRetroOpen(true)} data-testid="itd-retro-record">{t('iterations:drawer.retroRecord')}</Button>
             ) : (
               <p className="itd-note">{t('iterations:drawer.retroNone')}</p>
-            )}
-          </section>
-
-          <section className="itd-block">
-            <div className="itd-block-head"><span>{t('iterations:drawer.milestonesTitle')}</span></div>
-            {(iteration.milestones ?? []).length === 0 ? (
-              <p className="itd-note">{t('iterations:drawer.noData')}</p>
-            ) : (
-              (iteration.milestones ?? []).map((m) => (
-                <div key={m.id} className="itd-ms-row"><span>{m.label}</span><span>{m.date}</span></div>
-              ))
             )}
           </section>
 

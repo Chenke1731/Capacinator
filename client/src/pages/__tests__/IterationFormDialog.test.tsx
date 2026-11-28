@@ -64,7 +64,7 @@ describe('IterationFormDialog', () => {
     fillCore();
     fireEvent.click(screen.getByTestId('iteration-add-milestone'));
     fireEvent.change(screen.getByLabelText('Name (e.g. handover)'), { target: { value: '提测' } });
-    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2027-02-02' } });
+    fireEvent.change(screen.getAllByLabelText('Date').at(-1)!, { target: { value: '2027-02-02' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(await screen.findByText('Key dates must fall between the kickoff and close dates')).toBeInTheDocument();
     expect(api.iterations.create).not.toHaveBeenCalled();
@@ -79,7 +79,7 @@ describe('IterationFormDialog', () => {
     fireEvent.click(await screen.findByRole('option', { name: '门户项目' }));
     fireEvent.click(screen.getByTestId('iteration-add-milestone'));
     fireEvent.change(screen.getByLabelText('Name (e.g. handover)'), { target: { value: '提测' } });
-    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2027-01-18' } });
+    fireEvent.change(screen.getAllByLabelText('Date').at(-1)!, { target: { value: '2027-01-18' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => expect(api.iterations.create).toHaveBeenCalledWith({
@@ -87,7 +87,9 @@ describe('IterationFormDialog', () => {
       start_date: '2027-01-04',
       end_date: '2027-01-29',
       project_name: '门户项目',
-      milestones: [{ label: '提测', date: '2027-01-18' }],
+      milestones: expect.arrayContaining([
+        expect.objectContaining({ label: '提测', date: '2027-01-18', node_type: null }),
+      ]),
     }));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
@@ -107,13 +109,15 @@ describe('IterationFormDialog', () => {
     expect(screen.getByText('Edit iteration')).toBeInTheDocument();
     expect(screen.getByLabelText('Name')).toHaveValue('门户项目11月迭代');
     expect(screen.getByLabelText('Kickoff (start)')).toHaveValue('2026-11-01');
-    expect(screen.getByLabelText('Name (e.g. handover)')).toHaveValue('评审');
+    expect(screen.getAllByLabelText('Name (e.g. handover)').at(-1)).toHaveValue('评审');
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: '门户项目11月迭代（改）' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(api.iterations.update).toHaveBeenCalledWith('it-1', expect.objectContaining({
       name: '门户项目11月迭代（改）',
-      milestones: [{ label: '评审', date: '2026-11-28' }],
+      milestones: expect.arrayContaining([
+        expect.objectContaining({ label: '评审', date: '2026-11-28', node_type: null }),
+      ]),
     })));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
@@ -128,13 +132,13 @@ describe('IterationFormDialog', () => {
 
   test('服务端 400 明细：越界的关键日期落到那一行', async () => {
     (api.iterations.create as jest.Mock).mockRejectedValue({
-      response: { status: 400, data: { message: '迭代参数不合法', details: [{ field: 'milestones[0].date', reason: 'date_out_of_window' }] } },
+      response: { status: 400, data: { message: '迭代参数不合法', details: [{ field: 'milestones[6].date', reason: 'date_out_of_window' }] } },
     });
     renderDialog();
     fillCore();
     fireEvent.click(screen.getByTestId('iteration-add-milestone'));
     fireEvent.change(screen.getByLabelText('Name (e.g. handover)'), { target: { value: '提测' } });
-    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2027-01-18' } });
+    fireEvent.change(screen.getAllByLabelText('Date').at(-1)!, { target: { value: '2027-01-18' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(await screen.findByText('Key dates must fall between the kickoff and close dates')).toBeInTheDocument();
   });

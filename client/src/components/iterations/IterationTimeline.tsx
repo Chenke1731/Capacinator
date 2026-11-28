@@ -7,6 +7,7 @@ import { isImeComposing } from '../../lib/ime';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { PaneSplitter } from './PaneSplitter';
 import { clampRem, useStoredRem } from './useStoredRem';
+import type { IterationMilestone } from '../../lib/api-client';
 import {
   buildRange,
   barGeometry,
@@ -37,7 +38,7 @@ export interface IterationTimelineRow {
   project_name?: string | null;
   retro_date?: string | null;
   unestimated_count?: number;
-  milestones?: Array<{ id: string; label: string; date: string }>;
+  milestones?: IterationMilestone[];
   stats?: {
     item_count?: number;
     dev_pm?: number;
@@ -185,7 +186,7 @@ export function IterationTimeline({
         if (!visible) continue;
         const geo = barGeometry(it.start_date, it.end_date, range);
         for (const m of it.milestones ?? []) {
-          if (m.date < range.start || m.date > range.end) continue;
+          if (!m.date || m.date < range.start || m.date > range.end) continue;
           const at = (dayNumber(m.date) - dayNumber(it.start_date) + 0.5) / daysBetween(it.start_date, it.end_date);
           const x = ((geo.left + at * geo.width) / 100) * laneWidth;
           boxes.push({ key: `${it.id}-${m.id}`, owner: it.id, x, width: estimateTextWidth(m.label, 0.75 * rootRem), hovered: hoveredId === it.id });
@@ -287,6 +288,10 @@ export function IterationTimeline({
         <span className="itl-legend itl-legend--over">{msIcon}{t('iterations:timeline.legendOver')}</span>
         <span className="itl-legend itl-legend--shared"><Users size={13} aria-hidden="true" />{t('iterations:timeline.legendShared')}</span>
         <span className="itl-legend"><span className="itl-legend-diamond" aria-hidden="true" />{t('iterations:timeline.legendMilestone')}</span>
+        <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--done" aria-hidden="true" />{t('iterations:timeline.legendDone')}</span>
+        <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--overdue" aria-hidden="true" />{t('iterations:timeline.legendOverdue')}</span>
+        <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--due" aria-hidden="true" />{t('iterations:timeline.legendDue')}</span>
+        <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--na" aria-hidden="true" />{t('iterations:timeline.legendNa')}</span>
         <span className="itl-legend"><span className="itl-legend-line" aria-hidden="true" />{todayInRange ? t('iterations:timeline.today', { date: today.slice(5) }) : t('iterations:timeline.todayOutside')}</span>
       </div>
 
@@ -365,7 +370,29 @@ export function IterationTimeline({
                         shared?.count ? t('iterations:timeline.sharedTip', { names: shared.with.map((n) => `「${n}」`).join('、'), count: shared.count }) : null,
                         todo ? t('iterations:timeline.todoRetro') : null,
                       ].filter(Boolean).join(' · ');
-                      const labels = (it.milestones ?? []).filter((m) => m.date >= range.start && m.date <= range.end);
+                      const labels = (it.milestones ?? []).filter((m): m is IterationMilestone & { date: string } => Boolean(m.date) && m.date! >= range.start && m.date! <= range.end);
+                      const risks = (it.milestones ?? []).filter((m) => m.risk === 'overdue' || m.risk === 'due_soon');
+                      const riskOverdue = risks.some((m) => m.risk === 'overdue');
+                      const riskTitle = risks.map((m) => `${m.label} ${m.date ?? ''}`).join('；');
+                      const milestoneClass = (m: IterationMilestone) => {
+                        if (m.not_applicable) return 'itl-ms--na';
+                        if (m.status === 'done') return 'itl-ms--completed';
+                        if (m.risk === 'overdue') return 'itl-ms--overdue';
+                        if (m.risk === 'due_soon') return 'itl-ms--due';
+                        return 'itl-ms--upcoming';
+                      };
+                      const milestoneTitle = (m: IterationMilestone) => {
+                        const state = m.not_applicable
+                          ? t('iterations:timeline.na')
+                          : m.status === 'done'
+                            ? t('iterations:timeline.done')
+                            : m.risk === 'overdue'
+                              ? t('iterations:timeline.overdue', { count: Math.abs(m.risk_days ?? 0) })
+                              : m.risk === 'due_soon'
+                                ? (m.risk_days === 0 ? t('iterations:timeline.dueToday') : t('iterations:timeline.dueIn', { count: m.risk_days ?? 0 }))
+                                : t('iterations:timeline.upcoming');
+                        return `${m.label} ${m.date ?? ''} · ${state}`;
+                      };
                       return (
                         <React.Fragment key={it.id}>
                           <div
@@ -392,6 +419,11 @@ export function IterationTimeline({
                               <span className="itl-bar-name">{it.name}</span>
                               {summary.over > 0 && <span className="itl-flag itl-flag--over" title={t('iterations:timeline.over', { count: summary.over })}>{msIcon}</span>}
                               {shared?.count ? <span className="itl-flag itl-flag--shared" title={t('iterations:timeline.sharedTip', { names: shared.with.map((n) => `「${n}」`).join('、'), count: shared.count })}><Users size={13} aria-hidden="true" /></span> : null}
+                              {risks.length > 0 && (
+                                <span className={`itl-flag itl-flag--milestone ${riskOverdue ? 'itl-flag--milestone-overdue' : 'itl-flag--milestone-due'}`} title={riskTitle}>
+                                  {msIcon}<b>{risks.length}</b>
+                                </span>
+                              )}
                             </span>
                             <span className="itl-bar-meta">
                               <span className="itl-meta-count">{t('iterations:timeline.items', { count: it.stats?.item_count ?? 0 })}</span>
@@ -404,9 +436,9 @@ export function IterationTimeline({
                             {labels.map((m) => (
                               <span
                                 key={m.id}
-                                className={`itl-ms ${m.date <= today ? 'itl-ms--done' : ''}`}
+                                className={`itl-ms ${milestoneClass(m)}`}
                                 style={{ left: `${milestoneAt(m.date)}%` }}
-                                title={`${m.label} ${m.date}`}
+                                title={milestoneTitle(m)}
                               />
                             ))}
                           </div>
@@ -418,9 +450,9 @@ export function IterationTimeline({
                               return (
                                 <span
                                   key={m.id}
-                                  className={`itl-ms-label ${rowClass} ${hidden ? 'itl-ms-label--hide' : ''}`}
-                                  style={{ left: `${milestoneAt(m.date)}%` }}
-                                  title={`${m.label} ${m.date}`}
+                                className={`itl-ms-label ${milestoneClass(m)} ${rowClass} ${hidden ? 'itl-ms-label--hide' : ''}`}
+                                style={{ left: `${milestoneAt(m.date)}%` }}
+                                title={milestoneTitle(m)}
                                 >
                                   {m.label}
                                 </span>

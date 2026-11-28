@@ -1,4 +1,18 @@
 import { quarterOf, monthsOf, intensityPct } from '../../services/iteration/IterationStats.js';
+import {
+  CHECKLIST_LABELS,
+  CHECKLIST_NODE_TYPES,
+  CHECKLIST_POSITION,
+  CAN_BE_NOT_APPLICABLE,
+  checklistSummary,
+  checklistView,
+  normalizeChecklistInput,
+  readinessFor,
+  sortChecklist,
+  type ChecklistInput,
+  type ChecklistNodeType,
+  type ChecklistRow,
+} from '../../services/iteration/checklist.js';
 import { activeAssignmentsInScenario, resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 import { toISODateLocal } from '../../utils/isoDate.js';
 import { BaseController, RequestWithContext } from './BaseController.js';
@@ -7,7 +21,10 @@ type RequestWithLogging = RequestWithContext;
 
 /** 400 的结构化明细：客户端按 reason 取文案、把错误落到字段上（设计 4.4） */
 type ValidationDetail = { field: string; reason: string };
-type MilestoneInput = { label: string; date: string };
+type MilestoneRow = ChecklistRow & {
+  owner_name?: string | null;
+  completed_by_name?: string | null;
+};
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_MILESTONES = 20;
@@ -22,40 +39,44 @@ const trimOrNull = (value: unknown): string | null => {
   return text === '' ? null : text;
 };
 
+const sameRow = (a: any, b: any) => JSON.stringify({
+  node_type: a.node_type, label: a.label, date: a.date, position: a.position,
+  owner_id: a.owner_id, not_applicable: a.not_applicable, unscheduled: a.unscheduled,
+  completed_at: a.completed_at, completed_by: a.completed_by,
+}) === JSON.stringify({
+  node_type: b.node_type, label: b.label, date: b.date, position: b.position,
+  owner_id: b.owner_id, not_applicable: b.not_applicable, unscheduled: b.unscheduled,
+  completed_at: b.completed_at, completed_by: b.completed_by,
+});
+
 /**
  * 迭代域控制器(设计 §3/§9, BOARD_REDESIGN_2026-09-23)。
  *
- * 迭代 = 执行窗口的唯一日期真相;季度由 start_date 派生(年份.RP+季度,工作月
- * 口径与人月推导见设计 §0.3)。装载统计供迭代页 v1: 事项数/SE·MDE·开发人月/
- * 状态分布/按人汇总(MDE 防爆表 = 人月÷迭代时长>100% 琥珀,§0.5)。
- *
- * 2026-11-26（迭代页重排第一批）：加所属项目、关键日期、复盘。写路径按"合并后的值"
- * 校验（PUT 只改开始日期也要拦住结束早于开始），关键日期整体替换，写操作在同一事务里。
+ * 2026-11-28（I56）：关键日期升级为六节点检查清单——固定节点 + 自定义节点、
+ * 手动完成/撤销/不适用、5 天风险、节点负责人、需求准备度。编辑按 id/node_type
+ * 更新，不再整批删除重建，避免改一次日期就丢完成状态。
  */
 export class IterationsController extends BaseController {
-  /** start_date → "26.RP4" 式季度标签(派生,不落库) */
-  // IP-02a: quarterOf/workdaysBetween 原私有复制品为死代码,已删;
-  // 统一从 IterationStats(→workCalendar) 导入
-
   private async nameTaken(name: string, excludeId?: string): Promise<boolean> {
     const rows = await this.db('iterations').select('id', 'name');
     const key = name.trim().toLowerCase();
     return rows.some((r: any) => String(r.name).trim().toLowerCase() === key && r.id !== excludeId);
   }
 
-  private milestonesFor = async (iterationId: string) =>
-    this.db('iteration_milestones')
-      .where({ iteration_id: iterationId })
-      .orderBy('date')
-      .orderBy('position')
-      .select('id', 'label', 'date');
-
-  /** 关键日期入参归一：null/[] 视为清空；数组按顺序取名称与日期 */
-  private normalizeMilestones(value: unknown): MilestoneInput[] {
-    if (value == null) return [];
-    if (!Array.isArray(value)) return [];
-    return value.map((m: any) => ({ label: String(m?.label ?? '').trim(), date: String(m?.date ?? '') }));
+  private milestoneRows(iterationId: string): Promise<MilestoneRow[]> {
+    return this.db('iteration_milestones as m')
+      .leftJoin('people as owner', 'm.owner_id', 'owner.id')
+      .leftJoin('people as completer', 'm.completed_by', 'completer.id')
+      .where('m.iteration_id', iterationId)
+      .select(
+        'm.id', 'm.iteration_id', 'm.node_type', 'm.label', 'm.date', 'm.position',
+        'm.owner_id', 'm.not_applicable', 'm.unscheduled', 'm.completed_at', 'm.completed_by',
+        'owner.name as owner_name', 'completer.name as completed_by_name',
+      );
   }
+
+  /** 兼容旧调用/审计：只取原始字段。 */
+  private milestonesFor = async (iterationId: string) => this.milestoneRows(iterationId);
 
   private invalid(res: any, details: ValidationDetail[]) {
     return res.status(400).json({ error: 'Validation error', message: '迭代参数不合法', details });
@@ -74,11 +95,7 @@ export class IterationsController extends BaseController {
     await req?.logAuditEvent?.(table, recordId, action, before, after);
   }
 
-  /**
-   * 校验合并后的值（现有行 ∪ 请求体）。partial=true 时 name 可不带（沿用现有行）。
-   * 关键日期只在请求里带数组时才校验"落在窗口内"，窗口用合并后的起止日期。
-   */
-  private validate(merged: any, opts: { partial: boolean }): ValidationDetail[] {
+  private validateIteration(merged: any, opts: { partial: boolean }): ValidationDetail[] {
     const details: ValidationDetail[] = [];
     const name = typeof merged.name === 'string' ? merged.name.trim() : '';
     if (!opts.partial || merged.name !== undefined) {
@@ -101,36 +118,241 @@ export class IterationsController extends BaseController {
       if (typeof merged.retro_summary !== 'string') details.push({ field: 'retro_summary', reason: 'retro_summary_invalid' });
       else if (merged.retro_summary.length > MAX_RETRO_SUMMARY) details.push({ field: 'retro_summary', reason: 'retro_summary_too_long' });
     }
-    if (Array.isArray(merged.milestones)) {
-      if (merged.milestones.length > MAX_MILESTONES) details.push({ field: 'milestones', reason: 'too_many' });
-      merged.milestones.forEach((m: any, i: number) => {
-        const label = typeof m?.label === 'string' ? m.label.trim() : '';
-        if (!label) details.push({ field: `milestones[${i}].label`, reason: 'label_required' });
-        else if (label.length > 50) details.push({ field: `milestones[${i}].label`, reason: 'label_too_long' });
-        if (!isIsoDate(m?.date)) details.push({ field: `milestones[${i}].date`, reason: 'date_invalid' });
-        else if (isIsoDate(merged.start_date) && isIsoDate(merged.end_date) && (m.date < merged.start_date || m.date > merged.end_date)) {
-          details.push({ field: `milestones[${i}].date`, reason: 'date_out_of_window' });
-        }
-      });
-    } else if (merged.milestones !== undefined && merged.milestones !== null) {
-      details.push({ field: 'milestones', reason: 'milestones_invalid' });
-    }
     return details;
+  }
+
+  /**
+   * 校验检查清单：固定节点顺序、窗口、未排期/不适用；自定义节点名称/日期/窗口。
+   * existing 用于“请求没带的固定节点沿用现有日期”，不改变数据库。
+   */
+  private validateChecklist(
+    input: ChecklistInput[],
+    existing: ChecklistRow[],
+    window: { start: string; end: string },
+  ): ValidationDetail[] {
+    const details: ValidationDetail[] = [];
+    if (input.length > MAX_MILESTONES + CHECKLIST_NODE_TYPES.length) {
+      details.push({ field: 'milestones', reason: 'too_many' });
+    }
+    const byType = new Map<string, ChecklistRow>();
+    for (const row of existing) if (row.node_type) byType.set(row.node_type, row);
+    const effective: Partial<Record<ChecklistNodeType, { date: string | null; notApplicable: boolean }>> = {};
+
+    for (const type of CHECKLIST_NODE_TYPES) {
+      const item = input.find((x) => x.node_type === type);
+      const row = byType.get(type);
+      if (item?.not_applicable && !CAN_BE_NOT_APPLICABLE.has(type)) {
+        details.push({ field: `milestones.${type}.not_applicable`, reason: 'not_applicable_not_allowed' });
+      }
+      if (type !== 'start' && type !== 'close' && item?.date && !isIsoDate(item.date)) {
+        details.push({ field: `milestones.${type}.date`, reason: 'date_invalid' });
+      } else if (type !== 'start' && type !== 'close' && item?.date && isIsoDate(item.date) && (item.date < window.start || item.date > window.end)) {
+        details.push({ field: `milestones.${type}.date`, reason: 'date_out_of_window' });
+      }
+      let date: string | null;
+      if (type === 'start') date = window.start;
+      else if (type === 'close') date = window.end;
+      else if (item?.not_applicable) date = row?.date ?? null;
+      else if (item?.date) date = item.date;
+      else if (item && !item.date) date = null;
+      else date = row && !row.unscheduled && !row.not_applicable ? row.date : null;
+      effective[type] = { date, notApplicable: Boolean(item?.not_applicable ?? row?.not_applicable) };
+    }
+
+    let previous: { type: ChecklistNodeType; date: string } | null = null;
+    for (const type of CHECKLIST_NODE_TYPES) {
+      const state = effective[type];
+      if (!state || state.notApplicable || !state.date) continue;
+      if (previous && state.date < previous.date) {
+        details.push({ field: `milestones.${type}.date`, reason: 'milestone_order_invalid' });
+      }
+      previous = { type, date: state.date };
+    }
+
+    input.forEach((item, index) => {
+      if (item.node_type) return;
+      if (item.id && !existing.some((row) => row.id === item.id && !row.node_type)) {
+        details.push({ field: `milestones[${index}].id`, reason: 'not_found' });
+      }
+      if (!item.label) details.push({ field: `milestones[${index}].label`, reason: 'label_required' });
+      else if (item.label.length > 50) details.push({ field: `milestones[${index}].label`, reason: 'label_too_long' });
+      if (!item.not_applicable) {
+        if (!item.date || !isIsoDate(item.date)) details.push({ field: `milestones[${index}].date`, reason: 'date_invalid' });
+        else if (item.date < window.start || item.date > window.end) {
+          details.push({ field: `milestones[${index}].date`, reason: 'date_out_of_window' });
+        }
+      }
+    });
+    return details;
+  }
+
+  private async ensureFixedRows(
+    trx: any,
+    iterationId: string,
+    start: string,
+    end: string,
+    now: Date,
+  ): Promise<void> {
+    const existing = await trx('iteration_milestones')
+      .where({ iteration_id: iterationId }).whereNotNull('node_type').select('node_type');
+    const have = new Set(existing.map((r: any) => r.node_type));
+    const missing = CHECKLIST_NODE_TYPES.filter((type) => !have.has(type));
+    if (!missing.length) return;
+    await trx('iteration_milestones').insert(missing.map((type) => ({
+      id: `ms-${type}-${iterationId}`,
+      iteration_id: iterationId,
+      node_type: type,
+      label: CHECKLIST_LABELS[type],
+      date: type === 'close' ? end : start,
+      position: CHECKLIST_POSITION[type],
+      owner_id: null,
+      not_applicable: 0,
+      unscheduled: type === 'close' ? 0 : 1,
+      completed_at: null,
+      completed_by: null,
+      created_at: now,
+      updated_at: now,
+    })));
+  }
+
+  /**
+   * 按 id/node_type 同步检查清单：固定六行始终存在；自定义行有 id 更新、消失的删除、
+   * 新行插入；完成字段不动。start 跟随开始日（除非请求给了不同日期），close 跟随结束日。
+   */
+  private async syncChecklist(
+    trx: any,
+    iterationId: string,
+    input: ChecklistInput[],
+    window: { start: string; end: string },
+    now: Date,
+    previousStart: string | null,
+  ): Promise<void> {
+    await this.ensureFixedRows(trx, iterationId, window.start, window.end, now);
+    const rows = await trx('iteration_milestones').where({ iteration_id: iterationId });
+    const byType = new Map<string, any>();
+    for (const row of rows) if (row.node_type) byType.set(row.node_type, row);
+
+    for (const type of CHECKLIST_NODE_TYPES) {
+      const item = input.find((x) => x.node_type === type);
+      const row = byType.get(type);
+      if (!row) continue;
+      let date = row.date;
+      let unscheduled = row.unscheduled;
+      let notApplicable = row.not_applicable;
+      if (type === 'start') {
+        const follow = !item?.date || item.date === previousStart || item.date === window.start;
+        date = follow ? window.start : item!.date!;
+        unscheduled = 0;
+        notApplicable = 0;
+      } else if (type === 'close') {
+        date = window.end;
+        unscheduled = 0;
+        notApplicable = 0;
+      } else if (item) {
+        notApplicable = item.not_applicable && CAN_BE_NOT_APPLICABLE.has(type) ? 1 : 0;
+        if (notApplicable) {
+          date = row.date || window.start;
+          unscheduled = 0;
+        } else if (item.date) {
+          date = item.date;
+          unscheduled = 0;
+        } else {
+          date = window.start;
+          unscheduled = 1;
+        }
+      }
+      await trx('iteration_milestones').where({ id: row.id }).update({
+        label: CHECKLIST_LABELS[type],
+        date,
+        unscheduled,
+        not_applicable: notApplicable,
+        owner_id: item && item.owner_id !== undefined ? item.owner_id : (row.owner_id ?? null),
+        position: CHECKLIST_POSITION[type],
+        updated_at: now,
+      });
+    }
+
+    const keepCustomIds = new Set<string>();
+    let customIndex = 0;
+    for (const item of input) {
+      if (item.node_type) continue;
+      const position = customIndex++;
+      if (item.id) {
+        const row = rows.find((r: any) => r.id === item.id && !r.node_type);
+        if (!row) continue;
+        keepCustomIds.add(item.id);
+        await trx('iteration_milestones').where({ id: item.id }).update({
+          label: item.label || row.label,
+          date: item.date || row.date,
+          owner_id: item.owner_id !== undefined ? item.owner_id : row.owner_id,
+          not_applicable: item.not_applicable ? 1 : 0,
+          position,
+          updated_at: now,
+        });
+      } else {
+        const id = `ms-custom-${iterationId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        keepCustomIds.add(id);
+        await trx('iteration_milestones').insert({
+          id,
+          iteration_id: iterationId,
+          node_type: null,
+          label: item.label,
+          date: item.date || window.start,
+          position,
+          owner_id: item.owner_id ?? null,
+          not_applicable: item.not_applicable ? 1 : 0,
+          unscheduled: 0,
+          completed_at: null,
+          completed_by: null,
+          created_at: now,
+          updated_at: now,
+        });
+      }
+    }
+    await trx('iteration_milestones')
+      .where({ iteration_id: iterationId })
+      .whereNull('node_type')
+      .whereNotIn('id', [...keepCustomIds])
+      .del();
+  }
+
+  private async readinessForIteration(iterationId: string) {
+    const rows = await this.db('projects')
+      .where({ iteration_id: iterationId })
+      .whereNotNull('lifecycle_state')
+      .select('lifecycle_state');
+    const counts = new Map<string, number>();
+    for (const row of rows) counts.set(row.lifecycle_state, (counts.get(row.lifecycle_state) ?? 0) + 1);
+    return readinessFor([...counts.entries()].map(([state, count]) => ({ state, count })));
+  }
+
+  private async auditMilestoneDiff(
+    req: any,
+    before: MilestoneRow[],
+    after: MilestoneRow[],
+  ): Promise<void> {
+    const beforeById = new Map(before.map((row) => [row.id, row]));
+    const afterById = new Map(after.map((row) => [row.id, row]));
+    for (const row of before) {
+      const next = afterById.get(row.id);
+      if (!next) await this.audit(req, 'iteration_milestones', row.id, 'DELETE', row, undefined);
+      else if (!sameRow(row, next)) await this.audit(req, 'iteration_milestones', row.id, 'UPDATE', row, next);
+    }
+    for (const row of after) {
+      if (!beforeById.has(row.id)) await this.audit(req, 'iteration_milestones', row.id, 'CREATE', undefined, row);
+    }
   }
 
   getAll = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
     const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
     const iterations = await this.db('iterations').orderBy('start_date', 'desc').select();
+    const todayISO = toISODateLocal(new Date());
 
-    // 挂接事项(含生命周期状态,全场景事实字段)
     const items = await this.db('projects')
       .whereNotNull('iteration_id')
       .whereNotNull('lifecycle_state')
       .select('id', 'name', 'iteration_id', 'lifecycle_state', 'priority', 'parent_id');
 
-    // 最新评估(开发人月)与最新设计粗估分量(se/mde 人月)
-    // IP-02c/R03: estimated_pm 人工覆盖优先(064"换算给默认,手动可覆盖"),
-    // 旧实现只算 LOC/费率,已裁决覆盖从未进入迭代开发总量
     const estRows = await this.db('project_estimations').orderBy('created_at').orderBy('id')
       .select('project_id', 'estimated_loc', 'loc_rate_per_pm', 'estimated_pm');
     const devPm = new Map<string, number>();
@@ -147,23 +369,24 @@ export class IterationsController extends BaseController {
     const designEst = new Map<string, { se: number | null; mde: number | null }>();
     for (const r of deRows) designEst.set(r.project_id, { se: r.se_estimate_pm, mde: r.mde_estimate_pm });
 
-    // SE/MDE 分配(按人)：只取请求所属场景的有效切片（设计 4.4 读数纠正）——
-    // 旧实现读 assignments_view，会把所有启用场景的分配叠加；按人员编号聚合，
-    // 同名的两个人不再被合并。
     const roleRows = await activeAssignmentsInScenario(this.db, scenarioId)
       .join('roles as r', 'spa.role_id', 'r.id')
       .join('people as pe', 'spa.person_id', 'pe.id')
       .whereIn('r.name', ['SE', 'MDE'])
       .select('spa.project_id', 'spa.person_id', 'r.name as role_name', 'pe.name as person_name', 'spa.allocation_percentage');
 
-    // 关键日期：一次取全，按迭代分组（读取按 date, position 排序，设计 4.2）
-    const msRows = await this.db('iteration_milestones')
-      .orderBy('date').orderBy('position')
-      .select('id', 'iteration_id', 'label', 'date');
-    const milestonesBy = new Map<string, Array<{ id: string; label: string; date: string }>>();
+    const msRows = await this.db('iteration_milestones as m')
+      .leftJoin('people as owner', 'm.owner_id', 'owner.id')
+      .leftJoin('people as completer', 'm.completed_by', 'completer.id')
+      .select(
+        'm.id', 'm.iteration_id', 'm.node_type', 'm.label', 'm.date', 'm.position',
+        'm.owner_id', 'm.not_applicable', 'm.unscheduled', 'm.completed_at', 'm.completed_by',
+        'owner.name as owner_name', 'completer.name as completed_by_name',
+      );
+    const milestonesBy = new Map<string, MilestoneRow[]>();
     for (const m of msRows) {
       const list = milestonesBy.get(m.iteration_id) ?? [];
-      list.push({ id: m.id, label: m.label, date: m.date });
+      list.push(m);
       milestonesBy.set(m.iteration_id, list);
     }
 
@@ -178,8 +401,8 @@ export class IterationsController extends BaseController {
       }
       const stateDist = new Map<string, number>();
       for (const p of mine) stateDist.set(p.lifecycle_state, (stateDist.get(p.lifecycle_state) ?? 0) + 1);
+      const states = [...stateDist.entries()].map(([state, count]) => ({ state, count }));
 
-      // 按人汇总(SE/MDE): 人月=其分配事项的分量和;强度%=人月÷角色窗口(月);按人员编号聚合
       const months = monthsOf(it.start_date, it.end_date);
       const byRolePerson = new Map<string, { role: string; person: string; person_id: string; items: number; pm: number; alloc_pct: number }>();
       for (const r of roleRows) {
@@ -192,12 +415,6 @@ export class IterationsController extends BaseController {
         const de = designEst.get(r.project_id);
         rec.pm += Number((r.role_name === 'SE' ? de?.se : de?.mde) ?? 0);
       }
-      // IP-02d/R05: SE 必须在开工前完成——强度用"今天→开工前一日"窗口
-      // (含端点:开工日本身属开发);MDE/开发用迭代窗口。窗口起止随行透出,
-      // 旧实现按整迭代窗口把开工前 1 人月显示成 50%(实际开工前 13 工作日 ≈167%)
-      // 今天按服务器本地日期（toISOString 走 UTC，东八区零点会倒退一天）
-      const todayISO = toISODateLocal(new Date());
-      // 本地日期算术(toISOString 走 UTC,东八区零点会倒退一天)
       const dayBefore = (iso: string) => {
         const d = new Date(iso + 'T00:00:00');
         d.setDate(d.getDate() - 1);
@@ -211,13 +428,16 @@ export class IterationsController extends BaseController {
           ...r, pm: round2(r.pm),
           alloc_pct: Math.round(r.alloc_pct * 10) / 10,
           intensity_pct: intensityPct(r.pm, winStart, winEnd),
-          window: { start: winStart, end: winEnd }
+          window: { start: winStart, end: winEnd },
         };
       });
 
+      const milestones = sortChecklist(milestonesBy.get(it.id) ?? []).map((row) => checklistView(row, todayISO));
       return {
         ...it,
-        milestones: milestonesBy.get(it.id) ?? [],
+        milestones,
+        risk_summary: checklistSummary(milestonesBy.get(it.id) ?? [], todayISO),
+        readiness: readinessFor(states),
         unestimated_count: mine.filter((p: any) => !devPm.has(p.id)).length,
         quarter: quarterOf(it.start_date),
         stats: {
@@ -226,9 +446,9 @@ export class IterationsController extends BaseController {
           mde_pm: round2(mdePm),
           dev_pm: round2(devPmSum),
           months,
-          states: [...stateDist.entries()].map(([state, count]) => ({ state, count })),
-          load
-        }
+          states,
+          load,
+        },
       };
     });
 
@@ -242,9 +462,10 @@ export class IterationsController extends BaseController {
       start_date: body.start_date,
       end_date: body.end_date,
       project_name: body.project_name,
-      milestones: body.milestones,
     };
-    const details = this.validate(merged, { partial: false });
+    const details = this.validateIteration(merged, { partial: false });
+    const input = normalizeChecklistInput(body.milestones);
+    if (!details.length) details.push(...this.validateChecklist(input, [], { start: body.start_date, end: body.end_date }));
     if (details.length) return this.invalid(res, details);
 
     const name = String(body.name).trim();
@@ -255,7 +476,6 @@ export class IterationsController extends BaseController {
     const id = `iter-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     const now = new Date();
     const projectName = trimOrNull(body.project_name);
-    const milestones = this.normalizeMilestones(body.milestones);
     await this.db.transaction(async (trx: any) => {
       await trx('iterations').insert({
         id,
@@ -263,26 +483,19 @@ export class IterationsController extends BaseController {
         start_date: body.start_date,
         end_date: body.end_date,
         project_name: projectName,
+        owner_id: (req as any).user?.id ?? null,
         created_at: now,
         updated_at: now,
       });
-      if (milestones.length) {
-        await trx('iteration_milestones').insert(milestones.map((m, i) => ({
-          id: `ms-${id}-${i}`,
-          iteration_id: id,
-          label: m.label,
-          date: m.date,
-          position: i,
-          created_at: now,
-          updated_at: now,
-        })));
-      }
+      await this.syncChecklist(trx, id, input, { start: body.start_date, end: body.end_date }, now, null);
     });
     const created = await this.db('iterations').where({ id }).first();
-    const createdMs = await this.milestonesFor(id);
+    const rows = await this.milestoneRows(id);
+    const todayISO = toISODateLocal(new Date());
+    const milestones = sortChecklist(rows).map((row) => checklistView(row, todayISO));
     await this.audit(req, 'iterations', id, 'CREATE', undefined, created);
-    for (const m of createdMs) await this.audit(req, 'iteration_milestones', String(m.id), 'CREATE', undefined, m);
-    res.status(201).json({ success: true, data: { ...created, milestones: createdMs } });
+    for (const row of rows) await this.audit(req, 'iteration_milestones', row.id, 'CREATE', undefined, row);
+    res.status(201).json({ success: true, data: { ...created, milestones, risk_summary: checklistSummary(rows, todayISO), readiness: await this.readinessForIteration(id) } });
   });
 
   update = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
@@ -290,8 +503,6 @@ export class IterationsController extends BaseController {
     const existing = await this.db('iterations').where({ id }).first();
     if (!existing) { res.status(404).json({ error: 'Not Found', message: '迭代不存在' }); return; }
     const body = req.body ?? {};
-
-    // 合并后的值：PUT 的字段都可选，但对窗口的校验要按"改完以后"的值来（设计 4.4）
     const merged = {
       name: body.name !== undefined ? body.name : existing.name,
       start_date: body.start_date !== undefined ? body.start_date : existing.start_date,
@@ -299,9 +510,11 @@ export class IterationsController extends BaseController {
       project_name: body.project_name !== undefined ? body.project_name : existing.project_name,
       retro_date: body.retro_date !== undefined ? body.retro_date : existing.retro_date,
       retro_summary: body.retro_summary !== undefined ? body.retro_summary : existing.retro_summary,
-      milestones: body.milestones,
     };
-    const details = this.validate(merged, { partial: true });
+    const details = this.validateIteration(merged, { partial: true });
+    const beforeRows = await this.milestoneRows(id);
+    const input = body.milestones !== undefined ? normalizeChecklistInput(body.milestones) : null;
+    if (input) details.push(...this.validateChecklist(input, beforeRows, { start: merged.start_date, end: merged.end_date }));
     if (details.length) return this.invalid(res, details);
 
     if (body.name !== undefined) {
@@ -320,37 +533,66 @@ export class IterationsController extends BaseController {
     if (body.project_name !== undefined) patch.project_name = trimOrNull(body.project_name);
     if (body.retro_date !== undefined) patch.retro_date = body.retro_date == null ? null : body.retro_date;
     if (body.retro_summary !== undefined) patch.retro_summary = body.retro_summary == null ? null : String(body.retro_summary);
-    // 关键日期三态：不带 = 不动；null 或 [] = 清空；数组 = 删旧插新（设计 4.2）
-    const replaceMilestones = body.milestones !== undefined;
-    const milestones = replaceMilestones ? this.normalizeMilestones(body.milestones) : [];
-    const beforeMs = replaceMilestones ? await this.milestonesFor(id) : [];
 
     await this.db.transaction(async (trx: any) => {
       await trx('iterations').where({ id }).update(patch);
-      if (replaceMilestones) {
-        await trx('iteration_milestones').where({ iteration_id: id }).del();
-        if (milestones.length) {
-          await trx('iteration_milestones').insert(milestones.map((m, i) => ({
-            id: `ms-${id}-${Date.now()}-${i}`,
-            iteration_id: id,
-            label: m.label,
-            date: m.date,
-            position: i,
-            created_at: now,
-            updated_at: now,
-          })));
-        }
+      if (input) {
+        await this.syncChecklist(
+          trx, id, input,
+          { start: merged.start_date, end: merged.end_date },
+          now, existing.start_date,
+        );
+      } else {
+        // 没带 milestones：固定节点仍跟随新的开始/结束日，其余保持。
+        await this.ensureFixedRows(trx, id, merged.start_date, merged.end_date, now);
+        await trx('iteration_milestones').where({ iteration_id: id, node_type: 'start' })
+          .update({ date: merged.start_date, unscheduled: 0, updated_at: now });
+        await trx('iteration_milestones').where({ iteration_id: id, node_type: 'close' })
+          .update({ date: merged.end_date, unscheduled: 0, updated_at: now });
       }
     });
 
     const updated = await this.db('iterations').where({ id }).first();
-    const afterMs = await this.milestonesFor(id);
+    const afterRows = await this.milestoneRows(id);
+    const todayISO = toISODateLocal(new Date());
     await this.audit(req, 'iterations', id, 'UPDATE', existing, updated);
-    if (replaceMilestones) {
-      for (const m of beforeMs) await this.audit(req, 'iteration_milestones', String(m.id), 'DELETE', m, undefined);
-      for (const m of afterMs) await this.audit(req, 'iteration_milestones', String(m.id), 'CREATE', undefined, m);
+    await this.auditMilestoneDiff(req, beforeRows, afterRows);
+    res.json({
+      success: true,
+      data: {
+        ...updated,
+        milestones: sortChecklist(afterRows).map((row) => checklistView(row, todayISO)),
+        risk_summary: checklistSummary(afterRows, todayISO),
+        readiness: await this.readinessForIteration(id),
+      },
+    });
+  });
+
+  updateMilestoneStatus = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
+    const { id, milestoneId } = req.params;
+    const status = String(req.body?.status ?? '');
+    if (!['done', 'pending', 'not_applicable'].includes(status)) {
+      return res.status(400).json({ error: 'Validation error', message: '状态不合法', details: [{ field: 'status', reason: 'status_invalid' }] });
     }
-    res.json({ success: true, data: { ...updated, milestones: afterMs } });
+    const row = await this.milestoneRows(id).then((rows) => rows.find((r) => r.id === milestoneId));
+    if (!row) { res.status(404).json({ error: 'Not Found', message: '关键日期不存在' }); return; }
+    if (status === 'not_applicable' && row.node_type && !CAN_BE_NOT_APPLICABLE.has(row.node_type)) {
+      return res.status(400).json({
+        error: 'Validation error', message: '该节点不能标为不适用',
+        details: [{ field: 'status', reason: 'not_applicable_not_allowed' }],
+      });
+    }
+    const now = new Date();
+    const patch = status === 'done'
+      ? { completed_at: now, completed_by: (req as any).user?.id ?? null, not_applicable: 0 }
+      : status === 'not_applicable'
+        ? { completed_at: null, completed_by: null, not_applicable: 1 }
+        : { completed_at: null, completed_by: null, not_applicable: 0 };
+    await this.db('iteration_milestones').where({ id: milestoneId }).update({ ...patch, updated_at: now });
+    const after = await this.milestoneRows(id).then((rows) => rows.find((r) => r.id === milestoneId));
+    await this.audit(req, 'iteration_milestones', milestoneId, 'UPDATE', row, after);
+    const todayISO = toISODateLocal(new Date());
+    res.json({ success: true, data: after ? checklistView(after, todayISO) : null });
   });
 
   remove = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
@@ -361,17 +603,16 @@ export class IterationsController extends BaseController {
     if (Number(attached?.n ?? 0) > 0) {
       res.status(400).json({
         error: 'Validation error',
-        message: `仍有 ${attached.n} 个事项挂靠该迭代,请先转移再删除`
+        message: `仍有 ${attached.n} 个事项挂靠该迭代,请先转移再删除`,
       });
       return;
     }
     const removedMs = await this.milestonesFor(id);
     await this.db.transaction(async (trx: any) => {
-      // 关键日期在同一事务里显式删除（外键级联只作兜底，设计 4.2）
       await trx('iteration_milestones').where({ iteration_id: id }).del();
       await trx('iterations').where({ id }).del();
     });
-    for (const m of removedMs) await this.audit(req, 'iteration_milestones', String(m.id), 'DELETE', m, undefined);
+    for (const m of removedMs) await this.audit(req, 'iteration_milestones', m.id, 'DELETE', m, undefined);
     await this.audit(req, 'iterations', id, 'DELETE', existing, undefined);
     res.json({ success: true });
   });

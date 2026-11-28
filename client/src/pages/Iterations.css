@@ -340,7 +340,21 @@
   background: var(--bg-primary);
   pointer-events: none;
 }
-.iterations-page .itl-ms--done{ background: var(--text-tertiary); }
+.iterations-page .itl-ms--completed{ background: var(--status-success-text); border-color: var(--status-success-text); }
+.iterations-page .itl-ms--overdue{ background: var(--status-danger-text); border-color: var(--status-danger-text); }
+.iterations-page .itl-ms--due{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
+.iterations-page .itl-ms--na{ background: var(--bg-primary); border-color: var(--text-tertiary); border-style: dashed; }
+.iterations-page .itl-ms--upcoming{ background: var(--bg-primary); border-color: var(--text-tertiary); }
+.iterations-page .itl-ms-label.itl-ms--completed{ color: var(--status-success-text); }
+.iterations-page .itl-ms-label.itl-ms--overdue{ color: var(--status-danger-text); }
+.iterations-page .itl-ms-label.itl-ms--due{ color: var(--status-warning-text); }
+.iterations-page .itl-flag--milestone{ font-weight: 600; font-variant-numeric: tabular-nums; }
+.iterations-page .itl-flag--milestone-overdue{ color: var(--status-danger-text); }
+.iterations-page .itl-flag--milestone-due{ color: var(--status-warning-text); }
+.iterations-page .itl-legend-diamond--done{ background: var(--status-success-text); border-color: var(--status-success-text); }
+.iterations-page .itl-legend-diamond--overdue{ background: var(--status-danger-text); border-color: var(--status-danger-text); }
+.iterations-page .itl-legend-diamond--due{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
+.iterations-page .itl-legend-diamond--na{ border-style: dashed; }
 .iterations-page .itl-ms-labels{ display: none; position: absolute; height: 0; pointer-events: none; }
 .iterations-page .itl-ms-labels--on{ display: block; }
 .iterations-page .itl-ms-label{
@@ -421,6 +435,28 @@
 .iterations-page .itd-retro{ margin: 0 0 0.375rem; font-size: 0.75rem; line-height: 1.25rem; color: var(--text-secondary); white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .iterations-page .itd-retro--open{ display: block; overflow: visible; }
 .iterations-page .itd-retro-toggle{ margin: 0 0.375rem 0.375rem 0; }
-.iterations-page .itd-ms-row{ display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; min-height: 1.5rem; font-size: 0.75rem; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
-.iterations-page .itd-ms-row span:first-child{ color: var(--text-secondary); }
+.iterations-page .itd-ms-row{ display: grid; grid-template-columns: auto minmax(5rem, 1fr) 3.6rem minmax(6.5rem, auto) auto; align-items: center; gap: 0.45rem; min-height: 1.9rem; padding: 0.1rem 0; border-bottom: 1px solid var(--border-color); font-size: 0.75rem; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
+.iterations-page .itd-ms-row:last-child{ border-bottom: 0; }
+.iterations-page .itd-ms-dot{ width: 0.5rem; height: 0.5rem; transform: rotate(45deg); border: 1px solid var(--text-tertiary); background: var(--bg-primary); }
+.iterations-page .itd-ms-dot--done{ background: var(--status-success-text); border-color: var(--status-success-text); }
+.iterations-page .itd-ms-dot--overdue{ background: var(--status-danger-text); border-color: var(--status-danger-text); }
+.iterations-page .itd-ms-dot--due_soon{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
+.iterations-page .itd-ms-dot--na{ border-style: dashed; }
+.iterations-page .itd-ms-name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 600; }
+.iterations-page .itd-ms-date{ color: var(--text-secondary); white-space: nowrap; }
+.iterations-page .itd-ms-status{ min-width: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iterations-page .itd-ms-status small{ display: block; color: var(--text-tertiary); font-size: 0.625rem; line-height: 1rem; }
+.iterations-page .itd-ms-row--done .itd-ms-status{ color: var(--status-success-text); }
+.iterations-page .itd-ms-row--overdue .itd-ms-status{ color: var(--status-danger-text); font-weight: 600; }
+.iterations-page .itd-ms-row--due_soon .itd-ms-status{ color: var(--status-warning-text); font-weight: 600; }
+.iterations-page .itd-ms-row--na .itd-ms-status,
+.iterations-page .itd-ms-row--unscheduled .itd-ms-status{ color: var(--text-tertiary); }
+.iterations-page .itd-ms-actions{ display: flex; align-items: center; gap: 0.25rem; justify-content: flex-end; }
+.iterations-page .itd-ms-actions button{ height: 1.5rem; min-height: 0; padding: 0 0.4rem; font-size: 0.6875rem; }
+.iterations-page .itd-ms-custom-head{ margin-top: 0.45rem; padding-top: 0.35rem; border-top: 1px dashed var(--border-color); color: var(--text-tertiary); font-size: 0.6875rem; }
+.iterations-page .itd-risk-banner{ display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; margin: 0 0 0.5rem; padding: 0.4rem 0.55rem; border: 1px solid var(--status-danger-border); border-radius: 0.375rem; background: var(--status-danger-soft); color: var(--status-danger-text); font-size: 0.75rem; font-weight: 600; }
+.iterations-page .itd-risk-banner.is-due{ border-color: var(--status-warning-border); background: var(--status-warning-soft); color: var(--status-warning-text); }
+.iterations-page .itd-risk-banner svg{ flex: none; }
+.iterations-page .itd-risk-sep{ color: var(--text-tertiary); }
+.iterations-page .itd-ready{ margin: 0 0 0.35rem; padding: 0.3rem 0.45rem; border: 1px solid var(--border-color); border-radius: 0.375rem; background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.6875rem; line-height: 1.25rem; }
 .iterations-page .itd-foot{ position: sticky; bottom: -1rem; margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 0 1rem; background: var(--bg-primary); border-top: 1px solid var(--border-color); }

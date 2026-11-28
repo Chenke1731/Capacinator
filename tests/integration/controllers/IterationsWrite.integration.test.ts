@@ -13,7 +13,7 @@ import { up as up080, down as down080 } from '../../../src/server/database/migra
 const DDL = [
   `CREATE TABLE iterations (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, start_date TEXT NOT NULL, end_date TEXT NOT NULL,
-    project_name TEXT, retro_date TEXT, retro_summary TEXT,
+    project_name TEXT, retro_date TEXT, retro_summary TEXT, owner_id TEXT,
     created_at DATETIME, updated_at DATETIME
   )`,
   `CREATE TABLE projects (
@@ -23,8 +23,11 @@ const DDL = [
   `CREATE TABLE iteration_milestones (
     id TEXT PRIMARY KEY, iteration_id TEXT NOT NULL REFERENCES iterations(id) ON DELETE CASCADE,
     label TEXT NOT NULL, date TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0,
+    node_type TEXT, owner_id TEXT, not_applicable INTEGER NOT NULL DEFAULT 0,
+    unscheduled INTEGER NOT NULL DEFAULT 0, completed_at DATETIME, completed_by TEXT,
     created_at DATETIME, updated_at DATETIME
   )`,
+  `CREATE UNIQUE INDEX idx_iteration_milestones_node ON iteration_milestones(iteration_id, node_type)`,
   `CREATE TABLE roles (id TEXT PRIMARY KEY, name TEXT)`,
   `CREATE TABLE people (id TEXT PRIMARY KEY, name TEXT)`,
   `CREATE TABLE scenario_project_assignments (
@@ -109,14 +112,16 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     });
     expect(res.statusCode).toBe(201);
     expect(res.body.data.project_name).toBe('门户项目');
-    expect(res.body.data.milestones.map((m: any) => m.label)).toEqual(['立项评审', '提测']);
+    const custom = res.body.data.milestones.filter((m: any) => !m.node_type);
+    expect(custom.map((m: any) => m.label)).toEqual(['立项评审', '提测']);
     const rows = await db('iteration_milestones').orderBy('position');
-    expect(rows.map((r: any) => r.label)).toEqual(['提测', '立项评审']);
-    expect(rows.map((r: any) => r.position)).toEqual([0, 1]);
-    // 审计：迭代一行 CREATE + 每条关键日期一行 CREATE（事务提交后写）
+    const customRows = rows.filter((r: any) => !r.node_type);
+    expect(customRows.map((r: any) => r.label)).toEqual(['提测', '立项评审']);
+    expect(customRows.map((r: any) => r.position)).toEqual([0, 1]);
+    // 审计：迭代一行 CREATE + 六个固定节点/两条自定义关键日期各一行 CREATE
     const calls = (res as any).audit.mock.calls;
     expect(calls.filter((c: any[]) => c[0] === 'iterations' && c[2] === 'CREATE')).toHaveLength(1);
-    expect(calls.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'CREATE')).toHaveLength(2);
+    expect(calls.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'CREATE')).toHaveLength(8);
   });
 
   test('创建：同名（不区分大小写）返回 409', async () => {
@@ -152,26 +157,27 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     expect(own.statusCode).toBe(200);
   });
 
-  test('关键日期三态：不带不动；[] 清空；数组替换', async () => {
+  test('关键日期三态：不带不动；[] 清空；数组替换；固定六节点始终存在', async () => {
     await seed();
     const first = await update('it-a', { milestones: [{ label: '提测', date: '2026-11-20' }] });
     expect(first.statusCode).toBe(200);
-    expect(first.body.data.milestones).toHaveLength(1);
+    expect(first.body.data.milestones).toHaveLength(7);
+    expect(first.body.data.milestones.filter((m: any) => !m.node_type)).toHaveLength(1);
 
     const kept = await update('it-a', { name: '门户项目11月迭代（改）' });
-    expect(kept.body.data.milestones).toHaveLength(1);
+    expect(kept.body.data.milestones).toHaveLength(7);
 
     const replaced = await update('it-a', { milestones: [{ label: '评审', date: '2026-11-28' }] });
-    expect(replaced.body.data.milestones.map((m: any) => m.label)).toEqual(['评审']);
-    // 审计：迭代一行 UPDATE；旧关键日期逐条 DELETE、新关键日期逐条 CREATE
+    expect(replaced.body.data.milestones.filter((m: any) => !m.node_type).map((m: any) => m.label)).toEqual(['评审']);
+    // 审计：迭代一行 UPDATE；旧自定义关键日期 DELETE、新自定义关键日期 CREATE；固定节点不重建
     const audit = (replaced as any).audit.mock.calls;
     expect(audit.filter((c: any[]) => c[0] === 'iterations' && c[2] === 'UPDATE')).toHaveLength(1);
     expect(audit.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'DELETE')).toHaveLength(1);
     expect(audit.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'CREATE')).toHaveLength(1);
 
     const cleared = await update('it-a', { milestones: [] });
-    expect(cleared.body.data.milestones).toEqual([]);
-    expect(await db('iteration_milestones').count('* as n').first()).toMatchObject({ n: 0 });
+    expect(cleared.body.data.milestones).toHaveLength(6);
+    expect(await db('iteration_milestones').count('* as n').first()).toMatchObject({ n: 6 });
   });
 
   test('复盘：写入后可读出，null 清空', async () => {
@@ -224,7 +230,10 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     const row = baseline.body.data.find((r: any) => r.id === 'it-a');
     expect(row.project_name).toBe('门户项目');
     expect(row.retro_summary).toBe('总结');
-    expect(row.milestones).toEqual([{ id: 'ms-1', label: '提测', date: '2026-11-20' }]);
+    expect(row.milestones).toHaveLength(1);
+    expect(row.milestones[0]).toMatchObject({ id: 'ms-1', label: '提测', date: '2026-11-20' });
+    expect(row.readiness).toMatchObject({ total: 1, in_iteration: 0, backlog: 0, delivered: 0, other: 1 });
+    expect(row.risk_summary).toBeDefined();
     expect(row.unestimated_count).toBe(1);
     expect(row.stats.load).toHaveLength(1);
     expect(row.stats.load[0]).toMatchObject({ role: 'SE', person: '沈设计', person_id: 'se1', alloc_pct: 60 });
@@ -234,6 +243,66 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     const otherRow = other.body.data.find((r: any) => r.id === 'it-a');
     expect(otherRow.stats.load.map((l: any) => l.person_id).sort()).toEqual(['se2', 'se3']);
     expect(otherRow.stats.load.map((l: any) => l.person)).toEqual(['同名的人', '同名的人']);
+  });
+  test('六节点：创建补齐固定节点，返回风险汇总与准备度', async () => {
+    const res = await create({ name: '六节点清单', start_date: '2026-11-01', end_date: '2026-11-30' });
+    expect(res.statusCode).toBe(201);
+    const ms = res.body.data.milestones;
+    expect(ms.filter((m: any) => m.node_type).map((m: any) => m.node_type)).toEqual([
+      'start', 'deliverable_review', 'code', 'integration', 'test_handoff', 'close',
+    ]);
+    expect(ms.find((m: any) => m.node_type === 'start')).toMatchObject({ date: '2026-11-01' });
+    expect(ms.find((m: any) => m.node_type === 'close')).toMatchObject({ date: '2026-11-30' });
+    expect(ms.find((m: any) => m.node_type === 'integration')).toMatchObject({ date: null, status: 'unscheduled' });
+    expect(res.body.data.risk_summary).toMatchObject({ unscheduled: 4 });
+    expect(res.body.data.readiness).toEqual({ total: 0, in_iteration: 0, backlog: 0, delivered: 0, other: 0 });
+  });
+
+  test('状态：确认/撤销/不适用；开工不能标不适用；不存在的节点 404', async () => {
+    const created = await create({ name: '状态清单', start_date: '2026-11-01', end_date: '2026-11-30' });
+    const id = created.body.data.id;
+    const integration = created.body.data.milestones.find((m: any) => m.node_type === 'integration');
+    const start = created.body.data.milestones.find((m: any) => m.node_type === 'start');
+
+    const done = await call(controller, 'updateMilestoneStatus', { params: { id, milestoneId: integration.id }, body: { status: 'done' } });
+    expect(done.statusCode).toBe(200);
+    expect(done.body.data).toMatchObject({ status: 'done', completed_at: expect.anything() });
+    expect((done as any).audit.mock.calls.filter((c: any[]) => c[0] === 'iteration_milestones' && c[2] === 'UPDATE')).toHaveLength(1);
+
+    const kept = await update(id, { name: '状态清单（改名）' });
+    expect(kept.body.data.milestones.find((m: any) => m.id === integration.id)).toMatchObject({ status: 'done' });
+
+    const pending = await call(controller, 'updateMilestoneStatus', { params: { id, milestoneId: integration.id }, body: { status: 'pending' } });
+    expect(pending.body.data).toMatchObject({ status: 'unscheduled', completed_at: null });
+
+    const na = await call(controller, 'updateMilestoneStatus', { params: { id, milestoneId: integration.id }, body: { status: 'not_applicable' } });
+    expect(na.body.data).toMatchObject({ status: 'not_applicable', date: null });
+
+    const bad = await call(controller, 'updateMilestoneStatus', { params: { id, milestoneId: start.id }, body: { status: 'not_applicable' } });
+    expect(bad.statusCode).toBe(400);
+    expect(bad.body.details).toEqual([{ field: 'status', reason: 'not_applicable_not_allowed' }]);
+
+    const missing = await call(controller, 'updateMilestoneStatus', { params: { id, milestoneId: 'no-such' }, body: { status: 'done' } });
+    expect(missing.statusCode).toBe(404);
+  });
+
+  test('顺序：联调 → 转测；倒置时指出转测字段', async () => {
+    const created = await create({ name: '顺序清单', start_date: '2026-11-01', end_date: '2026-11-30' });
+    const id = created.body.data.id;
+    const ok = await update(id, { milestones: [
+      { node_type: 'integration', date: '2026-11-22' },
+      { node_type: 'test_handoff', date: '2026-11-25' },
+    ] });
+    expect(ok.statusCode).toBe(200);
+    expect(ok.body.data.milestones.find((m: any) => m.node_type === 'integration')).toMatchObject({ date: '2026-11-22' });
+    expect(ok.body.data.milestones.find((m: any) => m.node_type === 'test_handoff')).toMatchObject({ date: '2026-11-25' });
+
+    const bad = await update(id, { milestones: [
+      { node_type: 'integration', date: '2026-11-26' },
+      { node_type: 'test_handoff', date: '2026-11-20' },
+    ] });
+    expect(bad.statusCode).toBe(400);
+    expect(bad.body.details).toContainEqual({ field: 'milestones.test_handoff.date', reason: 'milestone_order_invalid' });
   });
 });
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, X } from 'lucide-react';
 import { api } from '../../lib/api-client';
 import { queryKeys } from '../../lib/queryKeys';
@@ -8,18 +8,26 @@ import { isImeComposing } from '../../lib/ime';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
+import { FormSelect } from '../ui/FormSelect';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../components/ui/dialog';
 
-/**
- * 新建 / 编辑迭代（设计 §9）。
- *
- * 立项日 = 开始日、结项日 = 结束日（2026-11-26 确认的定义）；关键日期是过程节点，
- * 必须落在这一对日期之间。所属项目是文本 + 建议列表（没有项目主数据）。
- * 输入法输入中不响应方向键与回车——建议列表自己做，不交给原生 datalist。
- */
+const FIXED_NODES = [
+  { type: 'start', labelKey: 'iterations:nodes.start' },
+  { type: 'deliverable_review', labelKey: 'iterations:nodes.deliverable_review' },
+  { type: 'code', labelKey: 'iterations:nodes.code' },
+  { type: 'integration', labelKey: 'iterations:nodes.integration' },
+  { type: 'test_handoff', labelKey: 'iterations:nodes.test_handoff' },
+  { type: 'close', labelKey: 'iterations:nodes.close' },
+] as const;
+const NOT_APPLICABLE_NODES = new Set(['deliverable_review', 'code', 'integration', 'test_handoff']);
+
 export interface IterationMilestoneDraft {
+  id?: string | null;
+  node_type?: string | null;
   label: string;
   date: string;
+  owner_id?: string | null;
+  not_applicable?: boolean;
 }
 
 export interface IterationFormValues {
@@ -39,7 +47,14 @@ interface IterationFormDialogProps {
     start_date: string;
     end_date: string;
     project_name?: string | null;
-    milestones?: Array<{ label: string; date: string }>;
+    milestones?: Array<{
+      id?: string;
+      node_type?: string | null;
+      label: string;
+      date?: string | null;
+      owner_id?: string | null;
+      not_applicable?: boolean;
+    }>;
   } | null;
   /** 已有迭代的项目名，用于输入建议 */
   projectNames: string[];
@@ -59,7 +74,17 @@ const REASON_KEY: Record<string, string> = {
   label_required: 'labelRequired',
   label_too_long: 'labelTooLong',
   project_name_too_long: 'projectNameTooLong',
+  milestone_order_invalid: 'milestoneOrderInvalid',
+  not_applicable_not_allowed: 'notApplicableNotAllowed',
 };
+
+const fixedMilestones = (start: string, end: string): IterationMilestoneDraft[] => FIXED_NODES.map((node) => ({
+  node_type: node.type,
+  label: '',
+  date: node.type === 'start' ? start : node.type === 'close' ? end : '',
+  owner_id: null,
+  not_applicable: false,
+}));
 
 export function IterationFormDialog({ open, iteration, projectNames, onClose }: IterationFormDialogProps) {
   const { t } = useTranslation();
@@ -71,6 +96,16 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
   const [composing, setComposing] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const projectWrapRef = useRef<HTMLDivElement | null>(null);
+  const previousStartRef = useRef('');
+  const { data: people = [] } = useQuery({
+    queryKey: queryKeys.people.list(),
+    queryFn: async () => {
+      const response = await api.people.list({ limit: 500 });
+      const payload = response.data as any;
+      return payload?.data ?? [];
+    },
+  });
+  const ownerOptions = people.map((p: any) => ({ value: p.id, label: p.name }));
 
   const isEdit = Boolean(iteration);
 
@@ -80,17 +115,53 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
     setServerError(null);
     setActiveSuggestion(-1);
     if (iteration) {
+      const byType = new Map((iteration.milestones ?? []).filter((m) => m.node_type).map((m) => [m.node_type, m]));
+      const fixed = FIXED_NODES.map((node) => {
+        const found = byType.get(node.type) as any;
+        return {
+          id: found?.id ?? null,
+          node_type: node.type,
+          label: t(node.labelKey),
+          date: found?.date ?? (node.type === 'start' ? iteration.start_date : node.type === 'close' ? iteration.end_date : ''),
+          owner_id: found?.owner_id ?? null,
+          not_applicable: Boolean(found?.not_applicable),
+        };
+      });
+      const custom = (iteration.milestones ?? []).filter((m) => !m.node_type).map((m) => ({
+        id: m.id,
+        node_type: null,
+        label: m.label,
+        date: m.date ?? '',
+        owner_id: m.owner_id ?? null,
+        not_applicable: Boolean(m.not_applicable),
+      }));
+      previousStartRef.current = iteration.start_date;
       setValues({
         name: iteration.name,
         start_date: iteration.start_date,
         end_date: iteration.end_date,
         project_name: iteration.project_name ?? '',
-        milestones: (iteration.milestones ?? []).map((m) => ({ label: m.label, date: m.date })),
+        milestones: [...fixed, ...custom],
       });
     } else {
-      setValues(EMPTY);
+      previousStartRef.current = '';
+      setValues({ ...EMPTY, milestones: fixedMilestones('', '') });
     }
-  }, [open, iteration]);
+  }, [open, iteration, t]);
+
+  // 开始日变化：未手改的开工日期跟随；结项日期始终等于结束日。
+  useEffect(() => {
+    const oldStart = previousStartRef.current;
+    previousStartRef.current = values.start_date;
+    setValues((cur) => ({
+      ...cur,
+      milestones: cur.milestones.map((m) => {
+        if (m.node_type === 'close') return { ...m, date: cur.end_date };
+        if (m.node_type === 'start' && (!m.date || m.date === oldStart)) return { ...m, date: cur.start_date };
+        return m;
+      }),
+    }));
+  }, [values.start_date, values.end_date]);
 
   // 外点收起建议列表
   useEffect(() => {
@@ -132,7 +203,10 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
   };
 
   const addMilestone = () => {
-    setValues((cur) => ({ ...cur, milestones: [...cur.milestones, { label: '', date: '' }] }));
+    setValues((cur) => ({
+      ...cur,
+      milestones: [...cur.milestones, { node_type: null, label: '', date: '', owner_id: null, not_applicable: false }],
+    }));
   };
 
   const removeMilestone = (index: number) => {
@@ -148,13 +222,43 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
       next.end_date = t('iterations:form.endBeforeStart');
     }
     values.milestones.forEach((m, i) => {
-      if (!m.label.trim()) next[`milestones[${i}].label`] = t('iterations:form.labelRequired');
-      if (!m.date) next[`milestones[${i}].date`] = t('iterations:form.dateRequired');
-      else if (values.start_date && values.end_date && (m.date < values.start_date || m.date > values.end_date)) {
+      if (!m.node_type && !m.label.trim()) next[`milestones[${i}].label`] = t('iterations:form.labelRequired');
+      if (m.not_applicable) return;
+      if (!m.node_type && !m.date) {
+        next[`milestones[${i}].date`] = t('iterations:form.dateRequired');
+        return;
+      }
+      if (m.date && values.start_date && values.end_date && (m.date < values.start_date || m.date > values.end_date)) {
         next[`milestones[${i}].date`] = t('iterations:form.milestoneOutOfWindow');
       }
     });
+    const ordered = values.milestones
+      .map((m, index) => ({ m, index }))
+      .filter(({ m }) => m.node_type && m.date && !m.not_applicable);
+    let previous: { date: string; index: number } | null = null;
+    for (const { m, index } of ordered) {
+      if (previous && m.date! < previous.date) {
+        next[`milestones[${index}].date`] = t('iterations:form.milestoneOrderInvalid');
+        break;
+      }
+      previous = { date: m.date!, index };
+    }
     return next;
+  };
+
+  const applyServerErrors = (details: Array<{ field: string; reason: string }>) => {
+    const mapped: FieldErrors = {};
+    for (const detail of details) {
+      const message = t(`iterations:form.${REASON_KEY[detail.reason] ?? 'saveFailed'}`);
+      const nodeMatch = /^milestones\.([a-z_]+)\.date$/.exec(detail.field);
+      if (nodeMatch) {
+        const index = values.milestones.findIndex((m) => m.node_type === nodeMatch[1]);
+        if (index >= 0) mapped[`milestones[${index}].date`] = message;
+        continue;
+      }
+      mapped[detail.field] = message;
+    }
+    setErrors((cur) => ({ ...cur, ...mapped }));
   };
 
   const mutation = useMutation({
@@ -164,7 +268,14 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
         start_date: values.start_date,
         end_date: values.end_date,
         project_name: values.project_name.trim() || null,
-        milestones: values.milestones.map((m) => ({ label: m.label.trim(), date: m.date })),
+        milestones: values.milestones.map((m) => ({
+          id: m.id ?? null,
+          node_type: m.node_type ?? null,
+          label: m.label.trim(),
+          date: m.not_applicable ? null : (m.date || null),
+          owner_id: m.owner_id ?? null,
+          not_applicable: Boolean(m.not_applicable),
+        })),
       };
       return iteration ? api.iterations.update(iteration.id, payload as any) : api.iterations.create(payload as any);
     },
@@ -180,11 +291,7 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
       }
       const details: Array<{ field: string; reason: string }> = Array.isArray(body?.details) ? body.details : [];
       if (details.length) {
-        const mapped: FieldErrors = {};
-        for (const d of details) {
-          mapped[d.field] = t(`iterations:form.${REASON_KEY[d.reason] ?? 'saveFailed'}`);
-        }
-        setErrors((cur) => ({ ...cur, ...mapped }));
+        applyServerErrors(details);
         return;
       }
       setServerError(body?.message ?? t('iterations:form.saveFailed'));
@@ -221,7 +328,14 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
 
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
-      <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-[36rem]" data-testid="iteration-form-dialog">
+      <DialogContent
+        className="flex max-h-[85vh] flex-col sm:max-w-[34rem]"
+        data-testid="iteration-form-dialog"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          document.getElementById('iteration-name')?.focus();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{isEdit ? t('iterations:form.editTitle') : t('iterations:form.createTitle')}</DialogTitle>
           <DialogDescription>{t('iterations:form.windowHint')}</DialogDescription>
@@ -317,41 +431,66 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
               <Label>{t('iterations:form.milestones')}</Label>
               <Button type="button" variant="outline" size="sm" onClick={addMilestone} data-testid="iteration-add-milestone">
                 <Plus size={14} />
-                {t('iterations:form.addMilestone')}
+                {t('iterations:form.addCustomMilestone')}
               </Button>
             </div>
-            {values.milestones.length === 0 ? (
-              <p className="text-xs text-[var(--text-secondary)]">{t('iterations:form.noMilestones')}</p>
-            ) : (
-              <div className="space-y-2">
-                {values.milestones.map((m, index) => (
-                  <div key={index} className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <Input
-                        value={m.label}
-                        placeholder={t('iterations:form.milestoneLabel')}
-                        aria-label={t('iterations:form.milestoneLabel')}
-                        aria-invalid={Boolean(errors[`milestones[${index}].label`])}
-                        className="flex-1"
-                        onChange={(e) => setMilestone(index, { label: e.target.value })}
-                      />
+            <div className="space-y-2">
+              {values.milestones.map((m, index) => {
+                const fixed = Boolean(m.node_type);
+                const canNa = !fixed || NOT_APPLICABLE_NODES.has(m.node_type ?? '');
+                return (
+                  <div key={m.id ?? `${m.node_type ?? 'custom'}-${index}`} className="space-y-1">
+                    <div className="grid grid-cols-[minmax(5rem,1fr)_8rem_7.5rem_4.5rem_2rem] items-center gap-2">
+                      {fixed ? (
+                        <span className="text-sm font-medium text-[var(--text-primary)]">{m.label || t(`iterations:nodes.${m.node_type}`)}</span>
+                      ) : (
+                        <Input
+                          value={m.label}
+                          placeholder={t('iterations:form.milestoneLabel')}
+                          aria-label={t('iterations:form.milestoneLabel')}
+                          aria-invalid={Boolean(errors[`milestones[${index}].label`])}
+                          onChange={(e) => setMilestone(index, { label: e.target.value })}
+                        />
+                      )}
                       <Input
                         type="date"
                         value={m.date}
+                        disabled={m.not_applicable || m.node_type === 'close'}
                         aria-label={t('iterations:form.milestoneDate')}
                         aria-invalid={Boolean(errors[`milestones[${index}].date`])}
-                        className="w-40"
                         onChange={(e) => setMilestone(index, { date: e.target.value })}
                       />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t('iterations:form.removeMilestone')}
-                        onClick={() => removeMilestone(index)}
-                      >
-                        <X size={14} />
-                      </Button>
+                      <FormSelect
+                        testId={`iteration-owner-${index}`}
+                        ariaLabel={t('iterations:form.owner')}
+                        value={m.owner_id ?? ''}
+                        onChange={(value) => setMilestone(index, { owner_id: value || null })}
+                        options={ownerOptions}
+                        emptyLabel={t('iterations:form.noOwner')}
+                      />
+                      {canNa ? (
+                        <label className="flex items-center gap-1 text-xs text-[var(--text-secondary)] whitespace-nowrap">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(m.not_applicable)}
+                            onChange={(e) => setMilestone(index, { not_applicable: e.target.checked })}
+                          />
+                          {t('iterations:form.notApplicable')}
+                        </label>
+                      ) : <span />}
+                      {fixed ? (
+                        <span className="w-8" />
+                      ) : (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          aria-label={t('iterations:form.removeMilestone')}
+                          onClick={() => removeMilestone(index)}
+                        >
+                          <X size={14} />
+                        </Button>
+                      )}
                     </div>
                     {(errors[`milestones[${index}].label`] || errors[`milestones[${index}].date`]) && (
                       <p className="text-xs text-[var(--status-danger-text)]">
@@ -359,9 +498,12 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
                       </p>
                     )}
                   </div>
-                ))}
-              </div>
-            )}
+                );
+              })}
+            </div>
+            <p className="text-xs text-[var(--text-secondary)]">
+              {t('iterations:form.startFollows')} · {t('iterations:form.closeLocked')}
+            </p>
           </div>
 
           {serverError && <p className="text-sm text-[var(--status-danger-text)]" role="alert">{serverError}</p>}

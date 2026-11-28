@@ -211,7 +211,7 @@ export function Iterations() {
         items={openItems}
         parallel={openId ? parallelMap.get(openId) ?? [] : []}
         onClose={() => setOpenId(null)}
-        onEdit={(it) => openForm(it as any)}
+        onEdit={(it) => { setOpenId(null); openForm(it as any); }}
       />
 
       <IterationFormDialog

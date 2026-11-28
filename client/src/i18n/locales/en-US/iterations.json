@@ -42,7 +42,18 @@
     "projectNameTooLong": "Project name is too long (100 characters max)",
     "duplicateName": "An iteration with this name already exists",
     "saveFailed": "Could not save. Try again.",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "noOwner": "No owner",
+    "notApplicable": "Not applicable",
+    "unscheduled": "Unscheduled",
+    "owner": "Owner",
+    "fixedNode": "Fixed node",
+    "addCustomMilestone": "Add custom node",
+    "milestoneOrderInvalid": "Dates must follow the order; integration cannot be after test handoff",
+    "notApplicableNotAllowed": "Start and close cannot be not applicable",
+    "startFollows": "Defaults to the start date; follows start-date changes",
+    "closeLocked": "Locked to the end date",
+    "customNodes": "Custom nodes"
   },
   "timeline": {
     "aria": "Iteration timeline",
@@ -74,7 +85,17 @@
     "emptyTitle": "No iterations yet",
     "emptyHint": "Use \"New iteration\" at the top right to start planning.",
     "emptyRangeTitle": "No iterations in this range",
-    "emptyRangeHint": "Switch the range, or open the \"outside the range\" list above."
+    "emptyRangeHint": "Switch the range, or open the \"outside the range\" list above.",
+    "done": "Done",
+    "dueToday": "Due today",
+    "dueIn": "Due in {{count}} days",
+    "upcoming": "Upcoming",
+    "na": "Not applicable",
+    "legendDone": "Done",
+    "legendOverdue": "Overdue",
+    "legendDue": "Due in 5 days",
+    "legendNa": "N/A / unscheduled",
+    "overdue": "Overdue by {{count}} days"
   },
   "pool": {
     "title": "Unassigned demands",
@@ -137,7 +158,31 @@
     "delete": "Delete iteration",
     "deleteConfirm": "Click again to confirm",
     "deleteBlocked": "{{count}} demands are still inside; remove them first",
-    "deleteFailed": "Could not delete. Try again."
+    "deleteFailed": "Could not delete. Try again.",
+    "riskOverdue": "{{count}} overdue",
+    "riskDue": "{{count}} due in 5 days",
+    "msSummaryOverdue": "{{count}} overdue",
+    "msSummaryDue": "{{count}} due",
+    "msSummaryDone": "{{count}} done",
+    "msSummaryNa": "{{count}} not applicable",
+    "msSummaryUnscheduled": "{{count}} unscheduled",
+    "readiness": "This iteration has {{total}} requirements: {{started}} in iteration, {{backlog}} backlog, {{delivered}} delivered",
+    "readinessOther": ", {{count}} other",
+    "msNa": "Not applicable",
+    "msDone": "Done · {{who}} · {{time}}",
+    "msUnscheduled": "Unscheduled",
+    "msOverdue": "Overdue by {{count}} days",
+    "msDueToday": "Due today",
+    "msDueIn": "Due in {{count}} days",
+    "msUpcoming": "Upcoming",
+    "undo": "Undo",
+    "restore": "Restore",
+    "confirm": "Mark done",
+    "markNa": "Not applicable",
+    "customNodes": "Custom nodes",
+    "noOwner": "No owner",
+    "ownerUnassigned": "Owner removed",
+    "statusFailed": "Could not update status. Try again."
   },
   "retro": {
     "title": "Retrospective · {{name}}",
@@ -154,5 +199,13 @@
     "poolLabel": "Resize the unassigned column",
     "gutterLabel": "Resize the project column",
     "resetHint": "Double-click to reset the width"
+  },
+  "nodes": {
+    "start": "Start",
+    "deliverable_review": "Deliverable review",
+    "code": "Code",
+    "integration": "Integration",
+    "test_handoff": "Test handoff",
+    "close": "Close"
   }
 }

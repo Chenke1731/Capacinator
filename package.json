@@ -108,6 +108,7 @@
     "verify:backend-review": "node scripts/check-backend-review-experiences.mjs",
     "verify:backend-gates": "node scripts/check-backend-gates.mjs",
     "verify:backend-gates:selftest": "node scripts/check-backend-gates.mjs --self-test",
+    "verify:scenario-slice": "node scripts/check-scenario-slice-reads.mjs",
     "verify:ledger": "node scripts/check-ledger.mjs",
     "verify:doctor": "node scripts/verify-doctor.mjs",
     "verify:pr": "node scripts/verify-pr.mjs",

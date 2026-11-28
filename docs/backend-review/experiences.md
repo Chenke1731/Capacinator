@@ -307,9 +307,9 @@ source: i34/2026-11-25-board-denoise（第 1 步加"已启动没挂迭代"告警
 class: 读路径计算顺序×告警早于派生字段
 mechanism_slice: warning-compute × derived-fields × call-order
 disposition: GUARD
-guard: proposed — 集成测试：GET /api/projects 与 /api/projects/board-feed 上一行"已启动、挂着迭代、迭代季度 ≠ 交付计划"的需求，返回的 lifecycle_warnings 应含 ITER_RHYTHM_MISMATCH。按代码读现在不成立（未写用例实测）：ProjectsController 的 getAll、boardFeed、getById 三处都先 computeWarningsForProjects、后 attachBoardPlanning（659-662、800-803、958-964 行），单条的 GET /projects/:id/lifecycle 用的 computeWarnings 同样没有窗口；而 SE_WONT_MAKE_IT 与五条迭代域告警读的正是后挂上的窗口/人员字段。修法是调换两步顺序（attachBoardPlanning 只有 4 条查询，不涉事务）；因为列表上会新出现六类提醒（可见行为变化），排在用户验收 I34 之后单独做
-verification: pending — 调换顺序后该用例绿；把顺序改回去必红
-status: candidate
+guard: enabled — tests/integration/api/scenario-sliced-reads.test.ts 的 H7/H8/H9：看板、列表、详情与单条生命周期接口上的"已启动、挂着迭代、迭代季度 ≠ 交付计划"行都必须带 ITER_RHYTHM_MISMATCH 等六类迭代告警；派生字段收敛到 src/server/services/board/planningFacts.ts，由告警服务自己加载（或接收控制器传入的事实），调用顺序不再是前提
+verification: done 2026-11-28 — H8/H9 绿；变异：把 applyPlanningFacts 里的迭代日期置空 → H8/H9 红，恢复后绿
+status: enforced
 note: 告警/标志类计算若读"稍后才挂到行上"的字段，在单条详情路径上验证通过不代表列表路径也对——每条读路径的调用顺序都各自写了一遍，加新告警码时先把所有调用点列出来，逐个查它读的字段是何时就位的
 ```
 
@@ -323,4 +323,16 @@ guard: enabled — tests/unit/meta/requirement-number-gate-contracts.test.ts：�
 verification: done 2026-11-25 — 变异：把控制器的句子改回带半句的长句 → 契约测试红（另两条用例仍绿）；恢复后绿
 status: enforced
 note: 一条规则落在两个写入口时，把句子当契约钉住（两个入口 + 客户端翻译表），不要靠"记得同步"。消费端按整句匹配的文案，改一个词就等于改了接口
+```
+
+```yaml exp
+id: EXP-B28
+source: i50/2026-11-28-scenario-sliced-reads（迭代页设计 E24/E26 遗留：assignments_view 并入全部 active 场景，未切片的读在第二个场景启用后把分支叠加进基线）
+class: 并集视图×读取未按场景切片
+mechanism_slice: scenario-slice × union-view × read-path
+disposition: GUARD
+guard: enabled — scripts/check-scenario-slice-reads.mjs（G-S，pre-commit 聚合 + 服务端改动即选）：除 effectiveAssignments.ts 外，每处 assignments_view 读取所在方法必须出现 scenario_id 谓词；原始读取按 文件×方法 计数冻结、只降不升；person_utilization_view 只允许 calc/personUtilization.ts 读。行为面：tests/integration/api/scenario-sliced-reads.test.ts 用"基线 / 分支不同人不同比例"的夹具覆盖看板、人员详情/时间线、实投入、迭代汇总、组件报表、导出与六类迭代告警
+verification: done 2026-11-28 — 启用第二个场景后基线读数逐字段不变（H1/H10），分支头返回分支的人（H2）；去掉 activeAssignments 的场景谓词 → G-S 红；把迭代日期置空 → H8/H9 红；人员详情谓词缺失 → H3b 红
+status: enforced
+note: 共用视图把"场景可见性"藏进了 UNION ALL——读取方看不到"这里其实还有别的场景"。凡并集视图都应在读取侧强制场景谓词，最好收敛到一个原语；静态守卫只能证明方法里出现过谓词，证明不了作用在同一查询上，行为断言必须另配
 ```

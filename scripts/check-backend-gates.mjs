@@ -4,6 +4,7 @@
  *   INV-1 check-audit-whitelist.mjs   审计表名 ⊆ 白名单并集 + 存量普查
  *   INV-4 check-audit-await.mjs      logAuditEvent 必 await（EXP-B08）
  *   G2    check-legacy-table-writes.mjs  旧表 project_assignments 禁写（EXP-B01）
+ *   G-S   check-scenario-slice-reads.mjs  assignments_view 读取必须按场景切片（I50）
  *   G-E   check-write-path-registry.mjs  调度输入写点必须刷新 computed（I02a）
  *   INV-2 check-numeric-defaults.mjs || 非零数字缺省归类（EXP-B05 双栏）
  *
@@ -21,6 +22,7 @@ const GATES = [
   ['INV-4', 'check-audit-await.mjs'],
   ['G2', 'check-legacy-table-writes.mjs'],
   ['G3', 'check-reports-dates.mjs'],
+  ['G-S', 'check-scenario-slice-reads.mjs'],
   ['G-E', 'check-write-path-registry.mjs'],
   ['INV-2', 'check-numeric-defaults.mjs'],
 ];
@@ -35,4 +37,4 @@ for (const [label, script] of GATES) {
     process.exit(1);
   }
 }
-console.log(`✓ 后端门禁聚合通过（INV-1/INV-4/G2/G3/G-E/INV-2${selftest ? '，含 SELF_TEST' : ''}）`);
+console.log(`✓ 后端门禁聚合通过（INV-1/INV-4/G2/G3/G-S/G-E/INV-2${selftest ? '，含 SELF_TEST' : ''}）`);

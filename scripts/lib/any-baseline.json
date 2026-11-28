@@ -1,11 +1,11 @@
 {
   "note": "I22b 债-4：四个最大文件的 any 出现次数（AST AnyKeyword）。只降不升；改到时顺手降，新增 any 即红。",
-  "updated": "2026-11-23",
-  "total": 200,
+  "updated": "2026-11-28",
+  "total": 192,
   "files": {
     "client/src/pages/Projects.tsx": 50,
     "client/src/components/boards/BoardCells.tsx": 30,
     "client/src/pages/PersonDetails.tsx": 23,
-    "src/server/api/controllers/ProjectsController.ts": 97
+    "src/server/api/controllers/ProjectsController.ts": 89
   }
 }

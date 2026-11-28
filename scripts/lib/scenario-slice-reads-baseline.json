@@ -1,0 +1,61 @@
+{
+  "note": "I50：原始 assignments_view 读取按 文件×方法 计数冻结，只降不升。新读路径优先走 effectiveAssignments(db, scenarioId)；确实要直读时在方法里写场景谓词并登记理由。",
+  "updated": "2026-11-28",
+  "total": 9,
+  "entries": [
+    {
+      "file": "src/server/api/controllers/ActualInvestmentsController.ts",
+      "method": "activeAssignments",
+      "count": 1,
+      "reason": "实投入计划值按请求场景；月末快照写入固定基线（D2）"
+    },
+    {
+      "file": "src/server/api/controllers/AssignmentsController.ts",
+      "method": "getAll",
+      "count": 1,
+      "reason": "分配列表默认按请求场景切片；includeAllScenarios=true 是显式跨场景路径"
+    },
+    {
+      "file": "src/server/api/controllers/AssignmentsController.ts",
+      "method": "getConflicts",
+      "count": 1,
+      "reason": "人员冲突检查：查询链上带场景谓词"
+    },
+    {
+      "file": "src/server/api/controllers/AssignmentsController.ts",
+      "method": "getTimeline",
+      "count": 1,
+      "reason": "人员时间线：查询链上带场景谓词"
+    },
+    {
+      "file": "src/server/api/controllers/IterationsController.ts",
+      "method": "getAll",
+      "count": 1,
+      "reason": "迭代页 SE/MDE 按人汇总：只看请求场景（迭代页分支同口径）"
+    },
+    {
+      "file": "src/server/api/controllers/PeopleController.ts",
+      "method": "getById",
+      "count": 1,
+      "reason": "人员详情当前分配：按请求场景，保留暂停行给界面"
+    },
+    {
+      "file": "src/server/api/controllers/PeopleController.ts",
+      "method": "getPersonUtilizationTimeline",
+      "count": 1,
+      "reason": "人员利用率时间线：按请求场景"
+    },
+    {
+      "file": "src/server/api/controllers/ProjectsController.ts",
+      "method": "buildSelectionRows",
+      "count": 1,
+      "reason": "人员工作台任务选择：角色需求/分配摘要按请求场景"
+    },
+    {
+      "file": "src/server/services/board/projectConflictFlags.ts",
+      "method": "runningShareRows",
+      "count": 1,
+      "reason": "看板冲突明细：基线走视图+场景谓词，分支走 activeAssignmentsInScenario"
+    }
+  ]
+}

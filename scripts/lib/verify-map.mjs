@@ -236,6 +236,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/verify-css-isolation.mjs': [selftest('scripts/verify-css-isolation.mjs')],
   'scripts/verify-cache-keys.mjs': [selftest('scripts/verify-cache-keys.mjs')],
   'scripts/check-response-envelope.mjs': [selftest('scripts/check-response-envelope.mjs')],
+  'scripts/check-scenario-slice-reads.mjs': [selftest('scripts/check-scenario-slice-reads.mjs')],
   'scripts/check-any-baseline.mjs': [selftest('scripts/check-any-baseline.mjs')],
   'scripts/check-css-vars.mjs': [selftest('scripts/check-css-vars.mjs')],
   // 2026-11-24：两个经验库检查器补了自测（规则 7：未闭合的代码围栏），从冻结清单转正
@@ -294,6 +295,7 @@ export const CHECK_STEPS = {
   'conditional-assert': { group: 'static', label: 'conditional assertions (E2E specs)', command: 'node', args: ['scripts/check-conditional-assert.mjs'] },
   'cache-key-literals': { group: 'static', label: 'cache-key literal freeze (only-down baseline)', command: 'node', args: ['scripts/verify-cache-keys.mjs'] },
   'response-envelope': { group: 'static', label: 'response envelope freeze (only-down baseline)', command: 'node', args: ['scripts/check-response-envelope.mjs'] },
+  'scenario-slice': { group: 'static', label: 'scenario-sliced reads (only-down raw assignments_view)', command: 'node', args: ['scripts/check-scenario-slice-reads.mjs'] },
   'any-baseline': { group: 'static', label: 'any baseline for the four largest files (only-down)', command: 'node', args: ['scripts/check-any-baseline.mjs'] },
   'page-css-scope': { group: 'static', label: 'page CSS scope ledger (unscoped selectors frozen per page file)', command: 'node', args: ['scripts/check-page-css-scope.mjs'] },
   'css-vars': { group: 'static', label: 'style variable references (undefined / raw HSL triplet / root alias)', command: 'node', args: ['scripts/check-css-vars.mjs'] },
@@ -561,6 +563,8 @@ export function classifyChangedFile(file) {
     if (p.includes('/__tests__/')) out.checks.push('skip-budget');
     // New/changed controllers must keep the response envelope (I22b 债-5).
     if (p.startsWith('src/server/api/controllers/')) out.checks.push('response-envelope');
+    // Any server source can add a read of the multi-scenario view (I50/G-S).
+    out.checks.push('scenario-slice');
     return out;
   }
 
@@ -680,6 +684,12 @@ export function classifyChangedFile(file) {
   if (p === 'scripts/lib/response-envelope-baseline.json') {
     out.checks.push('response-envelope');
     out.reasons.push('response-envelope baseline — may only go down');
+    return out;
+  }
+  // Same only-down contract for the scenario-slice read ledger (I50).
+  if (p === 'scripts/lib/scenario-slice-reads-baseline.json') {
+    out.checks.push('scenario-slice');
+    out.reasons.push('scenario-slice read baseline — may only go down');
     return out;
   }
   // Page-scope ledger: frozen unscoped selectors per page CSS file. The guard
@@ -846,6 +856,7 @@ export function selfTest() {
   expectChecks('tests/e2e/.conditional-assert-baseline.json', 'conditional-assert');
   expectChecks('scripts/lib/cache-key-literals-baseline.json', 'cache-key-literals');
   expectChecks('scripts/lib/response-envelope-baseline.json', 'response-envelope');
+  expectChecks('scripts/lib/scenario-slice-reads-baseline.json', 'scenario-slice');
   expectChecks('scripts/lib/any-baseline.json', 'any-baseline');
   expectChecks('scripts/lib/page-css-scope-baseline.json', 'page-css-scope');
   expectChecks('scripts/lib/css-vars-baseline.json', 'css-vars');

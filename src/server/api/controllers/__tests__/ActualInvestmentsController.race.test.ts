@@ -48,6 +48,7 @@ const DDL = [
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id TEXT,
     status TEXT NOT NULL DEFAULT 'active',
+    scenario_id TEXT NOT NULL DEFAULT 'baseline-0000-0000-0000-000000000000',
     allocation_percentage REAL,
     start_date TEXT, end_date TEXT,
     computed_start_date TEXT, computed_end_date TEXT

@@ -107,8 +107,7 @@
 @container (min-width: 84rem) { .iterations-page .itp { flex-basis: 20rem; } }
 @container (min-width: 110rem) { .iterations-page .itp { flex-basis: 23rem; } }
 @container (max-width: 16rem) {
-  .iterations-page .itp-dev,
-  .iterations-page .itp-note { display: none; }
+  .iterations-page .itp-dev { display: none; }
 }
 
 .iterations-page .itp-head{ flex: none; padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--border-color); }
@@ -167,7 +166,6 @@
 /* 告警条是内阴影，画在行自己的圆角里：圆角(0.25rem)比条宽(0.1875rem)大，父行两端的条会被削成
    斜尖，接不上子行的直条（2026-11-27）。条所在的一侧改直角。 */
 .iterations-page .itp-group--alert{ box-shadow: inset 0.1875rem 0 0 var(--status-warning-text); border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.iterations-page .itp-note{ color: var(--text-secondary); font-size: 0.75rem; }
 .iterations-page .itp-empty{ padding: 1rem 0.5rem; }
 .iterations-page .itp-empty-title{ font-weight: 600; }
 .iterations-page .itp-empty-hint{ margin: 0.25rem 0 0.5rem; color: var(--text-secondary); font-size: 0.75rem; }

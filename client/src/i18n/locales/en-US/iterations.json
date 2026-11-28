@@ -97,7 +97,7 @@
     "empty": "Nothing to attach",
     "emptyHint": "Attached or finished demands are not listed here.",
     "goProjects": "Go to Demand board",
-    "aggregate": "aggregated from children"
+    "aggregateHint": "This parent's iteration is aggregated from its children; attach iterations on the child items"
   },
   "drawer": {
     "title": "Iteration",

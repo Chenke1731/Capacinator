@@ -345,10 +345,13 @@ export function UnassignedPool({ iterations, today, anchorProjectId, widthRem, s
         ) : (
           entries.map((e) => (e.kind === 'family' ? (
             <React.Fragment key={e.head!.id}>
-              <div className={`itp-group ${e.head!.alert ? 'itp-group--alert' : ''}`} data-testid={`itp-group-${e.head!.id}`}>
-                <span className="itp-name itp-name--head" title={e.head!.name}>{e.head!.name}</span>
+              <div
+                className={`itp-group ${e.head!.alert ? 'itp-group--alert' : ''}`}
+                data-testid={`itp-group-${e.head!.id}`}
+                title={t('iterations:pool.aggregateHint')}
+              >
+                <span className="itp-name itp-name--head" title={`${e.head!.name} · ${t('iterations:pool.aggregateHint')}`}>{e.head!.name}</span>
                 <span className={`lifecycle-state-badge lifecycle-state-badge--${e.head!.state}`}>{t(`projects:lifecycle.state.${e.head!.state}`, { defaultValue: e.head!.state })}</span>
-                <span className="itp-note">{t('iterations:pool.aggregate')}</span>
               </div>
               {e.kids.map((k) => rowView(k, true))}
             </React.Fragment>

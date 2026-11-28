@@ -97,7 +97,7 @@
     "empty": "没有未排的需求",
     "emptyHint": "已挂接或已结束的需求不在这里。",
     "goProjects": "去需求台",
-    "aggregate": "由子项聚合"
+    "aggregateHint": "父需求的迭代由子项聚合，请在子项上挂接"
   },
   "drawer": {
     "title": "迭代情况",

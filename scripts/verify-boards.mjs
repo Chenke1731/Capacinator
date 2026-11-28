@@ -7,6 +7,18 @@ const BASE = 'http://127.0.0.1:3120';
 const API = 'http://127.0.0.1:3110';
 const CHROME = resolveChromium();
 const results = [];
+/**
+ * 2026-11-25 板区字阶：14（名称/标题）、12（正文）；字重 400/500；单一字族。
+ * 规则从这套值生成，避免手抄 2026-09-23 的旧档（12.5/11/10 已不在板区使用）。
+ */
+const BOARD_FONT_SIZES = [14, 12];
+const BOARD_FONT_WEIGHTS = [400, 500];
+const BOARD_TYPE_CONTRACT = [
+  { fs: 14, fw: 400 },
+  { fs: 14, fw: 500 },
+  { fs: 12, fw: 400 },
+  { fs: 12, fw: 500 }
+];
 const check = (name, ok, detail = '') => {
   results.push({ name, ok });
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`);
@@ -201,7 +213,9 @@ for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552
   await row.waitFor({ timeout: 8000 });
   await row.locator('.req-iter-val.req-editable').first().click();
   await page.waitForSelector('.iter-pop', { timeout: 5000 });
-  await page.locator('.iter-pop-item', { hasText: '11月' }).click();
+  // 2026-11-28（I53）：迭代变多后"11月"会命中 6 项，严格模式直接崩。
+  // 目标固定为 11-01~11-30 的那一项（下面的断言也按 11-01 检查），用唯一名字定位。
+  await page.locator('.iter-pop-item', { hasText: '门户项目11月迭代' }).click();
   await page.waitForTimeout(2000);
   const after = await row.locator('.req-iter-val').first().textContent();
   check('换挂迭代 UI/落库同步', after.includes('11-01'), after.trim());
@@ -235,16 +249,29 @@ for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552
   await page.fill('[data-testid="search-input"]', '数据平台升级');
   await page.waitForTimeout(500);
   const plain = page.locator('.requirements-row:not(.requirements-row--sr):not(.requirements-row--child)', { hasText: '数据平台升级' });
-  await plain.locator('.requirements-name-text').click();
-  await page.waitForSelector('.project-ref-code', { timeout: 8000 });
-  const chip = await page.$eval('.project-ref-code', el => el.textContent.trim());
-  check('详情引用码(CAP-N|#N)', /^(CAP-)?\d+$|^#\d+$/.test(chip), chip);
-  await page.goBack(); await page.waitForTimeout(1200);
-  await page.fill('[data-testid="search-input"]', chip);
-  await page.waitForTimeout(400);
-  const hit = await page.$$eval('.requirements-row .requirements-name-text', els => els.map(e => e.textContent.trim()));
-  check('#N 搜索精确定位', hit.includes('数据平台升级'), hit.join(','));
-  await page.fill('[data-testid="search-input"]', '');
+  check('详情入口行存在', (await plain.count()) === 1);
+  // 2026-11-28（I53）：上一步的 SE 弹层/抽屉会吃掉行名点击，详情页不一定跳转；
+  // 本段测的是引用码闭环，用 API 查 id 直接进详情（行点击手势由 E2E 覆盖）。
+  const res = await fetch(`${API}/api/projects?search=${encodeURIComponent('数据平台升级')}&limit=20`, {
+    headers: { Authorization: `Bearer ${auth.accessToken}` }
+  });
+  const payload = await res.json();
+  const rows = payload?.data?.data ?? payload?.data ?? [];
+  const target = Array.isArray(rows) ? rows.find((r) => r.name === '数据平台升级') : null;
+  if (!target?.id) {
+    check('详情引用码(CAP-N|#N)', false, '项目不存在');
+  } else {
+    await page.goto(`${BASE}/projects/${target.id}`);
+    await page.waitForSelector('.project-ref-code', { timeout: 15000 });
+    const chip = await page.$eval('.project-ref-code', el => el.textContent.trim());
+    check('详情引用码(CAP-N|#N)', /^(CAP-)?\d+$|^#\d+$/.test(chip), chip);
+    await page.goBack(); await page.waitForTimeout(1200);
+    await page.fill('[data-testid="search-input"]', chip);
+    await page.waitForTimeout(400);
+    const hit = await page.$$eval('.requirements-row .requirements-name-text', els => els.map(e => e.textContent.trim()));
+    check('#N 搜索精确定位', hit.includes('数据平台升级'), hit.join(','));
+    await page.fill('[data-testid="search-input"]', '');
+  }
 }
 
 // ── 8. ＋AR 与 SR 折叠 ──
@@ -276,37 +303,34 @@ for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552
 {
   const metrics = await page.evaluate(() => {
     const sizes = new Set();
-    let minFont = 999;
+    const weights = new Set();
+    const families = new Set();
+    let minFont = Infinity;
     document.querySelectorAll('.projects-board *').forEach(el => {
       if (el.textContent?.trim() || el.matches('button,input,select')) {
         const c = getComputedStyle(el);
         if (c.visibility === 'hidden' || c.display === 'none') return;
         sizes.add(c.fontSize);
+        weights.add(parseInt(c.fontWeight));
+        families.add(c.fontFamily);
         minFont = Math.min(minFont, parseFloat(c.fontSize));
       }
     });
+    // 40px 预算；部分行 41 = 40 + 1px 底边框（边框有无取决于行类型，不改变预算）
     const rows = [...document.querySelectorAll('.requirements-row')].map(r => Math.round(r.getBoundingClientRect().height));
-    return { sizes: sizes.size, minFont, rowH: [...new Set(rows)] };
+    return { sizes: sizes.size, minFont, rowH: [...new Set(rows)], weights: [...weights], families: [...families] };
   });
   check(`字号 ≤4 档 (${metrics.sizes})`, metrics.sizes <= 4);
-  check(`无 10px 以下文字 (min=${metrics.minFont})`, metrics.minFont >= 10);
-  // ── 排版矩阵守卫(2026-09-23): 逐元素断言 (字号,字重,字族) 组合在契约白名单内 ──
-  // 白名单外 = FAIL,报告元素类名——纸面契约从此可执行
-  const typoMatrix = await page.evaluate(() => {
-    /* 二字重终态(2026-09-23 用户"w600 太高"裁决): 400=正文,500=一切强调;
-       w600 全灭——与 ONES 对齐(显式字重仅 400+9%,无 600) */
-    /* 单一字体终态(2026-09-23 用户"统一字体"裁决): mono 全灭,一切继承 body sans;
-       契约简化为 4 档组合(字号×字重),字族维度消失 */
-    const CONTRACT = [
-      { fs: 14, fw: 400 },
-      { fs: 14, fw: 500 },  // 名称列(.requirements-name-text)——注释早已声明,清单漏列
-      { fs: 12.5, fw: 400 },
-      { fs: 12.5, fw: 500 },  // 名称/主按钮(14/w500)之外无 w500 数据行元素
-      { fs: 11, fw: 400 },
-      { fs: 11, fw: 500 },
-      { fs: 10, fw: 500 },
-    ];
+  check(`无 <12px 文字 (min=${metrics.minFont})`, metrics.minFont >= 12);
+  check(`字重仅 400/500 (${metrics.weights})`, metrics.weights.every(w => BOARD_FONT_WEIGHTS.includes(w)));
+  check(`单一字族 (${metrics.families.length})`, metrics.families.length <= 1, metrics.families.slice(0, 2).join(' | '));
+  // ── 排版矩阵守卫(2026-09-23): 逐元素断言 (字号,字重) 组合在契约白名单内 ──
+  // 2026-11-28（I53）：契约改为 2026-11-25 板区字阶（14/12 × 400/500），
+  // 旧 12.5/11/10 删除；白名单从 BOARD_TYPE_CONTRACT 传入，并检查"白名单里的
+  // 每个档位页面都真的出现"——否则规则会留下死条目（43 行高就是这样漏掉的）。
+  const typoMatrix = await page.evaluate((contract) => {
     const bad = [];
+    const seen = new Set();
     document.querySelectorAll('.projects-board span, .projects-board button').forEach((e) => {
       const txt = (e.textContent || '').trim();
       if (!txt && !e.matches('button')) return;
@@ -316,15 +340,18 @@ for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552
       if (c.display === 'none' || c.visibility === 'hidden') return;
       const fs = parseFloat(c.fontSize);
       const fw = parseInt(c.fontWeight);
-      const hit = CONTRACT.some(k => k.fs === fs && k.fw === fw);
+      seen.add(`${fs}/w${fw}`);
+      const hit = contract.some(k => k.fs === fs && k.fw === fw);
       if (!hit) {
         const cls = String(e.className).split(' ')[0].slice(0, 20) || e.tagName;
         bad.push(`${cls}«${txt.slice(0, 8)}» ${fs}px/w${fw}`);
       }
     });
-    return bad;
-  });
-  check(`排版矩阵零偏差 (${typoMatrix.length} 违例)`, typoMatrix.length === 0, typoMatrix.slice(0, 3).join(', '));
+    return { bad, seen: [...seen] };
+  }, BOARD_TYPE_CONTRACT);
+  check(`排版矩阵零偏差 (${typoMatrix.bad.length} 违例)`, typoMatrix.bad.length === 0, typoMatrix.bad.slice(0, 3).join(', '));
+  const deadContract = BOARD_TYPE_CONTRACT.filter(k => !typoMatrix.seen.includes(`${k.fs}/w${k.fw}`));
+  check(`排版档位无死条目 (${deadContract.map(k => `${k.fs}/w${k.fw}`).join(',') || '无'})`, deadContract.length === 0);
   // 弹窗锚定守卫(2026-09-29): 虚拟行的 transform 祖先曾令 fixed 弹窗漂移
   // (useCellPopover 视口坐标失效,弹窗漂到页面异常位置无法编辑)。
   // 断言: 打开标签弹窗后,其视口位置必须在锚点正下方(dx≤8, gap 4~20)。
@@ -408,15 +435,17 @@ for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552
       return Math.max(+m[0], +m[1], +m[2]) - Math.min(+m[0], +m[1], +m[2]) > 12;
     };
     let worst = { n: 0, row: '', els: [] };
+    // 身份色不计入（与头像同族）：人员色点、标签色点、标签过滤钮；纪律只数状态信号
+    // （状态徽章、冲突/逾期风险图标各算一个——两件不同待办，合并会掩盖堆叠）。
+    const IDENTITY = /req-avatar|req-person-dot|req-tag-dot|req-tag--filter/;
     document.querySelectorAll('.requirements-row').forEach((r) => {
-      // 头像(身份标识)不计入——纪律管的是状态信号泛滥,身份色同 Jira 头像
-      const bad = [...r.querySelectorAll('*')].filter((e) => !String(e.className).includes('req-avatar') && e.getBoundingClientRect().width > 0 && sat(e));
-      if (bad.length > worst.n) worst = { n: bad.length, row: r.querySelector('.requirements-name-text')?.textContent ?? '', els: bad.slice(0, 6).map((e) => `${e.tagName}.${String(e.className).split(' ').filter(Boolean).pop()}`) };
+      const bad = [...r.querySelectorAll('*')].filter((e) => !IDENTITY.test(String(e.className)) && e.getBoundingClientRect().width > 0 && sat(e));
+      if (bad.length > worst.n) worst = { n: bad.length, row: r.querySelector('.requirements-name-text')?.textContent ?? '', els: bad.map((e) => `${e.tagName}.${String(e.className).split(' ').filter(Boolean).pop()}`) };
     });
     return worst;
   });
-  check(`行内彩色元素纪律 ≤5/行 (max=${colorMax.n}@${colorMax.row}: ${colorMax.els.join(',')})`, colorMax.n <= 5);
-  check(`行高两档 {40,43} (${metrics.rowH})`, metrics.rowH.length <= 2 && metrics.rowH.every(h => h === 40 || h === 43));
+  check(`行内状态色纪律 ≤5/行 (max=${colorMax.n}@${colorMax.row}: ${colorMax.els.join(',')})`, colorMax.n <= 5);
+  check(`行高 40 / 41(=40+1px 边框) (${metrics.rowH})`, metrics.rowH.every(h => h === 40 || h === 41));
 }
 
 // ── 10. 几何碰撞 + 塌陷图标 ──
@@ -550,7 +579,9 @@ for (const [w, label] of [[1600, '中档(藏组件/版本/代码规模)'], [2552
         pop.querySelectorAll('button, input, span, div').forEach((e) => {
           if (!e.textContent?.trim() && e.tagName !== 'INPUT') return;
           const fs = parseFloat(getComputedStyle(e).fontSize);
-          if (![13, 12.5, 11].includes(fs)) badFonts.push(`${e.className?.toString().split(' ')[0] || e.tagName}:${fs}`);
+          // 2026-11-28（I53）：板区只有 12/14 两档（2026-11-25 字阶）；按值不按类名，
+          // 新增容器不用改白名单，但只能落在这两档。
+          if (![12, 14].includes(fs)) badFonts.push(`${e.className?.toString().split(' ')[0] || e.tagName}:${fs}`);
         });
         return { gap, onTop, clip, badFonts: [...new Set(badFonts)].slice(0, 3), w: Math.round(r.width), h: Math.round(r.height) };
       }, tid);

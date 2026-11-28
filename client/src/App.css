@@ -2151,7 +2151,8 @@ input[type="checkbox"] {
      激活 chip 原色 #6366f1 在深底仅 3.97:1，verify:states 全量双主题首跑暴露 */
   color: var(--primary-text);
   border-color: var(--primary);
-  font-weight: 600;
+  /* I53：2026-09-23 裁决 w600 全灭（400=正文/500=强调）；激活态用色与描边表达 */
+  font-weight: 500;
 }
 .task-view-count {
   font-size: 0.75rem;
@@ -3197,7 +3198,7 @@ body.req-col-dragging * {
 }
 .req-pri.req-editable { padding: 3px 10px; min-width: 44px; }
 /* 批 3F: P1 加字重——风险 chip 成为最响的红后,P1 靠字重而非纯色阶占位 */
-.req-pri--1 { color: var(--status-danger-text); font-weight: 600; }
+.req-pri--1 { color: var(--status-danger-text); font-weight: 500; }
 .req-pri--2 { color: var(--status-warning-text); }
 .req-pri--3, .req-pri--4, .req-pri--5 { color: var(--text-secondary); font-weight: 400; }
 .req-pri.req-editable:hover { background: color-mix(in srgb, var(--neutral-surface-tint) 10%, transparent); }

@@ -223,7 +223,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 697,
+      "domNodes": 695,
       "signature": "40|271|461748938",
       "scope": ".reports-tab-content",
       "staticGaps": [],
@@ -1820,7 +1820,7 @@
         }
       ],
       "issues": [],
-      "domNodes": 695,
+      "domNodes": 697,
       "signature": "40|271|461748938",
       "scope": ".reports-tab-content",
       "staticGaps": [],

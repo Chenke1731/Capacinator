@@ -8093,7 +8093,7 @@
           "family": "btn btn-sm nav-btn|",
           "text": "",
           "foreground": "rgb(165, 180, 252)",
-          "background": "oklab(0.585387 0.0253055 -0.202469 / 0.1)",
+          "background": "color(srgb 0.388235 0.4 0.945098 / 0.1)",
           "effectiveBackground": [
             25.258823529411764,
             31.545098039215688,
@@ -8622,7 +8622,7 @@
           "family": "btn btn-sm nav-btn|",
           "text": "",
           "foreground": "rgb(169, 177, 188)",
-          "background": "oklab(0.585387 0.0253055 -0.202469 / 3.67596e-8)",
+          "background": "oklab(0.585387 0.0253055 -0.202469 / 5.80915e-9)",
           "effectiveBackground": [
             17,
             24,

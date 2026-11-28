@@ -336,3 +336,15 @@ verification: done 2026-11-28 — 启用第二个场景后基线读数逐字段�
 status: enforced
 note: 共用视图把"场景可见性"藏进了 UNION ALL——读取方看不到"这里其实还有别的场景"。凡并集视图都应在读取侧强制场景谓词，最好收敛到一个原语；静态守卫只能证明方法里出现过谓词，证明不了作用在同一查询上，行为断言必须另配
 ```
+
+```yaml exp
+id: EXP-B29
+source: i52/2026-11-28-legacy-view-removal（迁移 081 删 capacity_gaps_view 与 project_demands_view.demand_hours；GLM-5.4 复核指出 SQLite 删视图不查依赖）
+class: 视图删除×库内依赖×回退文本
+mechanism_slice: view-drop × in-db-dependency × down-text-equality
+disposition: GUARD
+guard: enabled — tests/integration/api/migration-down-contract.test.ts 的 081 用例：先建到 080，扫 sqlite_master 里除目标外是否还有 view/trigger 引用被删名字；升级后对全部视图 SELECT * LIMIT 0（错误集合不得新增）；回退后两视图的 sqlite_master.sql 与升级前逐字节相等
+verification: done 2026-11-28 — 定向 28 例绿；变异：保留 capacity_gaps_view→红、保留 demand_hours→红；scoped T1 绿（14 套件/98 测试）
+status: enforced
+note: SQLite 的 DROP VIEW 不查依赖，引用它的视图/触发器要到查询时才报错；"运行时零读取方"不等于"库内零依赖"。删视图前先扫库内定义并对所有视图做 LIMIT 0 查询；回退要用升级前库内文本对账，而不是只相信迁移源码
+```

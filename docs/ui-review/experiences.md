@@ -725,3 +725,27 @@ verification: done 2026-11-25 — 盲评按代码与状态快照（domNodes 只�
 status: enforced
 note: 并行实现把"卡片 16、图 10"当成图表问题修掉，表是第三个呈现（slice(0,5)），没人再核对。声称"全部列出"之前，先按实体数一遍它在这页出现几次（卡片 / 图 / 表 / 导出 / 提示框），每处各自的 maxRows/slice 都要么去掉、要么在可见标题写明"前 N（共 M）"。覆盖证明要用渲染层断言：helper 长度、首屏截图、h3 可见都不算——17 条用例只查了 h3 在不在。横向条形图按行数压缩，480px 硬顶在约 28 行以下可读（16 行约 28px/行），超过就要固定行高滚动或改表格（登记在 I35）
 ```
+
+```yaml exp
+id: EXP-061
+source: i51/2026-11-28-demand-board-interaction（筛选状态变化时整页骨架把工具栏与焦点一起卸载；评审又指出占位期旧计数无标识、空态在加载期冒充"无结果"）
+class: 异步筛选×整页骨架×占位数据上下文
+mechanism_slice: async-filter × skeleton-replaces-controls × placeholder-context
+disposition: GUARD
+guard: enforced — client/src/pages/__tests__/Projects.test.tsx 的 I51 用例：切状态筛选时 filter-bar 不卸载且焦点回到触发框；占位期 data-placeholder=true / aria-busy=true / 计数带 Updating；同键重取只有 aria-busy 不降透明；上一档为空时加载期不显示空态；client/src/lib/__tests__/boardPlaceholder.test.ts 钉住"只在同场景/参考日沿用"
+verification: done 2026-11-28 — 变异：去掉 placeholderData → 工具栏用例红；data-placeholder 改绑 isFetching → 同键重取用例红；去掉 key[3]/[4] 判断 → helper 用例红
+status: enforced
+note: 换查询键就 return 整页骨架，会把工具栏（及其焦点）一起卸载；用户正在操作的筛选框消失，焦点掉 body。占位数据不是新结果：要限定同一上下文（场景/日期），降透明只绑占位、空态等真实结果，计数要写出"更新中"
+```
+
+```yaml exp
+id: EXP-062
+source: i51/2026-11-28-demand-board-interaction（定位高亮不消退；评审抓出参考日 URL 会话首次定位被"提前判缺"丢弃、折叠子行有数据但不在扁平行集里）
+class: 待办定位×查询 settle 状态×可渲染行集
+mechanism_slice: pending-locate × query-settle-state × renderable-row-set
+disposition: GUARD
+guard: enforced — Projects.test.tsx 的 I51 用例：参考日 URL 首次定位在新键 pending 时不丢、settle 后闪；折叠 SR 子行定位先展开祖先再闪；真实结果不含目标行时丢弃；定位高亮 900ms 后退；同一行连续保存用 nonce 重开窗口
+verification: done 2026-11-28 — 变异：去掉 isLoading/projects 闸门 → 参考日用例红；禁用祖先展开 → 折叠用例红；去掉 flash effect → 原定位用例红
+status: enforced
+note: "定位"是入口承诺，不是一次 setState。清筛选可能换服务端查询：新键没 settle 前不能判"行不存在"；数据里存在 ≠ 会渲染（折叠子树）；等待的动作要能丢弃、要有超时退场，否则会变成迟到的闪烁
+```

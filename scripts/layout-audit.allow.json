@@ -1,4 +1,12 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "kind": "container-protrusion",
+      "selector": "div.itl-gutter-head",
+      "reason": "分隔条命中区按设计 straddle 右边界 12px（1.5rem 的一半）；文本“项目”在盒内，vlmkit 把 separator 的标题当文本报出",
+      "owner": "ZCode",
+      "expires": "2027-06-30"
+    }
+  ],
   "_README": "每条 allow 必须有 kind/reason/owner/expires(YYYY-MM-DD)。规则与治理见 docs/LAYOUT_AUDIT.md。"
 }

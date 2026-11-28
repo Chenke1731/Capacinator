@@ -132,7 +132,9 @@
 
 /* Header Date Picker */
 .header-date-picker {
-  height: 36px;
+  /* 2026-11-28（I30/I54）：紧凑工具条高度随根字号（0.9 × 输入框 40px = 36px；
+     使用者 20px 字号时 45px），文字不再被 px 高度裁；标准字号仍是 36px。 */
+  height: calc(var(--input-min-height) * 0.9);
   padding: 0 12px;
   border: 1px solid hsl(var(--input));
   border-radius: var(--roadmap-border-radius);

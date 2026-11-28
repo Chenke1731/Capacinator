@@ -360,14 +360,9 @@ export function matchTheadPositionalSelector(source) {
 // 元素规则的位置类属性，EXP-017 记过"尺寸属性是盲区"。
 const CONTROL_BOX_ALLOWLIST = new Map([
   // 格式 "文件 :: 选择器项" → { expiry, note }
-  // 2026-11-24 普查：两处紧凑控件的精确 px 高度（路线图表头日期框、迭代行挂接下拉）。它们各自
-  // 属于一整组按 px 定尺寸的紧凑工具条（旁边的翻页按钮同样是 28px），只把输入框换成随字号
-  // 缩放，字号调大时反而与旁边的按钮不齐；实测到 150% 字号（根字号 24px）内容盒仍装得下一行字
-  // （日期框 36px：墨迹 12 / 15 / 18px），所以保留 px。
-  // 运行时盯防：scripts/check-control-box.mjs 在 150% 字号档量这一页，装不下即红。
-  // 冻结到期（2026-12-31）时二选一：整组紧凑工具条一起换成 rem，或把这类控件的 px 高度
-  // 写进契约。迭代行挂接下拉已于 I46 换自绘（rem 高度），条目随之移除。
-  ['client/src/pages/ProjectRoadmap.css :: .header-date-picker', { expiry: '2026-12-31', note: '路线图表头日期框 36px：墨迹 12 / 15 / 18px' }],
+  // 2026-11-28（I30/I54）：最后一处存量（路线图表头日期框 36px）已改为
+  // calc(var(--input-min-height) * 0.9)，随根字号缩放，条目删除。
+  // 运行时盯防仍是 scripts/check-control-box.mjs（20px / 150% 档量这一页）。
 ]);
 const CONTROL_WORDS = new Set(['input', 'select', 'textarea', 'combobox', 'picker', 'editor', 'control']);
 const FORM_CONTROL_CLASS = (cls) => cls.split('-').some((seg) => CONTROL_WORDS.has(seg));

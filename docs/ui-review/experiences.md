@@ -772,3 +772,15 @@ decision: 路线图表头日期框高度改为 calc(var(--input-min-height) * 0.
 status: enforced
 note: 全局 --button-min-height 是 px 保底，输入框/下拉随 --input-min-height 长；同一行只改一个控件会在使用者字号下出现 5px 级差。要么整行一起换 token，要么在台账写明已知边界并保留运行时文字装得下断言。控件盒白名单清零后，规则 14 只剩防新增，不再有到期债。
 ```
+
+```yaml exp
+id: EXP-065
+source: i55/2026-11-28-board-placeholder-followups（I51 评审余项：参考日变化仍整页骨架；空态占位期整块隐藏造成高度抖动与动作节点替换丢焦点）
+class: 占位上下文×参考日×空态动作节点
+mechanism_slice: placeholder-context × reference-date × empty-action-node-identity
+disposition: GUARD
+guard: enforced — boardPlaceholder.test：同场景不同参考日仍沿用、换场景不沿用；Projects.test：参考日期定位时 filter-bar 不卸载且 data-placeholder=true；上一档为空时占位期空态文案 Updating、动作按钮是同一个 DOM 节点；变异：恢复参考日比较→红、隐藏空态→红
+verification: done 2026-11-28 — 146 例组件/helper 绿；1366×20px 真浏览器探针：空态/占位/落定高度均 123px，占位文案 Updating，焦点留在 lifecycle-filter；两处变异红
+status: enforced
+note: 参考日只改逾期标志、不改需求行集合，同场景可以沿用占位；空态占位要保留同一块与同一按钮节点（两个条件分支会换节点丢焦点），只换文案与动作。高度稳定的证明是"同槽位只换字"的真浏览器量测，不是把空态藏起来
+```

@@ -1,4 +1,5 @@
 import { quarterOf, monthsOf, intensityPct } from '../../services/iteration/IterationStats.js';
+import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 import { BaseController, RequestWithContext } from './BaseController.js';
 
 type RequestWithLogging = RequestWithContext;
@@ -16,6 +17,7 @@ export class IterationsController extends BaseController {
   // 统一从 IterationStats(→workCalendar) 导入
 
   getAll = this.asyncHandler(async (req: RequestWithLogging, res: any) => {
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
     const iterations = await this.db('iterations').orderBy('start_date', 'desc').select();
 
     // 挂接事项(含生命周期状态,全场景事实字段)
@@ -48,6 +50,7 @@ export class IterationsController extends BaseController {
       .join('roles as r', 'av.role_id', 'r.id')
       .join('people as pe', 'av.person_id', 'pe.id')
       .whereIn('av.status', ['active'])
+      .where('av.scenario_id', scenarioId)
       .whereIn('r.name', ['SE', 'MDE'])
       .select('av.project_id', 'r.name as role_name', 'pe.name as person_name', 'av.allocation_percentage');
 

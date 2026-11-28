@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api-client';
 import { queryKeys } from '../lib/queryKeys';
 import { Scenario } from '../types';
@@ -32,6 +32,7 @@ export function ScenarioProvider({ children }: ScenarioProviderProps) {
   // 在途请求虽带显式场景头，切换仍会让泳道口径与草稿脱节。锁定期间静默
   // 忽略切换（选择器仍可见，原因由页面横幅说明）。
   const [scenarioLock, setScenarioLock] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   // Fetch all scenarios
   const { data: scenarios = NO_SCENARIOS, isLoading, error } = useQuery({
@@ -61,7 +62,11 @@ export function ScenarioProvider({ children }: ScenarioProviderProps) {
       // Also store just the ID for backward compatibility
       localStorage.setItem('capacinator-current-scenario', currentScenario.id);
     }
-  }, [currentScenario]);
+    // I50: 场景是取数维度——切换后看板/项目详情/人员/报表都得按新场景重取。
+    // 键里带场景的查询另有区分；没带的靠这次全量失效兜底（本地单场景，成本可接受）。
+    // localStorage 先写，拦截器下一次请求才会带上新头。
+    queryClient.invalidateQueries();
+  }, [currentScenario, queryClient]);
 
   // Load current scenario from localStorage on mount
   useEffect(() => {

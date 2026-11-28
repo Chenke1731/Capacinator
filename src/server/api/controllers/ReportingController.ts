@@ -2,7 +2,7 @@ import type { Response } from 'express';
 import { BaseController, RequestWithContext } from './BaseController.js';
 import { ReportDataService } from '../../services/reports/ReportDataService.js';
 import type { DemandReportFilters, ProjectReportFilters, DateRangeFilter } from '../../services/reports/types.js';
-import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
+import { resolveScenarioId, effectiveAssignments } from '../../services/calc/effectiveAssignments.js';
 
 // Alias for backward compatibility
 type RequestWithLogging = RequestWithContext;
@@ -100,6 +100,7 @@ export class ReportingController extends BaseController {
    * "未归属" bucket so coverage is visible, not hidden.
    */
   getComponentReport = this.asyncHandler(async (req: RequestWithLogging, res: Response) => {
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
     const result = await this.executeQuery(
       async () => {
         const UNASSIGNED = { id: null, name: '未归属' };
@@ -110,28 +111,17 @@ export class ReportingController extends BaseController {
             .count('projects.id as project_count')
             .groupBy('components.id', 'components.name');
 
-        // Staffing follows the report-wide union convention (baseline
-        // project_assignments UNION ALL active scenarios' scenario_project_
-        // assignments) so component analytics match every other report.
+        // I50: 组件报表跟请求场景走（原先手写 "旧表 ∪ 全部 active 场景"，
+        // 启用第二个场景后同一分配被算两次，与其他报表口径也不一致）。
         const staffing: Array<{ id: string | null; name: string | null; assignment_count: number; total_allocation: number }> =
-          await this.db.raw(`
-            SELECT c.id, c.name,
-                   COUNT(*) as assignment_count,
-                   SUM(a.allocation_percentage) as total_allocation
-            FROM (
-              SELECT pa.project_id, pa.allocation_percentage
-              FROM project_assignments pa
-              WHERE pa.status = 'active'
-              UNION ALL
-              SELECT spa.project_id, spa.allocation_percentage
-              FROM scenario_project_assignments spa
-              JOIN scenarios s ON spa.scenario_id = s.id
-              WHERE s.status = 'active' AND spa.status = 'active'
-            ) a
-            JOIN projects p ON a.project_id = p.id
-            LEFT JOIN components c ON p.component_id = c.id
-            GROUP BY c.id, c.name
-          `);
+          await effectiveAssignments(this.db, scenarioId)
+            .where('av.status', 'active')
+            .join('projects as p', 'av.project_id', 'p.id')
+            .leftJoin('components as c', 'p.component_id', 'c.id')
+            .groupBy('c.id', 'c.name')
+            .select('c.id', 'c.name')
+            .count('* as assignment_count')
+            .sum('av.allocation_percentage as total_allocation');
 
         const byKey = new Map<string, { component_id: string | null; component_name: string; project_count: number; assignment_count: number; total_allocation_pct: number }>();
         for (const row of projectCounts) {

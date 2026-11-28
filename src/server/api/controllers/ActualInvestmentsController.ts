@@ -1,5 +1,6 @@
 import type { Response } from 'express';
 import { BaseController, RequestWithContext } from './BaseController.js';
+import { BASELINE_SCENARIO_ID, resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
 
 /**
  * ActualInvestmentsController — 实投入月帐(计划 vs 实际的闭环)。
@@ -33,10 +34,11 @@ export class ActualInvestmentsController extends BaseController {
     return Math.round(sum * 100) / 100;
   }
 
-  private async activeAssignments(projectId: string): Promise<any[]> {
+  private async activeAssignments(projectId: string, scenarioId: string): Promise<any[]> {
     const rows = await this.db('assignments_view as av')
       .where('av.project_id', projectId)
       .where('av.status', 'active')
+      .where('av.scenario_id', scenarioId)
       .select(
         'av.allocation_percentage',
         this.db.raw('COALESCE(av.computed_start_date, av.start_date) as start'),
@@ -51,12 +53,13 @@ export class ActualInvestmentsController extends BaseController {
 
   /** 行 + 每行实时算的计划值(单一载荷给 UI 的 计划vs实际) */
   list = this.asyncHandler(async (req: RequestWithContext, res: Response) => {
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
     const result = await this.executeQuery(async () => {
       const rows = await this.db('project_actual_investments')
         .where('project_id', req.params.projectId)
         .orderBy('month', 'desc')
         .select();
-      const assignments = await this.activeAssignments(req.params.projectId);
+      const assignments = await this.activeAssignments(req.params.projectId, scenarioId);
       return {
         data: rows.map((r: any) => ({ ...r, planned_fte: this.monthPlannedFte(assignments, r.month) }))
       };
@@ -69,7 +72,9 @@ export class ActualInvestmentsController extends BaseController {
     const month = String(req.body?.month ?? '');
     if (!ActualInvestmentsController.MONTH_RE.test(month)) return this.badMonth(res);
     const result = await this.executeQuery(async () => {
-      const assignments = await this.activeAssignments(req.params.projectId);
+      // D2/I50: 快照是"实际投入"的事实账——写入固定按基线，不把分支假设写进月账；
+      // 展示用的计划值（list/setManual 响应）才跟请求场景。
+      const assignments = await this.activeAssignments(req.params.projectId, BASELINE_SCENARIO_ID);
       const fte = this.monthPlannedFte(assignments, month);
       const existing = await this.db('project_actual_investments')
         .where({ project_id: req.params.projectId, month })
@@ -127,6 +132,7 @@ export class ActualInvestmentsController extends BaseController {
 
   /** 主管改写(manual): 实际投入的真相以人为准 */
   setManual = this.asyncHandler(async (req: RequestWithContext, res: Response) => {
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
     const month = String(req.body?.month ?? '');
     const fte = Number(req.body?.fte);
     const expectedVersion = req.body?.expected_version; // IP-07c 乐观锁令牌(可选)
@@ -150,7 +156,7 @@ export class ActualInvestmentsController extends BaseController {
             .insert({ project_id: req.params.projectId, month, fte, source: 'manual', created_by: (req as any).user?.id ?? null })
             .returning('*');
           await (req as any).logAuditEvent('project_actual_investments', String(row.id), 'CREATE', undefined, row);
-          const assignments = await this.activeAssignments(req.params.projectId);
+          const assignments = await this.activeAssignments(req.params.projectId, scenarioId);
           return { data: { ...row, planned_fte: this.monthPlannedFte(assignments, month) } };
         }
         const hit = await this.db('project_actual_investments')
@@ -162,7 +168,7 @@ export class ActualInvestmentsController extends BaseController {
         }
         const row = await this.db('project_actual_investments').where({ id: existing.id }).first();
         await (req as any).logAuditEvent('project_actual_investments', String(row.id), 'UPDATE', existing, row);
-        const assignments = await this.activeAssignments(req.params.projectId);
+        const assignments = await this.activeAssignments(req.params.projectId, scenarioId);
         return { data: { ...row, planned_fte: this.monthPlannedFte(assignments, month) } };
       }
       // 无令牌 merge 路径:先读旧行供审计前后值(也区分 CREATE/UPDATE 动作)
@@ -187,7 +193,7 @@ export class ActualInvestmentsController extends BaseController {
         preRow,
         row
       );
-      const assignments = await this.activeAssignments(req.params.projectId);
+      const assignments = await this.activeAssignments(req.params.projectId, scenarioId);
       return { data: { ...row, planned_fte: this.monthPlannedFte(assignments, month) } };
     }, res, 'Failed to save actual investment');
     if ((result as any)?.__conflict) {

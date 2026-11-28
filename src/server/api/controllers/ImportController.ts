@@ -9,7 +9,7 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs/promises';
 import type ExcelJSTypes from 'exceljs';
-import { resolveScenarioId } from '../../services/calc/effectiveAssignments.js';
+import { resolveScenarioId, effectiveAssignments } from '../../services/calc/effectiveAssignments.js';
 
 // Import ExcelJS using dynamic import for better ES module compatibility
 let ExcelJS: typeof ExcelJSTypes | null = null;
@@ -1314,14 +1314,15 @@ export class ImportController extends BaseController {
     // Get assignments based on scenario type
     let assignmentsQuery;
     if (scenarioType === 'baseline') {
-      // For baseline, get project assignments directly
-      assignmentsQuery = this.db('project_assignments')
-        .join('projects', 'project_assignments.project_id', 'projects.id')
-        .join('people', 'project_assignments.person_id', 'people.id')
-        .join('roles', 'project_assignments.role_id', 'roles.id')
-        .leftJoin('project_phases', 'project_assignments.phase_id', 'project_phases.id')
+      // I50: 基线 = 基线场景切片 ∪ 旧表行（视图已按场景标好）。原先只读旧表，
+      // 而运行时分配都写在 scenario_project_assignments，基线导出会丢整张分配表。
+      assignmentsQuery = effectiveAssignments(this.db, scenarioId)
+        .join('projects', 'av.project_id', 'projects.id')
+        .join('people', 'av.person_id', 'people.id')
+        .join('roles', 'av.role_id', 'roles.id')
+        .leftJoin('project_phases', 'av.phase_id', 'project_phases.id')
         .select(
-          'project_assignments.*',
+          'av.*',
           'projects.name as project_name',
           'people.name as person_name',
           'roles.name as role_name',

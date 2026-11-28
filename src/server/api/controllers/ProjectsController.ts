@@ -772,6 +772,7 @@ export class ProjectsController extends BaseController {
 
   getById = this.asyncHandler(async (req: RequestWithLogging, res: Response) => {
     const { id } = req.params;
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
 
     const result = await this.executeQuery(async () => {
       const project = await this.db('projects')
@@ -859,8 +860,8 @@ export class ProjectsController extends BaseController {
         .orderBy('project_phases_timeline.start_date');
 
       // Get assignments — from assignments_view so scenario-written rows and
-      // pause status are included (both base and active-scenario rows)
-      const assignments = await this.db('assignments_view as av')
+      // pause status are included; 视图并入了全部 active 场景，必须按请求场景切片
+      const assignments = await effectiveAssignments(this.db, scenarioId)
         .join('people', 'av.person_id', 'people.id')
         .join('roles', 'av.role_id', 'roles.id')
         .select(
@@ -890,7 +891,6 @@ export class ProjectsController extends BaseController {
 
       // Advisory lifecycle warnings (状态告警) + 人力汇总
       const lifecycleService = new LifecycleService(this.db);
-      const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
       const projectForSummary = [project];
       await this.attachStaffingSummaries(projectForSummary, scenarioId);
       await this.attachEstimationSummaries(projectForSummary);

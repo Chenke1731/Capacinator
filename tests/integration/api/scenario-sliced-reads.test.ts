@@ -13,10 +13,13 @@ import { db as testDb, TEST_PROJECT_TYPE_ID, TEST_PROJECT_SUB_TYPE_ID } from '..
 
 jest.mock('../../../src/server/database/index.js', () => {
   const setupDb = require('../setup').db;
+  // 人员控制器走 executeAuditedQuery：BaseController 会先 setDefaultContext。
+  // 集成 app 用裸连接，补一个 no-op 即可（写路径确实会走真实审计实现）。
+  const auditedDb = Object.assign(setupDb, { setDefaultContext: () => undefined });
   return {
     db: setupDb,
     getDb: () => setupDb,
-    getAuditedDb: () => setupDb,
+    getAuditedDb: () => auditedDb,
     createDbFunction: () => setupDb
   };
 });
@@ -34,6 +37,12 @@ process.env.NODE_ENV = 'development'; // temp
 
 const app = express();
 app.use(express.json());
+// 写路径会调用 enhancedAuditMiddleware 注入的 req.logAuditEvent；集成 app 没挂
+// 那层中间件，这里给个 no-op（只有本文件的实投入快照用例会写）。
+app.use((req: any, _res, next) => {
+  req.logAuditEvent = async () => undefined;
+  next();
+});
 app.use('/api', routes);
 const request = supertest(app);
 
@@ -145,15 +154,16 @@ describe('I50 scenario-sliced board reads', () => {
       updated_at: now,
       ...dates
     });
+    const projectDates = { start_date: day(-30), end_date: day(30) };
     await testDb('scenario_project_assignments').insert([
       // 基线：SE 100% / MDE 50% / 开发主投入 100% → design 1、dev 1.5
-      assignment('i50-a1', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-se-base', roleIds['SE'], 100),
-      assignment('i50-a2', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-mde-base', roleIds['MDE'], 50),
-      assignment('i50-a3', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-dev-base', roleIds['开发'], 100, 1),
+      assignment('i50-a1', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-se-base', roleIds['SE'], 100, 0, projectDates),
+      assignment('i50-a2', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-mde-base', roleIds['MDE'], 50, 0, projectDates),
+      assignment('i50-a3', BASELINE_SCENARIO_ID, PROJECT, 'i50-p-dev-base', roleIds['开发'], 100, 1, projectDates),
       // 分支：另一组人、另一组比例 → design 0.4、dev 0.9
-      assignment('i50-b1', BRANCH, PROJECT, 'i50-p-se-branch', roleIds['SE'], 40),
-      assignment('i50-b2', BRANCH, PROJECT, 'i50-p-mde-branch', roleIds['MDE'], 30),
-      assignment('i50-b3', BRANCH, PROJECT, 'i50-p-dev-branch', roleIds['开发'], 60, 1)
+      assignment('i50-b1', BRANCH, PROJECT, 'i50-p-se-branch', roleIds['SE'], 40, 0, projectDates),
+      assignment('i50-b2', BRANCH, PROJECT, 'i50-p-mde-branch', roleIds['MDE'], 30, 0, projectDates),
+      assignment('i50-b3', BRANCH, PROJECT, 'i50-p-dev-branch', roleIds['开发'], 60, 1, projectDates)
     ]);
 
     // ── 告警夹具（EXP-B26：迭代域告警读装配后才有的字段）──────────────
@@ -217,6 +227,7 @@ describe('I50 scenario-sliced board reads', () => {
 
   afterAll(async () => {
     await testDb('scenario_project_assignments').whereIn('project_id', projectIds()).del();
+    await testDb('project_actual_investments').whereIn('project_id', projectIds()).del();
     await testDb('project_phases_timeline').whereIn('project_id', projectIds()).del();
     await testDb('project_design_estimations').whereIn('project_id', projectIds()).del();
     await testDb('projects').whereIn('id', projectIds()).del();
@@ -261,6 +272,92 @@ describe('I50 scenario-sliced board reads', () => {
     expect(row).toBeTruthy();
     expect(row.se_assignment.person_name).toBe('i50-se-base');
     expect(row.staffing_summary.dev.named).toBe(1.5);
+  });
+
+  test('H3 项目详情的分配列表只含选定场景', async () => {
+    const base = await request.get(`/api/projects/${PROJECT}`);
+    expect(base.status).toBe(200);
+    expect(base.body.data.assignments.map((a: any) => a.person_name).sort())
+      .toEqual(['i50-dev-base', 'i50-mde-base', 'i50-se-base']);
+
+    const branch = await request.get(`/api/projects/${PROJECT}`).set('x-scenario-id', BRANCH);
+    expect(branch.body.data.assignments.map((a: any) => a.person_name).sort())
+      .toEqual(['i50-dev-branch', 'i50-mde-branch', 'i50-se-branch']);
+  });
+
+  test('H3b 人员详情与利用率时间线按场景切片', async () => {
+    const base = await request.get('/api/people/i50-p-dev-base');
+    expect(base.status).toBe(200);
+    expect(base.body.assignments.map((a: any) => a.project_name).sort())
+      .toEqual(['i50-project', 'i50-warn-future']);
+
+    const branch = await request.get('/api/people/i50-p-dev-base').set('x-scenario-id', BRANCH);
+    expect(branch.body.assignments).toEqual([]);
+
+    const range = { startDate: day(-30), endDate: day(30) };
+    const baseTimeline = await request.get('/api/people/i50-p-dev-base/utilization-timeline').query(range);
+    expect(baseTimeline.body.timeline.some((m: any) => m.utilization > 0)).toBe(true);
+
+    const branchTimeline = await request.get('/api/people/i50-p-dev-base/utilization-timeline')
+      .query(range).set('x-scenario-id', BRANCH);
+    expect(branchTimeline.body.timeline).toEqual([]);
+  });
+
+  test('H5 实投入：展示计划值跟请求场景，快照写入固定基线（D2）', async () => {
+    const month = new Date().toISOString().slice(0, 7);
+    // 分支头下打快照：写进月账的 fte 必须是基线的 2.5，不是分支的 1.3
+    const snap = await request.post(`/api/actual-investments/project/${PROJECT}/snapshot`)
+      .set('x-scenario-id', BRANCH).send({ month });
+    expect(snap.status).toBe(200);
+    expect(snap.body.data.data.fte).toBe(2.5);
+
+    const branchList = await request.get(`/api/actual-investments/project/${PROJECT}`)
+      .set('x-scenario-id', BRANCH);
+    expect(branchList.body.data.data[0]).toMatchObject({ fte: 2.5, planned_fte: 1.3 });
+
+    const baseList = await request.get(`/api/actual-investments/project/${PROJECT}`);
+    expect(baseList.body.data.data[0].planned_fte).toBe(2.5);
+  });
+
+  test('H6 迭代页 SE/MDE 按人汇总按场景切片', async () => {
+    const base = await request.get('/api/iterations');
+    const iter = base.body.data.find((i: any) => i.id === ITER_FUTURE);
+    expect(iter.stats.load.map((l: any) => `${l.role}:${l.person}`)).toContain('SE:i50-se-base');
+
+    const branch = await request.get('/api/iterations').set('x-scenario-id', BRANCH);
+    const branchIter = branch.body.data.find((i: any) => i.id === ITER_FUTURE);
+    expect(branchIter.stats.load.map((l: any) => `${l.role}:${l.person}`))
+      .not.toContain('SE:i50-se-base');
+    expect(branchIter.stats.load).toEqual([]);
+  });
+
+  test('H6b 组件报表的投入合计按请求场景', async () => {
+    const base = await request.get('/api/reporting/by-component');
+    const baseBucket = base.body.data.data.find((r: any) => r.component_id === null);
+    expect(baseBucket.total_allocation_pct).toBe(450);
+
+    const branch = await request.get('/api/reporting/by-component').set('x-scenario-id', BRANCH);
+    const branchBucket = branch.body.data.data.find((r: any) => r.component_id === null);
+    expect(branchBucket.total_allocation_pct).toBe(180);
+  });
+
+  test('H6c 基线导出带出运行时分配（原实现只读旧表，整张表为空）', async () => {
+    const res = await request.get('/api/import/export/scenario')
+      .query({ scenarioId: BASELINE_SCENARIO_ID })
+      .buffer(true)
+      .parse((response: any, callback: any) => {
+        const chunks: Buffer[] = [];
+        response.on('data', (chunk: Buffer) => chunks.push(chunk));
+        response.on('end', () => callback(null, Buffer.concat(chunks)));
+      });
+    expect(res.status).toBe(200);
+    const ExcelJS = (await import('exceljs')).default as any;
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(res.body);
+    const sheet = workbook.getWorksheet('Project Assignments');
+    expect(sheet).toBeTruthy();
+    // 基线切片：PROJECT 3 条 + WARN_FUTURE 2 条
+    expect(sheet.rowCount - 1).toBe(5);
   });
 
   const ITERATION_WARNINGS = [

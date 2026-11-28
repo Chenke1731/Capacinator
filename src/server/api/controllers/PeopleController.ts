@@ -75,6 +75,7 @@ export class PeopleController extends BaseController {
 
   async getById(req: Request, res: Response) {
     const { id } = req.params;
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
 
     const result = await this.executeAuditedQuery(req, async (db) => {
       const person = await db('people')
@@ -110,7 +111,7 @@ export class PeopleController extends BaseController {
       // Get current assignments — from assignments_view so rows created via
       // the API (scenario table) are included too; paused rows kept for
       // display (greyed in UI, out of capacity math); undated rows count as
-      // ongoing
+      // ongoing. 视图并入了全部 active 场景，按请求场景切片（基线含旧表行）。
       const assignments = await db('assignments_view as av')
         .join('projects', 'av.project_id', 'projects.id')
         .join('roles', 'av.role_id', 'roles.id')
@@ -120,6 +121,7 @@ export class PeopleController extends BaseController {
           'roles.name as role_name'
         )
         .where('av.person_id', id)
+        .where('av.scenario_id', scenarioId)
         .where((builder: any) => {
           builder
             .whereNull('av.computed_end_date')
@@ -303,6 +305,7 @@ export class PeopleController extends BaseController {
   async getPersonUtilizationTimeline(req: Request, res: Response) {
     const { id } = req.params;
     const { startDate, endDate } = req.query;
+    const scenarioId = resolveScenarioId(req.headers['x-scenario-id']);
 
     const result = await this.executeAuditedQuery(req, async (db) => {
       // First check if person exists
@@ -317,7 +320,8 @@ export class PeopleController extends BaseController {
       }
 
       // Get project assignments for this person with date filtering.
-      // assignments_view unions base + active-scenario rows, exposes pause
+      // assignments_view unions every active scenario with the legacy rows,
+      // so the request's scenario is an explicit predicate. It exposes pause
       // status, and its computed_*_date columns are already COALESCE'd with
       // the raw dates. Paused rows must not consume the timeline.
       // (No db.raw() here: the audited-db wrapper misparses raw in select.)
@@ -325,6 +329,7 @@ export class PeopleController extends BaseController {
         .join('projects', 'av.project_id', 'projects.id')
         .where('av.person_id', id)
         .where('av.status', 'active')
+        .where('av.scenario_id', scenarioId)
         .select(
           'av.allocation_percentage',
           'av.computed_start_date as start_date',

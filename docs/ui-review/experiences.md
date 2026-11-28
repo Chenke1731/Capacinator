@@ -749,3 +749,15 @@ verification: done 2026-11-28 — 变异：去掉 isLoading/projects 闸门 → 
 status: enforced
 note: "定位"是入口承诺，不是一次 setState。清筛选可能换服务端查询：新键没 settle 前不能判"行不存在"；数据里存在 ≠ 会渲染（折叠子树）；等待的动作要能丢弃、要有超时退场，否则会变成迟到的闪烁
 ```
+
+```yaml exp
+id: EXP-063
+source: i53/2026-11-28-board-guard-repair（看板守卫先因两个陈旧定位器崩溃、后 49/57；四组规则仍按 2026-09-23 的字阶/行高/颜色口径）
+class: 守卫规则×设计变更×死条目
+mechanism_slice: guard-contract × design-scale-change × dead-entries
+disposition: GUARD
+guard: enabled — scripts/verify-boards.mjs：字阶从当前 14/12 × 400/500 生成并检查"每个档位页面都出现"（死条目红）；行高 40/41（41=40+1px 边框）；状态色只数状态信号（身份点头像/人员点/标签点豁免，≤5/行）；气泡字号只许 12/14；详情引用码用 API 定位，避免弹层吃掉点击
+verification: done 2026-11-28 — 61/61 PASS（修前崩溃、49/57）；两处 w600（激活任务视图芯片、P1 优先级）按 2026-09-23 裁决改 500；projects 视觉 20/20、像素差 ≤0.06%
+status: enforced
+note: 守卫红了几个月就不再是守卫——设计字阶/行高/颜色口径变了要同步改规则，并给"白名单里的值必须真的出现"的死条目断言；否则规则只是把旧设计冻住，崩溃点也没人修。身份色（头像/人员点/标签点）与状态信号要分开数
+```

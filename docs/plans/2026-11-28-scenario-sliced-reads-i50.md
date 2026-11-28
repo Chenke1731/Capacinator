@@ -13,7 +13,7 @@
 | `fbdfb717` | `effectiveAssignments(db, scenarioId)` 原语；看板人力汇总 / SE·MDE / 主投入按请求场景；`getAll` / `boardFeed` / `getById` 装配前解析场景 |
 | `f154f6a3` | `services/board/planningFacts.ts`：迭代、设计粗估、SE/MDE、主投入、设计死线五条批量读；告警服务自行加载或接收事实；三条项目路径与单条生命周期接口的六类迭代告警恢复触发（EXP-B26） |
 | `00a34a63` | 项目详情分配、人员详情与利用率时间线、实投入计划值、迭代 SE/MDE 汇总、组件报表、基线导出按场景；场景切换全量失效查询 |
-| （守卫提交） | `scripts/check-scenario-slice-reads.mjs`（G-S）+ `scripts/lib/scenario-slice-reads-baseline.json`（9 条原始读取，只降不升）+ 后端门禁聚合 / verify-map 接线 + EXP-B26 enforced / EXP-B28 |
+| `3f1ff928` | `scripts/check-scenario-slice-reads.mjs`（G-S）+ `scripts/lib/scenario-slice-reads-baseline.json`（9 条原始读取，只降不升）+ 后端门禁聚合 / verify-map 接线 + EXP-B26 enforced / EXP-B28；实投入竞速用例补场景列 |
 
 ## 裁决
 
@@ -26,6 +26,7 @@
 - 集成：`tests/integration/api/scenario-sliced-reads.test.ts` 12 例全绿。夹具让基线与分支是不同人、不同比例；H1/H10 激活第二个场景前后基线看板逐字段不变，H2 分支头返回分支的人，H3 项目详情、H3b 人员详情/时间线、H5 实投入与快照、H6 迭代汇总、H6b 组件报表、H6c 基线导出、H7–H9 告警与场景。
 - 变异红证：人员详情去掉场景谓词 → H3b 红；`applyPlanningFacts` 置空迭代日期 → H8/H9 红；去掉 `activeAssignments` 的场景谓词 → G-S 红。
 - 守卫：`node scripts/check-scenario-slice-reads.mjs` 9 处原始读取全部有谓词；自测 11 例；`check-backend-gates --self-test` 与 `verify-tier --self-test` 通过。
+- 批次门禁：`node scripts/verify-tier.mjs --tier t1 --base main` 通过（U1/U3 241s、29 路由，0 blocking；类型检查、服务端/集成测试与门禁均绿）。实投入竞速用例因新场景列首轮红，补夹具后 4/4。
 - 既有：`board-feed`、`ProjectsController`、`LifecycleService`、`ScenarioContext` 相关套件保持绿；typecheck（根/客户端预算/生产）通过。
 
 ## 未做 / 已知边界

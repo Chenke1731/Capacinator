@@ -192,6 +192,7 @@ export class IterationsController extends BaseController {
     start: string,
     end: string,
     now: Date,
+    ownerId: string | null = null,
   ): Promise<void> {
     const existing = await trx('iteration_milestones')
       .where({ iteration_id: iterationId }).whereNotNull('node_type').select('node_type');
@@ -205,7 +206,7 @@ export class IterationsController extends BaseController {
       label: CHECKLIST_LABELS[type],
       date: type === 'close' ? end : start,
       position: CHECKLIST_POSITION[type],
-      owner_id: null,
+      owner_id: ownerId,
       not_applicable: 0,
       unscheduled: type === 'close' ? 0 : 1,
       completed_at: null,
@@ -226,8 +227,10 @@ export class IterationsController extends BaseController {
     window: { start: string; end: string },
     now: Date,
     previousStart: string | null,
+    ownerId: string | null = null,
+    isCreate = false,
   ): Promise<void> {
-    await this.ensureFixedRows(trx, iterationId, window.start, window.end, now);
+    await this.ensureFixedRows(trx, iterationId, window.start, window.end, now, ownerId);
     const rows = await trx('iteration_milestones').where({ iteration_id: iterationId });
     const byType = new Map<string, any>();
     for (const row of rows) if (row.node_type) byType.set(row.node_type, row);
@@ -266,7 +269,11 @@ export class IterationsController extends BaseController {
         date,
         unscheduled,
         not_applicable: notApplicable,
-        owner_id: item && item.owner_id !== undefined ? item.owner_id : (row.owner_id ?? null),
+        owner_id: item && item.owner_id != null
+          ? item.owner_id
+          : item && item.owner_id === null && !isCreate
+            ? null
+            : (row.owner_id ?? ownerId ?? null),
         position: CHECKLIST_POSITION[type],
         updated_at: now,
       });
@@ -487,7 +494,7 @@ export class IterationsController extends BaseController {
         created_at: now,
         updated_at: now,
       });
-      await this.syncChecklist(trx, id, input, { start: body.start_date, end: body.end_date }, now, null);
+      await this.syncChecklist(trx, id, input, { start: body.start_date, end: body.end_date }, now, null, (req as any).user?.id ?? null, true);
     });
     const created = await this.db('iterations').where({ id }).first();
     const rows = await this.milestoneRows(id);
@@ -540,11 +547,11 @@ export class IterationsController extends BaseController {
         await this.syncChecklist(
           trx, id, input,
           { start: merged.start_date, end: merged.end_date },
-          now, existing.start_date,
+          now, existing.start_date, existing.owner_id ?? null,
         );
       } else {
         // 没带 milestones：固定节点仍跟随新的开始/结束日，其余保持。
-        await this.ensureFixedRows(trx, id, merged.start_date, merged.end_date, now);
+        await this.ensureFixedRows(trx, id, merged.start_date, merged.end_date, now, existing.owner_id ?? null);
         await trx('iteration_milestones').where({ iteration_id: id, node_type: 'start' })
           .update({ date: merged.start_date, unscheduled: 0, updated_at: now });
         await trx('iteration_milestones').where({ iteration_id: id, node_type: 'close' })

@@ -287,6 +287,7 @@ describe('Requirements Board (需求台)', () => {
     mockNavigate.mockClear();
     window.localStorage.clear();
     window.sessionStorage.clear(); // U20 上下文恢复——防跨测试选择集泄漏
+    mockSearchString = ''; // I51: URL 筛选夹具按用例设置，默认清空防串场
     (api.projects.list as jest.Mock).mockResolvedValue({
       data: { data: mockProjects },
     });
@@ -2837,6 +2838,7 @@ describe('Bulk selection visibility (U18)', () => {
     jest.clearAllMocks();
     window.localStorage.clear();
     window.sessionStorage.clear();
+    mockSearchString = ''; // I51: URL 筛选夹具按用例设置，默认清空防串场
     Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1700 });
     (useScenario as jest.Mock).mockReturnValue({
       currentScenario: { id: 'baseline-0000-0000-0000-000000000000', name: 'Baseline' }
@@ -2908,7 +2910,92 @@ describe('Bulk selection visibility (U18)', () => {
     // 点击隐藏项 Bulk SR B → 筛选被清 + 行回到视野
     fireEvent.click(within(roster).getByText('Bulk SR B'));
     await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
-    expect(screen.getByText('Bulk SR B')).toBeInTheDocument();
+    const located = screen.getByText('Bulk SR B').closest('.requirements-row');
+    await waitFor(() => expect(located?.className).toContain('requirements-row--flash'));
+    // I51: 高亮 900ms 后自动消退，不再一直留着（旧实现只 setFlashId 没有定时）
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    expect(located?.className).not.toContain('requirements-row--flash');
+  });
+
+  test('I51 切状态筛选时工具栏不卸载，焦点回到筛选框', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
+
+    // 第二次 board-feed 挂起：模拟新查询键第一次取数
+    let release!: (value: any) => void;
+    const pending = new Promise((resolve) => { release = resolve; });
+    (api.projects.boardFeed as jest.Mock).mockImplementationOnce(() => pending);
+
+    const trigger = screen.getByTestId('lifecycle-filter');
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    const option = await waitFor(() => {
+      const node = document.querySelector<HTMLElement>('[role="menuitemradio"][data-value="in_iteration"]');
+      if (!node) throw new Error('lifecycle option not rendered');
+      return node;
+    });
+    fireEvent.click(option);
+
+    // 请求还没回来：工具栏仍在、焦点回到触发框（旧实现整页骨架，工具栏被卸载）
+    await waitFor(() => expect(screen.getByTestId('filter-bar')).toBeInTheDocument());
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+    expect(screen.queryByTestId('search-input')).toBeInTheDocument();
+    const board = document.querySelector('.projects-board');
+    expect(board).toHaveAttribute('aria-busy', 'true');
+    expect(board).toHaveAttribute('data-placeholder', 'true'); // 行降对比只绑占位
+
+    release({ data: { data: { data: mockProjects, total: mockProjects.length } } });
+    await waitFor(() => expect(screen.getByTestId('filter-bar')).toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector('.projects-board')).not.toHaveAttribute('data-placeholder'));
+  });
+
+  test('I51 上一档为空时，切筛选的加载期不显示“无结果”空态', async () => {
+    (api.projects.boardFeed as jest.Mock).mockResolvedValue({
+      data: { data: { data: [], total: 0 } }
+    });
+    renderBoard();
+    await waitFor(() => expect(document.querySelector('.requirements-empty')).toBeInTheDocument());
+
+    let release!: (value: any) => void;
+    (api.projects.boardFeed as jest.Mock).mockImplementationOnce(
+      () => new Promise((resolve) => { release = resolve; })
+    );
+    const trigger = screen.getByTestId('lifecycle-filter');
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    const option = await waitFor(() => {
+      const node = document.querySelector<HTMLElement>('[role="menuitemradio"][data-value="in_iteration"]');
+      if (!node) throw new Error('lifecycle option not rendered');
+      return node;
+    });
+    fireEvent.click(option);
+
+    await waitFor(() => expect(document.querySelector('.projects-board')).toHaveAttribute('data-placeholder', 'true'));
+    expect(document.querySelector('.requirements-empty')).not.toBeInTheDocument();
+
+    release({ data: { data: { data: [], total: 0 } } });
+    await waitFor(() => expect(document.querySelector('.requirements-empty')).toBeInTheDocument());
+  });
+
+  test('I51 已删除标签的筛选可见且可从下拉清除', async () => {
+    mockSearchString = 'tag=deleted-42';
+    renderBoard();
+    await waitFor(() => expect(screen.getByTestId('filter-bar')).toBeInTheDocument());
+
+    const trigger = screen.getByTestId('tag-filter');
+    expect(trigger.querySelector('.board-filter-trigger-current')?.textContent).toBe('Deleted tag');
+    // 没有行带这个标签：行被筛掉，但筛选仍然可见
+    expect(screen.queryByText('Bulk SR A')).not.toBeInTheDocument();
+
+    await pickFilter('tag-filter', '');
+    await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
+  });
+
+  test('I51 点搜索框的放大镜聚焦输入框', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
+    fireEvent.click(document.querySelector('.board-search-icon') as Element);
+    expect(document.activeElement).toBe(screen.getByTestId('search-input'));
   });
 
   test('版本弹层: 选中项当前值分布 + 清空后果计数', async () => {

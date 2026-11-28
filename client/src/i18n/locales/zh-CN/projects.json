@@ -391,6 +391,7 @@
   "tags": {
     "label": "标签",
     "filterLabel": "标签",
+    "filterDeleted": "已删除的标签",
     "add": "添加",
     "newPlaceholder": "新标签名…",
     "manageButton": "标签管理",

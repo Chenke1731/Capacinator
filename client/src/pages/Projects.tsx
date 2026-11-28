@@ -461,12 +461,14 @@ export function Projects() {
   const [tagManagerOpen, setTagManagerOpen] = useState(false);
   /** 就地保存反馈: 行 flash(版本两列同样走行反馈,平铺后无组头可跳) */
   const [flashId, setFlashId] = useState<string | null>(null);
+  /** I51: 定位请求先挂起——清筛选可能换服务端查询，等目标行真的进入当前数据再闪 */
+  const [pendingLocateId, setPendingLocateId] = useState<string | null>(null);
 
   const addProjectModal = useModal();
   const editProjectModal = useModal();
   const [editingProject, setEditingProject] = useState<Project | null>(null);
 
-  const { data: projects, isLoading, error, refetch } = useQuery({
+  const { data: projects, isLoading, isFetching, isPlaceholderData, error, refetch } = useQuery({
     // board-feed 裸 {data} 信封与 list 分页信封不同形——专用键,不再借
     // list 键(2026-10-13 缓存键守卫首战: 同签名换端点即互投毒)
     queryKey: queryKeys.projects.boardFeed(filters.lifecycle_state, currentScenario?.id, referenceDate),
@@ -489,6 +491,14 @@ export function Projects() {
           : undefined
       }));
     },
+    // I51: 切筛选时保留上一份看板——工具栏与表格不卸载，焦点留在刚操作的筛选框；
+    // 首载没有上一份数据，仍走骨架。只在场景/参考日不变时沿用占位，避免把上一
+    // 个场景的行短暂当成当前场景的结果。isFetching 另给 aria-busy。
+    placeholderData: (previousData, previousQuery) => {
+      const key = previousQuery?.queryKey as unknown[] | undefined;
+      if (!previousData || !key) return undefined;
+      return key[3] === currentScenario?.id && key[4] === referenceDate ? previousData : undefined;
+    },
     enabled: !!currentScenario
   });
 
@@ -497,6 +507,17 @@ export function Projects() {
     queryFn: async () => (await api.tags.list()).data
   });
   const tags = (tagsData?.data as any[]) || [];
+
+  // I51: URL/保存视图引用已删除标签时，筛选值仍在但 options 里没有它——补一个
+  // 明确可见的“已删除的标签”项（不静默丢筛选，EXP-005 筛选可见），选中“全部”即清除。
+  // 只在标签选项确实取到之后才判“已删除”，避免列表加载中/失败时误标有效标签。
+  const tagFilterOptions = useMemo(() => {
+    const options = tags.map((tag) => ({ value: String(tag.id), label: String(tag.name) }));
+    if (filters.tag_id && tagsData !== undefined && !options.some((o) => o.value === filters.tag_id)) {
+      options.unshift({ value: filters.tag_id, label: t('projects:tags.filterDeleted') });
+    }
+    return options;
+  }, [tags, tagsData, filters.tag_id, t]);
 
   // Controlled component dimension (066): resolve component names for
   // display/filtering; rows predating the backfill fall back to their
@@ -639,6 +660,7 @@ export function Projects() {
   /** 表格容器宽(余量→列间距 分配的基础;jsdom 无 ResizeObserver 时跳过) */
   const [containerW, setContainerW] = useState(0);
   const tableRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   /** 首帧量宽竞态根治: colVars 是渲染期 memo,ResizeObserver 的 state 到达
    *  晚于首帧定格(紧凑档实测卡死在原始列宽→横滚 71px)。layout effect 在
    *  paint 前同步校正宽度,diff 才 set 避免循环;ResizeObserver 仍管窗口 resize。 */
@@ -858,6 +880,27 @@ export function Projects() {
   const selectedList = useMemo(() => [...selectedIds], [selectedIds]);
   /** 行索引(全量需求行,不受当前筛选影响——选择可跨筛选存续) */
   const rowById = useMemo(() => new Map(demandRows.map((r: any) => [r.id as string, r])), [demandRows]);
+
+  /** I51: 定位行进入当前数据后再闪；清筛选可能换服务端查询，不能按点击当下就开定时。
+   *  高亮本身的 900ms 消退统一由下面的 effect 负责，避免两处各写一份定时。 */
+  useEffect(() => {
+    if (!pendingLocateId) return;
+    // 旧表（占位数据）里目标行在不在、排在哪儿都不作数：等新结果到了再定位。
+    if (isPlaceholderData) return;
+    if (!rowById.has(pendingLocateId)) {
+      // 新结果已到且没有这一行（例如已被删除）：丢弃，别等以后刷新时突然闪
+      setPendingLocateId(null);
+      return;
+    }
+    setFlashId(pendingLocateId);
+    setPendingLocateId(null);
+  }, [pendingLocateId, rowById, isPlaceholderData]);
+
+  useEffect(() => {
+    if (!flashId) return;
+    const timer = window.setTimeout(() => setFlashId((cur) => (cur === flashId ? null : cur)), 900);
+    return () => window.clearTimeout(timer);
+  }, [flashId]);
   /** 选中项身上出现过的标签并集(标签气泡"移除"段候选) */
   const tagsOnSelection = useMemo(() => {
     const s = new Set<string>();
@@ -886,7 +929,8 @@ export function Projects() {
     setTaskView('');
     setReferenceDate('');
     setWarningFilter('');
-    setFlashId(id);
+    setFlashId(null);
+    setPendingLocateId(id);
   };
 
   /** 选择集↔活数据对账(2026-10-11 审视#1): 任何删除路径(行内删/详情页删/
@@ -1150,10 +1194,8 @@ export function Projects() {
 
   const flashRow = (id: string) => {
     // invalidate 后 rerender 可能吞掉同步 setState;下一帧再闪(2026-09-23 P1)
-    requestAnimationFrame(() => {
-      setFlashId(id);
-      window.setTimeout(() => setFlashId((cur) => (cur === id ? null : cur)), 900);
-    });
+    // 消退定时统一在 flashId 的 effect 里（I51），这里不重复挂。
+    requestAnimationFrame(() => setFlashId(id));
   };
 
   /** 行内保存统一出口: 刷新 + 行 flash (可选 field/value 兼容 ReleaseCell 回调形) */
@@ -1190,7 +1232,9 @@ export function Projects() {
   );
 
   return (
-    <div className={`projects-board ${selectedIds.size > 0 ? 'has-bulk' : ''}`}>
+      <div className={`projects-board ${selectedIds.size > 0 ? 'has-bulk' : ''}`}
+         aria-busy={isFetching || undefined}
+         data-placeholder={isPlaceholderData ? 'true' : undefined}>
       {/* 单行工具栏(静区): 计数 + 搜索 | 筛选 | 动作 —— 40px 栅格,主色仅"新建"一处 */}
       <div className="projects-toolbar" data-testid="filter-bar">
         <span className="board-count">
@@ -1205,9 +1249,10 @@ export function Projects() {
               : t('projects:board.countSummary', { count: trees.length });
           })()}
         </span>
-        <div className="board-search">
+        <div className="board-search" onClick={() => searchInputRef.current?.focus()}>
           <Search size={14} className="board-search-icon" />
           <input
+            ref={searchInputRef}
             data-testid="search-input"
             className="board-search-input"
             placeholder={t('projects:searchPlaceholder')}
@@ -1229,7 +1274,7 @@ export function Projects() {
           label={t('projects:tags.filterLabel')}
           value={filters.tag_id}
           onChange={(v) => setFilters((prev) => ({ ...prev, tag_id: v }))}
-          options={tags.map((tag) => ({ value: String(tag.id), label: tag.name }))}
+          options={tagFilterOptions}
         />
         <FilterSelect
           testId="component-filter"
@@ -1875,7 +1920,7 @@ export function Projects() {
           );
         })()}
 
-        {trees.length === 0 && (
+        {trees.length === 0 && !isPlaceholderData && (
           <div className="requirements-empty">
             {anyFilterActive
               ? t('projects:board.emptyFiltered')

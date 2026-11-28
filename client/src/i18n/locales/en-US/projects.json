@@ -393,6 +393,7 @@
   "tags": {
     "label": "Tags",
     "filterLabel": "Tag",
+    "filterDeleted": "Deleted tag",
     "add": "Add",
     "newPlaceholder": "New tag name…",
     "manageButton": "Manage tags",

@@ -11,6 +11,7 @@ import { api } from '../lib/api-client';
 import { asList } from '../lib/apiPayload';
 import { conflictTooltip, overdueLine } from '../lib/riskDetails';
 import { queryKeys } from '../lib/queryKeys';
+import { keepBoardData } from '../lib/boardPlaceholder';
 import { invalidateSchedulingReads } from '../lib/invalidateSchedulingReads';
 import { PriorityCell, TagsCell, ComponentCell } from '../components/boards/EditableCells';
 import { KlocCell, EffortCell, RoleCell, PrimaryDevCell, VersionPart, ReleaseCell, IterationCell } from '../components/boards/BoardCells';
@@ -463,6 +464,8 @@ export function Projects() {
   const [flashId, setFlashId] = useState<string | null>(null);
   /** I51: 定位请求先挂起——清筛选可能换服务端查询，等目标行真的进入当前数据再闪 */
   const [pendingLocateId, setPendingLocateId] = useState<string | null>(null);
+  /** 同一行连续保存时 flashId 不变，用递增 token 重开 900ms 反馈窗口 */
+  const [flashNonce, setFlashNonce] = useState(0);
 
   const addProjectModal = useModal();
   const editProjectModal = useModal();
@@ -494,15 +497,12 @@ export function Projects() {
     // I51: 切筛选时保留上一份看板——工具栏与表格不卸载，焦点留在刚操作的筛选框；
     // 首载没有上一份数据，仍走骨架。只在场景/参考日不变时沿用占位，避免把上一
     // 个场景的行短暂当成当前场景的结果。isFetching 另给 aria-busy。
-    placeholderData: (previousData, previousQuery) => {
-      const key = previousQuery?.queryKey as unknown[] | undefined;
-      if (!previousData || !key) return undefined;
-      return key[3] === currentScenario?.id && key[4] === referenceDate ? previousData : undefined;
-    },
+    placeholderData: (previousData, previousQuery) =>
+      keepBoardData(previousData, previousQuery?.queryKey, currentScenario?.id, referenceDate),
     enabled: !!currentScenario
   });
 
-  const { data: tagsData } = useQuery({
+  const { data: tagsData, isPending: tagsPending } = useQuery({
     queryKey: queryKeys.tags.list(),
     queryFn: async () => (await api.tags.list()).data
   });
@@ -510,14 +510,20 @@ export function Projects() {
 
   // I51: URL/保存视图引用已删除标签时，筛选值仍在但 options 里没有它——补一个
   // 明确可见的“已删除的标签”项（不静默丢筛选，EXP-005 筛选可见），选中“全部”即清除。
-  // 只在标签选项确实取到之后才判“已删除”，避免列表加载中/失败时误标有效标签。
+  // 标签列表未 settle 时不误标“已删除”：加载中/失败各给一个可辨识的状态（评审 F4）。
   const tagFilterOptions = useMemo(() => {
     const options = tags.map((tag) => ({ value: String(tag.id), label: String(tag.name) }));
-    if (filters.tag_id && tagsData !== undefined && !options.some((o) => o.value === filters.tag_id)) {
+    if (!filters.tag_id) return options;
+    if (tagsData === undefined) {
+      options.unshift({
+        value: filters.tag_id,
+        label: tagsPending ? t('projects:tags.filterLoading') : t('projects:tags.filterUnavailable')
+      });
+    } else if (!options.some((o) => o.value === filters.tag_id)) {
       options.unshift({ value: filters.tag_id, label: t('projects:tags.filterDeleted') });
     }
     return options;
-  }, [tags, tagsData, filters.tag_id, t]);
+  }, [tags, tagsData, tagsPending, filters.tag_id, t]);
 
   // Controlled component dimension (066): resolve component names for
   // display/filtering; rows predating the backfill fall back to their
@@ -885,22 +891,39 @@ export function Projects() {
    *  高亮本身的 900ms 消退统一由下面的 effect 负责，避免两处各写一份定时。 */
   useEffect(() => {
     if (!pendingLocateId) return;
-    // 旧表（占位数据）里目标行在不在、排在哪儿都不作数：等新结果到了再定位。
-    if (isPlaceholderData) return;
-    if (!rowById.has(pendingLocateId)) {
-      // 新结果已到且没有这一行（例如已被删除）：丢弃，别等以后刷新时突然闪
+    // 旧表（占位数据）里目标行在不在、排在哪儿都不作数：等当前键真正 settle。
+    // 新键第一次取数时 data 为 undefined + isLoading，不能据此判"行不存在"
+    // （清参考日会让键换掉且没有占位；评审 F1）。
+    if (isPlaceholderData || isLoading || projects === undefined) return;
+    if (error) {
       setPendingLocateId(null);
       return;
     }
+    if (!rowById.has(pendingLocateId)) {
+      // 真实结果已到且没有这一行（例如已被删除）：丢弃，别等以后刷新时突然闪
+      setPendingLocateId(null);
+      return;
+    }
+    // 目标可能是折叠 SR 下的子行：先展开祖先，否则有数据也不在 flatRows 里（评审 F2）
+    const parentId = rowById.get(pendingLocateId)?.parent_id;
+    if (parentId) {
+      setCollapsedSR((prev) => {
+        if (!prev.has(String(parentId))) return prev;
+        const next = new Set(prev);
+        next.delete(String(parentId));
+        return next;
+      });
+    }
     setFlashId(pendingLocateId);
+    setFlashNonce((n) => n + 1);
     setPendingLocateId(null);
-  }, [pendingLocateId, rowById, isPlaceholderData]);
+  }, [pendingLocateId, rowById, isPlaceholderData, isLoading, projects, error, collapsedSR]);
 
   useEffect(() => {
     if (!flashId) return;
     const timer = window.setTimeout(() => setFlashId((cur) => (cur === flashId ? null : cur)), 900);
     return () => window.clearTimeout(timer);
-  }, [flashId]);
+  }, [flashId, flashNonce]);
   /** 选中项身上出现过的标签并集(标签气泡"移除"段候选) */
   const tagsOnSelection = useMemo(() => {
     const s = new Set<string>();
@@ -1194,8 +1217,8 @@ export function Projects() {
 
   const flashRow = (id: string) => {
     // invalidate 后 rerender 可能吞掉同步 setState;下一帧再闪(2026-09-23 P1)
-    // 消退定时统一在 flashId 的 effect 里（I51），这里不重复挂。
-    requestAnimationFrame(() => setFlashId(id));
+    // 消退定时统一在 flashId 的 effect 里（I51），nonce 让同一行连续保存也重开窗口。
+    requestAnimationFrame(() => { setFlashId(id); setFlashNonce((n) => n + 1); });
   };
 
   /** 行内保存统一出口: 刷新 + 行 flash (可选 field/value 兼容 ReleaseCell 回调形) */
@@ -1237,7 +1260,7 @@ export function Projects() {
          data-placeholder={isPlaceholderData ? 'true' : undefined}>
       {/* 单行工具栏(静区): 计数 + 搜索 | 筛选 | 动作 —— 40px 栅格,主色仅"新建"一处 */}
       <div className="projects-toolbar" data-testid="filter-bar">
-        <span className="board-count">
+        <span className="board-count" aria-live={isPlaceholderData ? 'polite' : undefined}>
           {(() => {
             // U19: 筛选期区分 真命中/连同上下文(树语义保留的父与兄弟)
             if (treeFilterActive && hitIds && hitIds.size < flatRows.length) {
@@ -1248,6 +1271,8 @@ export function Projects() {
               ? t('projects:board.countSummaryWithAr', { count: trees.length, ar: arCount })
               : t('projects:board.countSummary', { count: trees.length });
           })()}
+          {/* I51: 占位期计数还是上一档的，明确写出"更新中"，不让人把旧数当新结论 */}
+          {isPlaceholderData && <span className="board-updating"> · {t('projects:board.updating')}</span>}
         </span>
         <div className="board-search" onClick={() => searchInputRef.current?.focus()}>
           <Search size={14} className="board-search-icon" />

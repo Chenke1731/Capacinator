@@ -2822,8 +2822,10 @@ describe('Bulk selection visibility (U18)', () => {
     }
   ];
 
+  let u18QueryClient: QueryClient | null = null;
   const renderBoard = () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    u18QueryClient = queryClient;
     return render(
       <QueryClientProvider client={queryClient}>
         <Projects />
@@ -2943,6 +2945,7 @@ describe('Bulk selection visibility (U18)', () => {
     const board = document.querySelector('.projects-board');
     expect(board).toHaveAttribute('aria-busy', 'true');
     expect(board).toHaveAttribute('data-placeholder', 'true'); // 行降对比只绑占位
+    expect(screen.getByTestId('filter-bar').textContent).toContain('Updating');
 
     release({ data: { data: { data: mockProjects, total: mockProjects.length } } });
     await waitFor(() => expect(screen.getByTestId('filter-bar')).toBeInTheDocument());
@@ -2996,6 +2999,85 @@ describe('Bulk selection visibility (U18)', () => {
     await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
     fireEvent.click(document.querySelector('.board-search-icon') as Element);
     expect(document.activeElement).toBe(screen.getByTestId('search-input'));
+  });
+
+  test('I51 参考日 URL 会话首次定位：等新键 settle 后再闪（不提前判缺）', async () => {
+    mockSearchString = '?reference_date=2026-11-13';
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
+    const boxes = () => document.querySelectorAll('.requirements-row .req-select');
+    fireEvent.click(within(boxes()[0] as HTMLElement).getByRole('checkbox'));
+    fireEvent.click(within(boxes()[2] as HTMLElement).getByRole('checkbox'));
+    await waitFor(() => expect(screen.getByTestId('req-bulk-bar')).toBeInTheDocument());
+    fireEvent.change(screen.getByTestId('search-input'), { target: { value: 'Bulk SR A' } });
+    await waitFor(() => expect(screen.queryByText('Bulk SR B')).not.toBeInTheDocument());
+
+    // 清参考日会换查询键且没有占位：新键第一次取数必须等 settle 才判行在不在
+    let release!: (value: any) => void;
+    (api.projects.boardFeed as jest.Mock).mockImplementationOnce(
+      () => new Promise((resolve) => { release = resolve; })
+    );
+    fireEvent.click(screen.getByTestId('bulk-roster-btn'));
+    const roster = await waitFor(() => screen.getByTestId('bulk-roster-btn-popover'));
+    fireEvent.click(within(roster).getByText('Bulk SR B'));
+
+    release({ data: { data: { data: u18Rows, total: u18Rows.length } } });
+    const located = await waitFor(() => screen.getByText('Bulk SR B').closest('.requirements-row'));
+    await waitFor(() => expect(located?.className).toContain('requirements-row--flash'));
+  });
+
+  test('I51 定位折叠 SR 下的子行：先展开祖先再闪', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
+    const boxes = () => document.querySelectorAll('.requirements-row .req-select');
+    fireEvent.click(within(boxes()[1] as HTMLElement).getByRole('checkbox'));
+    await waitFor(() => expect(screen.getByTestId('req-bulk-bar')).toBeInTheDocument());
+
+    fireEvent.click(document.querySelector('.requirements-row--sr .req-sr-toggle') as Element);
+    await waitFor(() => expect(screen.queryByText('Bulk AR A1')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByTestId('bulk-roster-btn'));
+    const roster = await waitFor(() => screen.getByTestId('bulk-roster-btn-popover'));
+    fireEvent.click(within(roster).getByText('Bulk AR A1'));
+
+    const child = await waitFor(() => screen.getByText('Bulk AR A1').closest('.requirements-row'));
+    await waitFor(() => expect(child?.className).toContain('requirements-row--flash'));
+  });
+
+  test('I51 同键后台重取只标 aria-busy，不把整表降透明', async () => {
+    renderBoard();
+    await waitFor(() => expect(screen.getByText('Bulk SR A')).toBeInTheDocument());
+    let release!: (value: any) => void;
+    (api.projects.boardFeed as jest.Mock).mockImplementationOnce(
+      () => new Promise((resolve) => { release = resolve; })
+    );
+    void u18QueryClient?.invalidateQueries();
+    const board = document.querySelector('.projects-board');
+    await waitFor(() => expect(board).toHaveAttribute('aria-busy', 'true'));
+    expect(board).not.toHaveAttribute('data-placeholder');
+
+    release({ data: { data: { data: u18Rows, total: u18Rows.length } } });
+    await waitFor(() => expect(board).not.toHaveAttribute('aria-busy'));
+  });
+
+  test('I51 标签列表未 settle 时不误标已删除：加载中/不可用各有标识', async () => {
+    mockSearchString = '?tag=99';
+    let resolveTags!: (value: any) => void;
+    (api.tags.list as jest.Mock).mockReturnValueOnce(
+      new Promise((resolve) => { resolveTags = resolve; })
+    );
+    const first = renderBoard();
+    const currentTag = () =>
+      screen.getByTestId('tag-filter').querySelector('.board-filter-trigger-current')?.textContent;
+    await waitFor(() => expect(currentTag()).toBe('Loading tags'));
+    resolveTags({ data: { data: [{ id: 99, name: 'Real tag' }] } });
+    await waitFor(() => expect(currentTag()).toBe('Real tag'));
+    first.unmount();
+
+    mockSearchString = '?tag=99';
+    (api.tags.list as jest.Mock).mockRejectedValueOnce(new Error('tags down'));
+    renderBoard();
+    await waitFor(() => expect(currentTag()).toBe('Tags unavailable'));
   });
 
   test('版本弹层: 选中项当前值分布 + 清空后果计数', async () => {

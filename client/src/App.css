@@ -2586,8 +2586,10 @@ body.req-col-dragging * {
 }
 /* I51: 切筛选时保留上一份看板，只把行轻微降对比表示“还在更新”；表头不动，
    不引入布局位移。首载仍走骨架（没有上一份数据）。绑占位而不是 isFetching：
-   同键重取不应让整表闪淡。 */
-.projects-board[data-placeholder='true'] .requirements-row { opacity: 0.8; }
+   同键重取不应让整表闪淡。0.85 是弱化文字仍过对比度的档。 */
+.projects-board[data-placeholder='true'] .requirements-row { opacity: 0.85; }
+/* I51: 占位期计数还是上一档的，用次要色标"更新中"（与 aria-live 同步） */
+.board-updating { color: var(--text-secondary); font-weight: 400; }
 /* min-width:0 (grid item 标配): 无它时长名+chip 的 min-content 撑爆轨道,
    横滚与列预算漂移——ellipsis 依赖它才生效 */
 .requirements-name-text {

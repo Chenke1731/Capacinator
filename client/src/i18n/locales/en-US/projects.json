@@ -394,6 +394,8 @@
     "label": "Tags",
     "filterLabel": "Tag",
     "filterDeleted": "Deleted tag",
+    "filterLoading": "Loading tags",
+    "filterUnavailable": "Tags unavailable",
     "add": "Add",
     "newPlaceholder": "New tag name…",
     "manageButton": "Manage tags",
@@ -412,6 +414,7 @@
   },
   "board": {
     "countSummary": "{{count}} requirements",
+    "updating": "Updating…",
     "colName": "Name",
     "colVersion": "Version",
     "colPriority": "Priority",

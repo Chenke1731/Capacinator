@@ -87,6 +87,7 @@ async function family(token) {
     ['/scenarios', /^比较场景$/, '场景-比较'],
     ['/locations', /^添加地点$/, '地点'],
     [`/projects/${project.id}`, /添加阶段/, '阶段-添加'],
+    ['/iterations', /^新建迭代$/, '迭代-新建'],
   ];
 }
 

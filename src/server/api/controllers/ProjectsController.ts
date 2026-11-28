@@ -5,7 +5,7 @@ import { PhaseTemplateValidationService, type PhaseUpdateRequest } from '../../s
 import { CustomPhaseManagementService, type CustomPhaseData, type PhaseUpdateData } from '../../services/CustomPhaseManagementService.js';
 import { validateProjectSubType } from '../../services/projects/projectTypeValidation.js';
 import { inheritProjectPhases } from '../../services/projects/phaseInheritance.js';
-import { LifecycleService } from '../../services/lifecycle/LifecycleService.js';
+import { LifecycleService, isIterationAttached } from '../../services/lifecycle/LifecycleService.js';
 import { computeProjectConflicts } from '../../services/board/projectConflictFlags.js';
 import { overdueDays, overdueProjects, resolveOverdueReferenceDate } from '../../services/projects/overdueProjects.js';
 import { AssignmentRecalculationService, type AssignmentDateChange } from '../../services/AssignmentRecalculationService.js';
@@ -600,6 +600,8 @@ export class ProjectsController extends BaseController {
         for (const project of projects) {
           project.tags = tagsByProject.get(project.id) ?? [];
           project.lifecycle_warnings = warningsByProject.get(project.id) ?? [];
+          // 左栏口径：服务端按 NO_ITERATION 同一判据算出"是否已挂迭代"（设计 4.4/6）
+          project.iteration_attached = isIterationAttached(project);
         }
       }
 
@@ -630,7 +632,8 @@ export class ProjectsController extends BaseController {
             ...row,
             is_ancestor: true,
             tags: [],
-            lifecycle_warnings: []
+            lifecycle_warnings: [],
+            iteration_attached: true
           }))
         ];
       }
@@ -744,6 +747,7 @@ export class ProjectsController extends BaseController {
       for (const project of projects) {
         project.tags = tagsByProject.get(project.id) ?? [];
         project.lifecycle_warnings = warningsByProject.get(project.id) ?? [];
+        project.iteration_attached = isIterationAttached(project);
         const conflictPeople = conflicts.get(String(project.id));
         project.has_conflict = conflictPeople !== undefined;
         project.conflict_people = conflictPeople ?? [];

@@ -47,6 +47,16 @@
 - created_at (Timestamp)
 - updated_at (Timestamp)
 
+### Iterations
+- id (String, PK)
+- name (String)
+- start_date (Date) — 立项日（= 开始日）
+- end_date (Date) — 结项日（= 结束日，结项评审通过日）
+- project_name (String, nullable) — 所属项目；不建主数据表
+- retro_date (Date, nullable) — 复盘日期；有值即"已复盘"
+- retro_summary (Text, nullable) — 复盘总结（纯文本，≤4000 字）
+- created_at / updated_at (Timestamp)
+
 ### People
 - id (UUID, PK)
 - name (String)
@@ -107,6 +117,14 @@
 - created_at (Timestamp)
 - updated_at (Timestamp)
 - UNIQUE(person_id, date)
+
+### Iteration Milestones
+- id (String, PK)
+- iteration_id (FK -> Iterations, ON DELETE CASCADE)
+- label (String) — 自由文本（提测、联调、评审…）
+- date (Date) — 必须落在迭代的 start_date ~ end_date 之间（服务端校验）
+- position (Integer) — 显示顺序，按提交数组顺序赋值
+- created_at / updated_at (Timestamp)
 
 ## Views/Calculated Tables
 

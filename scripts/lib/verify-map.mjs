@@ -23,7 +23,7 @@ export const pageEntries = {
   ProjectRoadmap: { profiles: ['roadmap'], e2e: [] },
   ProjectTypes: { profiles: ['project-types', 'project-types-1366', 'project-types-hierarchy'], e2e: [] },
   ProjectTypeDetails: { profiles: ['project-type-detail', 'phase-template'], e2e: [] },
-  Iterations: { profiles: ['iterations', 'iterations-1366'], e2e: [] },
+  Iterations: { profiles: ['iterations', 'iterations-1366'], e2e: [`${E2E}/features/iterations/iterations-timeline.spec.ts`, `${E2E}/features/iterations/iterations-splitters.spec.ts`] },
   People: { profiles: ['people', 'people-1366'], e2e: [`${E2E}/crud/people.spec.ts`] },
   PeopleUnified: { profiles: ['people', 'people-1366'], e2e: [`${E2E}/crud/people.spec.ts`] },
   PersonDetails: { profiles: ['person-detail'], e2e: [`${E2E}/integration/person-details-theme.spec.ts`, `${E2E}/crud/people.spec.ts`] },
@@ -317,7 +317,7 @@ export const CHECK_STEPS = {
   // them, so `--findRelatedTests` never selects them when the source they describe
   // changes. They are selected by name whenever their inputs change (2026-11-23,
   // I24 follow-ups; I26 added the people-candidates contract).
-  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts)'] },
+  'jest:source-contracts': { group: 'test', label: 'Jest static source contracts (meta)', command: 'npx', args: ['jest', '--testPathPatterns', 'tests/unit/meta/(req-board-css-contracts|semantic-color-contracts|ui-primitives-css-contracts|report-trend-contracts|people-options-contracts|report-gap-hours-contracts|iterations-pool-css-contracts|iterations-splitters-css-contracts)'] },
   'build:client': { group: 'test', label: 'client production build', command: 'npm', args: ['run', 'build:client'] },
 };
 /**
@@ -483,6 +483,9 @@ export function classifyChangedFile(file) {
     out.eslintFiles.push(p);
     out.profiles.push(...(entry.profiles ?? []));
     out.e2e.push(...(entry.e2e ?? []));
+    // 迭代页左栏父行的"色条 × 标题"间距契约（2026-11-27）：改这份样式时必须跑
+    // 对应的源码契约，防止 padding-left 又回到 0、色条压回标题。
+    if (p === 'client/src/pages/Iterations.css') out.checks.push('jest:source-contracts');
     if (entry.reason) out.reasons.push(entry.reason);
     return out;
   }
@@ -648,6 +651,20 @@ export function classifyChangedFile(file) {
     }
     if (p.endsWith('.md') || ROOT_DOCUMENTS.has(p)) {
       out.reasons.push('document — no build input');
+      return out;
+    }
+    // Root meta files that are neither code nor documents. The same set is
+    // named again further down, but that branch was unreachable for root files:
+    // the throw below ran first, so changing .env.e2e (audit whitelist) broke
+    // T0/T1 planning with "Unmapped root file" (found 2026-11-27).
+    if (
+      p.startsWith('.env') ||
+      p === 'gitleaks.toml' ||
+      p === '.gitleaksignore' ||
+      p === '.nvmrc' ||
+      p === '.gitignore'
+    ) {
+      out.reasons.push('meta/tooling file — no check applies');
       return out;
     }
     if (!CODE_FILE.test(p)) {
@@ -861,6 +878,7 @@ export function selfTest() {
   expectChecks('scripts/lib/page-css-scope-baseline.json', 'page-css-scope');
   expectChecks('scripts/lib/css-vars-baseline.json', 'css-vars');
   expectChecks('client/src/pages/AuditLog.css', 'css-vars');
+  expectChecks('client/src/pages/Iterations.css', 'jest:source-contracts');
   expectChecks('client/src/components/ui/checkbox.css', 'css-vars');
   expectChecks('client/src/styles/design-system.css', 'css-vars');
   expectChecks('client/src/components/ui/button.css', 'css-vars', 'jest:source-contracts');
@@ -885,6 +903,14 @@ export function selfTest() {
   expectChecks('tests/integration/api/user-permissions.test.ts', 'skip-budget');
   if (classifyChangedFile('README.md').checks.length || classifyChangedFile('LICENSE').checks.length) {
     throw new Error('self-test failed: documents select no check');
+  }
+  // Root meta files (2026-11-27): .env.e2e used to throw before the meta branch,
+  // so a committed env-template change made verify-tier unable to plan at all.
+  for (const metaFile of ['.env.e2e', '.env.test', '.env.example', '.nvmrc', '.gitignore', 'gitleaks.toml']) {
+    const plan = classifyChangedFile(metaFile);
+    if (plan.checks.length || plan.profiles.length || plan.e2e.length) {
+      throw new Error(`self-test failed: ${metaFile} is a root meta file and must select no check`);
+    }
   }
   if (!classifyChangedFile('.githooks/pre-commit').shFiles.includes('.githooks/pre-commit')) {
     throw new Error('self-test failed: a git hook must get a syntax check');

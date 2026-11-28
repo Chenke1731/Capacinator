@@ -34,6 +34,9 @@ export const REQUIRED_TABLES = [
   'role_planners',
   'user_permissions',
   'user_role_permissions',
+  // 2026-11-26 迭代页重排第一批：迭代与关键日期写入接入审计
+  'iterations',
+  'iteration_milestones',
 ];
 
 /** .env 行解析：AUDIT_ENABLED_TABLES=a,b,c  # 注释 */

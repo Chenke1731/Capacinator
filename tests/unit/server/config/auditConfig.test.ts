@@ -35,11 +35,13 @@ describe('Audit Configuration', () => {
         // project_assignments / scenario_project_assignments
         // I01v/D16: demand_intake 入默认白名单（收件箱状态翻转留痕）
         // D21（2026-11-12）: 权限/规划人/估算/投入 6 表全加入（审计普查违例清零）
+        // 迭代页: iterations / iteration_milestones 在写操作接入审计时入白名单
         enabledTables: [
           'people', 'projects', 'roles', 'project_assignments',
           'scenario_project_assignments', 'availability', 'demand_intake',
           'project_actual_investments', 'project_design_estimations', 'project_estimations',
-          'role_planners', 'user_permissions', 'user_role_permissions'
+          'role_planners', 'user_permissions', 'user_role_permissions',
+          'iterations', 'iteration_milestones'
         ]
       });
     });

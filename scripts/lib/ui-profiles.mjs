@@ -48,11 +48,10 @@ export const profiles = {
   'reports-1366': {path:'/reports',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5,viewport:{width:1366,height:900}},
   'assignments-1366': {path:'/assignments',root:'main',ready:'table',minElements:5,viewport:{width:1366,height:900}},
   'scenarios-1366': {path:'/scenarios',root:'.scenarios-page',ready:'.hierarchy-row',minElements:5,viewport:{width:1366,height:900}},
-  'iterations-1366': {path:'/iterations',root:'.iterations-page',ready:'.it-card-head',minElements:3,hoverReveal:'.it-card-head',scrollInto:'.it-unassigned',viewport:{width:1366,height:900}},
-  // 2026-11-27（cherry-pick 自 feature/iterations-timeline 274ad25f，本分支基于 main 缺此修复）：
-  // 录制场景的告警区（2 张卡）把 KPI 卡顶到 y≈994，1366×900 视口内只剩页头的 1 个控件；
-  // 状态检查只枚举视口内元素（不滚动）。下限随场景改为 1：空白页仍由 ready(.stats-grid)
-  // 拦住，KPI 卡的对比度/目标尺寸在 1600 档继续覆盖。
+  'iterations-1366': {path:'/iterations',root:'.iterations-page',ready:'[data-testid="itp-pool"]',minElements:1,hoverReveal:'.itp-row',scrollInto:'.itp-body',safeTriggers:'[data-testid="itl-bar-iter-2026-11"]',floatingRoot:'[data-testid="itd-drawer"]',requiredTriggers:1,floatingMin:8,viewport:{width:1366,height:900}},
+  // 2026-11-27：录制场景的告警区（2 张卡）把 KPI 卡顶到 y≈994，1366×900 视口内
+  // 只剩页头的 1 个控件；状态检查只枚举视口内元素（不滚动）。下限随场景改为 1：
+  // 空白页仍由 ready(.stats-grid) 拦住，KPI 卡的对比度/目标尺寸在 1600 档继续覆盖。
   'dashboard-1366': {path:'/dashboard',root:'main',ready:'.stats-grid',minElements:1,scrollInto:'.enhanced-kpis',viewport:{width:1366,height:900}},
   'settings-1366': {path:'/settings',root:'.unified-tab-container',ready:'.settings-section',minElements:5,viewport:{width:1366,height:900}},
   // I01e Batch 1（2026-11-10）：badge/btn-icon 所有权收敛的两块活性作用面补档——
@@ -72,7 +71,7 @@ export const profiles = {
   'import-export': {path:'/import?tab=export',root:'.import-container',ready:'.export-section',minElements:4},
   'project-types': {path:'/projects?tab=types',root:'.unified-tab-content .page-container',ready:'.view-mode-toggle',minElements:5},
   'project-types-hierarchy': {path:'/projects?tab=types&view=hierarchy',root:'.unified-tab-content .page-container',ready:'.hierarchy-view',minElements:5},
-  iterations: {path:'/iterations',root:'.iterations-page',ready:'.it-card-head',minElements:3,hoverReveal:'.it-card-head',scrollInto:'.it-unassigned'},
+  iterations: {path:'/iterations',root:'.iterations-page',ready:'[data-testid="itp-pool"]',minElements:1,hoverReveal:'.itp-row',scrollInto:'.itp-body',safeTriggers:'[data-testid="itl-bar-iter-2026-11"]',floatingRoot:'[data-testid="itd-drawer"]',requiredTriggers:1,floatingMin:8},
   reports: {path:'/reports',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   'reports-capacity': {path:'/reports?tab=capacity',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
   'reports-utilization': {path:'/reports?tab=utilization',root:'.reports-tab-content',ready:'.summary-card, .report-empty-state',minElements:5},
@@ -133,11 +132,6 @@ export async function resolveProfile(profile,auth){
 }
 export async function prepareProfile(page,profile){
   if(profile.scrollInto)await page.locator(profile.scrollInto).first().scrollIntoViewIfNeeded();
-  if(profile.name.startsWith('iterations')) {
-    const target=page.locator('.it-card-head').filter({hasText:'11月迭代'});
-    if(await target.count()!==1)throw Error('Expected the frozen November iteration with nonempty workload');
-    await target.click();await page.locator('.it-load-row--over').waitFor({state:'visible'});
-  }
   if(profile.name==='project-types-hierarchy') {
     const toggles=page.locator('.expand-toggle');
     if(await toggles.count()!==4)throw Error('Hierarchy fixture must contain four real parents');

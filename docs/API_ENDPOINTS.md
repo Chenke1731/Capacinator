@@ -30,6 +30,13 @@
 - `GET /api/people/dashboard/utilization` - Get utilization dashboard
 - `GET /api/people/dashboard/availability` - Get availability dashboard
 
+### Iterations
+- `GET /api/iterations` — 迭代列表与统计。每项含 `project_name`、`retro_date`、`retro_summary`、`milestones: [{ id, label, date }]`、`quarter`、`stats`（事项数、SE/MDE/开发人月、状态分布、按人负载）。
+- `POST /api/iterations` — 新建。必填 `name / start_date / end_date`；可选 `project_name`、`milestones`（数组，按数组顺序定显示顺序）。同名（不区分大小写）返回 409。
+- `PUT /api/iterations/:id` — 修改。字段都可选，但按**合并后的值**校验（只改 `start_date` 也要满足 `end_date ≥ start_date`；改名查重）。`milestones` 三态：不带 = 不动，`[]` 或 `null` = 清空，数组 = 整组替换。`retro_date` / `retro_summary` 带 `null` 清空。
+- `DELETE /api/iterations/:id` — 只允许删空迭代（仍有事项挂靠返回 400）；关键日期在同一事务里删除。
+- 校验失败的 400 响应带结构化明细：`details: [{ field, reason }]`，`reason` 例如 `start_after_end`、`date_out_of_window`、`label_required`。
+
 ### Roles
 - `GET /api/roles` - List all roles
 - `GET /api/roles/:id` - Get role details with people, planners, allocations

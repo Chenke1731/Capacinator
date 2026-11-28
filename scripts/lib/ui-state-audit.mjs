@@ -319,6 +319,7 @@ export async function runProfileStates(profileName,{selftest=false,quick=false,r
         if(stale.length&&!registered)console.log(`note: 预算条目当前未命中(陈旧候选,修复后可手术清除) ${key}: ${stale.length} 条`);
         const added=keys.filter(k=>!(budget[key]??[]).includes(k));
         if((added.length&&!registered||colorProblems.length)&&!selftest)failed=true;
+        if(process.argv.includes('--debug')&&added.length)console.log(`  [debug] new issues ${key}:`, JSON.stringify(added.slice(0,40)));
         report.phases.push({theme,state,...data,newIssues:added});
         console.log(`${(added.length&&!registered||colorProblems.length)&&!selftest?'FAIL':'PASS'} ${key}: ${data.rows.length} elements, ${keys.length} existing/current, ${added.length} new, ${colorProblems.length} color${registered?' (first coverage)':''}`);
         return data;

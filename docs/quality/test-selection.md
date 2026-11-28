@@ -52,6 +52,114 @@ Stop condition:
 3. `verify:pr` 是批末/提交点动作，不是每个小修后的默认动作。
 4. 共享面（全局 CSS、共享组件、API 契约、缓存键、审计/verify 工具）单独成批，不混入局部 UI 修复。
 
+### 已填：迭代页第一批（迁移 080 + 迭代写接口，2026-11-26）
+
+```text
+Changed:
+  迭代加所属项目、关键日期（独立表）、复盘；写接口按合并后的值校验、关键日期三态、
+  删除同事务清关键日期；迁移 080 加列建表，回退走原生去列。
+
+Fault hypotheses:
+  H1: 迁移回退用构建器去列 → 重建表触发 projects.iteration_id 的"删时置空"，所有挂接丢失。
+  H2: PUT 只改开始日期时把迭代写成结束早于开始；改名字撞到别的迭代。
+  H3: 关键日期整体替换写错（不清旧行、或越界日期被写入）。
+  H4: 复盘写入/清空失效（null 被当成"不动"）。
+  H5: 删迭代后关键日期残留（外键未生效时）。
+
+Oracles:
+  H1 → IterationsWrite.integration.test.ts「迁移 080 回退」：up→down 后断言 projects.iteration_id 仍是 it-1（真 SQLite + 外键开）。
+  H2 → 同文件「PUT 只改开始日期」「PUT 改名」：400 明细 start_after_end / 409。
+  H3 → 同文件「关键日期三态」「创建：关键日期落在窗口外 → 400」。
+  H4 → 同文件「复盘：写入后可读出，null 清空」。
+  H5 → 同文件「删除：同一事务清掉关键日期」。
+
+Not run:
+  states/visual/E2E/verify:pr：本切片只有服务端与迁移，页面未改；对话框在下一片提交，页面重排批再跑 E2E 与视觉基线。
+
+Stop condition:
+  H1–H5 各有会红 oracle 且当前全绿；无剩余未覆盖假设。
+```
+
+### 已填：迭代页第一批（新建/编辑对话框，2026-11-26）
+
+```text
+Changed:
+  新建/编辑对话框（所属项目输入建议、立项日/结项日、关键日期多行）；替换旧页面的就地新建与就地编辑入口；
+  api-client 补迭代类型；中英文案。
+
+Fault hypotheses:
+  H1: 关键日期越界或日期顺序颠倒仍能提交（前端不拦、后端也没拦住）。
+  H2: 提交载荷丢了项目名或关键日期（旧接口只认 name/start/end 时静默丢弃）。
+  H3: 编辑时没预填全（项目、关键日期漏填）。
+  H4: 服务端 409/400 明细没有落到字段上，用户不知道哪一项错了。
+  H5: 输入法输入中方向键/回车误选项目建议。
+
+Oracles:
+  H1 → IterationFormDialog.test.tsx「结项日早于立项日」「关键日期必须落在窗口内」。
+  H2 → 同文件「创建：带所属项目与关键日期…」断言完整载荷。
+  H3 → 同文件「编辑：预填…」。
+  H4 → 同文件「服务端 409」「服务端 400 明细」。
+  H5 → 组件的组合态守卫（onCompositionStart/End + isComposing）与 tests/unit/meta/ime-enter-guard 扫描；建议列表是自绘的，不走原生 datalist。
+
+Not run:
+  states/visual/E2E：对话框属新页面交付范围，第二批重排时统一跑状态检查、弹窗操作区检查与视觉基线；本次用真实页面截图人眼核对过一次。
+
+Stop condition:
+  H1–H5 各有会红 oracle 且当前全绿。
+```
+
+### 已填：迭代页第一批（审计与读数纠正，2026-11-26）
+
+```text
+Changed:
+  迭代写操作在事务提交后写审计（迭代一行 + 关键日期逐行）；负载读数改为按请求所属场景切片、
+  按人员编号聚合、今天取本地日期；需求列表加 iteration_attached；审计白名单五处 + REQUIRED_TABLES。
+
+Fault hypotheses:
+  H1: 审计调用被静默跳过（req 上没有 logAuditEvent，或某个环境白名单漏了表）。
+  H2: 多场景的分配叠加到同一人；同名的两个人被合并成一行。
+  H3: 今天取 UTC 日期，本地零点前后差一天。
+
+Oracles:
+  H1 → check-audit-whitelist（逐环境有效集含本批表）+ 写路径测试断言审计调用；开发库真实调用后查 audit_logs（交付前跑一次）。
+  H2 → IterationsWrite 集成测试「GET：…按场景切片」「同名的人按编号分开」。
+  H3 → IterationsController.r05「今天按服务器本地日期取」。
+
+Not run:
+  states/visual/E2E：页面重排批统一跑；接口新形状的界面呈现由第二批组件测试覆盖。
+
+Stop condition:
+  H1–H3 各有会红 oracle 且当前全绿。
+```
+
+### 已填：迭代页第二、三批（页面重排 + 拖动，2026-11-27）
+
+```text
+Changed:
+  整页重排（左栏、时间表、抽屉、挂接菜单、锚点）；拖动挂接；时间表数学抽成纯函数；
+  视觉基线重录；守卫夹具（routes 就绪选择器、ui-profiles 两档、check-control-box 的迭代页条目）同步。
+
+Fault hypotheses:
+  H1: 时间表位置/长度/范围/行排布算错（跨月跨年、截断、重叠排布）。
+  H2: 左栏口径与橙标跟服务端不一致（已挂的进了左栏、橙标计数不对）。
+  H3: 挂接（点选或拖动）写入错、重复提交、或写完不刷新。
+  H4: 抽屉的负载/并行/复盘呈现与数据不符（null 显示成 0、并行按迭代窗口算）。
+  H5: 键盘与视觉守卫回归（抽屉焦点、命中 <24、对比度、标签碰撞、弹窗底部操作区）。
+
+Oracles:
+  H1 → timelineMath.test.ts（16 条）+ 页面组件测试里的时间表渲染。
+  H2 → Iterations.test.tsx「左栏口径」。
+  H3 → 「点选挂接」「拖动挂接」（含 Esc 取消与 0.3rem 阈值）「移出需求」。
+  H4 → 「抽屉：负载按窗口分组、强度算不出写 —」。
+  H5 → verify:states（两档全量）+ verify:visual（两档四组合，基线已重录）+ check-control-box + check-dialog-footers，全部绿。
+
+Not run:
+  E2E 全量：页面级冒烟在提交点跑；全量 E2E 留给 T2（按里程碑触发规则）。
+
+Stop condition:
+  H1–H5 各有会红 oracle 且当前全绿。
+```
+
 ## 迭代快检（替代逐项手拼命令）
 
 ```bash

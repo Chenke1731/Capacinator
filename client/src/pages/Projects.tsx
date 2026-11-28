@@ -498,7 +498,7 @@ export function Projects() {
     // 首载没有上一份数据，仍走骨架。只在场景/参考日不变时沿用占位，避免把上一
     // 个场景的行短暂当成当前场景的结果。isFetching 另给 aria-busy。
     placeholderData: (previousData, previousQuery) =>
-      keepBoardData(previousData, previousQuery?.queryKey, currentScenario?.id, referenceDate),
+      keepBoardData(previousData, previousQuery?.queryKey, currentScenario?.id),
     enabled: !!currentScenario
   });
 
@@ -1945,30 +1945,33 @@ export function Projects() {
           );
         })()}
 
-        {trees.length === 0 && !isPlaceholderData && (
+        {trees.length === 0 && (
           <div className="requirements-empty">
-            {anyFilterActive
-              ? t('projects:board.emptyFiltered')
-              : t('projects:board.empty')}
-            {!anyFilterActive && (
-              <button type="button" className="board-primary-btn requirements-empty-add" onClick={addProjectModal.open}>
-                <Plus size={15} />
-                {t('projects:board.addRequirement')}
-              </button>
-            )}
-            {anyFilterActive && (
-              <button
-                type="button"
-                className="board-ghost-btn requirements-empty-clear"
-                onClick={() => { setSearchInput('');
+            {/* I55: 占位期保留同一空态块（按钮也不撤），只把文案换成“更新中…”；
+                不再整块隐藏造成高度抖动。 */}
+            {isPlaceholderData
+              ? t('projects:board.updating')
+              : anyFilterActive
+                ? t('projects:board.emptyFiltered')
+                : t('projects:board.empty')}
+            {/* I55：同一个按钮节点换标签/动作，不用两个条件分支——否则点“清除筛选”
+                后节点被换掉、焦点丢失（评审阻断项）。 */}
+            <button
+              type="button"
+              className={anyFilterActive
+                ? 'board-ghost-btn requirements-empty-clear'
+                : 'board-primary-btn requirements-empty-add'}
+              onClick={anyFilterActive
+                ? () => { setSearchInput('');
                   setFilters({
-                  search: '', lifecycle_state: '', tag_id: '', component: '', subtype: '',
-                  product_version: '', release_version: ''
-                }); setTaskView(''); setReferenceDate(''); setWarningFilter(''); }}
-              >
-                {t('projects:board.clearFilters')}
-              </button>
-            )}
+                    search: '', lifecycle_state: '', tag_id: '', component: '', subtype: '',
+                    product_version: '', release_version: ''
+                  }); setTaskView(''); setReferenceDate(''); setWarningFilter(''); }
+                : addProjectModal.open}
+            >
+              {anyFilterActive ? <X size={15} /> : <Plus size={15} />}
+              {anyFilterActive ? t('projects:board.clearFilters') : t('projects:board.addRequirement')}
+            </button>
           </div>
         )}
 

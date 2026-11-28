@@ -2958,6 +2958,8 @@ describe('Bulk selection visibility (U18)', () => {
     });
     renderBoard();
     await waitFor(() => expect(document.querySelector('.requirements-empty')).toBeInTheDocument());
+    const actionBefore = document.querySelector('.requirements-empty-add');
+    expect(actionBefore).toBeInTheDocument();
 
     let release!: (value: any) => void;
     (api.projects.boardFeed as jest.Mock).mockImplementationOnce(
@@ -2974,10 +2976,15 @@ describe('Bulk selection visibility (U18)', () => {
     fireEvent.click(option);
 
     await waitFor(() => expect(document.querySelector('.projects-board')).toHaveAttribute('data-placeholder', 'true'));
-    expect(document.querySelector('.requirements-empty')).not.toBeInTheDocument();
+    // I55: 空态块保留（不抖高度），文案换成“更新中”，不再冒充“无结果”；按钮同节点换标签
+    const empty = document.querySelector('.requirements-empty');
+    expect(empty).toBeInTheDocument();
+    expect(empty?.textContent).toContain('Updating');
+    expect(document.querySelector('.requirements-empty-clear')).toBe(actionBefore);
 
     release({ data: { data: { data: [], total: 0 } } });
     await waitFor(() => expect(document.querySelector('.requirements-empty')).toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector('.requirements-empty')?.textContent).not.toContain('Updating'));
   });
 
   test('I51 已删除标签的筛选可见且可从下拉清除', async () => {
@@ -3012,7 +3019,7 @@ describe('Bulk selection visibility (U18)', () => {
     fireEvent.change(screen.getByTestId('search-input'), { target: { value: 'Bulk SR A' } });
     await waitFor(() => expect(screen.queryByText('Bulk SR B')).not.toBeInTheDocument());
 
-    // 清参考日会换查询键且没有占位：新键第一次取数必须等 settle 才判行在不在
+    // 清参考日会换查询键；I55 起同场景保留占位：工具栏不卸载、行降透明，再等新键 settle
     let release!: (value: any) => void;
     (api.projects.boardFeed as jest.Mock).mockImplementationOnce(
       () => new Promise((resolve) => { release = resolve; })
@@ -3020,6 +3027,8 @@ describe('Bulk selection visibility (U18)', () => {
     fireEvent.click(screen.getByTestId('bulk-roster-btn'));
     const roster = await waitFor(() => screen.getByTestId('bulk-roster-btn-popover'));
     fireEvent.click(within(roster).getByText('Bulk SR B'));
+    await waitFor(() => expect(screen.getByTestId('filter-bar')).toBeInTheDocument());
+    expect(document.querySelector('.projects-board')).toHaveAttribute('data-placeholder', 'true');
 
     release({ data: { data: { data: u18Rows, total: u18Rows.length } } });
     const located = await waitFor(() => screen.getByText('Bulk SR B').closest('.requirements-row'));

@@ -11,7 +11,7 @@
  * 触发时机：声明时刻——台账行标成"完成待验收"的那次提交，以及其后任何改动到该行声明源文件的提交。
  *
  * 规则：
- * 1. 一行首次写成"完成待验收"，必须带：
+ * 1. 一行首次写成"待验收"（"完成待验收"及任何含"待验收"的状态写法，空格、标点不算数），必须带：
  *      源{路径,路径}        这条结论覆盖哪些源文件或目录（仓库相对路径，逗号分隔）
  *      红证{名称: 说明}     至少一条：哪个检查在坏版本上报过红、怎么红的
  *    源里有 client/ 下的 ts/tsx/css（UI 行）的另带：
@@ -24,8 +24,12 @@
  * 源内容戳 = 源路径下全部暂存文件的 "blob id<TAB>路径" 排序后的 sha1 前 10 位。证据是对着哪一份
  * 代码做的，用内容绑定，不看文件时间（检出、换机器都不会让它假新鲜或假过期）。
  *
- * 它拦不住什么：实物图存在且新鲜，不等于有人认真看过；红证是自述。它把"忘了看"从默认变成
- * 必须绕过去的动作，并把每条声明与其份代码钉在一起，让汇报里的结论可以倒查。
+ * 它拦不住什么（如实）：
+ *   - 实物图存在且新鲜，不等于有人认真看过；红证是自述；它不检查图的内容（空白图、旧图改名都过得去）。
+ *   - 源{} 写得窄——漏掉真正改动的文件——它发现不了。
+ *   - 三个入口都能被操作机器的人跳过（--no-verify、改钩子）；跳过后留下的痕迹是台账行里的戳与源文件
+ *     对不上，任何时候跑 npm run verify:claims 都能查出来。
+ *   它把"忘了看"从默认变成必须绕过去的动作，并把每条声明与那份代码钉在一起，让汇报里的结论可以倒查。
  *
  * 用法：
  *   node scripts/check-delivery-claims.mjs                    # 检查（pre-commit 用，按暂存树）
@@ -59,6 +63,12 @@ const withStamp = (body) => {
   return m ? { items: m[1].trim(), stamp: m[2] } : { items: body.trim(), stamp: null };
 };
 
+/** 状态格里是不是"等你验收"的声明：看去掉空格和标点后是否含"待验收"——
+ *  "完成待验收""完成 待验收""已完成，待验收"都算，换个写法躲不过去 */
+export function isClaim(status) {
+  return status.replace(/[\s/／，,、;；:：.。()（）[\]【】\-—–]/g, '').includes('待验收');
+}
+
 /** 台账行 → { id, status, pending, source[], look[], review[], red[] }；编号取行首格 " /" 之前的 token */
 export function parseLedger(text) {
   const rows = new Map();
@@ -71,7 +81,7 @@ export function parseLedger(text) {
     rows.set(id, {
       id,
       status: cells[1] ?? '',
-      pending: (cells[1] ?? '').includes(PENDING),
+      pending: isClaim(cells[1] ?? ''),
       source: grab(TOKENS.source).flatMap(splitList),
       look: grab(TOKENS.look).map(withStamp),
       review: grab(TOKENS.review).map(withStamp),
@@ -205,6 +215,11 @@ function selfTest() {
     let r = run();
     expect('标完成不带凭证 → 拦，点名缺 源、红证、实物、评审', r.status === 1 && /缺 源/.test(r.text) && /红证/.test(r.text) && /实物/.test(r.text) && /评审/.test(r.text), r.text);
 
+    // 状态词换个写法（中间加空格）也是一次声明
+    stage(header + row('I90', '完成 待验收', '探针通过') + LEGACY);
+    r = run();
+    expect('状态写成"完成 待验收"（加空格）→ 同样拦', r.status === 1 && /I90：缺 源/.test(r.text), r.text);
+
     const s1 = stampOf(UI);
     write('tmp/evidence/a.png', 'png');
     write('docs/ui-review/reviews/x.md', '# 评审\n');
@@ -254,7 +269,7 @@ function selfTest() {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  console.log(failed ? '✗ SELF_TEST FAIL：交付声明闸' : '✓ SELF_TEST PASS：交付声明闸 10 例');
+  console.log(failed ? '✗ SELF_TEST FAIL：交付声明闸' : '✓ SELF_TEST PASS：交付声明闸 11 例');
   process.exit(failed ? 1 : 0);
 }
 

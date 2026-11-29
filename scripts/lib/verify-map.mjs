@@ -250,7 +250,7 @@ export const TOOLING_SELFTESTS = {
   'scripts/check-conditional-assert.mjs': [selftest('scripts/check-conditional-assert.mjs')],
   'scripts/check-collection.mjs': [selftest('scripts/check-collection.mjs')],
   // 2026-11-29（I56 里程碑标签事故的元根因处置）：交付声明闸——台账行标"完成待验收"必须绑
-  // 会失败的证据（源/红证/实物/评审 × 源内容戳）。自测 10 例（临时仓库，含事故回放）。
+  // 会失败的证据（源/红证/实物/评审 × 源内容戳）。自测 11 例（临时仓库，含事故回放与状态词变体）。
   'scripts/check-delivery-claims.mjs': [selftest('scripts/check-delivery-claims.mjs')],
   'scripts/check-skip-budget.mjs': [selftest('scripts/check-skip-budget.mjs')],
   // 2026-11-24（I30）：浏览器字号 16px / 20px 两档的控件盒实测（需要开发栈）。自证 = 干净 0 条 +

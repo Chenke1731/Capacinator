@@ -126,6 +126,23 @@ test.describe('Iterations timeline', () => {
       await integration.getByRole('button', { name: 'Undo' }).click();
       await expect(integration).toContainText('Unscheduled');
 
+      // Columns line up across row types. Each row used to size its own columns, so
+      // the close node (no "Not applicable" button) pushed its date and its primary
+      // action sideways compared with the other rows.
+      const spread = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
+      const dateLefts = await drawer.locator('.itd-ms-date').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
+      expect(dateLefts.length, 'every node row shows a date cell').toBeGreaterThanOrEqual(6);
+      expect(spread(dateLefts), 'date column edge across rows').toBeLessThanOrEqual(1);
+      const confirmLefts = await drawer.getByRole('button', { name: 'Mark done' }).evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
+      expect(confirmLefts.length, 'rows with and without the secondary action both have the primary one').toBeGreaterThanOrEqual(2);
+      expect(spread(confirmLefts), 'primary action edge across rows').toBeLessThanOrEqual(1);
+
+      // Every diamond shape drawn on the timeline has exactly one name in the legend:
+      // a scheduled node that is not due yet is "Upcoming", never "N/A / unscheduled".
+      const legend = authenticatedPage.locator('.itl-legend');
+      await expect(legend.filter({ hasText: 'Upcoming' })).toHaveCount(1);
+      await expect(legend.filter({ hasText: /unscheduled/i })).toHaveCount(0);
+
       // The timeline status contract, stated as intent and not as the absence
       // of one bug: a status has two carriers. The diamond carries it as a
       // fill; the text label carries it as text colour and nothing else. Every

@@ -20,6 +20,8 @@ const FIXED_NODES = [
   { type: 'close', labelKey: 'iterations:nodes.close' },
 ] as const;
 const NOT_APPLICABLE_NODES = new Set(['deliverable_review', 'code', 'integration', 'test_handoff']);
+/** 节点行与表头行共用同一组列宽（整串写在一起，构建时才扫得到） */
+const MILESTONE_GRID = 'grid grid-cols-[minmax(5rem,1fr)_8rem_7.5rem_4.5rem_2rem] items-center gap-2';
 
 export interface IterationMilestoneDraft {
   id?: string | null;
@@ -435,12 +437,20 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
               </Button>
             </div>
             <div className="space-y-2">
+              {/* 每一列都有看得见的名字：只靠"不指定"这种空值文案，读不出那一列是负责人 */}
+              <div className={`${MILESTONE_GRID} text-xs text-[var(--text-tertiary)]`} aria-hidden="true">
+                <span>{t('iterations:form.colNode')}</span>
+                <span>{t('iterations:form.milestoneDate')}</span>
+                <span>{t('iterations:form.owner')}</span>
+                <span>{t('iterations:form.notApplicable')}</span>
+                <span />
+              </div>
               {values.milestones.map((m, index) => {
                 const fixed = Boolean(m.node_type);
                 const canNa = !fixed || NOT_APPLICABLE_NODES.has(m.node_type ?? '');
                 return (
                   <div key={m.id ?? `${m.node_type ?? 'custom'}-${index}`} className="space-y-1">
-                    <div className="grid grid-cols-[minmax(5rem,1fr)_8rem_7.5rem_4.5rem_2rem] items-center gap-2">
+                    <div className={MILESTONE_GRID}>
                       {fixed ? (
                         <span className="text-sm font-medium text-[var(--text-primary)]">{m.label || t(`iterations:nodes.${m.node_type}`)}</span>
                       ) : (
@@ -492,6 +502,9 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
                         </Button>
                       )}
                     </div>
+                    {/* 派生日期的原因贴在它自己那一行下面：集中写在别处的一行小字，看不出说的是哪一行 */}
+                    {m.node_type === 'start' && <p className="text-xs text-[var(--text-tertiary)]">{t('iterations:form.startFollows')}</p>}
+                    {m.node_type === 'close' && <p className="text-xs text-[var(--text-tertiary)]">{t('iterations:form.closeLocked')}</p>}
                     {(errors[`milestones[${index}].label`] || errors[`milestones[${index}].date`]) && (
                       <p className="text-xs text-[var(--status-danger-text)]">
                         {errors[`milestones[${index}].label`] ?? errors[`milestones[${index}].date`]}
@@ -501,9 +514,6 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
                 );
               })}
             </div>
-            <p className="text-xs text-[var(--text-secondary)]">
-              {t('iterations:form.startFollows')} · {t('iterations:form.closeLocked')}
-            </p>
           </div>
 
           {serverError && <p className="text-sm text-[var(--status-danger-text)]" role="alert">{serverError}</p>}

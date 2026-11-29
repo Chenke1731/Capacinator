@@ -146,9 +146,9 @@ describe('Iterations 页（重排后）', () => {
     await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());
     fireEvent.click(screen.getByTestId('itl-bar-it-cur'));
     const drawer = await screen.findByTestId('itd-drawer');
-    // 有确认人：三段；没有确认人：两段，不能是 "Done · · 11-29 10:10"
-    expect(within(drawer).getByTestId('itd-ms-ms-a')).toHaveTextContent('Done · 陈主管 · 11-29 10:10');
-    expect(within(drawer).getByTestId('itd-ms-ms-b')).toHaveTextContent('Done · 11-29 10:10');
+    // 有确认人：第二行"确认人 · 时间"；没有确认人：第二行只有时间，不能是 "Done · · 11-29 10:10"
+    expect(within(drawer).getByTestId('itd-ms-ms-a')).toHaveTextContent(/Done\s*陈主管 · 11-29 10:10/);
+    expect(within(drawer).getByTestId('itd-ms-ms-b')).toHaveTextContent(/Done\s*11-29 10:10/);
     expect(within(drawer).getByTestId('itd-ms-ms-b').textContent).not.toContain('· ·');
   });
 

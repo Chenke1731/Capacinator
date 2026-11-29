@@ -179,7 +179,7 @@ export function IterationTimeline({
   const placements = useMemo(() => {
     if (!laneWidth) return new Map<string, LabelPlacement>();
     const boxes: LabelBox[] = [];
-    for (const lane of lanes) {
+    for (const [laneIndex, lane] of lanes.entries()) {
       for (const it of lane.rows.flat()) {
         const phase = phaseOf(it.start_date, it.end_date, today);
         const visible = phase === 'current' || hoveredId === it.id || openIterationId === it.id;
@@ -189,7 +189,9 @@ export function IterationTimeline({
           if (!m.date || m.date < range.start || m.date > range.end) continue;
           const at = (dayNumber(m.date) - dayNumber(it.start_date) + 0.5) / daysBetween(it.start_date, it.end_date);
           const x = ((geo.left + at * geo.width) / 100) * laneWidth;
-          boxes.push({ key: `${it.id}-${m.id}`, owner: it.id, x, width: estimateTextWidth(m.label, 0.75 * rootRem), hovered: hoveredId === it.id });
+          // 有风险的节点先留名字；已完成的其次；没风险的在挤的时候让位
+          const priority = m.risk === 'overdue' ? 0 : m.risk === 'due_soon' ? 1 : m.status === 'done' ? 2 : 3;
+          boxes.push({ key: `${it.id}-${m.id}`, owner: it.id, x, width: estimateTextWidth(m.label, 0.75 * rootRem), hovered: hoveredId === it.id, lane: laneIndex, priority });
         }
       }
     }
@@ -287,10 +289,11 @@ export function IterationTimeline({
         )}
         <span className="itl-legend itl-legend--over">{msIcon}{t('iterations:timeline.legendOver')}</span>
         <span className="itl-legend itl-legend--shared"><Users size={13} aria-hidden="true" />{t('iterations:timeline.legendShared')}</span>
-        <span className="itl-legend"><span className="itl-legend-diamond" aria-hidden="true" />{t('iterations:timeline.legendMilestone')}</span>
+        {/* 每种会画出来的菱形在图例里各有一个名字：空心实线 = 未到，虚线 = 不适用；未排期的节点没有日期，时间线上不画 */}
         <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--done" aria-hidden="true" />{t('iterations:timeline.legendDone')}</span>
         <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--overdue" aria-hidden="true" />{t('iterations:timeline.legendOverdue')}</span>
         <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--due" aria-hidden="true" />{t('iterations:timeline.legendDue')}</span>
+        <span className="itl-legend"><span className="itl-legend-diamond" aria-hidden="true" />{t('iterations:timeline.legendUpcoming')}</span>
         <span className="itl-legend"><span className="itl-legend-diamond itl-legend-diamond--na" aria-hidden="true" />{t('iterations:timeline.legendNa')}</span>
         <span className="itl-legend"><span className="itl-legend-line" aria-hidden="true" />{todayInRange ? t('iterations:timeline.today', { date: today.slice(5) }) : t('iterations:timeline.todayOutside')}</span>
       </div>

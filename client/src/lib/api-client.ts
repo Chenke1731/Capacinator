@@ -368,6 +368,8 @@ export interface IterationReadiness {
   backlog: number;
   delivered: number;
   other: number;
+  /** 已启动/待排序/已交付之外的状态逐个列出 */
+  other_states?: Array<{ state: string; count: number }>;
 }
 
 export interface IterationRow {

@@ -353,7 +353,7 @@
 .iterations-page .itl-legend-diamond--due{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
 .iterations-page .itl-legend-diamond--na{ border-style: dashed; }
 .iterations-page .itl-ms-labels{ display: none; position: absolute; height: 0; pointer-events: none; }
-.iterations-page .itl-ms-labels--on{ display: block; }
+.iterations-page .itl-ms-labels--on{ display: block; z-index: 3; }
 .iterations-page .itl-ms-label{
   display: block;
   position: absolute;
@@ -362,6 +362,8 @@
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--text-secondary);
+  /* 今天线从标签后面经过：标签层在线之上，字周用泳道底色描一圈，线不压字 */
+  text-shadow: 0.09rem 0 var(--bg-secondary), -0.09rem 0 var(--bg-secondary), 0 0.09rem var(--bg-secondary), 0 -0.09rem var(--bg-secondary);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -436,7 +438,8 @@
 .iterations-page .itd-retro{ margin: 0 0 0.375rem; font-size: 0.75rem; line-height: 1.25rem; color: var(--text-secondary); white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .iterations-page .itd-retro--open{ display: block; overflow: visible; }
 .iterations-page .itd-retro-toggle{ margin: 0 0.375rem 0.375rem 0; }
-.iterations-page .itd-ms-row{ display: grid; grid-template-columns: auto minmax(5rem, 1fr) 3.6rem minmax(6.5rem, auto) auto; align-items: center; gap: 0.45rem; min-height: 1.9rem; padding: 0.1rem 0; border-bottom: 1px solid var(--border-color); font-size: 0.75rem; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
+/* 只有状态列伸缩：名称、日期定宽，操作列的下限取中英文两组按钮里较宽的一组（行里少一个按钮也不会把别的列挤歪） */
+.iterations-page .itd-ms-row{ display: grid; grid-template-columns: auto 4.8rem 2.6rem minmax(0, 1fr) 7.4rem; align-items: center; gap: 0.4rem; min-height: 1.9rem; padding: 0.1rem 0; border-bottom: 1px solid var(--border-color); font-size: 0.75rem; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
 .iterations-page .itd-ms-row:last-child{ border-bottom: 0; }
 .iterations-page .itd-ms-dot{ width: 0.5rem; height: 0.5rem; transform: rotate(45deg); border: 1px solid var(--text-tertiary); background: var(--bg-primary); }
 .iterations-page .itd-ms-dot--done{ background: var(--status-success-text); border-color: var(--status-success-text); }
@@ -445,14 +448,16 @@
 .iterations-page .itd-ms-dot--na{ border-style: dashed; }
 .iterations-page .itd-ms-name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 600; }
 .iterations-page .itd-ms-date{ color: var(--text-secondary); white-space: nowrap; }
-.iterations-page .itd-ms-status{ min-width: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 状态文字放不下时换行，不截断（英文的"Overdue by 14 days"比中文宽） */
+.iterations-page .itd-ms-status{ min-width: 0; text-align: right; overflow-wrap: anywhere; }
 .iterations-page .itd-ms-status small{ display: block; color: var(--text-tertiary); font-size: 0.625rem; line-height: 1rem; }
 .iterations-page .itd-ms-row--done .itd-ms-status{ color: var(--status-success-text); }
 .iterations-page .itd-ms-row--overdue .itd-ms-status{ color: var(--status-danger-text); font-weight: 600; }
 .iterations-page .itd-ms-row--due_soon .itd-ms-status{ color: var(--status-warning-text); font-weight: 600; }
 .iterations-page .itd-ms-row--na .itd-ms-status,
 .iterations-page .itd-ms-row--unscheduled .itd-ms-status{ color: var(--text-tertiary); }
-.iterations-page .itd-ms-actions{ display: flex; align-items: center; gap: 0.25rem; justify-content: flex-end; }
+/* 操作从左边起排：只有"确认完成"的行，按钮和别行的"确认完成"在同一条线上，不滑到最右 */
+.iterations-page .itd-ms-actions{ display: flex; align-items: center; gap: 0.25rem; justify-content: flex-start; }
 .iterations-page .itd-ms-actions button{ height: 1.5rem; min-height: 0; padding: 0 0.4rem; font-size: 0.6875rem; }
 .iterations-page .itd-ms-custom-head{ margin-top: 0.45rem; padding-top: 0.35rem; border-top: 1px dashed var(--border-color); color: var(--text-tertiary); font-size: 0.6875rem; }
 .iterations-page .itd-risk-banner{ display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; margin: 0 0 0.5rem; padding: 0.4rem 0.55rem; border: 1px solid var(--status-danger-border); border-radius: 0.375rem; background: var(--status-danger-soft); color: var(--status-danger-text); font-size: 0.75rem; font-weight: 600; }

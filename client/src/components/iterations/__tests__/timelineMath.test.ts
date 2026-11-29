@@ -152,6 +152,25 @@ describe('timelineMath：名称避让', () => {
     expect(placements.get('b')).toEqual({ row: 0, hidden: false });
   });
 
+  test('不同泳道上下错开：横向重叠不算撞，两边的名字都留', () => {
+    // 不同项目的迭代各占一条泳道，同一个 x 上的两个名字在屏幕上相隔一行，谁也不挡谁
+    const placements = placeLabels([label('a', 'it-a', 100, 60), { ...label('b', 'it-b', 100, 30), lane: 1 }], 10);
+    expect(placements.get('a')).toEqual({ row: 0, hidden: false });
+    expect(placements.get('b')).toEqual({ row: 0, hidden: false });
+  });
+
+  test('撞上时有风险的节点先留名字，没风险的让位', () => {
+    const placements = placeLabels([
+      { ...label('done', 'it-a', 100, 60), priority: 2 },
+      { ...label('over', 'it-a', 118, 30), priority: 0 },
+      { ...label('soon', 'it-a', 118, 30), priority: 1 },
+    ], 10);
+    expect(placements.get('over')).toEqual({ row: 0, hidden: false });
+    // 同一条上的第二个风险节点换到第二行，已完成的不抢位置
+    expect(placements.get('soon')).toEqual({ row: 1, hidden: false });
+    expect(placements.get('done')).toEqual({ row: 0, hidden: true });
+  });
+
   test('宽度估算：中文一字一 em，数字字母窄一些', () => {
     expect(estimateTextWidth('提测', 15)).toBe(30);
     expect(estimateTextWidth('11-20', 15)).toBeGreaterThan(30);

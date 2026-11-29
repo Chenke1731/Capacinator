@@ -179,34 +179,42 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
   };
   const hasRisk = riskSummary.overdue > 0 || riskSummary.due_soon > 0;
   const canMarkNotApplicable = (m: IterationMilestone) => !m.node_type || NOT_APPLICABLE_NODES.has(m.node_type);
+  // 第一行只放状态词，第二行放补充信息：一行里挤"状态 · 确认人 · 时间"会超出状态列被截断
   const milestoneStatusText = (m: IterationMilestone) => {
     if (m.not_applicable) return t('iterations:drawer.msNa');
-    if (m.status === 'done') {
-      const when = m.completed_at ? new Date(m.completed_at) : null;
-      const time = when && !Number.isNaN(when.getTime())
-        ? `${String(when.getMonth() + 1).padStart(2, '0')}-${String(when.getDate()).padStart(2, '0')} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`
-        : '';
-      // Without a recorded confirmer the line must not show a dangling "· ·"
-      // (no business route identifies the acting user yet, so this is the common case).
-      const who = m.completed_by_name?.trim();
-      return who
-        ? t('iterations:drawer.msDone', { who, time })
-        : t('iterations:drawer.msDoneNoName', { time });
-    }
+    if (m.status === 'done') return t('iterations:drawer.msDone');
     if (m.status === 'unscheduled') return t('iterations:drawer.msUnscheduled');
     if (m.risk === 'overdue') return t('iterations:drawer.msOverdue', { count: Math.abs(m.risk_days ?? 0) });
     if (m.risk === 'due_soon') return m.risk_days === 0 ? t('iterations:drawer.msDueToday') : t('iterations:drawer.msDueIn', { count: m.risk_days ?? 0 });
     return t('iterations:drawer.msUpcoming');
   };
+  const milestoneMeta = (m: IterationMilestone) => {
+    if (m.status === 'done' && !m.not_applicable) {
+      const when = m.completed_at ? new Date(m.completed_at) : null;
+      const time = when && !Number.isNaN(when.getTime())
+        ? `${String(when.getMonth() + 1).padStart(2, '0')}-${String(when.getDate()).padStart(2, '0')} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`
+        : '';
+      // 已完成的行写"谁确认 · 什么时候"；没有记录确认人时只写时间，不留空的分隔点
+      // （业务路由目前不识别操作人，所以只写时间是常态）。
+      const who = m.completed_by_name?.trim();
+      return who && time ? t('iterations:drawer.msDoneMeta', { who, time }) : (who ?? time);
+    }
+    return ownerText(m);
+  };
   const milestoneClass = (m: IterationMilestone) => `itd-ms-row--${m.not_applicable ? 'na' : m.status === 'done' ? 'done' : m.risk}`;
   const ownerText = (m: IterationMilestone) => m.owner_name ?? (m.owner_id ? t('iterations:drawer.ownerUnassigned') : t('iterations:drawer.noOwner'));
+  // 风险数量连同节点名写在上方横幅里；这里只列不算风险的几类，同一个数不出现两次、同一个状态一种叫法
   const msSummary = [
-    riskSummary.overdue ? t('iterations:drawer.msSummaryOverdue', { count: riskSummary.overdue }) : '',
-    riskSummary.due_soon ? t('iterations:drawer.msSummaryDue', { count: riskSummary.due_soon }) : '',
     riskSummary.completed ? t('iterations:drawer.msSummaryDone', { count: riskSummary.completed }) : '',
     riskSummary.not_applicable ? t('iterations:drawer.msSummaryNa', { count: riskSummary.not_applicable }) : '',
     riskSummary.unscheduled ? t('iterations:drawer.msSummaryUnscheduled', { count: riskSummary.unscheduled }) : '',
   ].filter(Boolean).join(' · ');
+  // 横幅说出是哪几个节点：只给数量时，使用者得自己到下面找红字行
+  const RISK_NAMES_SHOWN = 4;
+  const riskNames = (risk: 'overdue' | 'due_soon') => {
+    const labels = allMilestones.filter((m) => m.risk === risk).map((m) => m.label);
+    return labels.length > RISK_NAMES_SHOWN ? `${labels.slice(0, RISK_NAMES_SHOWN).join('、')}…` : labels.join('、');
+  };
 
   const milestoneRow = (m: IterationMilestone) => {
     const pending = statusMutation.isPending && statusMutation.variables?.milestoneId === m.id;
@@ -214,11 +222,11 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
     return (
       <div key={m.id} className={`itd-ms-row ${milestoneClass(m)}`} data-testid={`itd-ms-${m.id}`} data-status={m.not_applicable ? 'na' : m.status}>
         <span className={`itd-ms-dot itd-ms-dot--${m.not_applicable ? 'na' : m.status === 'done' ? 'done' : m.risk}`} aria-hidden="true" />
-        <span className="itd-ms-name">{m.label}</span>
+        <span className="itd-ms-name" title={m.label}>{m.label}</span>
         <span className="itd-ms-date">{m.not_applicable ? '—' : m.date?.slice(5) ?? t('iterations:drawer.msUnscheduled')}</span>
         <span className="itd-ms-status">
           {milestoneStatusText(m)}
-          <small>{ownerText(m)}</small>
+          <small>{milestoneMeta(m)}</small>
         </span>
         <span className="itd-ms-actions">
           {m.status === 'done' ? (
@@ -327,20 +335,23 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
           {hasRisk && (
             <div className={`itd-risk-banner ${riskSummary.overdue > 0 ? 'is-overdue' : 'is-due'}`} role="status" data-testid="itd-risk-banner">
               <TriangleAlert size={14} aria-hidden="true" />
-              {riskSummary.overdue > 0 && <span>{t('iterations:drawer.riskOverdue', { count: riskSummary.overdue })}</span>}
+              {riskSummary.overdue > 0 && <span>{t('iterations:drawer.riskOverdue', { count: riskSummary.overdue, names: riskNames('overdue') })}</span>}
               {riskSummary.overdue > 0 && riskSummary.due_soon > 0 && <span className="itd-risk-sep">·</span>}
-              {riskSummary.due_soon > 0 && <span>{t('iterations:drawer.riskDue', { count: riskSummary.due_soon })}</span>}
+              {riskSummary.due_soon > 0 && <span>{t('iterations:drawer.riskDue', { count: riskSummary.due_soon, names: riskNames('due_soon') })}</span>}
             </div>
           )}
 
           <section className="itd-block">
             <div className="itd-block-head">
               <span>{t('iterations:drawer.milestonesTitle')}</span>
-              <small>{msSummary}</small>
+              {msSummary && <small>{msSummary}</small>}
             </div>
             <div className="itd-ready" data-testid="itd-ready">
               {t('iterations:drawer.readiness', { total: readiness.total, started: readiness.in_iteration, backlog: readiness.backlog, delivered: readiness.delivered })}
-              {readiness.other > 0 ? t('iterations:drawer.readinessOther', { count: readiness.other }) : ''}
+              {/* "其他"是系统里的兜底分类：写出这三类之外每一条需求的实际状态 */}
+              {readiness.other_states?.length
+                ? readiness.other_states.map((s) => t('iterations:drawer.readinessState', { state: t(`projects:lifecycle.state.${s.state}`, { defaultValue: s.state }), count: s.count })).join('')
+                : readiness.other > 0 ? t('iterations:drawer.readinessOther', { count: readiness.other }) : ''}
             </div>
             {fixedMilestones.map((m) => milestoneRow(m))}
             {customMilestones.length > 0 && (

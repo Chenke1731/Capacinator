@@ -60,6 +60,10 @@ describe('迭代六节点检查清单规则', () => {
     ]);
     expect(readinessFor([
       { state: 'in_iteration', count: 4 }, { state: 'backlog', count: 1 }, { state: 'delivered', count: 1 },
-    ])).toEqual({ total: 6, in_iteration: 4, backlog: 1, delivered: 1, other: 0 });
+    ])).toEqual({ total: 6, in_iteration: 4, backlog: 1, delivered: 1, other: 0, other_states: [] });
+    // 三类之外的状态逐个列出（数量多的在前），不并成"其他"
+    expect(readinessFor([
+      { state: 'designing', count: 1 }, { state: 'in_iteration', count: 1 }, { state: 'backlog', count: 1 }, { state: 'pending_rat', count: 2 },
+    ])).toEqual({ total: 5, in_iteration: 1, backlog: 1, delivered: 0, other: 3, other_states: [{ state: 'pending_rat', count: 2 }, { state: 'designing', count: 1 }] });
   });
 });

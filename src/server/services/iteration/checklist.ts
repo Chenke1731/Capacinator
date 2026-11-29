@@ -159,17 +159,25 @@ export function sortChecklist(rows: ChecklistRow[]): ChecklistRow[] {
   });
 }
 
+const READINESS_NAMED_STATES = ['in_iteration', 'backlog', 'delivered'];
+
+/** 需求准备度：三类有名字的状态各给一个数，其余状态逐个列出——"其他"是系统里的兜底分类，使用者不这么说话 */
 export function readinessFor(states: Array<{ state: string | null; count: number }>) {
   const pick = (state: string) => states.find((s) => s.state === state)?.count ?? 0;
   const inIteration = pick('in_iteration');
   const backlog = pick('backlog');
   const delivered = pick('delivered');
   const total = states.reduce((n, s) => n + Number(s.count ?? 0), 0);
+  const otherStates = states
+    .filter((s) => s.state && !READINESS_NAMED_STATES.includes(s.state) && Number(s.count) > 0)
+    .sort((a, b) => Number(b.count) - Number(a.count) || a.state!.localeCompare(b.state!))
+    .map((s) => ({ state: s.state as string, count: Number(s.count) }));
   return {
     total,
     in_iteration: inIteration,
     backlog,
     delivered,
     other: Math.max(0, total - inIteration - backlog - delivered),
+    other_states: otherStates,
   };
 }

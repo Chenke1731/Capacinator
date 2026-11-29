@@ -255,7 +255,7 @@ describe('IterationsController 写路径（真 sqlite）', () => {
     expect(ms.find((m: any) => m.node_type === 'close')).toMatchObject({ date: '2026-11-30' });
     expect(ms.find((m: any) => m.node_type === 'integration')).toMatchObject({ date: null, status: 'unscheduled' });
     expect(res.body.data.risk_summary).toMatchObject({ unscheduled: 4 });
-    expect(res.body.data.readiness).toEqual({ total: 0, in_iteration: 0, backlog: 0, delivered: 0, other: 0 });
+    expect(res.body.data.readiness).toEqual({ total: 0, in_iteration: 0, backlog: 0, delivered: 0, other: 0, other_states: [] });
   });
 
   test('状态：确认/撤销/不适用；开工不能标不适用；不存在的节点 404', async () => {

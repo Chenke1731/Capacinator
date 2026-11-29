@@ -216,13 +216,17 @@ export function sharedPeople(entries: ParallelEntry[] | undefined): { count: num
   };
 }
 
-/** 名称标签的横向布局：撞上时鼠标所在那一段优先，另一段的名称隐藏；同一段撞了才换第二行 */
+/** 名称标签的横向布局：撞上时鼠标所在那一段优先、有风险的节点优先，另一段的名称隐藏；同一段撞了才换第二行 */
 export interface LabelBox {
   key: string;
   owner: string;
   x: number;
   width: number;
   hovered: boolean;
+  /** 所在泳道：不同泳道上下错开，横向重叠不算撞 */
+  lane?: number;
+  /** 越小越先占位：有风险的节点先留名字，没风险的让位 */
+  priority?: number;
 }
 
 export interface LabelPlacement {
@@ -233,8 +237,10 @@ export interface LabelPlacement {
 export function placeLabels(items: LabelBox[], gap: number): Map<string, LabelPlacement> {
   const out = new Map<string, LabelPlacement>();
   const hit = (a: LabelBox, b: LabelBox) =>
-    a.x - a.width / 2 < b.x + b.width / 2 + gap && b.x - b.width / 2 < a.x + a.width / 2 + gap;
-  const sorted = [...items].sort((a, b) => Number(b.hovered) - Number(a.hovered) || a.x - b.x);
+    (a.lane ?? 0) === (b.lane ?? 0)
+    && a.x - a.width / 2 < b.x + b.width / 2 + gap && b.x - b.width / 2 < a.x + a.width / 2 + gap;
+  const sorted = [...items].sort((a, b) =>
+    Number(b.hovered) - Number(a.hovered) || (a.priority ?? 0) - (b.priority ?? 0) || a.x - b.x);
   const rows: LabelBox[][] = [[], []];
   for (const it of sorted) {
     const first = rows[0].find((o) => hit(it, o));

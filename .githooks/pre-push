@@ -1,5 +1,14 @@
 #!/bin/sh
 . "$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.githooks/_node.sh"
+
+# 交付声明闸的第二站（2026-11-29）：提交钩子可以用 --no-verify 绕过，推送不能再绕——
+# 待验收的完成声明与其源内容戳对不上，就不许离开本机。与下面的 SKIP_LAYOUT_AUDIT 无关，总是执行。
+echo "── Delivery claims (pre-push) ──"
+node scripts/check-delivery-claims.mjs
+if [ $? -ne 0 ]; then
+  echo "✗ Delivery claims — push blocked"
+  exit 1
+fi
 # Layout audit pre-push（2026-11-14，触发盲区收口）：
 # UI 改动离开本机前跑一次 advisory 布局体检——此前唯一自动触发在 push 之后
 # （CI），缺陷产生窗口（本地开发）零覆盖。

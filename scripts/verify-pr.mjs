@@ -56,6 +56,8 @@ const steps = [
   ['Bundle budget', 'node', ['scripts/check-bundle-size.mjs']],
   ['Jest (client + server-unit + server-integration)', 'npx', ['jest', '--config', 'jest.config.cjs', '--selectProjects', 'client', 'server-unit', 'server-integration']],
   ['E2E collection ledger', 'node', ['scripts/check-collection.mjs']],
+  // 交付声明闸（2026-11-29）：提交钩子可用 --no-verify 绕过，批次档再查一次
+  ['Delivery claims', 'node', ['scripts/check-delivery-claims.mjs']],
   ['Redline annotations', 'node', ['scripts/check-redline-annotations.mjs']],
 ];
 

@@ -69,6 +69,8 @@ const T2_STEPS = [
   ['typecheck', 'Typecheck (spec budget)', 'node', ['scripts/spec-typecheck-budget.mjs']],
   ['jest', 'Jest (all projects)', 'npx', ['jest', '--config', 'jest.config.cjs']],
   ['collection', 'E2E collection ledger', 'node', ['scripts/check-collection.mjs']],
+  // 交付声明闸（2026-11-29）：里程碑档核对每条待验收声明与其源内容戳
+  ['claims', 'Delivery claims', 'node', ['scripts/check-delivery-claims.mjs']],
   ['redline', 'Redline annotations', 'node', ['scripts/check-redline-annotations.mjs']],
   ['colors', 'Color inventory (verify:colors)', 'npm', ['run', 'verify:colors']],
   ['states', 'States matrix (all profiles)', 'node', ['scripts/verify-states-many.mjs', '--profiles', Object.keys(profiles).join(','), '--parallel', '3']],

@@ -345,14 +345,6 @@
 .iterations-page .itl-ms--due{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
 .iterations-page .itl-ms--na{ background: var(--bg-primary); border-color: var(--text-tertiary); border-style: dashed; }
 .iterations-page .itl-ms--upcoming{ background: var(--bg-primary); border-color: var(--text-tertiary); }
-.iterations-page .itl-ms-label.itl-ms--completed,
-.iterations-page .itl-ms-label.itl-ms--overdue,
-.iterations-page .itl-ms-label.itl-ms--due,
-.iterations-page .itl-ms-label.itl-ms--na,
-.iterations-page .itl-ms-label.itl-ms--upcoming{ background: transparent; border-color: transparent; box-shadow: none; }
-.iterations-page .itl-ms-label.itl-ms--completed{ color: var(--status-success-text); }
-.iterations-page .itl-ms-label.itl-ms--overdue{ color: var(--status-danger-text); }
-.iterations-page .itl-ms-label.itl-ms--due{ color: var(--status-warning-text); }
 .iterations-page .itl-flag--milestone{ font-weight: 600; font-variant-numeric: tabular-nums; }
 .iterations-page .itl-flag--milestone-overdue{ color: var(--status-danger-text); }
 .iterations-page .itl-flag--milestone-due{ color: var(--status-warning-text); }
@@ -375,6 +367,10 @@
 }
 .iterations-page .itl-ms-label--r2{ top: calc(100% + 1.25rem); }
 .iterations-page .itl-ms-label--hide{ display: none; }
+/* 复合选择器：状态色必须压过上面基础规则里的 color（同优先级时写在前面会被静默盖掉） */
+.iterations-page .itl-ms-label.itl-ms-label--completed{ color: var(--status-success-text); }
+.iterations-page .itl-ms-label.itl-ms-label--overdue{ color: var(--status-danger-text); }
+.iterations-page .itl-ms-label.itl-ms-label--due{ color: var(--status-warning-text); }
 
 .iterations-page .itl-empty{ flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 2rem; text-align: center; }
 .iterations-page .itl-empty-title{ font-weight: 600; }

@@ -381,6 +381,13 @@ export function IterationTimeline({
                         if (m.risk === 'due_soon') return 'itl-ms--due';
                         return 'itl-ms--upcoming';
                       };
+                      const labelClass = (m: IterationMilestone) => {
+                        if (m.not_applicable) return 'itl-ms-label--na';
+                        if (m.status === 'done') return 'itl-ms-label--completed';
+                        if (m.risk === 'overdue') return 'itl-ms-label--overdue';
+                        if (m.risk === 'due_soon') return 'itl-ms-label--due';
+                        return 'itl-ms-label--upcoming';
+                      };
                       const milestoneTitle = (m: IterationMilestone) => {
                         const state = m.not_applicable
                           ? t('iterations:timeline.na')
@@ -450,7 +457,7 @@ export function IterationTimeline({
                               return (
                                 <span
                                   key={m.id}
-                                className={`itl-ms-label ${milestoneClass(m)} ${rowClass} ${hidden ? 'itl-ms-label--hide' : ''}`}
+                                className={`itl-ms-label ${labelClass(m)} ${rowClass} ${hidden ? 'itl-ms-label--hide' : ''}`}
                                 style={{ left: `${milestoneAt(m.date)}%` }}
                                 title={milestoneTitle(m)}
                                 >

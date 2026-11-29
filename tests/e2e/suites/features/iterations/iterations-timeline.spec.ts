@@ -126,11 +126,24 @@ test.describe('Iterations timeline', () => {
       await integration.getByRole('button', { name: 'Undo' }).click();
       await expect(integration).toContainText('Unscheduled');
 
-      // A milestone label is text, not a filled status block: the overdue
-      // label must stay transparent (the status color belongs to the diamond).
-      const overdueLabel = authenticatedPage.locator('.itl-ms-label.itl-ms--overdue').first();
-      await expect(overdueLabel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      // The timeline status contract, stated as intent and not as the absence
+      // of one bug: a status has two carriers. The diamond carries it as a
+      // fill; the text label carries it as text colour and nothing else. Every
+      // label on the page is checked — the first version of this assertion
+      // looked at one label's background only and stayed green while the
+      // status colour was being overridden on all of them.
+      const labels = authenticatedPage.locator('.itl-ms-label');
+      const labelCount = await labels.count();
+      expect(labelCount, 'the timeline draws milestone labels').toBeGreaterThan(0);
+      for (let i = 0; i < labelCount; i += 1) {
+        await expect(labels.nth(i)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(labels.nth(i)).not.toHaveClass(/(^|\s)itl-ms--/);
+      }
+      const overdueLabel = authenticatedPage.locator('.itl-ms-label.itl-ms-label--overdue').first();
       await expect(overdueLabel).not.toBeEmpty();
+      const overdueDiamond = authenticatedPage.locator('.itl-ms.itl-ms--overdue').first();
+      await expect(overdueDiamond).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(overdueLabel).toHaveCSS('color', await overdueDiamond.evaluate((el) => getComputedStyle(el).backgroundColor));
     } finally {
       if (projectId) await apiContext.delete(`/api/projects/${projectId}`).catch(() => {});
       if (iterationId) await apiContext.delete(`/api/iterations/${iterationId}`).catch(() => {});

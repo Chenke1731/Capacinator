@@ -446,6 +446,8 @@
 .iterations-page .itd-ms-dot--overdue{ background: var(--status-danger-text); border-color: var(--status-danger-text); }
 .iterations-page .itd-ms-dot--due_soon{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
 .iterations-page .itd-ms-dot--na{ border-style: dashed; }
+/* 没有日期的节点不画菱形：菱形在图例里是"时间线上有位置的节点"，未排期用空心圆点区分 */
+.iterations-page .itd-ms-dot--unscheduled{ border-radius: 50%; transform: none; }
 .iterations-page .itd-ms-name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 600; }
 .iterations-page .itd-ms-date{ color: var(--text-secondary); white-space: nowrap; }
 /* 状态文字放不下时换行，不截断（英文的"Overdue by 14 days"比中文宽） */

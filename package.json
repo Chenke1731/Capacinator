@@ -110,6 +110,7 @@
     "verify:backend-gates:selftest": "node scripts/check-backend-gates.mjs --self-test",
     "verify:scenario-slice": "node scripts/check-scenario-slice-reads.mjs",
     "verify:ledger": "node scripts/check-ledger.mjs",
+    "verify:claims": "node scripts/check-delivery-claims.mjs",
     "verify:doctor": "node scripts/verify-doctor.mjs",
     "verify:pr": "node scripts/verify-pr.mjs",
     "verify:t0": "node scripts/verify-tier.mjs --tier t0",

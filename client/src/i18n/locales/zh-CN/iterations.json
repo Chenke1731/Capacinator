@@ -167,7 +167,7 @@
     "msSummaryUnscheduled": "{{count}} 个未排期",
     "readiness": "本迭代 {{total}} 条需求：{{started}} 条已启动，{{backlog}} 条待排序，{{delivered}} 条已交付",
     "readinessOther": "，{{count}} 条其他",
-    "readinessState": "，{{state}} {{count}} 条",
+    "readinessState": "，{{count}} 条{{state}}",
     "msNa": "不适用",
     "msDone": "已完成",
     "msDoneMeta": "{{who}} · {{time}}",

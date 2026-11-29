@@ -302,4 +302,15 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
+# 交付声明闸(2026-11-29，I56 里程碑文字标签事故的元根因处置)：台账行标"完成待验收"必须绑
+# 会失败的证据——源/红证/(UI 行)实物/评审 + 源内容戳；标完成后声明的源文件一改，实物即过期。
+# 机制切片: 声明 × 证据绑定(此前零防线)；触发时机: 声明时刻(提交)。
+# 写凭证: node scripts/check-delivery-claims.mjs --stamp <源路径,源路径>
+echo "── Delivery claims (源/红证/实物/评审 × 源内容戳) ──"
+node scripts/check-delivery-claims.mjs
+if [ $? -ne 0 ]; then
+  echo "✗ Delivery claims — commit blocked (完成声明要绑会失败的证据；取戳: node scripts/check-delivery-claims.mjs --stamp <路径,路径>)"
+  exit 1
+fi
+
 echo "✓ pre-commit passed"

@@ -125,6 +125,12 @@ test.describe('Iterations timeline', () => {
       await expect(integration).toContainText('Done');
       await integration.getByRole('button', { name: 'Undo' }).click();
       await expect(integration).toContainText('Unscheduled');
+
+      // A milestone label is text, not a filled status block: the overdue
+      // label must stay transparent (the status color belongs to the diamond).
+      const overdueLabel = authenticatedPage.locator('.itl-ms-label.itl-ms--overdue').first();
+      await expect(overdueLabel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(overdueLabel).not.toBeEmpty();
     } finally {
       if (projectId) await apiContext.delete(`/api/projects/${projectId}`).catch(() => {});
       if (iterationId) await apiContext.delete(`/api/iterations/${iterationId}`).catch(() => {});

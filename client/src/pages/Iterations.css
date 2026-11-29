@@ -345,6 +345,11 @@
 .iterations-page .itl-ms--due{ background: var(--status-warning-text); border-color: var(--status-warning-text); }
 .iterations-page .itl-ms--na{ background: var(--bg-primary); border-color: var(--text-tertiary); border-style: dashed; }
 .iterations-page .itl-ms--upcoming{ background: var(--bg-primary); border-color: var(--text-tertiary); }
+.iterations-page .itl-ms-label.itl-ms--completed,
+.iterations-page .itl-ms-label.itl-ms--overdue,
+.iterations-page .itl-ms-label.itl-ms--due,
+.iterations-page .itl-ms-label.itl-ms--na,
+.iterations-page .itl-ms-label.itl-ms--upcoming{ background: transparent; border-color: transparent; box-shadow: none; }
 .iterations-page .itl-ms-label.itl-ms--completed{ color: var(--status-success-text); }
 .iterations-page .itl-ms-label.itl-ms--overdue{ color: var(--status-danger-text); }
 .iterations-page .itl-ms-label.itl-ms--due{ color: var(--status-warning-text); }

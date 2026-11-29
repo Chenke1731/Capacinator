@@ -170,6 +170,7 @@
     "readinessOther": ", {{count}} other",
     "msNa": "Not applicable",
     "msDone": "Done · {{who}} · {{time}}",
+    "msDoneNoName": "Done · {{time}}",
     "msUnscheduled": "Unscheduled",
     "msOverdue": "Overdue by {{count}} days",
     "msDueToday": "Due today",

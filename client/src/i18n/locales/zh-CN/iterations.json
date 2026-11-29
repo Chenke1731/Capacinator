@@ -170,6 +170,7 @@
     "readinessOther": "，{{count}} 条其他",
     "msNa": "不适用",
     "msDone": "已完成 · {{who}} · {{time}}",
+    "msDoneNoName": "已完成 · {{time}}",
     "msUnscheduled": "未排期",
     "msOverdue": "已逾期 {{count}} 天",
     "msDueToday": "今天到期",

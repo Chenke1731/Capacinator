@@ -186,7 +186,12 @@ export function IterationDrawer({ iteration, today, items, parallel, onClose, on
       const time = when && !Number.isNaN(when.getTime())
         ? `${String(when.getMonth() + 1).padStart(2, '0')}-${String(when.getDate()).padStart(2, '0')} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`
         : '';
-      return t('iterations:drawer.msDone', { who: m.completed_by_name ?? '', time });
+      // Without a recorded confirmer the line must not show a dangling "· ·"
+      // (no business route identifies the acting user yet, so this is the common case).
+      const who = m.completed_by_name?.trim();
+      return who
+        ? t('iterations:drawer.msDone', { who, time })
+        : t('iterations:drawer.msDoneNoName', { time });
     }
     if (m.status === 'unscheduled') return t('iterations:drawer.msUnscheduled');
     if (m.risk === 'overdue') return t('iterations:drawer.msOverdue', { count: Math.abs(m.risk_days ?? 0) });

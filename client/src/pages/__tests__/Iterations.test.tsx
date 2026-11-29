@@ -131,6 +131,27 @@ describe('Iterations 页（重排后）', () => {
     expect(within(drawer).queryByTestId('itd-retro-record')).not.toBeInTheDocument();
   });
 
+  test('抽屉：已完成的节点没有记录确认人时，不露出空的分隔点', async () => {
+    const doneAt = new Date(2026, 10, 29, 10, 10).toISOString();
+    const done = (id: string, label: string, nodeType: string, name: string | null) => ({
+      id, label, node_type: nodeType, date: shift(-10), status: 'done', risk: null, completed_at: doneAt, completed_by_name: name,
+    });
+    (api.iterations.list as jest.Mock).mockResolvedValue({
+      data: [
+        { ...iterations[0], milestones: [done('ms-a', '开工', 'start', '陈主管'), done('ms-b', '联调', 'integration', null)] },
+        iterations[1],
+      ],
+    });
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());
+    fireEvent.click(screen.getByTestId('itl-bar-it-cur'));
+    const drawer = await screen.findByTestId('itd-drawer');
+    // 有确认人：三段；没有确认人：两段，不能是 "Done · · 11-29 10:10"
+    expect(within(drawer).getByTestId('itd-ms-ms-a')).toHaveTextContent('Done · 陈主管 · 11-29 10:10');
+    expect(within(drawer).getByTestId('itd-ms-ms-b')).toHaveTextContent('Done · 11-29 10:10');
+    expect(within(drawer).getByTestId('itd-ms-ms-b').textContent).not.toContain('· ·');
+  });
+
   test('抽屉：移出需求 → iteration_id 置空并刷新', async () => {
     renderPage();
     await waitFor(() => expect(screen.getByTestId('itl-bar-it-cur')).toBeInTheDocument());

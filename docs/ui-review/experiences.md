@@ -820,3 +820,39 @@ verification: done 2026-11-29 — 变异 A（标签换回 milestoneClass）红�
 status: enforced
 note: 为什么没提前发现——三层各一个洞，补上任一个都能拦住。①设计只写了"按状态着色"，没写同一状态在菱形上是填充、在文字上是字色；示意图自己是对的，但它是独立实现（mk- 类），细节只活在它的样式里，照图重写时"同色"被写成"同一样式"。②ui-preflight 交付前第 3 条（2026-11-27 立，同页同机制：改动行按使用者字号 2× 裁切走查）本次未执行——规则是散文，没有东西强制它发生。③验证全绿但无一项看外观：用例只测抽屉功能；自动外观检查回放功能上线前录的旧数据，新标签在它的世界里不存在，绿是空的（"录制比代码旧"提示只覆盖 /api/reporting/*，见 ui-profiles.mjs warnIfReportFixturesStale）。最硬的证据是修的过程中又发生一次：把状态色规则从复合选择器改成单类并挪到基础规则前面 → 类型/样式/真实页面用例三项全绿并已向用户报"全过"，随后按第 3 条放大看实物才发现文字全是灰的。测试与代码出自同一个假设时，看不见这个假设的错。处置：示意图的样式块搬进产品时原样搬、不重写；UI 交付写"已验证"前必须有一张使用者字号 2× 裁切的实物图并看过；状态类用例断言意图（文字色 == 菱形填充）而非单一否定。前提教训：首版断言写"至少 6 个标签"，真实页面短条上只渲染放得下的标签（实收 2），前提要先量再写。遗留（可见行为变化，待用户表态）：--status-warning-text #92400e 与 --status-danger-text #991b1b 在 15px 文字与菱形上几乎不可分
 ```
+
+```yaml exp
+id: EXP-069
+source: ui-review/2026-11-29-iterations-checklist-blind-review（交付前盲评 G-1：图例把空心菱形叫"不适用 / 未排期"）
+class: 图例条目 × 实际绘制形态
+mechanism_slice: legend-state-set × drawn-shape-set × sample-shape
+disposition: GUARD
+guard: enforced — tests/e2e/suites/features/iterations/iterations-timeline.spec.ts：图例含 "Upcoming" 恰一条、不含 unscheduled
+verification: done 2026-11-29 — 真实开发栈 2549×20px：图例 5 条菱形样例形态两两不同（实心绿/红/琥珀、空心实线、空心虚线），文字 已完成/已逾期/5 天内到期/未到/不适用
+status: enforced
+note: 给新状态加图例时按"时间线上实际会画出来的形态"逐个命名，不按状态枚举抄：未排期的节点没有日期、时间线上不画，却和"不适用"共用一条图例；通用的"关键日期"条目又和空心菱形同形。规则：每种画得出来的形态恰有一个名字，图例文案不出现时间线上不以该形态出现的词，任意两个样例外形不同
+```
+
+```yaml exp
+id: EXP-070
+source: ui-review/2026-11-29-iterations-checklist-blind-review（G-2：抽屉节点清单日期列与操作列按行类型错位 30–60px）
+class: 每行各自成网格 × 内容不同的行
+mechanism_slice: grid-auto-track × row-type × language
+disposition: GUARD
+guard: enforced — 同上 spec：全部 .itd-ms-date 左缘极差 ≤1px、全部主操作按钮左缘极差 ≤1px
+verification: done 2026-11-29 — 修复前日期左缘按行差 53–60px；首版修复（操作列 minmax(6.8rem,auto)）中文量测全 0、真实页面用例（英文、16px）报红 62px → 8px；操作列改定宽 7.4rem（取中英文两组按钮里较宽的一组）后 zh/en × 16/20px 四种组合 8 行各列边缘极差均为 0、无截断
+status: enforced
+note: 一行一个网格时，auto 轨道随本行内容变化——少一个"不适用"按钮的行、状态字数不同的行，前面的 1fr 列就变宽，日期和按钮整体平移。只有状态列伸缩，其余轨道定宽。定宽值不能只按中文量：英文按钮宽 2–8px 就把"有两个按钮的行"撑开，中文全绿而英文错位；用例在英文下跑，正好兜住。状态文字放不下时换行不截断（英文 "Overdue by 14 days" 比中文宽）。已完成行一行放不下"状态 · 确认人 · 时间"，拆成状态词一行、确认人·时间一行
+```
+
+```yaml exp
+id: EXP-071
+source: ui-review/2026-11-29-iterations-checklist-blind-review（D-2：门户 11 月迭代"联调"已逾期、"结项"明天到期却都没有名字）
+class: 名称避让把不同泳道的标签当成会相撞
+mechanism_slice: label-collision × lane × risk-priority
+disposition: GUARD
+guard: enforced — client/src/components/iterations/__tests__/timelineMath.test.ts：不同泳道横向重叠不算撞；撞上时有风险的先留名字
+verification: done 2026-11-29 — 真实开发栈 2549×20px 可见标签 10 → 16，每条进行中的迭代逾期/临期节点都带名字；悬停 12 月迭代显示全部 4 个名字（截图 tmp/milestone-risk-six-real/12-hover-2x-*）
+status: enforced
+note: placeLabels 把所有可见迭代的标签放进同一条一维 x 轴判撞，但不同项目的迭代上下各占一条泳道，同一个 x 上的两个名字在屏幕上相隔一行。两个迭代都有"联调"时后者被判隐藏——不是"太密"，是模型里没有泳道。排序原先只按 x，左边的已完成节点先占位；现在按 鼠标所在 > 风险优先级 > x。今天线压字同批处理：标签层 z-index 提到线之上，字周用泳道底色描一圈
+```

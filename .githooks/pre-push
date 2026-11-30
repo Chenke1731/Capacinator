@@ -1,8 +1,9 @@
 #!/bin/sh
 . "$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.githooks/_node.sh"
 
-# 交付声明闸的第二站（2026-11-29）：提交钩子可以用 --no-verify 绕过，推送不能再绕——
-# 待验收的完成声明与其源内容戳对不上，就不许离开本机。与下面的 SKIP_LAYOUT_AUDIT 无关，总是执行。
+# 交付声明闸的第二站（2026-11-29）：提交钩子可以用 --no-verify 绕过，推送前再查一次。
+# （推送本身也能被 --no-verify 跳过，所以批次验证档与里程碑验证档还各有一站。）
+# 与下面的 SKIP_LAYOUT_AUDIT 无关，总是执行。
 echo "── Delivery claims (pre-push) ──"
 node scripts/check-delivery-claims.mjs
 if [ $? -ne 0 ]; then

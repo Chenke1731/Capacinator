@@ -8,27 +8,30 @@
  *
  * 机制切片：声明 × 证据绑定（源内容戳 × 证据类型 × 证据存在）——此前没有任何防线管"一条完成
  *   声明对不对得上它声称验证过的那份代码"。
- * 触发时机：声明时刻——台账行标成"完成待验收"的那次提交，以及其后任何改动到该行声明源文件的提交。
+ * 触发时机：声明时刻——台账行标成待验收的那次提交，以及其后任何改动到该行声明源文件的提交。
  *
  * 规则：
- * 1. 一行首次写成"待验收"（"完成待验收"及任何含"待验收"的状态写法，空格、标点不算数），必须带：
+ * 1. 一行写成"等你验收"的状态（提到"验收"，或"完成"带"待/等"；空格、标点不算数），必须带：
  *      源{路径,路径}        这条结论覆盖哪些源文件或目录（仓库相对路径，逗号分隔）
- *      红证{名称: 说明}     至少一条：哪个检查在坏版本上报过红、怎么红的
+ *      红证{名称: 说明}     首次标完成时至少一条：哪个检查在坏版本上报过红、怎么红的
  *    源里有 client/ 下的 ts/tsx/css（UI 行）的另带：
  *      实物{图片,图片 @戳}  按使用者字号看过实物后留下的图（tmp/ 下即可，不进库）
  *      评审{报告.md @戳}    独立评审报告文件，戳 = 它评审的那份代码
- * 2. 行已是"完成待验收"后，声明的源文件内容一变，源内容戳就对不上：实物必须重拍、重看、换戳。
- *    评审只在首次标完成时要求新鲜。
- * 3. 没写 源{} 的存量"完成待验收"行不拦，只提示未绑定（存量 2026-12-31 前补齐或关闭）。
+ * 2. 行待验收期间，声明的源文件内容一变，源内容戳就对不上：实物必须重拍、重看、换戳。评审只在首次要求新鲜。
+ * 3. 没写 源{} 的待验收行一律拦——唯一例外是 scripts/lib/delivery-claims-baseline.json 名单里的行
+ *    （闸门上线前就存在的存量；名单只减不增，当前为空）。用 --no-verify 塞进来的无标记行，下一站就会拦。
+ * 4. 待验收的行不能悄悄消失或换个词：整行删除、或把状态改成不含"通过/打回/取消/撤回"的说法，都拦。
+ *    （这一条比的是暂存树与上一提交；用 --no-verify 提交过的删除，只能在历史里看出那一笔少了一行。）
  *
  * 源内容戳 = 源路径下全部暂存文件的 "blob id<TAB>路径" 排序后的 sha1 前 10 位。证据是对着哪一份
  * 代码做的，用内容绑定，不看文件时间（检出、换机器都不会让它假新鲜或假过期）。
  *
- * 它拦不住什么（如实）：
- *   - 实物图存在且新鲜，不等于有人认真看过；红证是自述；它不检查图的内容（空白图、旧图改名都过得去）。
+ * 它防的是遗忘，不是蓄意。拦不住的（如实）：
+ *   - 图的内容不查：空白图、旧图改名、旧报告都过得去；红证是自述。它只证明"凭证存在、且钉在那份代码上"。
  *   - 源{} 写得窄——漏掉真正改动的文件——它发现不了。
- *   - 三个入口都能被操作机器的人跳过（--no-verify、改钩子）；跳过后留下的痕迹是台账行里的戳与源文件
- *     对不上，任何时候跑 npm run verify:claims 都能查出来。
+ *   - 状态词是自然语言：写成它认不出的词（例如只写"已交付"），这一行就不会被当成声明。
+ *   - 三个入口都能被操作机器的人跳过（--no-verify、改钩子、取消钩子目录）。跳过后：带凭证的行戳会对不上，
+ *     不带凭证的行不在基线名单里——两者在任何一站、任何时候跑本检查都会被拦下；但蓄意造出来的假凭证它分不出。
  *   它把"忘了看"从默认变成必须绕过去的动作，并把每条声明与那份代码钉在一起，让汇报里的结论可以倒查。
  *
  * 用法：
@@ -45,9 +48,14 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const LEDGER = 'docs/plans/ledger.md';
-const PENDING = '完成待验收';
+/** 允许不带 源{} 的存量待验收行（闸门上线前就有的）；只减不增 */
+const BASELINE = 'scripts/lib/delivery-claims-baseline.json';
 const ID_RE = /^[A-Z][A-Z0-9-]*\d+[a-z]?$/;
 const UI_FILE = /^client\/src\/.*\.(?:tsx|ts|css)$/;
+/** 状态格里已经结案的写法：通过（验收通过/有条件通过）、打回、取消、撤回…… */
+const RESOLVED = /通过|已验收|验收不通过|验收未通过|打回|驳回|拒收|取消|撤回|作废/;
+/** 状态格里明确的"等你验收"说法，优先于一切 */
+const CLAIM_WORDS = /待验收|等验收|请验收|待确认验收|等您验收|待你验收/;
 // "源"前面不紧贴汉字：来源{…}、资源{…} 不是标记
 const TOKENS = {
   source: /(?<![\u4e00-\u9fff])源\{([^}]*)\}/g,
@@ -57,16 +65,20 @@ const TOKENS = {
 };
 
 const splitList = (text) => text.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+const normalize = (text) => text.replace(/[\s/／，,、;；:：.。()（）[\]【】\-—–]/g, '');
 /** "图,图 @戳" → { items, stamp } */
 const withStamp = (body) => {
   const m = body.match(/^(.*?)\s*@([0-9a-f]{10})\s*$/s);
   return m ? { items: m[1].trim(), stamp: m[2] } : { items: body.trim(), stamp: null };
 };
 
-/** 状态格里是不是"等你验收"的声明：看去掉空格和标点后是否含"待验收"——
- *  "完成待验收""完成 待验收""已完成，待验收"都算，换个写法躲不过去 */
+/** 状态格里是不是"等你验收"的声明。状态词是自然语言，穷举不了，按这个顺序判：
+ *  ① 明说"待验收/等验收"→ 是；② 已结案（通过、打回、取消、撤回）→ 不是；③ 提到"验收"，或"完成"带"待/等"→ 是。 */
 export function isClaim(status) {
-  return status.replace(/[\s/／，,、;；:：.。()（）[\]【】\-—–]/g, '').includes('待验收');
+  const s = normalize(status ?? '');
+  if (CLAIM_WORDS.test(s)) return true;
+  if (RESOLVED.test(s)) return false;
+  return s.includes('验收') || (s.includes('完成') && /[待等]/.test(s));
 }
 
 /** 台账行 → { id, status, pending, source[], look[], review[], red[] }；编号取行首格 " /" 之前的 token */
@@ -114,16 +126,28 @@ export function sourceStamp(repo, paths) {
   return { stamp: createHash('sha1').update(digest).digest('hex').slice(0, 10), files: entries.map((e) => e.path) };
 }
 
-/** 一条"完成待验收"的行：返回 { bound, errors }；transition = 本次提交首次标成完成 */
-export function checkRow(repo, row, { transition }) {
+/** 基线名单：没有文件或文件坏了都按空名单算（宁可多拦） */
+export function loadBaseline(repo) {
+  const file = path.join(repo, BASELINE);
+  if (!fs.existsSync(file)) return new Set();
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return new Set(Array.isArray(parsed?.unbound) ? parsed.unbound.map(String) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+/** 一条待验收的行：返回 { legacy, errors }；transition = 本次提交首次标成完成；legacy = 在基线名单里 */
+export function checkRow(repo, row, { transition, legacy }) {
   if (!row.source.length) {
-    // 首次标完成必须声明源——不声明就成了"存量行"，等于给自己开豁免
-    return transition
-      ? { bound: true, errors: ['缺 源{路径,路径}：写清这条结论覆盖哪些源文件或目录'] }
-      : { bound: false, errors: [] };
+    // 不在基线名单里的行必须声明源——不管它是刚标的，还是用 --no-verify 塞进来的
+    return legacy
+      ? { legacy: true, errors: [] }
+      : { legacy: false, errors: ['缺 源{路径,路径}：写清这条结论覆盖哪些源文件或目录'] };
   }
   const { stamp, files } = sourceStamp(repo, row.source);
-  if (!stamp) return { bound: true, errors: [`源{} 在暂存区里没有文件：${row.source.join('、')}`] };
+  if (!stamp) return { legacy: false, errors: [`源{} 在暂存区里没有文件：${row.source.join('、')}`] };
   const ui = files.some((f) => UI_FILE.test(f));
   const errors = [];
   if (transition && !row.red.length) errors.push('缺 红证{…}：至少写一条"哪个检查在坏版本上报过红、怎么红的"');
@@ -140,7 +164,7 @@ export function checkRow(repo, row, { transition }) {
     if (!fs.existsSync(path.join(repo, review.items))) errors.push(`评审报告不存在：${review.items}`);
     if (ui && transition && review.stamp !== stamp) errors.push(`评审 的源内容戳是 ${review.stamp ?? '（没写）'}，当前是 ${stamp}——评审之后代码又改了：对当前这份代码重新评审`);
   }
-  return { bound: true, errors };
+  return { legacy: false, errors };
 }
 
 export function runCheck(repo) {
@@ -148,19 +172,31 @@ export function runCheck(repo) {
   if (stagedText === null) return { ok: true, skipped: true };
   const staged = parseLedger(stagedText);
   const head = parseLedger(show(repo, `HEAD:${LEDGER}`) ?? '');
-  const errors = [], unbound = [];
+  const baseline = loadBaseline(repo);
+  const errors = [], unbound = [], settled = [];
   let transitions = 0, bound = 0;
   for (const row of staged.values()) {
     if (!row.pending) continue;
     const before = head.get(row.id);
     const transition = !before || !before.pending;
-    const result = checkRow(repo, row, { transition });
-    if (!result.bound) { unbound.push(row.id); continue; }
+    const result = checkRow(repo, row, { transition, legacy: baseline.has(row.id) });
+    if (result.legacy) { unbound.push(row.id); continue; }
     bound += 1;
     if (transition) transitions += 1;
     for (const error of result.errors) errors.push(`${row.id}：${error}`);
   }
-  return { ok: errors.length === 0, errors, transitions, bound, unbound };
+  // 上一提交里待验收的行，不能悄悄消失或换个词：收尾要写明结案（验收通过 / 打回 / 取消 / 撤回）
+  for (const [id, before] of head) {
+    if (!before.pending) continue;
+    const after = staged.get(id);
+    if (!after) { errors.push(`${id}：待验收的行被整行删除——要收尾请把状态写成"验收通过…"或"打回/取消/撤回…"`); continue; }
+    if (!after.pending && !RESOLVED.test(normalize(after.status))) errors.push(`${id}：待验收的状态被改成了"${after.status}"——撤回完成声明要写明"撤回/打回/取消"`);
+  }
+  for (const id of baseline) {
+    const row = staged.get(id);
+    if (!row || !row.pending || row.source.length) settled.push(id);
+  }
+  return { ok: errors.length === 0, errors, transitions, bound, unbound, settled };
 }
 
 function printStamp(repo, paths) {
@@ -189,12 +225,14 @@ function selfTest() {
   const run = () => { const r = spawnSync(process.execPath, [script, '--repo', dir], { encoding: 'utf8' }); return { status: r.status, text: r.stdout + r.stderr }; };
   const stampOf = (paths) => (spawnSync(process.execPath, [script, '--repo', dir, '--stamp', paths], { encoding: 'utf8' }).stdout.match(/\b([0-9a-f]{10})\b/) ?? [])[1];
   const header = '| 任务 | 状态 | 提交 | 改动 | 验证 | 备注 |\n|---|---|---|---|---|---|\n';
-  const row = (id, status, verify) => `| ${id} / 标题 | ${status} / ZCode | abc1234 / 干净 | 改了什么 | ${verify} | 备注 |`;
-  const stage = (...lines) => { write('docs/plans/ledger.md', lines.join('\n') + '\n'); g('add', '-A'); };
-  let failed = false;
+  const row = (id, status, verify = '') => `| ${id} / 标题 | ${status} / ZCode | abc1234 / 干净 | 改了什么 | ${verify} | 备注 |`;
+  const stage = (...lines) => { write('docs/plans/ledger.md', lines.filter(Boolean).join('\n') + '\n'); g('add', '-A'); };
+  // 临时仓库里没有钩子：g('commit') 就是"用 --no-verify 提交"的等价物
+  const bypassCommit = () => g('commit', '-q', '-m', 'bypass');
+  const baseline = (ids) => write('scripts/lib/delivery-claims-baseline.json', JSON.stringify({ unbound: ids }) + '\n');
+  let passed = 0, failed = 0;
   const expect = (name, ok, detail) => {
-    console.log(`${ok ? '✓' : '✗'} ${name}`);
-    if (!ok) { failed = true; if (detail) console.log(String(detail).slice(0, 600)); }
+    if (ok) passed += 1; else { failed += 1; console.log(`✗ ${name}`); if (detail) console.log(String(detail).slice(0, 700)); }
   };
   try {
     g('init', '-q');
@@ -203,30 +241,46 @@ function selfTest() {
     write('client/src/pages/X.tsx', 'export const a = 1;\n');
     write('client/src/pages/X.css', '.x{ color: red; }\n');
     write('src/server/services/x.ts', 'export const b = 2;\n');
-    // 初始提交里带一行"存量"完成行（闸门上线前就标完成的，没有 源{}）和一行进行中
-    stage(header + row('I90', '进行中', '跑过一些检查') + '\n' + header + row('I92', PENDING, '旧式说明：数据来源{接口}'));
+    baseline(['I92']);
+    // 初始提交：一行进行中、一行闸门上线前就待验收的存量行（没有 源{}，在基线名单里）
+    stage(header + row('I90', '进行中', '跑过一些检查'), header + row('I92', '完成待验收', '旧式说明：数据来源{接口}'));
     g('commit', '-q', '-m', 'init');
     const UI = 'client/src/pages/X.tsx,client/src/pages/X.css';
     const SRV = 'src/server/services/x.ts';
-    const LEGACY = '\n' + header + row('I92', PENDING, '旧式说明：数据来源{接口}');
+    const LEGACY = header + row('I92', '完成待验收', '旧式说明：数据来源{接口}');
 
     // 今天的事故回放：只写"探针通过"就把行标成完成
-    stage(header + row('I90', PENDING, '真实 1600/2549/1366 探针通过') + LEGACY);
+    stage(header + row('I90', '完成待验收', '真实 1600/2549/1366 探针通过'), LEGACY);
     let r = run();
-    expect('标完成不带凭证 → 拦，点名缺 源、红证、实物、评审', r.status === 1 && /缺 源/.test(r.text) && /红证/.test(r.text) && /实物/.test(r.text) && /评审/.test(r.text), r.text);
+    expect('标完成不带凭证 → 拦，点名缺 源、红证、实物、评审', r.status === 1 && /I90：缺 源/.test(r.text) && /红证/.test(r.text) && /实物/.test(r.text) && /评审/.test(r.text), r.text);
 
-    // 状态词换个写法（中间加空格）也是一次声明
-    stage(header + row('I90', '完成 待验收', '探针通过') + LEGACY);
+    // 状态词变体
+    for (const [wording, name] of [['完成 待验收', '加空格'], ['已完成（等验收）', '换同义词"已完成（等验收）"'], ['Done, 完成等验收', '换语序']]) {
+      stage(header + row('I90', wording, '探针通过'), LEGACY);
+      r = run();
+      expect(`状态写成"${wording}"（${name}）→ 同样拦`, r.status === 1 && /I90：缺 源/.test(r.text), r.text);
+    }
+
+    // 用 --no-verify 塞进来的无标记行：下一站必须拦，不能混成"存量行"
+    stage(header + row('I90', '进行中', ''), header + row('I93', '完成待验收', '探针通过'), LEGACY);
+    bypassCommit();
+    write('README.md', 'an unrelated change\n');
+    g('add', '-A');
     r = run();
-    expect('状态写成"完成 待验收"（加空格）→ 同样拦', r.status === 1 && /I90：缺 源/.test(r.text), r.text);
+    expect('无标记的完成行被 --no-verify 塞进来后，下一站 → 拦，不当成存量行', r.status === 1 && /I93：缺 源/.test(r.text) && !/未绑定.*I93/.test(r.text), r.text);
+    // 结案后才放行：状态写明"撤回"
+    stage(header + row('I90', '进行中', ''), header + row('I93', '撤回完成声明（凭证不全）', ''), LEGACY);
+    r = run();
+    expect('无标记行写明"撤回完成声明" → 过', r.status === 0 && /未绑定.*I92/.test(r.text), r.text);
+    g('commit', '-q', '-m', 'resolve');
 
     const s1 = stampOf(UI);
     write('tmp/evidence/a.png', 'png');
     write('docs/ui-review/reviews/x.md', '# 评审\n');
     const tokens = (look, review = `@${s1}`) => `源{${UI}} 红证{列对齐: 英文 16px 下按钮错位 62px 报红} 实物{tmp/evidence/a.png @${look}} 评审{docs/ui-review/reviews/x.md ${review}}`;
-    stage(header + row('I90', PENDING, tokens(s1)) + LEGACY);
+    stage(header + row('I90', '完成待验收', tokens(s1)), LEGACY);
     r = run();
-    expect('凭证齐全、戳对 → 过；存量行只提示未绑定，"来源{"不被当成标记', r.status === 0 && /未绑定.*I92/.test(r.text), r.text);
+    expect('凭证齐全、戳对 → 过；基线名单里的存量行只提示，"来源{"不被当成标记', r.status === 0 && /未绑定.*I92/.test(r.text), r.text);
     g('commit', '-q', '-m', 'deliver');
 
     // 源文件改了
@@ -235,14 +289,12 @@ function selfTest() {
     const s2 = stampOf(UI);
     expect('源文件改了，戳跟着变', Boolean(s2) && s2 !== s1);
 
-    // 另一行首次标完成，评审的戳还是旧代码 → 拦
-    stage(header + row('I90', PENDING, tokens(s1)) + '\n' + header + row('I91', PENDING, `源{${UI}} 红证{x: y} 实物{tmp/evidence/a.png @${s2}} 评审{docs/ui-review/reviews/x.md @${s1}}`) + LEGACY);
+    // 另一行首次标完成，评审的戳还是旧代码 → 拦；同一份改动让 I90 的实物过期（评审不再要求新鲜）
+    stage(header + row('I90', '完成待验收', tokens(s1)), header + row('I91', '完成待验收', `源{${UI}} 红证{x: y} 实物{tmp/evidence/a.png @${s2}} 评审{docs/ui-review/reviews/x.md @${s1}}`), LEGACY);
     r = run();
     expect('首次标完成、评审的戳是旧代码 → 拦', r.status === 1 && /I91：评审 的源内容戳/.test(r.text), r.text);
-
-    // 同一份改动让已标完成的 I90 实物过期（评审不再要求新鲜）
     expect('标完成后源文件再改 → 实物的戳对不上，拦；不追究评审', /I90：实物 的源内容戳/.test(r.text) && !/I90：评审 的源内容戳/.test(r.text), r.text);
-    stage(header + row('I90', PENDING, tokens(s2, `@${s1}`)) + '\n' + header + row('I91', '进行中', '') + LEGACY);
+    stage(header + row('I90', '完成待验收', tokens(s2, `@${s1}`)), LEGACY);
     r = run();
     expect('重拍换戳后 → 过', r.status === 0, r.text);
     g('commit', '-q', '-m', 'fix');
@@ -252,25 +304,42 @@ function selfTest() {
     expect('实物图文件不在 → 拦', r.status === 1 && /实物图不存在/.test(r.text), r.text);
     write('tmp/evidence/a.png', 'png');
 
-    stage(header + row('I90', PENDING, tokens(s2, `@${s1}`)) + '\n' + header + row('I91', PENDING, `源{${SRV}} 红证{接口: 缺字段时断言报红}`) + LEGACY);
+    stage(header + row('I90', '完成待验收', tokens(s2, `@${s1}`)), header + row('I91', '完成待验收', `源{${SRV}} 红证{接口: 缺字段时断言报红}`), LEGACY);
     r = run();
     expect('后端行带 源 与 红证 → 过（不要求实物与评审）', r.status === 0, r.text);
-
+    g('commit', '-q', '-m', 'backend');
     write('src/server/services/x.ts', 'export const b = 3;\n');
     g('add', '-A');
     r = run();
     expect('后端行的源文件改了：没有实物要重拍 → 仍过', r.status === 0, r.text);
+    g('commit', '-q', '-m', 'backend change');
 
-    stage(header + row('I90', '验收通过 2026-11-30 / 用户', '') + '\n' + header + row('I91', '验收通过 2026-11-30 / 用户', '') + LEGACY);
-    write('client/src/pages/X.css', '.x{ color: green; }\n');
-    g('add', '-A');
+    // 待验收的行被悄悄删掉或换个词（暂存树相对上一提交；用 --no-verify 提交过的删除只能在历史里看出来）
+    stage(header + row('I90', '完成待验收', tokens(s2, `@${s1}`)), LEGACY);
+    r = run();
+    expect('待验收的行被整行删除 → 拦', r.status === 1 && /I91：待验收的行被整行删除/.test(r.text), r.text);
+    stage(header + row('I90', '进行中', ''), LEGACY);
+    r = run();
+    expect('待验收的状态被改成"进行中" → 拦（撤回要写明）', r.status === 1 && /I90：待验收的状态被改成了/.test(r.text), r.text);
+    stage(header + row('I90', '撤回完成声明（发现问题）', ''), header + row('I91', '完成待验收', `源{${SRV}} 红证{接口: 缺字段时断言报红}`), LEGACY);
+    r = run();
+    expect('写明"撤回完成声明" → 过', r.status === 0, r.text);
+    g('commit', '-q', '-m', 'withdraw');
+
+    // 基线名单只减不增：把存量行从名单里拿掉，它就必须绑定
+    baseline([]);
+    stage(header + row('I91', '完成待验收', `源{${SRV}} 红证{接口: 缺字段时断言报红}`), LEGACY);
+    r = run();
+    expect('存量行从基线名单移除后不带 源{} → 拦', r.status === 1 && /I92：缺 源/.test(r.text), r.text);
+    baseline(['I92']);
+    stage(header + row('I91', '验收通过 2026-11-30 / 用户', ''), LEGACY);
     r = run();
     expect('已验收的行，源文件再改也不拦', r.status === 0, r.text);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  console.log(failed ? '✗ SELF_TEST FAIL：交付声明闸' : '✓ SELF_TEST PASS：交付声明闸 11 例');
-  process.exit(failed ? 1 : 0);
+  if (failed) { console.error(`✗ SELF_TEST FAIL：交付声明闸（${failed} 例红，${passed} 例绿）`); process.exit(1); }
+  console.log(`✓ SELF_TEST PASS：交付声明闸 ${passed} 例`);
 }
 
 const args = process.argv.slice(2);
@@ -289,6 +358,8 @@ if (args.includes('--selftest')) {
     console.error('    戳用 node scripts/check-delivery-claims.mjs --stamp <路径,路径> 取；代码一改戳就变，凭证要重做。');
     process.exit(1);
   }
-  const note = result.unbound.length ? `；未绑定的存量完成行 ${result.unbound.length} 条（${result.unbound.slice(0, 6).join('、')}${result.unbound.length > 6 ? '…' : ''}，2026-12-31 前补齐或关闭）` : '';
-  console.log(`✓ delivery claims 通过：已绑定 ${result.bound} 行${result.transitions ? `，本次新标完成 ${result.transitions} 行` : ''}${note}`);
+  const notes = [];
+  if (result.unbound.length) notes.push(`基线名单里未绑定的存量行 ${result.unbound.length} 条（${result.unbound.join('、')}）`);
+  if (result.settled.length) notes.push(`其中已结案或已绑定、可从名单移除：${result.settled.join('、')}`);
+  console.log(`✓ delivery claims 通过：已绑定 ${result.bound} 行${result.transitions ? `，本次新标完成 ${result.transitions} 行` : ''}${notes.length ? `；${notes.join('；')}` : ''}`);
 }

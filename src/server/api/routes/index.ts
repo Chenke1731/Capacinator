@@ -36,6 +36,7 @@ import authRoutes from './auth.js';
 import syncRoutes from './sync.js';
 import githubConnectionsRoutes from './github-connections.js';
 import intakeRoutes from './intake.js';
+import { optionalAuth } from '../../middleware/authMiddleware.js';
 // Note: createAuditRoutes and getAuditService removed - unused imports
 import type { RequestWithLogging } from '../../middleware/requestLogger.js';
 
@@ -43,6 +44,11 @@ const router = Router();
 
 // Auth routes (no auth required for login/refresh)
 router.use('/auth', authRoutes);
+
+// 识别登录人（2026-12-01）：此后每条业务路由都知道是谁在操作——审计的 changed_by、"确认完成"的
+// completed_by 都从这里取。没带令牌照旧放行（运维脚本、回填脚本）；带了不合法或过期的令牌回 401，
+// 前端只在收到 401 时才刷新令牌。守卫：tests/integration/api/acting-user.test.ts（路由栈顺序 + 行为）。
+router.use(optionalAuth());
 
 // Git Sync routes (Feature: 001-git-sync-integration)
 router.use('/sync', syncRoutes);
@@ -84,12 +90,14 @@ router.use('/user-permissions', userPermissionsRoutes);
 router.use('/notifications', notificationsRoutes);
 router.use('/recommendations', recommendationsRoutes);
 
-// Test data cleanup routes (for e2e tests) — dev/e2e tooling that can
-// bulk-DELETE database content. Physically absent in production: the
-// server listens on 0.0.0.0 (owner decision, LAN access), so these must
-// not exist as unauthenticated endpoints there. The e2e stack runs
-// NODE_ENV='e2e', dev runs 'development' — both keep access.
-if (process.env.NODE_ENV !== 'production') {
+// Test data cleanup routes (for e2e tests) — tooling that can bulk-DELETE database
+// content, filtered by name prefix rather than bound to a separate test database.
+// Physically absent outside the Playwright stack: the server listens on 0.0.0.0
+// (owner decision, LAN access), so these must not exist as unauthenticated endpoints
+// in production — nor in development (2026-12-01, three-party review): the dev server
+// is the one on the LAN, and nothing in the dev tooling calls them. The e2e stack
+// runs NODE_ENV='e2e' and keeps access.
+if (process.env.NODE_ENV === 'e2e') {
   router.use('/test-data', testDataRoutes);
 
   // Test context routes (for per-test data isolation)

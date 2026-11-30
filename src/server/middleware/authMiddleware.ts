@@ -75,24 +75,35 @@ export function requireAuth() {
 }
 
 /**
- * Optional auth middleware - attaches user if token present, but doesn't require it
+ * 识别登录人（挂在业务路由之前，2026-12-01）：谁做的修改要能查到是谁。
+ *
+ * 三种情况：
+ *   - 没带 Authorization：照旧放行（运维脚本、回填脚本、局域网匿名访问），操作人记为空；
+ *   - 带了合法令牌：挂 req.user / req.authUser，审计的 changed_by、确认完成的 completed_by 都从这里取；
+ *   - 带了令牌却不合法或已过期：回 401。前端只在收到 401 时才刷新令牌（api-client 的响应拦截），
+ *     这里若静默放行，页面开久了之后的每次修改都会被悄悄记成"匿名"。
+ * 具名是为了让 tests/integration/api/acting-user.test.ts 能按路由栈里这一层的名字断言它排在业务路由之前。
+ * 此前它叫 optionalAuth、令牌无效时静默放行，且无人挂载——那正是开发库最近 400 条审计
+ * changed_by 全空、使用者亲手点的"确认完成" completed_by 为空的原因。
  */
 export function optionalAuth() {
-  return async (req: Request, res: Response, next: NextFunction) => {
+  return async function optionalAuthMiddleware(req: Request, res: Response, next: NextFunction) {
+    const authHeader = req.headers.authorization;
+    if (!authHeader) {
+      return next();
+    }
+
+    const parts = authHeader.split(' ');
+    if (parts.length !== 2 || parts[0] !== 'Bearer') {
+      return res.status(401).json({
+        error: 'Authentication failed',
+        code: 'INVALID_TOKEN_FORMAT',
+        message: 'Authorization header must be in format: Bearer <token>'
+      });
+    }
+
     try {
-      const authHeader = req.headers.authorization;
-
-      if (!authHeader) {
-        return next();
-      }
-
-      const parts = authHeader.split(' ');
-      if (parts.length !== 2 || parts[0] !== 'Bearer') {
-        return next();
-      }
-
-      const token = parts[1];
-      const payload = authService.verifyAccessToken(token);
+      const payload = authService.verifyAccessToken(parts[1]);
 
       req.authUser = payload;
       req.user = {
@@ -104,9 +115,21 @@ export function optionalAuth() {
       };
 
       next();
-    } catch {
-      // Token invalid or expired, continue without auth
-      next();
+    } catch (error) {
+      if (error instanceof AuthError) {
+        return res.status(401).json({
+          error: 'Authentication failed',
+          code: error.code,
+          message: error.message
+        });
+      }
+
+      logger.error('Auth middleware error', error instanceof Error ? error : undefined, { context: 'optionalAuth' });
+      return res.status(401).json({
+        error: 'Authentication failed',
+        code: 'AUTH_ERROR',
+        message: 'The supplied token could not be accepted'
+      });
     }
   };
 }

@@ -59,11 +59,20 @@ afterEach(() => {
 });
 
 describe('test-route environment guard (S1)', () => {
-  test('non-production: test-data routes stay mounted for dev/e2e', async () => {
+  test('e2e: test-data routes stay mounted for the Playwright stack', async () => {
     process.env.NODE_ENV = 'e2e';
     const request = mountApi();
     const res = await request.delete('/api/test-data/roles');
     expect(res.status).not.toBe(404);
+  });
+
+  // 2026-12-01（三方评审 Codex 的建议）：开发环境的服务器对局域网开放（所有者决定），匿名可调的
+  // 批量删除入口不该挂在它上面——只按名称前缀筛选，并不是绑定在独立的测试库上。
+  test('development: test-data and test-context routes do not exist (404)', async () => {
+    process.env.NODE_ENV = 'development';
+    const request = mountApi();
+    expect((await request.delete('/api/test-data/roles')).status).toBe(404);
+    expect((await request.delete('/api/test-context/anything')).status).toBe(404);
   });
 
   test('production: test-data and test-context routes do not exist (404)', async () => {

@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures';
+import { seedBaselineRow } from '../../helpers/scenario-test-utils';
 
 test.describe('Scenario UI Comprehensive Tests', () => {
   // authenticatedPage fixture handles profile login (D11-safe); no manual handling needed
@@ -15,8 +16,9 @@ test.describe('Scenario UI Comprehensive Tests', () => {
     // Should see the hierarchy structure
     await expect(authenticatedPage.locator('.scenarios-hierarchy')).toBeVisible();
     
-    // Should see the seed baseline scenario (e2e seed names it "Baseline")
-    await expect(authenticatedPage.locator('.hierarchy-row:has-text("Baseline")').first()).toBeVisible();
+    // Should see the seed baseline scenario (e2e seed names it "Baseline").
+    // 并行用例能把种子行挤出显示前 10 条：按名字搜索再取行（seedBaselineRow 内部断言可见）。
+    await seedBaselineRow(authenticatedPage);
   });
 
   test('should create a new scenario branch', async ({ authenticatedPage }) => {

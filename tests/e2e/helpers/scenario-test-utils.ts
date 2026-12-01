@@ -3,7 +3,7 @@
  * Common helpers and utilities for scenario-related E2E tests
  */
 
-import { Page, APIRequestContext } from '@playwright/test';
+import { Page, APIRequestContext, Locator, expect } from '@playwright/test';
 
 export interface ScenarioTestOptions {
   page: Page;
@@ -317,6 +317,21 @@ export class ScenarioTestUtils {
 export function createUniqueTestPrefix(base: string): string {
   const timestamp = Date.now().toString(36).slice(-4);
   return `${base}-${timestamp}`;
+}
+
+/**
+ * 取种子场景 "Baseline" 的行。
+ * 场景层级只显示前 10 条，并行用例建了一堆临时场景时种子行会被挤出列表，按行文本定位就点不到
+ * （2026-12-01 全量验证实录：比较弹窗用例在"比较"按钮上等 10 秒超时，截图里列表全是临时场景）。
+ * 先按名字搜索把它筛出来，再按名称单元格精确取行（描述里提到 Baseline 的临时场景不会误中）。
+ */
+export async function seedBaselineRow(page: Page): Promise<Locator> {
+  await page.fill('input[placeholder="Search scenarios..."]', 'Baseline');
+  const row = page.locator('.hierarchy-row').filter({
+    has: page.locator('.scenario-name-cell .name', { hasText: /^Baseline$/ })
+  }).first();
+  await expect(row).toBeVisible({ timeout: 15000 });
+  return row;
 }
 
 /**

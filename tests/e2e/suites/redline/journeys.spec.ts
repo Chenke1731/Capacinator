@@ -5,6 +5,7 @@
  * annotations, data-level assertions.
  */
 import { test, expect } from '../../fixtures';
+import { seedBaselineRow } from '../../helpers/scenario-test-utils';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 8. Export smoke — reports page, export menu (Radix dropdown since I37), download
@@ -53,8 +54,8 @@ test('baseline: delete button absent on baseline row (protection active)', async
   await authenticatedPage.goto('/scenarios');
   await authenticatedPage.waitForSelector('.hierarchy-row', { timeout: 15000 });
 
-  // Baseline row: NO delete button
-  const baselineRow = authenticatedPage.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first();
+  // Baseline row: NO delete button（按名字搜索定位：并行用例能把种子行挤出显示前 10 条）
+  const baselineRow = await seedBaselineRow(authenticatedPage);
   await expect(baselineRow).toBeVisible();
   await expect(baselineRow.locator('.action-button.delete')).toHaveCount(0);
 
@@ -209,8 +210,8 @@ test('comparison: modal shows summary counts and difference groups', async ({ au
     await authenticatedPage.goto('/scenarios');
     await authenticatedPage.waitForSelector('.hierarchy-row', { timeout: 15000 });
 
-    // Open comparison from the seed baseline row
-    const baselineRow = authenticatedPage.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first();
+    // Open comparison from the seed baseline row（按名字搜索定位，理由见 seedBaselineRow）
+    const baselineRow = await seedBaselineRow(authenticatedPage);
     await baselineRow.locator('.action-button.compare').click();
     await authenticatedPage.waitForSelector('[role="dialog"]', { timeout: 10000 });
 

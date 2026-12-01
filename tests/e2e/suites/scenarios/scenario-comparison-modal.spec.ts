@@ -6,7 +6,7 @@
  * needed. Scenario creation must pass created_by (API requirement).
  */
 import { test, expect } from '../../fixtures';
-import { createUniqueTestPrefix, waitForSync } from '../../helpers/scenario-test-utils';
+import { createUniqueTestPrefix, waitForSync, seedBaselineRow } from '../../helpers/scenario-test-utils';
 
 // Radix overlay: fixed, covers the viewport, sits above the page (z-50)
 const OVERLAY = '.fixed.inset-0[data-state="open"], [data-radix-dialog-overlay]';
@@ -54,7 +54,7 @@ test.describe('Scenario Comparison Modal Styling', () => {
 
   // Open the comparison dialog from the seed baseline row
   const openComparison = async (page: import('@playwright/test').Page) => {
-    const row = page.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first();
+    const row = await seedBaselineRow(page);
     await row.locator('.action-button.compare').click();
     await page.waitForSelector('[role="dialog"]');
   };

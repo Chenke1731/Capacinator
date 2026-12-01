@@ -130,6 +130,11 @@ const SCENARIO_UTILS_CONSUMERS = [
   `${E2E}/scenarios/edge-cases.spec.ts`,
   `${E2E}/scenarios/scenario-edge-cases.spec.ts`,
   `${E2E}/scenarios/scenario-comparison-modal.spec.ts`,
+  // 2026-12-01: seedBaselineRow moved the "find the seed Baseline row" locator into
+  // the helper (the tree caps at displayLimit(10), so parallel tests push it out)
+  `${E2E}/scenarios/scenario-comparison.spec.ts`,
+  `${E2E}/scenarios/scenario-ui-comprehensive.spec.ts`,
+  `${E2E}/redline/journeys.spec.ts`,
 ];
 const BULK_FIXTURE_CONSUMERS = [
   `${E2E}/api/assignment-contracts.spec.ts`,
@@ -1051,8 +1056,11 @@ export function selfTest() {
     'tests/e2e/helpers/scenario-test-utils.ts'
   );
   const scenarioUtils = classifyChangedFile('tests/e2e/helpers/scenario-test-utils.ts');
+  // Consumers live in the scenarios suite and in the L3 redline journeys (the
+  // baseline-row guard there uses the same seedBaselineRow helper, 2026-12-01).
   if (!scenarioUtils.e2e.some((spec) => spec.includes('scenarios/basic-operations.spec.ts'))
-      || !scenarioUtils.e2e.every((spec) => spec.startsWith('tests/e2e/suites/scenarios/'))) {
+      || !scenarioUtils.e2e.every((spec) => spec.startsWith('tests/e2e/suites/scenarios/')
+        || spec === 'tests/e2e/suites/redline/journeys.spec.ts')) {
     throw new Error('self-test failed: scenario-test-utils must select exactly its scenario-suite consumers');
   }
   const compositionRoot = classifyChangedFile('tests/e2e/fixtures/index.ts');

@@ -6,22 +6,18 @@
  * layout (summary items + difference groups + impact metrics) — no tabs.
  */
 import { test, expect, type Page } from '../../fixtures';
+import { seedBaselineRow } from '../../helpers/scenario-test-utils';
 
 test.describe('Scenario Comparison', () => {
   let targetScenarioId = '';
   let targetScenarioName = '';
 
-  // Open compare from the seed baseline row, pick the target, run it.
-  // The tree caps at displayLimit(10) newest-first rows — the seed Baseline
-  // (oldest row in a busy shared e2e DB) can fall outside that window.
-  // Searching first applies a filter, and filtered views bypass the slice
-  // (Scenarios.tsx: `!showAllScenarios && !hasActiveFilters`).
+  // Open compare from the seed baseline row (see seedBaselineRow: the tree caps at
+  // displayLimit(10) newest-first rows, so the seed Baseline can fall outside that
+  // window in a busy shared e2e DB; searching first bypasses the slice), pick the
+  // target, run it.
   const runComparison = async (page: Page, targetId: string) => {
-    const search = page.locator('input[placeholder*="Search"]');
-    await search.fill('Baseline');
-    const baselineRow = page.locator('.hierarchy-row')
-      .filter({ has: page.locator('.name', { hasText: /^Baseline$/ }) })
-      .first();
+    const baselineRow = await seedBaselineRow(page);
     await baselineRow.locator('.action-button.compare').click();
     await page.waitForSelector('[role="dialog"]');
     // 自绘下拉（I44）：按选项的 data-value 选目标场景
@@ -140,8 +136,7 @@ test.describe('Scenario Comparison', () => {
       })
     );
 
-    await authenticatedPage.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first()
-      .locator('.action-button.compare').click();
+    await (await seedBaselineRow(authenticatedPage)).locator('.action-button.compare').click();
     await authenticatedPage.waitForSelector('[role="dialog"]');
     // 自绘下拉（I44）：按 data-value 选目标场景
     await authenticatedPage.locator('[data-testid="compare-scenario-select"]').click();
@@ -157,16 +152,14 @@ test.describe('Scenario Comparison', () => {
   });
 
   test('should close modal and reset state', async ({ authenticatedPage }) => {
-    await authenticatedPage.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first()
-      .locator('.action-button.compare').click();
+    await (await seedBaselineRow(authenticatedPage)).locator('.action-button.compare').click();
     await authenticatedPage.waitForSelector('[role="dialog"]');
 
     await authenticatedPage.keyboard.press('Escape');
     await expect(authenticatedPage.locator('[role="dialog"]')).not.toBeVisible();
 
     // Reopen: back to the setup view (state resets on close)
-    await authenticatedPage.locator('.hierarchy-row').filter({ hasText: 'Baseline' }).first()
-      .locator('.action-button.compare').click();
+    await (await seedBaselineRow(authenticatedPage)).locator('.action-button.compare').click();
     await expect(authenticatedPage.locator('[role="dialog"] h2')).toHaveText('Compare Scenarios');
   });
 

@@ -12,14 +12,19 @@ const BASELINE = 'baseline-0000-0000-0000-000000000000';
 const DDL = [
   `CREATE TABLE iterations (
     id TEXT PRIMARY KEY, name TEXT, start_date TEXT, end_date TEXT,
-    project_name TEXT, retro_date TEXT, retro_summary TEXT,
+    project_name TEXT, retro_date TEXT, retro_summary TEXT, owner_id TEXT,
     created_at DATETIME, updated_at DATETIME
   )`,
+  // 列与迁移 082 一致：迭代列表接口自六节点检查清单起会读里程碑的节点类型、负责人、完成信息
+  // （2026-12-01 全量验证暴露：这里的测试库结构停在 080，接口报"没有这一列"而不返回）
   `CREATE TABLE iteration_milestones (
     id TEXT PRIMARY KEY, iteration_id TEXT NOT NULL, label TEXT NOT NULL,
     date TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0,
+    node_type TEXT, owner_id TEXT, not_applicable INTEGER NOT NULL DEFAULT 0,
+    unscheduled INTEGER NOT NULL DEFAULT 0, completed_at DATETIME, completed_by TEXT,
     created_at DATETIME, updated_at DATETIME
   )`,
+  `CREATE UNIQUE INDEX idx_iteration_milestones_node ON iteration_milestones(iteration_id, node_type)`,
   `CREATE TABLE projects (
     id TEXT PRIMARY KEY, name TEXT, iteration_id TEXT, lifecycle_state TEXT,
     priority INTEGER, parent_id TEXT

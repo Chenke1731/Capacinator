@@ -162,7 +162,25 @@ describe('Auth Middleware', () => {
       expect(mockNext).toHaveBeenCalled();
     });
 
-    test('should call next() without user when token is invalid', async () => {
+    // 2026-12-01：带了令牌却不合法或已过期 → 401，不再静默放行。前端只在收到 401 时才刷新令牌；
+    // 静默放行会让页面开久了之后的每次修改都被记成"匿名"（三方评审 Codex 指出）。
+    test('should answer 401 TOKEN_EXPIRED and not continue when the token is expired', async () => {
+      const { AuthError } = jest.requireMock('../../../../src/server/services/auth/index.js');
+      mockRequest.headers.authorization = 'Bearer expired-token';
+      mockAuthService.verifyAccessToken.mockImplementation(() => {
+        throw new AuthError('Token expired', 'TOKEN_EXPIRED');
+      });
+
+      const middleware = optionalAuth();
+      await middleware(mockRequest as Request, mockResponse as Response, mockNext);
+
+      expect(mockNext).not.toHaveBeenCalled();
+      expect(mockResponse.status).toHaveBeenCalledWith(401);
+      expect(mockResponse.json.mock.calls[0][0].code).toBe('TOKEN_EXPIRED');
+      expect(mockRequest.authUser).toBeUndefined();
+    });
+
+    test('should answer 401 AUTH_ERROR when the token cannot be verified for any other reason', async () => {
       mockRequest.headers.authorization = 'Bearer invalid-token';
       mockAuthService.verifyAccessToken.mockImplementation(() => {
         throw new Error('Invalid token');
@@ -171,17 +189,20 @@ describe('Auth Middleware', () => {
       const middleware = optionalAuth();
       await middleware(mockRequest as Request, mockResponse as Response, mockNext);
 
-      expect(mockRequest.authUser).toBeUndefined();
-      expect(mockNext).toHaveBeenCalled();
+      expect(mockNext).not.toHaveBeenCalled();
+      expect(mockResponse.status).toHaveBeenCalledWith(401);
+      expect(mockResponse.json.mock.calls[0][0].code).toBe('AUTH_ERROR');
     });
 
-    test('should continue even with malformed authorization header', async () => {
+    test('should answer 401 INVALID_TOKEN_FORMAT when the authorization header is malformed', async () => {
       mockRequest.headers.authorization = 'malformed';
 
       const middleware = optionalAuth();
       await middleware(mockRequest as Request, mockResponse as Response, mockNext);
 
-      expect(mockNext).toHaveBeenCalled();
+      expect(mockNext).not.toHaveBeenCalled();
+      expect(mockResponse.status).toHaveBeenCalledWith(401);
+      expect(mockResponse.json.mock.calls[0][0].code).toBe('INVALID_TOKEN_FORMAT');
     });
   });
 

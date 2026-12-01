@@ -44,12 +44,15 @@ describe('test-data 路由生产隔离守卫', () => {
   });
 
   describe('B. 闸门配对：index.ts 顶层挂载仍在环境闸门内', () => {
-    it("router.use('/test-data') 前置 NODE_ENV 闸门", () => {
+    // 2026-12-01 起只挂在端到端测试环境（三方评审 Codex 的建议）：开发环境的服务器对局域网开放，
+    // 匿名可调的批量删除入口不该挂在它上面。行为面由 tests/integration/api/test-routes-guard.test.ts 覆盖。
+    it("router.use('/test-data') 前置 NODE_ENV === 'e2e' 闸门", () => {
       const lines = readFileSync(path.join(ROUTES_DIR, 'index.ts'), 'utf8').split('\n');
       const mountLine = lines.findIndex((l) => l.includes("router.use('/test-data'"));
       expect(mountLine).toBeGreaterThanOrEqual(0);
-      const windowAbove = lines.slice(Math.max(0, mountLine - 8), mountLine).join('\n');
-      expect(windowAbove).toMatch(/NODE_ENV\s*!==\s*'production'/);
+      const windowAbove = lines.slice(Math.max(0, mountLine - 12), mountLine).join('\n');
+      expect(windowAbove).toMatch(/NODE_ENV\s*===\s*'e2e'/);
+      expect(windowAbove).not.toMatch(/NODE_ENV\s*!==\s*'production'/);
     });
   });
 

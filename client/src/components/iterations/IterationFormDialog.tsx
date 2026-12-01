@@ -331,7 +331,7 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
       <DialogContent
-        className="flex max-h-[85vh] flex-col sm:max-w-[34rem]"
+        className="sm:max-w-[34rem]"
         data-testid="iteration-form-dialog"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
@@ -343,7 +343,9 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
           <DialogDescription>{t('iterations:form.windowHint')}</DialogDescription>
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto py-2">
+        {/* 弹窗自己滚动（与其他弹窗一致）：贴底操作区的渐隐提示与焦点避让都挂在“弹窗是滚动容器”上，
+            这里再套一层内层滚动区，那两条规则就永远不触发（2026-12-01 窄窗口实测：操作区直接盖住内容） */}
+        <div className="space-y-3 py-2">
           <div className="space-y-1">
             <Label htmlFor="iteration-project">{t('iterations:form.project')}</Label>
             <div className="relative" ref={projectWrapRef}>
@@ -483,6 +485,7 @@ export function IterationFormDialog({ open, iteration, projectNames, onClose }: 
                           <input
                             type="checkbox"
                             checked={Boolean(m.not_applicable)}
+                            aria-label={t('iterations:form.notApplicableAria')}
                             onChange={(e) => setMilestone(index, { not_applicable: e.target.checked })}
                           />
                           {t('iterations:form.notApplicable')}

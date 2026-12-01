@@ -21,6 +21,9 @@
  *     带的高度），滚到末尾、不滚动的弹窗不带遮盖。
  *  D6 "下面还有内容"的提示：可滚动的弹窗在滚动起点画着渐隐带，滚到末尾撤掉；不滚动的弹窗不画
  *     （整行字段刚好完全藏在操作区下面时，没有它就看不出弹窗还能往下滚）。
+ *  D7 弹窗自己滚动（2026-12-01）：弹窗不滚、里面却另有一个占大半高度的滚动区 = 结构错了——渐隐带与
+ *     焦点避让都挂在"弹窗是滚动容器"上，这种结构下永远不触发，而 D2/D5/D6 会被"弹窗不滚动"空转放过
+ *     （迭代编辑弹窗实录：操作区直接盖住内容，48 组照样全过）。
  *
  * 三种条件各量一遍：使用者（1912×936、根字号 20px）、标准（1600×900、16px）、
  * 小窗口（1366×768、16px）。
@@ -60,6 +63,12 @@ const INJECT = {
   noCover: '.dialog-footer { box-shadow: none !important; }',
   // D6：上方的渐隐带去掉
   noFade: '.dialog-footer::before { content: none !important; }',
+  // D7：弹窗改成"自己不滚、里面一个大滚动区"——迭代编辑弹窗 2026-12-01 之前的结构（弹窗是定高的
+  //    纵向弹性盒，内容区自己是滚动容器）。纯样式注入，不搬动节点（搬了框架会重绘失败）。
+  //    样本用迭代编辑弹窗：它的内容区是弹窗的直接子元素，样式能原样还原缺陷结构。
+  //    flex-basis 必须是百分比（与工具类 flex-1 一致）：弹性基准写成 0px 时弹窗会塌成一小条，
+  //    内层滚动区不到弹窗的一半，D7 的"占大半高度"条件就不认它了。
+  innerScroller: '.dialog-content { display: flex !important; flex-direction: column !important; overflow: hidden !important; max-height: 85vh !important; } .dialog-content > .space-y-3 { min-height: 0 !important; flex: 1 1 0% !important; overflow-y: auto !important; }',
 };
 
 /** 弹窗族：[页面, 入口按钮的可访问名, 标签]。入口 = 打开弹窗的按钮（文字或 aria-label）。 */
@@ -88,6 +97,10 @@ async function family(token) {
     ['/locations', /^添加地点$/, '地点'],
     [`/projects/${project.id}`, /添加阶段/, '阶段-添加'],
     ['/iterations', /^新建迭代$/, '迭代-新建'],
+    // 编辑状态（2026-12-01 三方评审 Codex 抓到的漏项）：入口在抽屉里，内容有六行固定节点加自定义行，
+    // 比空白的"新建"长得多——窄窗口下滚不滚、末行与删除按钮够不够得着，只有这个状态才测得到。
+    // 第 4 项 = 点入口之前先点开哪条迭代（名字来自开发库；找不到就用第一条）。
+    ['/iterations', /^编辑迭代$/, '迭代-编辑（带自定义节点）', { openIteration: '门户项目11月迭代' }],
   ];
 }
 
@@ -105,6 +118,15 @@ const btns = [...f.querySelectorAll('button')].filter(shown);
 const rects = btns.map((b) => b.getBoundingClientRect());
 const inView = rects.length > 0 && rects.every((q) => q.bottom <= innerHeight + 0.5 && q.top >= -0.5 && q.right <= innerWidth + 0.5 && q.left >= -0.5);
 const scrollable = d.scrollHeight > d.clientHeight + 1;
+// D7：弹窗自己不滚、里面却另有一个占了大半高度的滚动区。贴底操作区的渐隐提示与焦点避让都挂在
+// "弹窗是滚动容器"上（dialog.css 的 scroll-state 容器查询），这种结构下它们永远不触发；而下面
+// 每一条滚动断言都会因为"弹窗不滚动"空转通过（2026-12-01 迭代编辑弹窗实录：操作区直接盖住内容）。
+const dialogHeight = d.getBoundingClientRect().height;
+const innerScroller = scrollable ? [] : [...d.querySelectorAll('*')].filter((el) => {
+  if (!shown(el)) return false;
+  const oy = getComputedStyle(el).overflowY;
+  return (oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 2 && el.getBoundingClientRect().height > dialogHeight * 0.5;
+}).map((el) => (typeof el.className === 'string' && el.className ? el.className : el.tagName).slice(0, 48));
 const atStart = f.getBoundingClientRect().bottom;
 let atEnd = atStart;
 if (scrollable) { const top = d.scrollTop; d.scrollTop = d.scrollHeight; atEnd = f.getBoundingClientRect().bottom; d.scrollTop = top; }
@@ -140,7 +162,7 @@ return {
   opened: true, footer: true, title: (d.querySelector('h2')?.textContent || '').trim().slice(0, 20),
   buttons: btns.map((b) => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 8)),
   footerTop: Math.min(...rects.map((q) => q.top)), footerBottom: Math.max(...rects.map((q) => q.bottom)), viewportH: innerHeight,
-  inView, scrollable, atStart, atEnd, last, gapBelow, padBottom: parseFloat(dcs.paddingBottom), stripHeight, cover, fade,
+  inView, scrollable, innerScroller, atStart, atEnd, last, gapBelow, padBottom: parseFloat(dcs.paddingBottom), stripHeight, cover, fade,
 };
 })();`;
 
@@ -159,8 +181,8 @@ const f = d.querySelector('.dialog-footer');
 const first = [...d.querySelectorAll('input:not([type="hidden"]), select, textarea')].find((el) => !f.contains(el) && el.getClientRects().length && !el.disabled);
 (first ?? null)?.focus();`;
 
-/** 打开一个弹窗并量测。任务 = { page, trigger, condition, inject, scripts }；返回 { bad: string[] }。 */
-async function measure({ browser, auth, page, trigger, condition, inject = [], scripts = [] }) {
+/** 打开一个弹窗并量测。任务 = { page, trigger, prepare, condition, inject, scripts }；返回 { bad: string[] }。 */
+async function measure({ browser, auth, page, trigger, prepare, condition, inject = [], scripts = [] }) {
   const context = await browser.newContext({ viewport: { width: condition.width, height: condition.height }, deviceScaleFactor: 1, locale: 'zh-CN' });
   try {
     await context.addInitScript(({ user, token }) => {
@@ -179,6 +201,15 @@ async function measure({ browser, auth, page, trigger, condition, inject = [], s
     // 字号在点开弹窗之前设好：弹窗的尺寸从第一步就按目标字号排
     await tab.evaluate((r) => { document.documentElement.style.fontSize = `${r}px`; }, condition.root);
     await tab.waitForTimeout(250);
+    // 入口在抽屉里：先点开一条迭代。挑指定的那条（带自定义节点，内容够长），找不到就退到第一条
+    if (prepare?.openIteration) {
+      const bars = tab.locator('main [data-testid^="itl-bar-"]');
+      const wanted = bars.filter({ hasText: prepare.openIteration });
+      const bar = (await wanted.count()) ? wanted.first() : bars.first();
+      if (!(await bar.count())) return { bad: [`C0 页面上没有迭代条可点，打不开抽屉：${page}`] };
+      await bar.click({ timeout: 3000 });
+      await tab.waitForTimeout(650);
+    }
     const triggerLocator = tab.locator('main').getByRole('button', { name: trigger }).first();
     if (!(await triggerLocator.count())) return { bad: [`C0 找不到入口按钮「${String(trigger)}」：${page}`] };
     await triggerLocator.scrollIntoViewIfNeeded();
@@ -190,6 +221,7 @@ async function measure({ browser, auth, page, trigger, condition, inject = [], s
     const bad = [];
     if (!m.inView) bad.push(`D1 底部按钮不滚动看不到「${m.buttons.join('/')}」：按钮下沿 ${Math.round(m.footerBottom)} / 窗口高 ${m.viewportH}`);
     if (m.scrollable && Math.abs(m.atEnd - m.atStart) > 1.5) bad.push(`D2 滚到底时操作区跳了 ${Math.abs(m.atEnd - m.atStart).toFixed(1)}px「${m.buttons.join('/')}」`);
+    if (m.innerScroller && m.innerScroller.length) bad.push(`D7 弹窗自己不滚动，里面另有一个占大半高度的滚动区「${m.innerScroller[0]}」：贴底操作区的渐隐提示与焦点避让不会触发——去掉内层滚动，让弹窗自己滚`);
     // D3 只对"不滚动且操作区是最后一个盒子"的弹窗成立：这时它下沿到弹窗内沿的距离就是弹窗的
     // 底部内边距。贴底偏移写错（bottom 不是 0）会把这类弹窗里的按钮整体抬高，按钮仍在可视区，
     // D1 看不见。
@@ -253,6 +285,7 @@ try {
     const tall = entries.find(([, , label]) => label === '需求-新增');
     const short = entries.find(([, , label]) => label === '地点');
     const person = entries.find(([, , label]) => label === '人员-新增');
+    const iterationEdit = entries.find(([, , label]) => label === '迭代-编辑（带自定义节点）');
     const user = CONDITIONS[0];
     const cases = [
       { name: '干净（需求-新增 + 地点，使用者与标准条件）', jobs: [tallToJob(tall, user), tallToJob(short, CONDITIONS[1])], mustRed: [], mustGreen: true },
@@ -267,6 +300,8 @@ try {
       { name: '焦点保护拿掉（焦点被操作区盖住）', job: tallToJob(person, user, { inject: [INJECT.noFocusScroll.inject], scripts: INJECT.noFocusScroll.scripts }), mustRed: ['D4'] },
       { name: '操作区下方的遮盖带去掉（漏出滚过的内容）', job: tallToJob(tall, user, { inject: [INJECT.noCover] }), mustRed: ['D5'] },
       { name: '上方的渐隐带去掉（滚动起点没有提示）', job: tallToJob(tall, user, { inject: [INJECT.noFade] }), mustRed: ['D6'] },
+      // D7：这一条同时证明滚动断言不是空转——弹窗改成内层滚动后 D5/D6 都因为"弹窗不滚动"不响，只有 D7 会报
+      { name: '弹窗改成内层滚动（自己不滚，里面一个大滚动区）', job: tallToJob(iterationEdit, CONDITIONS[2], { inject: [INJECT.innerScroller] }), mustRed: ['D7'] },
     ];
     // 多任务的用例按顺序展开；结果按用例归并
     const flat = [];
@@ -280,12 +315,12 @@ try {
       console.log(`${ok ? 'PASS' : 'FAIL'} 自证「${c.name}」：${bad.length} 条${missing.length ? `，缺 ${missing.join('、')}` : ''}`);
       for (const b of bad) console.log(`     ${b}`);
     });
-    console.log(failed ? 'SELF-TEST FAIL: check-dialog-footers 检测器失灵' : 'SELF-TEST PASS: check-dialog-footers（干净 0 条；D1 / D2 / D3 / D4 / D5 / D6 / C0 注入必红）');
+    console.log(failed ? 'SELF-TEST FAIL: check-dialog-footers 检测器失灵' : 'SELF-TEST PASS: check-dialog-footers（干净 0 条；D1 / D2 / D3 / D4 / D5 / D6 / D7 / C0 注入必红）');
   } else {
     const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
     const entries = (await family(auth.accessToken)).filter(([page]) => !ONLY || ONLY.some((k) => page.includes(k)));
     const jobs = [];
-    for (const condition of CONDITIONS) for (const [page, trigger, label] of entries) jobs.push({ page, trigger, label, condition, inject: [], scripts: [] });
+    for (const condition of CONDITIONS) for (const [page, trigger, label, prepare] of entries) jobs.push({ page, trigger, label, prepare, condition, inject: [], scripts: [] });
     const { results, wall } = await runJobs(browser, auth, jobs);
     const scrolled = new Set();
     results.forEach((r, i) => {
@@ -301,7 +336,7 @@ try {
 }
 process.exit(failed ? 1 : 0);
 
-/** 族条目 + 条件 → 任务。自证里用 override 临时替换 trigger。 */
-function tallToJob([page, trigger, label], condition, override = {}) {
-  return { page, trigger, label, condition, inject: [], scripts: [], ...override };
+/** 族条目 + 条件 → 任务。自证里用 override 临时替换 trigger。第 4 项（可选）= 点入口之前的准备步骤。 */
+function tallToJob([page, trigger, label, prepare], condition, override = {}) {
+  return { page, trigger, label, prepare, condition, inject: [], scripts: [], ...override };
 }

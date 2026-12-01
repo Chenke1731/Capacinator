@@ -196,7 +196,9 @@ export function IterationTimeline({
       }
     }
     return placeLabels(boxes, 0.5 * rootRem);
-  }, [lanes, laneWidth, range, hoveredId, today, rootRem]);
+    // openIterationId 必须在依赖里：抽屉开着（含键盘打开）的迭代要画节点名，漏了它，打开历史迭代时
+    // 名字会沿用打开前的避让结果（2026-12-01 三方评审 Codex 抓到）
+  }, [lanes, laneWidth, range, hoveredId, openIterationId, today, rootRem]);
 
   const months = useMemo(() => {
     const out: Array<{ key: string; label: string; left: number; width: number }> = [];
@@ -403,6 +405,9 @@ export function IterationTimeline({
                                 : t('iterations:timeline.upcoming');
                         return `${m.label} ${m.date ?? ''} · ${state}`;
                       };
+                      // 这条迭代是不是"焦点所在"：进行中、鼠标所在、或抽屉正开着——只有这些迭代画节点名，
+                      // 其余迭代的菱形变淡，和当前迭代的分清归属
+                      const focused = phase === 'current' || hoveredId === it.id || openIterationId === it.id;
                       return (
                         <React.Fragment key={it.id}>
                           <div
@@ -446,13 +451,13 @@ export function IterationTimeline({
                             {labels.map((m) => (
                               <span
                                 key={m.id}
-                                className={`itl-ms ${milestoneClass(m)}`}
+                                className={`itl-ms ${milestoneClass(m)}${focused ? '' : ' itl-ms--dim'}`}
                                 style={{ left: `${milestoneAt(m.date)}%` }}
                                 title={milestoneTitle(m)}
                               />
                             ))}
                           </div>
-                          <span className={`itl-ms-labels ${phase === 'current' || hoveredId === it.id || openIterationId === it.id ? 'itl-ms-labels--on' : ''}`} style={{ left: `${geo.left}%`, width: `${geo.width}%`, top: `calc(${rowIndex} * 6.5rem + 4.2rem)` }}>
+                          <span className={`itl-ms-labels ${focused ? 'itl-ms-labels--on' : ''}`} style={{ left: `${geo.left}%`, width: `${geo.width}%`, top: `calc(${rowIndex} * 6.5rem + 4.2rem)` }}>
                             {labels.map((m) => {
                               const placement = placements.get(`${it.id}-${m.id}`);
                               const rowClass = placement?.row === 1 ? 'itl-ms-label--r2' : '';

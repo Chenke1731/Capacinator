@@ -302,7 +302,11 @@ Oracle：删掉附件后重跑单个组合——`dashboard` 4 组合像素判定
 
 E2E 条件跳过全部带理由（`test.skip(true, reason)`），不再有 `test.skip()` 空参；数据缺失时报告计为 skipped 而不是 passed。
 
-**残余覆盖缺口（登记，不静默）**：`AuditService.filterSensitiveFields` 只对顶层字段名做精确匹配（默认 password/token/secret/key/hash），`api_key`、`auth_token`、嵌套 JSON 字符串里的敏感键目前不会脱敏。原跳过用例断言了这层能力，删除时在此登记；修复需先定敏感字段策略（派生键/嵌套解析），不能靠测试断言倒逼。
+**残余覆盖缺口（登记，不静默）**：`AuditService.filterSensitiveFields` 只对顶层字段名做精确匹配（默认 password/token/secret/key/hash），`api_key`、`auth_token`、嵌套 JSON 字符串里的敏感键目前不会脱敏。原跳过用例断言了这层能力，删除时在此登记；修复需先定敏感字段策略（派生键/嵌套解析），不能靠测试断言倒逼。（后续：2026-11-23 `a86adde6` 已改为递归脱敏、键名大小写不敏感。）
+
+### 第三轮：场景页"批量操作"两条用例删除（2026-12-01）
+
+`scenarios/basic-operations.spec.ts` 的 "Bulk Operations" 两条（批量选择、批量删除）按三步处置后删除：场景页没有批量选择/批量删除的界面（`client/src` 里批量操作条只挂在项目/需求看板），也没有对应接口（`routes/scenarios.ts` 无 bulk 路由），属于空想测试。它们此前每次都走 `else` 分支跳过；全量验证实录里 `button:has-text("Select")` 在重载后的瞬间命中过一次，用例从"跳过"变成 10 秒点击超时失败。无已执行替代；场景页将来加入批量操作时需补端到端用例。集合台账场景 lane 145 → 143。
 
 ## 测试实现经验（EXP-T01…T07，2026-11-22 入库）
 

@@ -58,10 +58,13 @@ test.describe('Export Scenario Functionality', () => {
   let page: import('@playwright/test').Page;
   /** 本用例上下文自己建的那条分支场景：下拉里要选它，不按位置选 */
   let ownScenario: { id: string; name: string };
+  // 每条用例一个唯一前缀（场景名按前缀生成）。固定前缀"export"时，上一条用例清理超时会留下同名的
+  // "export-Scenario-1"，下一条按名字选就撞车（2026-12-01 全量验证实录：期望 1 个选项、实得 2 个）
+  const uniquePrefix = () => `export-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
   test.beforeEach(async ({ testDataHelpers, testHelpers, authenticatedPage }) => {
     page = authenticatedPage;
-    testContext = testDataHelpers.createTestContext('export');
+    testContext = testDataHelpers.createTestContext(uniquePrefix());
 
     // A branch scenario beside the seed Baseline gives the dropdown a real
     // second entry (selection/switching tests) — assignments copied from

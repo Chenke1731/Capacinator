@@ -313,4 +313,14 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
+# 钩子依赖基线(2026-12-01，三方评审 Codex 抓到的漏项之后)：eslint 的 exhaustive-deps 一直能报
+# "漏依赖"，但只是警告——警告不拦提交，键盘打开历史迭代时节点名沿用旧避让就是这么漏到评审的。
+# 存量冻结在 scripts/lib/hook-deps-baseline.json，只降不升；新增的漏依赖在这里拦。
+echo "── Hook deps (staged client ts/tsx × exhaustive-deps missing，基线外即拦) ──"
+node scripts/check-hook-deps.mjs
+if [ $? -ne 0 ]; then
+  echo "✗ Hook deps — commit blocked (把它加进依赖数组；确实只想跑一次的写 eslint-disable 并注明理由)"
+  exit 1
+fi
+
 echo "✓ pre-commit passed"

@@ -111,6 +111,7 @@
     "verify:scenario-slice": "node scripts/check-scenario-slice-reads.mjs",
     "verify:ledger": "node scripts/check-ledger.mjs",
     "verify:claims": "node scripts/check-delivery-claims.mjs",
+    "verify:evidence": "node scripts/capture-ui-evidence.mjs",
     "verify:doctor": "node scripts/verify-doctor.mjs",
     "verify:pr": "node scripts/verify-pr.mjs",
     "verify:t0": "node scripts/verify-tier.mjs --tier t0",

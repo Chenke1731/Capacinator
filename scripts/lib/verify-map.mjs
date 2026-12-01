@@ -252,6 +252,12 @@ export const TOOLING_SELFTESTS = {
   // 2026-11-29（I56 里程碑标签事故的元根因处置）：交付声明闸——台账行标"完成待验收"必须绑
   // 会失败的证据（源/红证/实物/评审 × 源内容戳）。自测 19 例（临时仓库：事故回放、状态词变体、--no-verify 塞入、删行与换词）。
   'scripts/check-delivery-claims.mjs': [selftest('scripts/check-delivery-claims.mjs')],
+  // 2026-12-01：实物取证工具（交付声明闸要的“实物”凭证由它出图）与其场景模块。自测不依赖开发栈：
+  // 本地静态页量截图尺寸与 2× 裁切、写请求确实被拦、场景模块都导出 run。
+  'scripts/capture-ui-evidence.mjs': [selftest('scripts/capture-ui-evidence.mjs')],
+  'scripts/evidence-scenarios/iterations.mjs': [selftest('scripts/capture-ui-evidence.mjs')],
+  // 2026-12-01：钩子依赖基线——exhaustive-deps 的 missing dependency 存量冻结、只降不升；真实文件变异必红。
+  'scripts/check-hook-deps.mjs': [selftest('scripts/check-hook-deps.mjs')],
   'scripts/check-skip-budget.mjs': [selftest('scripts/check-skip-budget.mjs')],
   // 2026-11-24（I30）：浏览器字号 16px / 20px 两档的控件盒实测（需要开发栈）。自证 = 干净 0 条 +
   // C1–C6 各自注入必红；接线在 verify-tier（T1 改到样式时、T2 无条件）

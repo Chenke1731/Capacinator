@@ -14,9 +14,10 @@
  * 1. 一行写成"等你验收"的状态（提到"验收"，或"完成"带"待/等"；空格、标点不算数），必须带：
  *      源{路径,路径}        这条结论覆盖哪些源文件或目录（仓库相对路径，逗号分隔）
  *      红证{名称: 说明}     首次标完成时至少一条：哪个检查在坏版本上报过红、怎么红的
- *    源里有 client/ 下的 ts/tsx/css（UI 行）的另带：
- *      实物{图片,图片 @戳}  按使用者字号看过实物后留下的图（tmp/ 下即可，不进库）
- *      评审{报告.md @戳}    独立评审报告文件，戳 = 它评审的那份代码
+ *    源里有 client/src 下任一文件（UI 行——翻译文件也改界面）的另带：
+ *      实物{图片,图片 @戳}  按使用者字号看过实物后留下的图。必须入库（建议 docs/evidence/<日期>-<编号>/），
+ *                          是能解码的 PNG、不是几乎空白的图；闸门核对的是暂存区里的那份内容
+ *      评审{报告.md @戳}    独立评审报告文件（同样必须入库），戳 = 它评审的那份代码
  * 2. 行待验收期间，声明的源文件内容一变，源内容戳就对不上：实物必须重拍、重看、换戳。评审只在首次要求新鲜。
  * 3. 没写 源{} 的待验收行一律拦——唯一例外是 scripts/lib/delivery-claims-baseline.json 名单里的行
  *    （闸门上线前就存在的存量；名单只减不增，当前为空）。用 --no-verify 塞进来的无标记行，下一站就会拦。
@@ -27,12 +28,15 @@
  * 代码做的，用内容绑定，不看文件时间（检出、换机器都不会让它假新鲜或假过期）。
  *
  * 它防的是遗忘，不是蓄意。拦不住的（如实）：
- *   - 图的内容不查：空白图、旧图改名、旧报告都过得去；红证是自述。它只证明"凭证存在、且钉在那份代码上"。
+ *   - 图的内容只查到"能解码、不是纯色"为止：拍错页面的图、旧图改名、旧报告都过得去；红证是自述。
+ *     它证明的是"凭证存在、入库了、且钉在那份代码上"，证明不了"有人认真看过"。
  *   - 源{} 写得窄——漏掉真正改动的文件——它发现不了。
  *   - 状态词是自然语言：写成它认不出的词（例如只写"已交付"），这一行就不会被当成声明。
  *   - 三个入口都能被操作机器的人跳过（--no-verify、改钩子、取消钩子目录）。跳过后：带凭证的行戳会对不上，
  *     不带凭证的行不在基线名单里——两者在任何一站、任何时候跑本检查都会被拦下；但蓄意造出来的假凭证它分不出。
  *   它把"忘了看"从默认变成必须绕过去的动作，并把每条声明与那份代码钉在一起，让汇报里的结论可以倒查。
+ * 2026-12-01 三方评审（Codex、Claude）后的加固：UI 判定扩到 client/src 全部文件；凭证必须入库并按暂存区内容核对
+ * （此前只看工作目录里有没有这个文件——换机器、新检出里就会自拦，而塞一张不在库里的图又能过）；PNG 须能解码且非空白。
  *
  * 用法：
  *   node scripts/check-delivery-claims.mjs                    # 检查（pre-commit 用，按暂存树）
@@ -46,12 +50,19 @@ import os from 'node:os';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const LEDGER = 'docs/plans/ledger.md';
 /** 允许不带 源{} 的存量待验收行（闸门上线前就有的）；只减不增 */
 const BASELINE = 'scripts/lib/delivery-claims-baseline.json';
 const ID_RE = /^[A-Z][A-Z0-9-]*\d+[a-z]?$/;
-const UI_FILE = /^client\/src\/.*\.(?:tsx|ts|css)$/;
+/** 界面行：源里有 client/src 下任一文件（翻译文件同样改界面，2026-12-01 起） */
+const UI_FILE = /^client\/src\//;
+/** 实物图的最小尺寸与"不是几乎空白"的门槛 */
+const MIN_IMAGE = 64;
+const MIN_COLORS = 4;
+const MIN_NON_DOMINANT = 0.01;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 /** 状态格里已经结案的写法：通过（验收通过/有条件通过）、打回、取消、撤回…… */
 const RESOLVED = /通过|已验收|验收不通过|验收未通过|打回|驳回|拒收|取消|撤回|作废/;
 /** 状态格里明确的"等你验收"说法，优先于一切 */
@@ -107,6 +118,93 @@ const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encodin
 const show = (repo, spec) => {
   try { return git(repo, ['show', spec]); } catch { return null; }
 };
+/** 暂存区（或某个提交）里这个路径的二进制内容；没有就 null */
+const showBlob = (repo, spec) => {
+  try { return execFileSync('git', ['-C', repo, 'show', spec], { encoding: 'buffer', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 * 1024 * 1024 }); } catch { return null; }
+};
+/** 这个路径在暂存区（或某个提交）里存不存在 */
+const inIndex = (repo, spec) => {
+  try { execFileSync('git', ['-C', repo, 'cat-file', '-e', spec], { stdio: 'ignore' }); return true; } catch { return false; }
+};
+
+/** 解一张 PNG（8 位、非隔行；别的变体按"解不开"算），顺手量它是不是几乎空白：
+ *  颜色种数（量化到每通道 4 位）、不是底色的像素占比。采样上限约 4 万个点。 */
+export function inspectPng(buf) {
+  if (buf.length < 33 || !buf.subarray(0, 8).equals(PNG_SIGNATURE)) return { decodable: false, reason: '不是 PNG 文件头' };
+  let at = 8, width = 0, height = 0, depth = 0, colorType = 0, interlace = 0;
+  const idat = [];
+  while (at + 12 <= buf.length) {
+    const len = buf.readUInt32BE(at);
+    const type = buf.toString('latin1', at + 4, at + 8);
+    const data = buf.subarray(at + 8, at + 8 + len);
+    if (type === 'IHDR') { width = data.readUInt32BE(0); height = data.readUInt32BE(4); depth = data[8]; colorType = data[9]; interlace = data[12]; }
+    else if (type === 'IDAT') idat.push(data);
+    else if (type === 'IEND') break;
+    at += 12 + len;
+  }
+  const channels = { 0: 1, 2: 3, 4: 2, 6: 4 }[colorType];
+  if (!channels || depth !== 8 || interlace !== 0 || !width || !height) return { decodable: false, reason: `不支持的 PNG 变体（位深 ${depth}、颜色类型 ${colorType}、隔行 ${interlace}）`, width, height };
+  let raw;
+  try { raw = zlib.inflateSync(Buffer.concat(idat)); } catch { return { decodable: false, reason: '像素数据解不开（文件被截断或损坏）', width, height }; }
+  const stride = width * channels;
+  if (raw.length < (stride + 1) * height) return { decodable: false, reason: '像素数据不完整', width, height };
+  // 逐行去滤波。只需还原，不求快：一张 5000×2600 的图约半秒
+  let prev = Buffer.alloc(stride);
+  const counts = new Map();
+  const step = Math.max(1, Math.floor(Math.sqrt((width * height) / 40000)));
+  let samples = 0;
+  for (let y = 0; y < height; y += 1) {
+    const ft = raw[y * (stride + 1)];
+    const cur = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
+    if (ft !== 0) {
+      for (let i = 0; i < stride; i += 1) {
+        const a = i >= channels ? cur[i - channels] : 0;
+        const b = prev[i];
+        if (ft === 1) cur[i] = (cur[i] + a) & 255;
+        else if (ft === 2) cur[i] = (cur[i] + b) & 255;
+        else if (ft === 3) cur[i] = (cur[i] + ((a + b) >> 1)) & 255;
+        else if (ft === 4) { const c = i >= channels ? prev[i - channels] : 0; const p = a + b - c; const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); cur[i] = (cur[i] + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c)) & 255; }
+        else return { decodable: false, reason: `未知滤波类型 ${ft}`, width, height };
+      }
+    }
+    if (y % step === 0) {
+      for (let x = 0; x < width; x += step) {
+        const o = x * channels;
+        const r = cur[o], g = channels >= 3 ? cur[o + 1] : r, bl = channels >= 3 ? cur[o + 2] : r;
+        const key = (channels === 4 && cur[o + 3] < 128 ? 4096 : 0) | ((r >> 4) << 8) | ((g >> 4) << 4) | (bl >> 4);
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+        samples += 1;
+      }
+    }
+    prev = cur;
+  }
+  const dominant = Math.max(...counts.values());
+  const nonDominantFraction = samples ? 1 - dominant / samples : 0;
+  return { decodable: true, width, height, distinctColors: counts.size, nonDominantFraction, blank: counts.size < MIN_COLORS || nonDominantFraction < MIN_NON_DOMINANT };
+}
+
+/** 自测用：写一张 8 位真彩、非隔行的 PNG。paint(x, y) → [r, g, b] */
+export function encodePng(width, height, paint) {
+  const raw = Buffer.alloc((width * 3 + 1) * height);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const [r, g, b] = paint(x, y);
+      const o = y * (width * 3 + 1) + 1 + x * 3;
+      raw[o] = r; raw[o + 1] = g; raw[o + 2] = b;
+    }
+  }
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const td = Buffer.concat([Buffer.from(type, 'latin1'), data]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(zlib.crc32(td) >>> 0);
+    return Buffer.concat([len, td, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 2;
+  return Buffer.concat([PNG_SIGNATURE, chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
 
 /** 暂存区里这些路径下的全部文件及其 blob id */
 export function indexEntries(repo, paths) {
@@ -155,13 +253,21 @@ export function checkRow(repo, row, { transition, legacy }) {
   for (const look of row.look) {
     const images = splitList(look.items);
     if (!images.length) errors.push('实物{} 里没有文件');
-    for (const image of images) if (!fs.existsSync(path.join(repo, image))) errors.push(`实物图不存在：${image}`);
+    // 核对暂存区里的那份内容，不看工作目录：图必须入库，换机器、新检出里才复核得了
+    for (const image of images) {
+      const blob = showBlob(repo, `:${image}`);
+      if (!blob) { errors.push(`实物图没有入库（暂存区里没有这个文件）：${image}——放进仓库（如 docs/evidence/…）并 git add`); continue; }
+      const png = inspectPng(blob);
+      if (!png.decodable) errors.push(`实物图不是能解码的 PNG：${image}（${png.reason}）`);
+      else if (png.width < MIN_IMAGE || png.height < MIN_IMAGE) errors.push(`实物图太小，当不了证据：${image}（${png.width}×${png.height}）`);
+      else if (png.blank) errors.push(`实物图几乎是空白：${image}（${png.distinctColors} 种颜色，${(png.nonDominantFraction * 100).toFixed(1)}% 的像素不是底色）`);
+    }
     if (look.stamp !== stamp) errors.push(`实物 的源内容戳是 ${look.stamp ?? '（没写）'}，当前是 ${stamp}——源文件在看过实物之后又改了：重新截图、重新看、用 --stamp 换戳`);
   }
   const reviews = row.review.map((r) => ({ ...r, items: r.items.trim() }));
   if (ui && transition && !reviews.length) errors.push('UI 行缺 评审{报告路径 @源内容戳}');
   for (const review of reviews) {
-    if (!fs.existsSync(path.join(repo, review.items))) errors.push(`评审报告不存在：${review.items}`);
+    if (!inIndex(repo, `:${review.items}`)) errors.push(`评审报告没有入库（暂存区里没有这个文件）：${review.items}`);
     if (ui && transition && review.stamp !== stamp) errors.push(`评审 的源内容戳是 ${review.stamp ?? '（没写）'}，当前是 ${stamp}——评审之后代码又改了：对当前这份代码重新评审`);
   }
   return { legacy: false, errors };
@@ -206,7 +312,7 @@ function printStamp(repo, paths) {
   console.log(`源{${paths.join(',')}}`);
   console.log(`源内容戳 ${stamp}（${files.length} 个文件，${ui ? 'UI 行：需要 红证 + 实物 + 评审' : '非 UI 行：需要 红证'}；按暂存区内容计算，取戳前先 git add 源文件）`);
   if (ui) {
-    console.log(`实物{图1.png,图2.png @${stamp}}`);
+    console.log(`实物{docs/evidence/<日期>-<编号>/图1.png,图2.png @${stamp}}   ← 图要入库并 git add`);
     console.log(`评审{docs/ui-review/reviews/<日期>-<编号>.md @${stamp}}`);
   }
   console.log(stamp);
@@ -275,9 +381,11 @@ function selfTest() {
     g('commit', '-q', '-m', 'resolve');
 
     const s1 = stampOf(UI);
-    write('tmp/evidence/a.png', 'png');
+    // 一张"有内容"的真 PNG（渐变），放在仓库里——凭证必须入库
+    const richPng = encodePng(96, 96, (x, y) => [(x * 2) % 256, (y * 2) % 256, (x + y) % 256]);
+    write('docs/evidence/a.png', richPng);
     write('docs/ui-review/reviews/x.md', '# 评审\n');
-    const tokens = (look, review = `@${s1}`) => `源{${UI}} 红证{列对齐: 英文 16px 下按钮错位 62px 报红} 实物{tmp/evidence/a.png @${look}} 评审{docs/ui-review/reviews/x.md ${review}}`;
+    const tokens = (look, review = `@${s1}`) => `源{${UI}} 红证{列对齐: 英文 16px 下按钮错位 62px 报红} 实物{docs/evidence/a.png @${look}} 评审{docs/ui-review/reviews/x.md ${review}}`;
     stage(header + row('I90', '完成待验收', tokens(s1)), LEGACY);
     r = run();
     expect('凭证齐全、戳对 → 过；基线名单里的存量行只提示，"来源{"不被当成标记', r.status === 0 && /未绑定.*I92/.test(r.text), r.text);
@@ -290,7 +398,7 @@ function selfTest() {
     expect('源文件改了，戳跟着变', Boolean(s2) && s2 !== s1);
 
     // 另一行首次标完成，评审的戳还是旧代码 → 拦；同一份改动让 I90 的实物过期（评审不再要求新鲜）
-    stage(header + row('I90', '完成待验收', tokens(s1)), header + row('I91', '完成待验收', `源{${UI}} 红证{x: y} 实物{tmp/evidence/a.png @${s2}} 评审{docs/ui-review/reviews/x.md @${s1}}`), LEGACY);
+    stage(header + row('I90', '完成待验收', tokens(s1)), header + row('I91', '完成待验收', `源{${UI}} 红证{x: y} 实物{docs/evidence/a.png @${s2}} 评审{docs/ui-review/reviews/x.md @${s1}}`), LEGACY);
     r = run();
     expect('首次标完成、评审的戳是旧代码 → 拦', r.status === 1 && /I91：评审 的源内容戳/.test(r.text), r.text);
     expect('标完成后源文件再改 → 实物的戳对不上，拦；不追究评审', /I90：实物 的源内容戳/.test(r.text) && !/I90：评审 的源内容戳/.test(r.text), r.text);
@@ -299,10 +407,31 @@ function selfTest() {
     expect('重拍换戳后 → 过', r.status === 0, r.text);
     g('commit', '-q', '-m', 'fix');
 
-    fs.rmSync(path.join(dir, 'tmp/evidence/a.png'));
+    // 凭证核对的是暂存区里的那份：图还在磁盘上、但从暂存区拿掉了 → 拦
+    g('rm', '-q', '--cached', 'docs/evidence/a.png');
     r = run();
-    expect('实物图文件不在 → 拦', r.status === 1 && /实物图不存在/.test(r.text), r.text);
-    write('tmp/evidence/a.png', 'png');
+    expect('实物图从暂存区拿掉（磁盘上还在）→ 拦：没有入库', r.status === 1 && /实物图没有入库/.test(r.text), r.text);
+    g('add', 'docs/evidence/a.png');
+
+    // 几乎空白的图
+    write('docs/evidence/a.png', encodePng(96, 96, () => [250, 250, 250]));
+    g('add', '-A');
+    r = run();
+    expect('实物图是纯色 → 拦：几乎是空白', r.status === 1 && /几乎是空白/.test(r.text), r.text);
+    // 被截断的图
+    write('docs/evidence/a.png', richPng.subarray(0, 40));
+    g('add', '-A');
+    r = run();
+    expect('实物图被截断 → 拦：不是能解码的 PNG', r.status === 1 && /不是能解码的 PNG/.test(r.text), r.text);
+    write('docs/evidence/a.png', richPng);
+    g('add', '-A');
+
+    // 界面行判定：源里只有 client/src 下的翻译文件，同样是界面行
+    write('client/src/i18n/locales/zh-CN/x.json', '{}\n');
+    stage(header + row('I90', '完成待验收', tokens(s2, `@${s1}`)), header + row('I94', '完成待验收', '源{client/src/i18n/locales/zh-CN/x.json} 红证{文案: 改回旧文案用例报红}'), LEGACY);
+    r = run();
+    expect('源里只有 client/src 下的 json → 也算界面行，缺实物与评审 → 拦', r.status === 1 && /I94：UI 行缺 实物/.test(r.text) && /I94：UI 行缺 评审/.test(r.text), r.text);
+    stage(header + row('I90', '完成待验收', tokens(s2, `@${s1}`)), header + row('I94', '撤回完成声明（试验行）', ''), LEGACY);
 
     stage(header + row('I90', '完成待验收', tokens(s2, `@${s1}`)), header + row('I91', '完成待验收', `源{${SRV}} 红证{接口: 缺字段时断言报红}`), LEGACY);
     r = run();

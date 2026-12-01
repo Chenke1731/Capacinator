@@ -1,0 +1,27 @@
+{
+ "_comment": "react-hooks/exhaustive-deps 的 missing dependency 存量（只降不升）。新增即拦提交；修掉一处就 --write-baseline 刷新。",
+ "missing": [
+  "client/src/components/iterations/IterationDrawer.tsx|useEffect|iteration",
+  "client/src/components/lifecycle/LifecycleBanner.tsx|useEffect|devRole,poolForm.role_id",
+  "client/src/components/lifecycle/LifecycleCellControls.tsx|useEffect|devRole,poolForm.role_id",
+  "client/src/components/sync/ChangeHistoryPanel.tsx|useEffect|loadHistory",
+  "client/src/components/sync/ScenarioComparisonView.tsx|useEffect|loadComparison",
+  "client/src/components/ui/OperationProgress.tsx|useEffect|state",
+  "client/src/components/workload/TaskSelectionDialog.tsx|useCallback|asOf",
+  "client/src/components/workload/WorkloadGantt.tsx|useCallback|dragGhostEditable,notifyCommittedPreview",
+  "client/src/contexts/GitSyncContext.tsx|useEffect|processOfflineQueue",
+  "client/src/contexts/UserContext.tsx|useEffect|clearUserState,login",
+  "client/src/hooks/useModalForm.ts|useEffect|getValuesFromItem,initialValues",
+  "client/src/pages/Assignments.tsx|useEffect|t",
+  "client/src/pages/AuditLog.tsx|useEffect|loadAuditData",
+  "client/src/pages/ImportUnified.tsx|useCallback|toast",
+  "client/src/pages/People.tsx|useEffect|searchParams,setSearchParams",
+  "client/src/pages/PersonWorkload.tsx|useCallback|asOf",
+  "client/src/pages/PersonWorkload.tsx|useEffect|allWorkloadRows",
+  "client/src/pages/ProjectRoadmap.tsx|useEffect|goToToday,scrollTimeline",
+  "client/src/pages/Projects.tsx|useEffect|collapsedSR",
+  "client/src/pages/Projects.tsx|useMemo|distinctOf",
+  "client/src/pages/Scenarios.tsx|useCallback|findParentNode",
+  "client/src/pages/Scenarios.tsx|useEffect|conflictsOpen,pendingConflicts.length"
+ ]
+}

@@ -130,12 +130,16 @@ test.describe('Authentication and Authorization Security', () => {
       // Log out lives in the profile dropdown (header "E2E" button → Log Out)
       await authenticatedPage.locator('.profile-dropdown-trigger').first().click();
       const logoutButton = authenticatedPage.locator('button:has-text("Log Out")');
-      if (await logoutButton.count() > 0) {
-        await logoutButton.click();
+      // 下拉菜单打开要一点时间：等到它出现，不要只采样一次（采样到 0 就走到"手动清会话"分支去了）
+      const hasLogoutButton = await logoutButton.first().waitFor({ state: 'visible', timeout: 5000 })
+        .then(() => true)
+        .catch(() => false);
+      if (hasLogoutButton) {
+        await logoutButton.first().click();
         await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });
-        // Should be redirected to login
-        const loginRequired = await authenticatedPage.locator('#person-select').isVisible();
-        expect(loginRequired).toBe(true);
+        // Should be redirected to login（登录框渲染要一点时间：等到可见。此前只采样一次，全量并行下
+        // 采样到 false、重试通过——2026-12-01 全量验证实录）
+        await expect(authenticatedPage.locator('#person-select')).toBeVisible({ timeout: 15000 });
         console.log('✅ Logout button properly clears session');
       } else {
         // Manually clear session (simulating logout)
@@ -145,8 +149,7 @@ test.describe('Authentication and Authorization Security', () => {
         // Navigate to protected page - should require re-authentication
         await authenticatedPage.goto('/projects');
         await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });
-        const loginRequired = await authenticatedPage.locator('#person-select').isVisible();
-        expect(loginRequired).toBe(true);
+        await expect(authenticatedPage.locator('#person-select')).toBeVisible({ timeout: 15000 });
         console.log('✅ Manual session clear requires re-authentication');
       }
     });

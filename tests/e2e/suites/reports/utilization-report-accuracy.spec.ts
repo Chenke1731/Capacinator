@@ -83,36 +83,19 @@ test.describe('Utilization Report Accuracy', () => {
   test(`${tags.reports} should display utilization distribution chart`, async ({ 
     authenticatedPage 
   }) => {
-    // Look for utilization charts
-    const chartContainers = authenticatedPage.locator('.chart-container');
-    const chartCount = await chartContainers.count();
-    if (chartCount > 0) {
-      // Check first chart
-      const firstChart = chartContainers.first();
-      await expect(firstChart).toBeVisible();
-      // Check for chart SVG (svg + wrapper both match — strict-mode safe)
-      const chartSvg = firstChart.locator('svg, .recharts-wrapper').first();
-      await expect(chartSvg).toBeVisible();
-      // Check for data elements (bars, pie slices, etc)
-        const dataElements = firstChart.locator('.recharts-bar, .recharts-pie-sector, rect[width]');
-        // 柱子要等数据回来才画：外框先到、数据后到（并行时更慢）。等到有为止，不要只采样一次——
-        // 2026-12-01 全量运行首次采样到 0、重试通过
-        await dataElements.first().waitFor({ state: 'attached', timeout: 15000 });
-        const elementCount = await dataElements.count();
-      // Should have data elements (at least one per utilization category)
-      expect(elementCount).toBeGreaterThan(0);
-      if (elementCount > 0) {
-        // Verify chart is interactive — hover a VISIBLE element: the raw
-        // union also matches hidden scaffolding rects (count>0 while none
-        // visible), and .first() then blocked on hover for the full 30s.
-        const visibleData = firstChart.locator('.recharts-bar:visible, .recharts-pie-sector:visible, rect[width]:visible');
-        const visibleCount = await visibleData.count();
-        if (visibleCount > 0) {
-          await visibleData.first().hover();
-          await authenticatedPage.waitForLoadState("domcontentloaded", { timeout: 3000 }).catch(() => {});
-        }
-      }
-    }
+    // 2026-12-01：此前整段包在"图容器存在才断言"里，页签切换没等完时读到的是需求页签的图，柱子被撤掉
+    // 就按数量报 0。前置步骤现在等到利用率页签自己的图出现，这里按"图必须画出来"写。
+    const firstChart = authenticatedPage.locator('.chart-container').filter({
+      has: authenticatedPage.getByRole('heading', { name: 'Utilization by Person' })
+    });
+    await expect(firstChart).toBeVisible();
+    await expect(firstChart.locator('svg.recharts-surface').first()).toBeVisible();
+    // 柱子要等数据回来才画：外框先到、数据后到（并行时更慢）
+    const bars = firstChart.locator('.recharts-bar path.recharts-rectangle');
+    await expect(bars.first()).toBeAttached({ timeout: 15000 });
+    // 图可交互：悬停真正接收指针事件的图形（柱子的 path）。外层 <g class="recharts-bar"> 不接收：
+    // 它的中心可能落在两根柱子之间、被表面 svg 拦下，悬停会重试到 30 秒超时（2026-12-01 全量验证实录）
+    await bars.first().hover({ timeout: 15000 });
   });
   test(`${tags.reports} should display person-level utilization table`, async ({ 
     authenticatedPage,

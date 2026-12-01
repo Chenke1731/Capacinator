@@ -12,7 +12,7 @@
  * - testData: Legacy generator (deprecated - use testDataFactory)
  */
 
-import { test as base, Page, APIRequestContext } from '@playwright/test';
+import { test as base, Page, APIRequestContext, APIResponse } from '@playwright/test';
 import { TestHelpers } from '../utils/test-helpers';
 import { TestDataGenerator } from '../helpers/test-data-generator';
 import { TestDataHelpers } from '../utils/test-data-helpers';
@@ -48,6 +48,37 @@ type TestFixtures = {
   /** Isolated test context (auto-created and cleaned up) */
   isolatedContext: TestContext;
 };
+
+type Call = (...args: unknown[]) => Promise<APIResponse>;
+
+/**
+ * 幂等请求（GET/HEAD）遇到连接被重置时重试一次。
+ * 服务端默认 5 秒收回空闲连接；客户端恰好在这一瞬复用同一个连接，请求就以 ECONNRESET 失败
+ * （2026-12-01 全量验证实录：scenario-comparison-modal 的 GET /api/people）。浏览器对幂等请求
+ * 本来就会这样重试，这里补齐。写请求不重试——它可能已经生效。
+ */
+export function withIdempotentRetry(context: APIRequestContext): APIRequestContext {
+  const isReset = (error: unknown) =>
+    error instanceof Error && /ECONNRESET|socket hang up/.test(error.message);
+  const retrying = (method: 'get' | 'head') =>
+    async (...args: unknown[]) => {
+      const call = context[method] as unknown as Call;
+      try {
+        return await call.apply(context, args);
+      } catch (error) {
+        if (!isReset(error)) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        return call.apply(context, args);
+      }
+    };
+  return new Proxy(context, {
+    get(target, property, receiver) {
+      if (property === 'get' || property === 'head') return retrying(property);
+      const value = Reflect.get(target, property, receiver);
+      return typeof value === 'function' ? value.bind(target) : value;
+    }
+  });
+}
 
 // Extend base test with our fixtures
 export const test = base.extend<TestFixtures>({
@@ -149,16 +180,17 @@ export const test = base.extend<TestFixtures>({
 
   // API context for direct API calls
   apiContext: async ({ playwright }, use) => {
-    const apiContext = await playwright.request.newContext({
+    const rawContext = await playwright.request.newContext({
       baseURL: process.env.API_BASE_URL || 'http://localhost:3111',
       extraHTTPHeaders: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
       },
     });
+    const apiContext = withIdempotentRetry(rawContext);
 
     await use(apiContext);
-    await apiContext.dispose();
+    await rawContext.dispose();
   },
 
   // RECOMMENDED: Unified test data factory with automatic cleanup and retry logic

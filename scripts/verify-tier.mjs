@@ -87,7 +87,7 @@ const T2_STEPS = [
   // I33 (2026-11-24): whether a dialog's footer buttons are reachable depends on viewport x
   // font size x content height. No default-size check opens the dialogs that get tall.
   // ~65s for 14 dialogs x 3 conditions.
-  ['dialog-footers', 'Dialog footers reachable (14 dialogs x 3 viewport/font conditions)', 'node', ['scripts/check-dialog-footers.mjs']],
+  ['dialog-footers', 'Dialog footers reachable (16 dialogs x 3 viewport/font conditions)', 'node', ['scripts/check-dialog-footers.mjs']],
   ['e2e', 'Conditional assertions (E2E specs)', 'node', ['scripts/check-conditional-assert.mjs']],
   ['e2e', 'Playwright main', 'npx', ['playwright', 'test', '--config', 'playwright.config.ts']],
   ['e2e', 'Playwright scenarios', 'npx', ['playwright', 'test', '--config', 'playwright.scenario.config.ts']],

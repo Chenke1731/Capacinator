@@ -84,14 +84,16 @@ test.describe('Gaps Analysis Report Accuracy', () => {
       await expect.poll(() => cardValue(authenticatedPage, '# Unutilized Hours')).toBe(Math.round(summary.unutilizedHours));
     };
 
-    // 缺省窗口：测试数据的分配都在里面 → 有缺口
-    const defaults = await expected('');
+    // 缺省窗口：测试数据的分配都在里面 → 有缺口。
+    // 标尺按页面实际发送的窗口取（页面默认：本月 1 日 ~ 未来三个月末），不拿不带参数的接口当缺省——
+    // 两边的缺省窗口不保证相同，需求报表那条用例在 2026-12-01（月初）就是这样差了 19 小时。
+    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
+    await expect(dates).toHaveCount(2);
+    const defaults = await expected(`?startDate=${await dates.nth(0).inputValue()}&endDate=${await dates.nth(1).inputValue()}`);
     expect(defaults.totalGapHours).toBeGreaterThan(0);
     await expectCards(defaults);
 
     // I28 的原始诉求：换日期范围，卡片必须跟着变。2000 年 1 月没有任何分配 → 缺口为 0
-    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
-    await expect(dates).toHaveCount(2);
     await dates.nth(0).fill('2000-01-01');
     await dates.nth(1).fill('2000-01-31');
     const refreshed = authenticatedPage.waitForResponse(

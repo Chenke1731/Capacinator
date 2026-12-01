@@ -232,7 +232,9 @@ test.describe('Scenario-Aware Reports', () => {
 
     const downloadPromise = authenticatedPage.waitForEvent('download');
     await exportButton.click();
-    await authenticatedPage.locator('button:has-text("Export as Excel")').click();
+    // The export menu moved to the installed dropdown primitive (2026-11-25): its entries are
+    // menuitems, not buttons.
+    await authenticatedPage.getByRole('menuitem', { name: 'Export as Excel' }).click();
 
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/demand/i);

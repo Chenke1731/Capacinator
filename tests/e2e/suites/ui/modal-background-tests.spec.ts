@@ -251,10 +251,12 @@ test.describe('Modal Background Consistency Tests', () => {
       const exportButton = authenticatedPage.locator('button:has-text("Export"), button[title*="Export"]').first();
       if (await exportButton.isVisible()) {
         await exportButton.click();
-        // Export opens a dropdown menu (csv/excel/json), not a dialog
-        const dropdown = authenticatedPage.locator('.dropdown-menu');
-        await expect(dropdown).toBeVisible({ timeout: 5000 });
-        await expect(dropdown.locator('button:has-text("Export as Excel")')).toBeVisible();
+        // Export opens a dropdown menu (csv/excel/json), not a dialog. Since the menu moved to
+        // the installed dropdown primitive (2026-11-25) it carries role="menu" and its items are
+        // menuitems; the hand-written `.dropdown-menu` class it used to have no longer exists.
+        const menu = authenticatedPage.getByRole('menu');
+        await expect(menu).toBeVisible({ timeout: 5000 });
+        await expect(menu.getByRole('menuitem', { name: 'Export as Excel' })).toBeVisible();
 
         // Close dropdown
         await authenticatedPage.keyboard.press('Escape');

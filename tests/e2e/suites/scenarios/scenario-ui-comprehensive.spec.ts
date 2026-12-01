@@ -155,8 +155,9 @@ test.describe('Scenario UI Comprehensive Tests', () => {
     // Check compare modal is open
     await expect(authenticatedPage.locator('[role="dialog"]:has-text("Compare Scenarios")')).toBeVisible();
 
-    // Should have a dropdown to select comparison target
-    await expect(authenticatedPage.locator('select.scenario-select')).toBeVisible();
+    // Should have a dropdown to select comparison target. It is an app-drawn list since 2026-11-26
+    // (no native <select> left): the trigger is a button with the compare-scenario-select test id.
+    await expect(authenticatedPage.getByTestId('compare-scenario-select')).toBeVisible();
 
     // Close via Escape (Radix close button has no stable class)
     await authenticatedPage.keyboard.press('Escape');

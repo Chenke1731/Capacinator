@@ -205,8 +205,13 @@ test.describe('Demand Report Accuracy', () => {
     const cardValue = async () =>
       Number(((await authenticatedPage.locator('.summary-card:has-text("Total Demand") .metric').textContent()) ?? '').replace(/[^\d.-]/g, ''));
 
-    // 缺省窗口（测试数据的分配都在里面）：卡片 = 趋势各月之和；分组表合计与它一致（逐组取整）
-    const defaults = await fetchReport('');
+    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
+    await expect(dates).toHaveCount(2);
+    // 缺省窗口（测试数据的分配都在里面）：卡片 = 趋势各月之和；分组表合计与它一致（逐组取整）。
+    // 标尺按页面实际发送的窗口取：页面始终带着自己的窗口（本月 1 日 ~ 未来三个月末），而接口不带
+    // 日期时窗口是全部需求的跨度（resolveDemandWindow）——两者只有在所有需求都落在默认窗口内时才
+    // 相等。月初那天（2026-12-01 实测差 19 小时）上个月的需求被页面窗口排除、却算在接口缺省窗口里。
+    const defaults = await fetchReport(`?startDate=${await dates.nth(0).inputValue()}&endDate=${await dates.nth(1).inputValue()}`);
     const trendSum = defaults.timeline.reduce((sum, point) => sum + point.total_hours, 0);
     expect(trendSum).toBeGreaterThan(0);
     expect(defaults.summary.total_hours).toBe(trendSum);
@@ -219,8 +224,6 @@ test.describe('Demand Report Accuracy', () => {
     await expect(authenticatedPage.getByText(/the total shown above is the sum of the trend months/)).toBeVisible();
 
     // 2000 年 1 月没有任何分配：需求、项目数、角色数都是 0
-    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
-    await expect(dates).toHaveCount(2);
     await dates.nth(0).fill('2000-01-01');
     await dates.nth(1).fill('2000-01-31');
     const refreshed = authenticatedPage.waitForResponse(

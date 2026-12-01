@@ -21,12 +21,13 @@ test.describe('Assignment Inline Editing', () => {
   // Bulk data of THIS context: tests bind to these rows only, never to seed rows.
   let bulk: { projects: any[]; people: any[]; assignments: any[] };
 
-  /** Narrow the table to this context's project so every row below is throwaway. */
+  /** Narrow the table to this context's project so every row below is throwaway.
+   *  The filter bar is an app-drawn list since 2026-11-26 (no native <select> is left on the
+   *  page): open the project trigger, then pick the row that carries the project id. The old
+   *  `selectOption` on `select.form-select` waited 30s per test and failed all eleven. */
   async function filterToProject(page: Page, projectId: string) {
-    const projectSelect = page.locator('select.form-select').filter({
-      has: page.locator(`option[value="${projectId}"]`),
-    }).first();
-    await projectSelect.selectOption(projectId);
+    await page.getByTestId('project_id-filter').click();
+    await page.locator(`.board-filter-item[data-value="${projectId}"]`).click();
     await page.waitForTimeout(500); // filter → refetch → table
   }
 

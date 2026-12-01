@@ -152,7 +152,11 @@ test.describe('Settings User Permissions', () => {
     test('should refuse a forged token with 401', async ({ apiContext }) => {
       const response = await apiContext.get(`${BASE}/users`, { headers: as('not-a-real-token') });
       const body = await response.json();
-      expect({ status: response.status(), code: body.code }).toEqual({ status: 401, code: 'NO_USER' });
+      // 这条守的是"服务端拒绝伪造令牌、绝不 500"。具体错误代码取决于哪一层先回绝：业务路由前
+      // 多了一层识别登录人的中间件之后（2026-12-01），伪造令牌由它回 INVALID_TOKEN；此前走到
+      // 权限中间件回 NO_USER。两种都是 401。
+      expect(response.status()).toBe(401);
+      expect(['NO_USER', 'INVALID_TOKEN', 'INVALID_TOKEN_FORMAT', 'TOKEN_EXPIRED']).toContain(body.code);
     });
   });
 

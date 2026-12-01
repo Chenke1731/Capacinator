@@ -26,6 +26,11 @@ test.describe('Utilization Report Accuracy', () => {
       await utilizationTab.click();
       await authenticatedPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
     }
+    // 等利用率页签自己的图画出来。"网络空闲"不等页面切换：用例正文开始时页面上还是需求页签的图
+    // （柱子都在），紧接着切换完成、图被撤掉——按数量断言的用例首次 0、重试通过（2026-12-01 实录）。
+    await expect(
+      authenticatedPage.locator('.chart-container').filter({ has: authenticatedPage.getByRole('heading', { name: 'Utilization by Person' }) })
+    ).toBeVisible({ timeout: 15000 });
   });
   test.afterEach(async ({ testDataHelpers }) => {
     // Clean up all test data
@@ -89,8 +94,11 @@ test.describe('Utilization Report Accuracy', () => {
       const chartSvg = firstChart.locator('svg, .recharts-wrapper').first();
       await expect(chartSvg).toBeVisible();
       // Check for data elements (bars, pie slices, etc)
-      const dataElements = firstChart.locator('.recharts-bar, .recharts-pie-sector, rect[width]');
-      const elementCount = await dataElements.count();
+        const dataElements = firstChart.locator('.recharts-bar, .recharts-pie-sector, rect[width]');
+        // 柱子要等数据回来才画：外框先到、数据后到（并行时更慢）。等到有为止，不要只采样一次——
+        // 2026-12-01 全量运行首次采样到 0、重试通过
+        await dataElements.first().waitFor({ state: 'attached', timeout: 15000 });
+        const elementCount = await dataElements.count();
       // Should have data elements (at least one per utilization category)
       expect(elementCount).toBeGreaterThan(0);
       if (elementCount > 0) {
@@ -110,54 +118,35 @@ test.describe('Utilization Report Accuracy', () => {
     authenticatedPage,
     testDataHelpers 
   }) => {
-    // Look for utilization table
+    // 2026-12-01：这条用例的断言原先全包在"表格可见才断言"里，而页签切换没等完时表格还不在页面上，
+    // 整段一直空转。前置步骤现在等到利用率页签自己的图出现，这里按"表格必须画出来"写。
     const table = authenticatedPage.locator('table:has(th:has-text("Name")), table:has(th:has-text("Person"))').first();
-    if (await table.isVisible()) {
-      // Check expected headers
-      const expectedHeaders = ['Name', 'Role', 'Utilization', 'Available', 'Assigned'];
-      for (const header of expectedHeaders) {
-        const headerElement = table.locator(`th:has-text("${header}")`);
-        if (await headerElement.count() > 0) {
-          await expect(headerElement.first()).toBeVisible();
-        }
-      }
-      // Check data rows (should include our test people)
-      const rows = table.locator('tbody tr');
-      const rowCount = await rows.count();
-      expect(rowCount).toBeGreaterThanOrEqual(testData.people.length);
-      if (rowCount > 0) {
-        // Validate first person's data
-        const firstRow = rows.first();
-        // Name should not be empty
-        const personName = await firstRow.locator('td').first().textContent();
-        expect(personName?.trim()).toBeTruthy();
-        // Utilization should be a percentage
-        const utilizationCells = firstRow.locator('td:has-text("%")');
-        if (await utilizationCells.count() > 0) {
-          const utilizationText = await utilizationCells.first().textContent();
-          const utilization = parseFloat(utilizationText?.match(/\d+\.?\d*/)?.[0] || '0');
-          // Utilization should be between 0-200%
-          expect(utilization).toBeGreaterThanOrEqual(0);
-          expect(utilization).toBeLessThanOrEqual(200);
-        }
-        // Verify at least one test person appears
-        let foundTestPerson = false;
-        for (const person of testData.people) {
-          const personRow = table.locator(`tr:has-text("${person.name}")`);
-          if (await personRow.count() > 0) {
-            foundTestPerson = true;
-            // Verify this person has utilization data
-            const utilCell = personRow.locator('td:has-text("%")');
-            if (await utilCell.count() > 0) {
-              const utilText = await utilCell.textContent();
-              expect(utilText).toMatch(/\d+\.?\d*%/);
-            }
-            break;
-          }
-        }
-        expect(foundTestPerson).toBe(true);
-      }
+    await expect(table).toBeVisible();
+    for (const header of ['Name', 'Role', 'Utilization (%)', 'Available Capacity (%)']) {
+      await expect(table.locator('thead th', { hasText: header }).first()).toBeVisible();
     }
+    // Data rows (should include our test people)
+    const rows = table.locator('tbody tr');
+    expect(await rows.count()).toBeGreaterThanOrEqual(testData.people.length);
+    // 一行里有两格带百分号（利用率、可用产能）：按表头定"利用率"所在的列，不按"含 % 的格"找
+    const utilizationColumn = await table.locator('thead th').evaluateAll((ths) =>
+      ths.findIndex((th) => th.textContent?.trim() === 'Utilization (%)')
+    );
+    expect(utilizationColumn).toBeGreaterThanOrEqual(0);
+    const utilizationCell = (row: import('@playwright/test').Locator) =>
+      row.locator('td').nth(utilizationColumn);
+    // First person's data: name not empty, utilization is a percentage.
+    // 超配没有天然上限（旧写法里"≤ 200%"那顶帽子是拍脑袋的，还包在条件里）；数值对不对由本文件的接口用例核对
+    const firstRow = rows.first();
+    expect(((await firstRow.locator('td').first().textContent()) ?? '').trim()).not.toBe('');
+    expect(await utilizationCell(firstRow).textContent()).toMatch(/\d+\.?\d*%/);
+    // At least one test person appears, with utilization data
+    const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const testPersonRow = table.locator('tbody tr').filter({
+      hasText: new RegExp(testData.people.map((person: any) => escapeRe(person.name)).join('|'))
+    }).first();
+    await expect(testPersonRow).toBeVisible();
+    expect(await utilizationCell(testPersonRow).textContent()).toMatch(/\d+\.?\d*%/);
   });
   test(`${tags.reports} should show utilization color coding`, async ({ 
     authenticatedPage 

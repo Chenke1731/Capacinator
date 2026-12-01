@@ -56,6 +56,8 @@ test.describe('Export Scenario Functionality', () => {
     page.locator('button[aria-label="Export selected scenario data as Excel file"]');
 
   let page: import('@playwright/test').Page;
+  /** 本用例上下文自己建的那条分支场景：下拉里要选它，不按位置选 */
+  let ownScenario: { id: string; name: string };
 
   test.beforeEach(async ({ testDataHelpers, testHelpers, authenticatedPage }) => {
     page = authenticatedPage;
@@ -64,12 +66,13 @@ test.describe('Export Scenario Functionality', () => {
     // A branch scenario beside the seed Baseline gives the dropdown a real
     // second entry (selection/switching tests) — assignments copied from
     // parent by branchFromParent keep the export sheets non-empty.
-    await testDataHelpers.createBulkTestData(testContext, {
+    const bulk = await testDataHelpers.createBulkTestData(testContext, {
       projects: 2,
       people: 3,
       assignments: 4,
       scenarios: 1
     });
+    ownScenario = bulk.scenarios[0];
 
     downloadDir = path.join(__dirname, '../../../test-results', `export-${Date.now()}`);
     await fs.mkdir(downloadDir, { recursive: true });
@@ -153,11 +156,15 @@ test.describe('Export Scenario Functionality', () => {
   });
 
   test(`should export a specific scenario when selected`, async () => {
-    // 自绘下拉（I43）：首项是"当前场景"占位，第一条真实场景在索引 1
+    // 按名字选本用例自己建的分支场景。自绘下拉（I43）首项是"当前场景"占位；但并行时列表里
+    // 混着别的用例的临时场景，按位置取"第一条真实场景"可能选中别人的——对方清理数据后它就
+    // 没了，导出请求 404、下载永远不来（2026-12-01 全量验证实录，服务端日志有那条 404）。
     const options = await openScenarioList();
     expect(await options.count(), 'no real scenario option in export dropdown').toBeGreaterThan(1);
-    const pickedLabel = ((await options.nth(1).textContent()) || '').trim();
-    await options.nth(1).click();
+    const ownOption = options.filter({ hasText: ownScenario.name });
+    await expect(ownOption).toHaveCount(1);
+    const pickedLabel = ((await ownOption.textContent()) || '').trim();
+    await ownOption.click();
     await expect(scenarioTrigger()).toContainText(pickedLabel);
 
     const savedPath = await exportAndSave();
@@ -300,12 +307,13 @@ test.describe('Export Scenario Functionality', () => {
   test(`should keep export available when switching scenarios`, async () => {
     const initialText = ((await scenarioTrigger().textContent()) || '').trim();
 
-    // 换成第一条真实场景（首项是"当前场景"占位）
+    // 换成本用例自己的分支场景（首项是"当前场景"占位）；不按位置选，理由见上一条用例
     const options = await openScenarioList();
-    const labels = (await options.allTextContents()).map((text) => text.trim());
-    expect(labels.length, 'no alternative scenario to switch to').toBeGreaterThan(1);
-    const picked = labels[1];
-    await options.nth(1).click();
+    expect(await options.count(), 'no alternative scenario to switch to').toBeGreaterThan(1);
+    const ownOption = options.filter({ hasText: ownScenario.name });
+    await expect(ownOption).toHaveCount(1);
+    const picked = ((await ownOption.textContent()) || '').trim();
+    await ownOption.click();
 
     expect(((await scenarioTrigger().textContent()) || '').trim()).not.toBe(initialText);
     await expect(scenarioTrigger()).toContainText(picked);

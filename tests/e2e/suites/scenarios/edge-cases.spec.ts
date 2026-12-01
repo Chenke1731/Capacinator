@@ -103,6 +103,14 @@ test.describe('Scenario Edge Cases', () => {
       await authenticatedPage.reload();
       await scenarioUtils.waitForScenariosToLoad();
 
+      // The tree shows the first displayLimit(10) roots only (see the sandbox note above). Under
+      // parallel runs other tests' throwaway scenarios push this test's parent out of that window,
+      // and the Level 2 row — with its expand button — never appears (seen in the full run on
+      // 2026-12-01). Searching by this test's own prefix lifts the limit (a filter is active) and
+      // keeps the three levels together, since all three names carry the prefix. Rows are then
+      // located directly: getScenarioRow reloads between retries, which would clear the search.
+      await authenticatedPage.fill('input[placeholder="Search scenarios..."]', testContext.prefix);
+
       // The tree auto-expands ROOT nodes only (Scenarios.tsx "Expand nodes
       // that have children by default" walks roots), so Level 2 is visible
       // but Level 3 stays collapsed until Level 2's expand button is used.
@@ -110,9 +118,9 @@ test.describe('Scenario Edge Cases', () => {
       // GitBranch svg (layout overlap), which Playwright's actionability
       // check treats as an intercepted pointer — the element is plainly
       // visible and clickable at its own coordinates.
-      const level1Row = await scenarioUtils.getScenarioRow(level1Scenario.name);
+      const level1Row = authenticatedPage.locator('.hierarchy-row').filter({ hasText: level1Scenario.name });
       await expect(level1Row).toBeVisible();
-      const level2Row = await scenarioUtils.getScenarioRow(level2Scenario.name);
+      const level2Row = authenticatedPage.locator('.hierarchy-row').filter({ hasText: level2Scenario.name });
       await expect(level2Row).toBeVisible();
       // Programmatic click: the expand chevron's center is grazed by the
       // row's GitBranch svg (layout overlap) so a positional click lands on

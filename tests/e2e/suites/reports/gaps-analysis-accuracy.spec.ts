@@ -51,6 +51,9 @@ test.describe('Gaps Analysis Report Accuracy', () => {
     const gapsTab = authenticatedPage.locator('button:has-text("Gaps Report"), button:has-text("Gaps Analysis"), button:has-text("Gaps")').first();
     await gapsTab.click();
     await authenticatedPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+    // 等缺口页签自己的卡片画出来。"网络空闲"不等页面切换：正文开始时页面上可能还是上一个页签的内容，
+    // 按"可见才断言"写的用例会整段空转（利用率报表那条用例 2026-12-01 实录）。
+    await expect(authenticatedPage.locator('.summary-card:has-text("Total Gap in Hours")')).toBeVisible({ timeout: 15000 });
   });
   test.afterEach(async ({ testDataHelpers }) => {
     // Clean up all test data
@@ -85,15 +88,27 @@ test.describe('Gaps Analysis Report Accuracy', () => {
     };
 
     // 缺省窗口：测试数据的分配都在里面 → 有缺口。
-    // 标尺按页面实际发送的窗口取（页面默认：本月 1 日 ~ 未来三个月末），不拿不带参数的接口当缺省——
-    // 两边的缺省窗口不保证相同，需求报表那条用例在 2026-12-01（月初）就是这样差了 19 小时。
-    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
-    await expect(dates).toHaveCount(2);
-    const defaults = await expected(`?startDate=${await dates.nth(0).inputValue()}&endDate=${await dates.nth(1).inputValue()}`);
+    // 标尺取页面自己收到的那份响应（点"刷新"重发一次、等它回来），不另发请求取数：两次请求之间，
+    // 并行的别的用例在增删数据，页面已显示的数和后取的数就对不上——卡片不会自己重取，轮询也等不到
+    // （需求报表那条用例 2026-12-01 全量运行实录：首次 4512 对 3341，重试通过）。页面默认窗口是
+    // 本月 1 日 ~ 未来三个月末，不拿不带参数的接口当缺省——两边的缺省窗口不保证相同，月初会差 19 小时。
+    // 先等页签初次取数渲染出来（卡片上有数字）再点刷新：否则"等响应"会抓到初次取数那一份，而页面随后
+    // 渲染的是刷新那一份——两份之间别的用例增删了数据，数字就对不上（2026-12-01 实录：富余工时 15531 对
+    // 12811，其余三张卡碰巧没变）。
+    await expect(card(authenticatedPage, 'Total Gap in Hours').locator('.metric')).toHaveText(/\d/, { timeout: 15000 });
+    const defaultRefreshed = authenticatedPage.waitForResponse(
+      (res) => res.url().includes(GAPS_API) && res.request().method() === 'GET'
+    );
+    await authenticatedPage.getByRole('button', { name: 'Refresh' }).click();
+    const defaultResponse = await defaultRefreshed;
+    expect(defaultResponse.status()).toBe(200);
+    const defaults = ((await defaultResponse.json()).data.summary) as GapSummary;
     expect(defaults.totalGapHours).toBeGreaterThan(0);
     await expectCards(defaults);
 
     // I28 的原始诉求：换日期范围，卡片必须跟着变。2000 年 1 月没有任何分配 → 缺口为 0
+    const dates = authenticatedPage.locator('.report-filters input[type="date"]');
+    await expect(dates).toHaveCount(2);
     await dates.nth(0).fill('2000-01-01');
     await dates.nth(1).fill('2000-01-31');
     const refreshed = authenticatedPage.waitForResponse(

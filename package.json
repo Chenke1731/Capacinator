@@ -116,6 +116,8 @@
     "verify:pr": "node scripts/verify-pr.mjs",
     "verify:t0": "node scripts/verify-tier.mjs --tier t0",
     "verify:t1": "node scripts/verify-tier.mjs --tier t1",
+    "verify:lanes": "node scripts/verify-tier.mjs --tier lanes",
+    "verify:flake-hunt": "node scripts/verify-flake-hunt.mjs",
     "verify:t2": "node scripts/verify-tier.mjs --tier t2",
     "verify:map": "node scripts/check-verify-map.mjs",
     "verify:arch": "node scripts/check-architecture.mjs",

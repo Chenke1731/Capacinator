@@ -271,6 +271,8 @@ export const TOOLING_SELFTESTS = {
   // 接线在 verify-tier（T1 改到弹窗原语或弹窗组件时、T2 无条件）
   'scripts/check-dialog-footers.mjs': [selftest('scripts/check-dialog-footers.mjs')],
   'scripts/verify-tier.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
+  // 2026-12-02：连跑 N 次不带重试的排障入口（替代易冲突的 --repeat-each），自测参数解析/止损/统计。
+  'scripts/verify-flake-hunt.mjs': [selftest('scripts/verify-flake-hunt.mjs')],
   'scripts/lib/verify-map.mjs': [selftest('scripts/verify-tier.mjs', ['--self-test'])],
   'scripts/lib/ui-state-audit.mjs': [
     selftest('scripts/verify-states.mjs'),

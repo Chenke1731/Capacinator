@@ -18,13 +18,10 @@ test.describe('Demand Report Accuracy', () => {
       assignments: 12
     });
     await testHelpers.navigateTo('/reports');
-    await authenticatedPage.waitForLoadState('networkidle', { timeout: 30000 });
-    // Demand report is usually the default tab, but click it to be sure
-    const demandTab = authenticatedPage.locator('button:has-text("Demand Report"), button:has-text("Demand")').first();
-    if (await demandTab.isVisible()) {
-      await demandTab.click();
-      await authenticatedPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
-    }
+    const demandTab = authenticatedPage.locator('[role="tab"]:has-text("Demand")').first();
+    await demandTab.click();
+    // 等需求页签自己的卡片画出来，避免 networkidle 在页签切换完成前提前放行
+    await expect(authenticatedPage.locator('.summary-card:has-text("Total Demand")')).toBeVisible({ timeout: 15000 });
   });
   test.afterEach(async ({ testDataHelpers }) => {
     // Clean up all test data

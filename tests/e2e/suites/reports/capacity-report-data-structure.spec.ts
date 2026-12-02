@@ -107,7 +107,12 @@ test.describe('Capacity Report Data Structure', () => {
     // Switch to the utilization report tab (UnifiedTab renders role=tab)
     const utilizationTab = authenticatedPage.locator('[role="tab"]:has-text("Utilization")').first();
     await utilizationTab.click();
-    await authenticatedPage.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+    // 等利用率页签自己的内容画出来，避免 networkidle 在切换完成前提前放行
+    await expect(
+      authenticatedPage.locator('.chart-container').filter({
+        has: authenticatedPage.getByRole('heading', { name: 'Utilization by Person' })
+      })
+    ).toBeVisible({ timeout: 15000 });
 
     // Team utilization table: Name / Role / Utilization / Available% / Available hrs
     const peopleTable = authenticatedPage.locator('table').filter({ hasText: 'Utilization' });

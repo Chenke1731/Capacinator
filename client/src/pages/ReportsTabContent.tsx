@@ -20,18 +20,22 @@ import {
   ReportTable,
   ReportStatusBadge,
   UtilizationReport,
+  ReduceLoadModal,
+  AddProjectsModal,
   DemandReport,
   GapsReport,
   getChartColor,
   CHART_AXIS_CONFIG,
   type Column,
-  type ActionButton
+  type ActionButton,
+  type PersonUtilizationData
 } from '../components/reports';
+import { useToast } from '../hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '../components/ui/alert';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
 import { FilterSelect } from '../components/ui/FilterSelect';
 import '../styles/reports.css';
-import type { Location, ProjectType, Role, ProjectAssignment, Project, AllocationStatus } from '../types';
+import type { Location, ProjectType, Role, AllocationStatus } from '../types';
 /* ReportFilters 用 queryKeys 导出版(2026-10-13 批清: 本地重复定义与查询键版
    字段不一致,4 处查询键传参冲突的根) */
 
@@ -80,16 +84,6 @@ type LocationCapacityData = { location: string; capacity: number; };
 type CapacityOverTimeData = { period: string; capacity: number; };
 
 // CapacityReportData interface reserved for future capacity report feature
-
-interface PersonUtilizationData {
-  id: string;
-  name: string;
-  role: string;
-  utilization: number;
-  availableHours: number;
-  projectCount: number;
-  projects: string;
-}
 
 interface RoleUtilizationData {
   role: string;
@@ -237,14 +231,6 @@ interface FilterOptions {
   roles: Role[];
 }
 
-interface SelectedPerson {
-  id: string;
-  name: string;
-  utilization: number;
-  role_id?: string;
-  availableCapacity?: number;
-}
-
 // Helper function to format month-year string
 const formatMonthYear = (monthStr: string): string => {
   if (!monthStr || !monthStr.includes('-')) return monthStr;
@@ -281,27 +267,16 @@ interface ReportsTabContentProps {
   activeReport: string;
 }
 
+const EMPTY_ROLES: Role[] = [];
+
 export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeReport }) => {
   const { t } = useTranslation();
+  const { toast } = useToast();
   const { currentScenario } = useScenario();
   const [filters, setFilters] = useState<ReportFilters>(getDefaultReportDateRange());
   const [showReduceLoadModal, setShowReduceLoadModal] = useState(false);
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
-  const [selectedPerson, setSelectedPerson] = useState<SelectedPerson | null>(null);
-  
-  // Modal notification states (reserved for future notification display)
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [modalNotification, setModalNotification] = useState<{
-    type: 'success' | 'error' | 'warning' | 'info' | null;
-    message: string;
-  }>({ type: null, message: '' });
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [showConfirmation, setShowConfirmation] = useState<{
-    show: boolean;
-    message: string;
-    onConfirm: () => void;
-    onCancel: () => void;
-  }>({ show: false, message: '', onConfirm: () => {}, onCancel: () => {} });
+  const [selectedPerson, setSelectedPerson] = useState<PersonUtilizationData | null>(null);
 
   // Fetch report data
   const { data: capacityReport, isLoading: capacityLoading, error: capacityError, refetch: refetchCapacity } = useQuery({
@@ -405,6 +380,7 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
         interface UtilizationApiItem {
           person_id: string;
           person_name: string;
+          primary_role_id?: string | null;
           primary_role_name?: string;
           total_allocation_percentage?: number;
           available_hours?: number;
@@ -415,6 +391,7 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
           id: person.person_id,
           name: person.person_name,
           role: person.primary_role_name || t('reports:noRole'),
+          role_id: person.primary_role_id ?? null,
           utilization: person.total_allocation_percentage || 0,
           availableHours: person.available_hours || 8,
           projectCount: person.project_count || 0,
@@ -564,26 +541,6 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
     enabled: activeReport === 'components'
   });
 
-  // Fetch person's assignments for modals
-  const { data: personAssignments = [] } = useQuery({
-    queryKey: queryKeys.people.assignments(selectedPerson?.id ?? '', currentScenario?.id),
-    queryFn: async () => {
-      const response = await api.assignments.list({ person_id: selectedPerson!.id, limit: 2000 } as never);
-      return response.data.data;
-    },
-    enabled: !!selectedPerson?.id && (showReduceLoadModal || showAddProjectsModal)
-  });
-
-  // Fetch available projects with gaps for recommendations
-  const { data: availableProjects = [] } = useQuery({
-    queryKey: queryKeys.reports.availableProjects(selectedPerson?.id, currentScenario?.id),
-    queryFn: async () => {
-      const response = await api.projects.list({ limit: 500 });
-      return response.data?.data || [];
-    },
-    enabled: showAddProjectsModal && !!selectedPerson?.id
-  });
-
   // Fetch filter options
   const { data: filterOptions = {} as FilterOptions } = useQuery<FilterOptions>({
     queryKey: queryKeys.reports.filterOptions(),
@@ -602,89 +559,29 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
     }
   });
 
-  // Get project removal recommendations (reserved for future use)
-  interface AssignmentWithRecommendation extends ProjectAssignment {
-    reductionAmount: number;
-    newUtilization: number;
-  }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const getProjectRemovalRecommendations = (person: SelectedPerson): AssignmentWithRecommendation[] => {
-    // Sort by allocation percentage descending to suggest removing highest allocations first
-    const sortedAssignments = [...personAssignments].sort((a, b) =>
-      b.allocation_percentage - a.allocation_percentage
-    );
-
-    const recommendations: AssignmentWithRecommendation[] = [];
-    let cumulativeReduction = 0;
-
-    for (const assignment of sortedAssignments) {
-      if (cumulativeReduction >= person.utilization - 100) break;
-
-      recommendations.push({
-        ...assignment,
-        reductionAmount: assignment.allocation_percentage,
-        newUtilization: person.utilization - cumulativeReduction - assignment.allocation_percentage
-      });
-
-      cumulativeReduction += assignment.allocation_percentage;
-    }
-
-    return recommendations;
-  };
-
-  // Get project addition recommendations (reserved for future use)
-  interface ProjectWithAllocation extends Project {
-    allocation_status?: string;
-    required_role_id?: string;
-    remaining_demand?: number;
-    suggestedAllocation: number;
-  }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const getProjectAdditionRecommendations = (person: SelectedPerson): ProjectWithAllocation[] => {
-    const availableCapacity = person.availableCapacity || 0;
-
-    // Find projects with gaps
-    const projectsWithGaps = (availableProjects as Project[])
-      .filter((project: Project & { allocation_status?: string; required_role_id?: string }) => {
-        // Check if project has unmet demand
-        const hasGap = project.allocation_status === 'UNDER_ALLOCATED';
-        // Check if person has required role
-        const hasRole = !project.required_role_id || person.role_id === project.required_role_id;
-        return hasGap && hasRole;
-      })
-      .map((project: Project & { remaining_demand?: number }) => ({
-        ...project,
-        suggestedAllocation: Math.min(availableCapacity, project.remaining_demand || 20)
-      }))
-      .sort((a, b) => b.priority - a.priority);
-
-    return projectsWithGaps;
-  };
+  // 弹窗打开期间从最新的利用率报表里同步当前人员的最新利用率，调整/移除后横幅即时刷新
+  const liveSelectedPerson: PersonUtilizationData | null = selectedPerson
+    ? (utilizationReport?.peopleUtilization?.find((p) => p.id === selectedPerson.id) ?? selectedPerson)
+    : null;
 
   // Handle person actions from utilization report
-  const handlePersonAction = (person: SelectedPerson, action: 'reduce' | 'add') => {
+  const handlePersonAction = (person: PersonUtilizationData, action: 'reduce' | 'add') => {
     setSelectedPerson(person);
     if (action === 'reduce') {
       setShowReduceLoadModal(true);
     } else {
       const availableCapacity = Math.max(0, 100 - person.utilization);
-      
       if (availableCapacity <= 5) {
-        setModalNotification({
-          type: 'warning',
-          message: t('reports:notifications.nearlyFullCapacity', {
+        toast({
+          title: t('reports:notifications.nearlyFullCapacity', {
             name: person.name,
             utilization: person.utilization,
             remaining: availableCapacity.toFixed(1)
-          })
+          }),
+          variant: 'destructive'
         });
         return;
       }
-      
-      setSelectedPerson({
-        ...person,
-        availableCapacity: availableCapacity
-      });
       setShowAddProjectsModal(true);
     }
   };
@@ -715,9 +612,9 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
       }
 
       if (!data) {
-        setModalNotification({
-          type: 'warning',
-          message: t('reports:notifications.noDataToExport')
+        toast({
+          title: t('reports:notifications.noDataToExport'),
+          variant: 'destructive'
         });
         return;
       }
@@ -766,9 +663,9 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
 
     } catch (error) {
       console.error('Export error:', error);
-      setModalNotification({
-        type: 'error',
-        message: t('reports:notifications.exportError')
+      toast({
+        title: t('reports:notifications.exportError'),
+        variant: 'destructive'
       });
     }
   };
@@ -1171,6 +1068,29 @@ export const ReportsTabContent: React.FC<ReportsTabContentProps> = ({ activeRepo
           </>
         )}
       </div>
+
+      <ReduceLoadModal
+        isOpen={showReduceLoadModal}
+        onClose={() => {
+          setShowReduceLoadModal(false);
+          setSelectedPerson(null);
+        }}
+        person={liveSelectedPerson}
+        filters={filters}
+        scenarioId={currentScenario?.id}
+      />
+
+      <AddProjectsModal
+        isOpen={showAddProjectsModal}
+        onClose={() => {
+          setShowAddProjectsModal(false);
+          setSelectedPerson(null);
+        }}
+        person={liveSelectedPerson}
+        filters={filters}
+        roles={filterOptions.roles ?? EMPTY_ROLES}
+        scenarioId={currentScenario?.id}
+      />
     </div>
   );
 };

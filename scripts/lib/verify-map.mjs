@@ -261,6 +261,7 @@ export const TOOLING_SELFTESTS = {
   // 本地静态页量截图尺寸与 2× 裁切、写请求确实被拦、场景模块都导出 run。
   'scripts/capture-ui-evidence.mjs': [selftest('scripts/capture-ui-evidence.mjs')],
   'scripts/evidence-scenarios/iterations.mjs': [selftest('scripts/capture-ui-evidence.mjs')],
+  'scripts/evidence-scenarios/utilization-modals.mjs': [selftest('scripts/capture-ui-evidence.mjs')],
   // 2026-12-01：钩子依赖基线——exhaustive-deps 的 missing dependency 存量冻结、只降不升；真实文件变异必红。
   'scripts/check-hook-deps.mjs': [selftest('scripts/check-hook-deps.mjs')],
   'scripts/check-skip-budget.mjs': [selftest('scripts/check-skip-budget.mjs')],

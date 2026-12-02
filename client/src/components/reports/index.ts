@@ -4,6 +4,8 @@ export { ReportTable } from './ReportTable';
 export { ReportStatusBadge } from './ReportStatusBadge';
 export { ReportProgressBar } from './ReportProgressBar';
 export { UtilizationReport } from './UtilizationReport';
+export type { PersonUtilizationData } from './types';
+export { ReduceLoadModal, AddProjectsModal } from './UtilizationActionModals';
 export { DemandReport } from './DemandReport';
 export { GapsReport } from './GapsReport';
 

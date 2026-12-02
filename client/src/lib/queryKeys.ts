@@ -348,6 +348,13 @@ export const queryKeys = {
     filterOptions: () => [...queryKeys.reports.all, 'filterOptions'] as const,
     availableProjects: (personId?: string, scenarioId?: string) =>
       [...queryKeys.reports.all, 'availableProjects', personId, scenarioId] as const,
+    utilizationPersonAssignments: (
+      personId: string,
+      scenarioId?: string,
+      startDate?: string,
+      endDate?: string
+    ) =>
+      [...queryKeys.reports.all, 'utilizationPersonAssignments', personId, scenarioId, startDate, endDate] as const,
   },
 
   // Dashboard

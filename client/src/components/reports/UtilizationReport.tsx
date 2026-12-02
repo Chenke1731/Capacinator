@@ -5,16 +5,9 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { ReportSummaryCard, ReportEmptyState, ReportTable, ReportProgressBar } from './index';
 import { getChartColor, CHART_AXIS_CONFIG } from './chartConfig';
 import type { Column, ActionButton } from './ReportTable';
+import type { PersonUtilizationData } from './types';
 
-interface PersonUtilizationData {
-  id: string;
-  name: string;
-  role: string;
-  utilization: number;
-  availableHours: number;
-  projectCount: number;
-  projects: string;
-}
+export type { PersonUtilizationData };
 
 interface RoleUtilizationData {
   role: string;
